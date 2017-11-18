@@ -1,0 +1,33 @@
+﻿@model EntityViewModel
+
+@{
+    //override default meta tags
+    ViewBag.MetaTitle = Model.MetaTitle;
+    ViewBag.MetaDescription = Model.MetaDescription;
+    ViewBag.MetaKeywords = Model.MetaKeywords;
+    ViewBag.PageTitle = Model.PageTitle;
+}
+
+@if (Model.CategoryId == "C11" || Model.CategoryId == "C42" || Model.CategoryId == "C70")
+{
+    <div class="col-xs-12 col-sm-4">
+        @Html.Raw(Model.leftmenu)
+    </div>
+
+    <div class="col-xs-12 col-sm-8">
+
+        @Html.Raw(Model.PayPalAd)
+        <!--Xmlpackage '@Model.XmlPackageName' -->
+        @Html.Raw(Model.PageContent)
+        <!--End of xmlpackage '@Model.XmlPackageName' -->
+    </div>
+}
+else
+{
+    @Html.Raw(Model.PayPalAd)
+        <!--Xmlpackage '@Model.XmlPackageName' -->
+    @Html.Raw(Model.PageContent)
+        <!--End of xmlpackage '@Model.XmlPackageName' -->
+}
+
+

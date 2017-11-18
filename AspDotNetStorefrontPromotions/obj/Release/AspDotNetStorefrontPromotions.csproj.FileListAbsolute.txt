@@ -1,0 +1,25 @@
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
+K:\Website\devwid\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+K:\Website\devwid\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
+K:\Website\devwid\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
+K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
+K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb

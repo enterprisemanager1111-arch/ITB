@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="heartlandvetsupply" Class="EntityDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.Pets" Member="Pets">
+    <Type Name="Pet">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PetName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Species" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Weight" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Allergies" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Medications" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Conditions" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Vets" Member="Vets">
+    <Type Name="Vet">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="VeterinarianName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Phone" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Fax" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ItemPetVet" Member="ItemPetVets">
+    <Type Name="ItemPetVet">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ShoppingCartID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PetID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="VetID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ContactType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LookupVetDetails" Member="LookupVetDetails">
+    <Type Name="LookupVetDetails">
+      <Column Member="Phone" Type="System.String" CanBeNull="false" />
+      <Column Member="Vet_name" Type="System.String" CanBeNull="false" />
+      <Column Member="Vet_Fax" Type="System.String" CanBeNull="false" />
+      <Column Member="Street_Name" Type="System.String" CanBeNull="false" />
+      <Column Member="City" Type="System.String" CanBeNull="false" />
+      <Column Member="State" Type="System.String" CanBeNull="false" />
+      <Column Member="Zip_Code" Type="System.String" CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>

@@ -1,0 +1,176 @@
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+F:\Vijay\ALL_PROJECTS\HLVS\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\aspdotnetstorefront.heartlandvetsupply.com\HLVS_FULLSOURCECODE_10\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\Repository\Heartlandvetsupply\Heartlandvetsupply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+K:\Website\devwid\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\itextsharp.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\eWorld.UI.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\itextsharp.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb

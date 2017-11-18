@@ -1,0 +1,29 @@
+﻿@model MinicartViewModel
+
+<a id="js-show-cart" disabled="@Html.AttributeBool(Model.ItemCount == 0, "disabled")" href="#" data-toggle="modal" data-target="#minicart-modal" class="user-link">
+    <div class="item-count">
+       <span class="minicart-count js-minicart-count">  @Model.ItemCount</span> 
+          
+            @if (Model.ItemCount > 1)
+            {
+                <span id="MinicartViewCartStrings">
+                    @Html.StringResource("minicart.viewCarts")
+                </span>
+            }
+            else
+            {
+                <span id="MinicartViewCartStrings">
+                    @Html.StringResource("minicart.viewCart")
+                </span>
+            } <br />
+            <span class="minicart-count js-minicart-total"><strong> @Model.Total </strong></span>
+</div>
+    @*<div class="item-cart-icon"><i class="fa fa-shopping-cart"></i></div>*@
+</a>
+
+
+@*<a id="js-show-cart" disabled="@Html.AttributeBool(Model.ItemCount == 0, "disabled")" href="#" data-toggle="modal" data-target="#minicart-modal" class="user-link">
+	
+	(<span class="minicart-count js-minicart-count">@Model.ItemCount</span>) @Html.StringResource("minicart.viewCart") <br /> 
+    <span class="minicart-count js-minicart-total"> @Model.Total </span>
+</a>*@

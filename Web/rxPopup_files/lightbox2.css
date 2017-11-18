@@ -1,0 +1,61 @@
+#tblbContent{font-family:'gothic',Arial,Helvetica,sans-serif;line-height:22px;font-size:13px}
+#tblbContent input[type="radio"],#tblbContent input[type="checkbox"]{border:none 0}
+#pnlImage #txtFile,#tblbContent OPTION,#tblbContent SELECT,#tblbContent input[type="text"],#tblbContent TEXT,#tblbContent TEXTAREA,#tblbContent SUBMIT,#tblbContent SPAN,#tblbContent LABEL{color:#747474;font-family:'gothic',Arial,Helvetica,sans-serif}
+#pnlImage #txtFile,#pnlImage #Label13,#tblbContent SPAN,#tblbContent input[type="text"],#tblbContent SELECT{padding:7px 4px}
+#tblbContent SELECT,#tblbContent input[type="text"],#tblbContent TEXT,#tblbContent TEXTAREA{border:solid 1px #e4e4e4}
+.txtClass{margin:7px 0;border:solid 1px #e4e4e4}
+#txtOwnerName,#txtPetName{width:203px}
+#dlstSpecie{width:140px}
+#txtDateOfBirth{width:90px}
+#txtKnownAlergies{width:373px}
+#txtMedicationTaken{width:373px}
+#chkMedicalConditions td{width:25%}
+#lstPetAge{width:110px}
+#txtWeight{width:100px}
+.checkBoxCss,.checkBoxCss input,.checkBoxCss input{line-height:20px}
+#lstBreed,#lstPetType{width:214px}
+#txtMedConditionOthers,#txtMedConditionAllergies,#txtMedicationIsTakingOthers,#txtMedicationAllergiesOthers{width:214px;margin-bottom:2px}
+#tblbContent{line-height:22px}
+#tblbContent>tbody>tr>td{padding:3px 0 3px 5px}
+.btnClass{background-color:#41bfd3;border:medium none;color:#fff;cursor:pointer;font-size:18px;padding:5px 10px;text-align:center}
+
+.label{font-size:12px;color:#000;text-align:right;padding-right:5px;font-weight:700;padding-left:5px}
+.txtBox{height:21px;width:203px;margin:7px 0;border:solid 1px #e4e4e4}
+.txtBoxGrid{margin-top:0;margin-bottom:0;border:solid 1px #e4e4e4;vertical-align:top}
+#txtOrderQty,.txtOrderQty{height:19px;width:30px;font-size:8px;margin:7px 0;border:solid 1px #e4e4e4}
+.MsgError{background-image:url(skins/Skin_1/images/bg_msg_error_765.gif);background-repeat:no-repeat;background-position:center middle;height:35px;width:765px;padding-top:5px;margin:0;text-align:center}
+.clearfloat{clear:both;height:0}
+
+.red{color:#F00000!important}
+.fs12{font-size:12px}
+
+input[ type="submit"].send-btn{cursor:pointer;width:106px;height:44px;float:left;display:block;text-align:center;background-color:#41bfd3;color:#fff;border:none;font-size:25px;font-weight:400;font-family:'gothic',Arial,Helvetica,sans-serif}
+input[ type="submit"].send-btn:hover{background-color:#5ccddf}
+.text-arewi{width:93%!important}
+.sum-btn-box{margin:0 auto;width:120px}
+.fl{float:left}
+.f12{font-size:12px}
+
+/*lb_topicpage*/
+#main{border-top:1px solid #CCC}
+.btd{background-color:#FFF;border:1px solid #FFF;padding:5px}
+.padbtd{padding:3px 7px 0 10px;vertical-align:top}
+.combtd{border-right:1px solid #CCC;padding-right:10px}
+.padltd{padding:0 3px;height:20px;text-align:left}
+.padnltd{padding:0 3px;height:20px}
+#cs{-moz-border-bottom-colors:none;-moz-border-image:none;-moz-border-left-colors:none;-moz-border-right-colors:none;-moz-border-top-colors:none;border-color:#CCC #FFF #FFF;border-right:1px solid #FFF;border-style:solid;border-width:1px}
+.inputText{width:260px}
+select,textarea,.txtInput{font:12px Arial,Helvetica,sans-serif;padding:2px}
+#questions{border-top:1px solid #CCC}
+#lblMsgError,#lblMsgError2{background-color:#f2dede;border:1px solid #eed3d7;border-radius:4px;color:#b94a48!important;font-size:15px!important;margin:10px;padding:5px;text-shadow:0 1px 0 rgba(255,255,255,0.5)}
+.autoship-box{float:left;width:100%}
+.auto-inner-box{float:left;margin-top:0;position:relative;width:100%;float:left;margin-top:0;position:relative;width:100%}
+#rbtnGender td{padding-right:10px}
+.QADocumentation{margin:0;padding-top:10px}
+.QADocumentation,.QAUnsubscribe,.QABadgeDefinitions{font-family:Arial,Helvetica,sans-serif;font-size:14px}
+.QADocumentationHeader{background-color:#fff;padding-top:.5em;font-size:15px;font-weight:700;margin-top:0}
+.QADocumentation ul{background-color:#fff;margin:0;padding:.5em 2em .5em 4em}
+.QADocumentation li{line-height:150%}
+.QADocumentation p{background-color:#fff;margin:0;padding:.5em 2em}
+#QAGuidelinesDocumentationID{padding: 0 0 15px 15px}
+#QAGuidelinesDocumentationID a{color:#23b4ca}

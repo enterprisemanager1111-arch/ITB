@@ -1,0 +1,13 @@
+.reveal-modal{visibility:hidden;top:50px!important;left:50%;margin-left:-300px;width:520px;background:#fcfcfc;position:fixed;z-index:10000;padding:0px 0 10px 0;-moz-border-radius:1px;-webkit-border-radius:1px;border-radius:5px;-moz-box-shadow:0 0 10px rgba(0,0,0,.4);-webkit-box-shadow:0 0 10px rgba(0,0,0,.4);-box-shadow:0 0 10px rgba(0,0,0,.4)}
+.reveal-modal-bg{position:fixed;height:100%;width:100%;background:#000;background:rgba(0,0,0,.8);z-index:9999;display:none;top:0;left:0}
+.reveal-modal.small{width:200px;margin-left:-140px}
+.reveal-modal.medium{width:400px;margin-left:-240px}
+.reveal-modal.medium2{width:500px;margin-left:-256px}
+.reveal-modal.large{width:610px;margin-left:-340px}
+.reveal-modal.xlarge{width:1162px;margin-left:-571px}
+.reveal-modal.mlarge{width:900px;margin-left:-439px}
+.reveal-modal.qularge{width:715px;margin-left:-380px;margin-top:10px}
+.reveal-modal.al-box{width:640px;margin-left:-374px;margin-top:20px}
+.reveal-modal .close-reveal-modal{font-size:22px;line-height:.5;position:absolute;top:4px;right:4px;color:#aaa;text-shadow:0 -1px 1px rbga(0,0,0,.6);font-weight:700;cursor:pointer}
+.popup-inner-div{overflow-x:hidden;overflow-y:auto}
+.popup-inner-div-01{text-align:left}

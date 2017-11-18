@@ -1,0 +1,203 @@
+﻿@model ShoppingCartItemViewModel
+@Html.HiddenFor(m => m.Id)
+<div class="cart-item media">
+    <div class="media-body">
+        <div class="row">
+            <div class="col-sm-6">
+                @if (Model.ShowCartImages)
+                {
+                    <div class="cart-item-image-wrap media-left" style="float:left;">
+                        <img class="media-object cart-item-image" src="@Model.ProductImageUrl" alt="@Model.ProductImageAlternateText" />
+                    </div>
+                }
+                <h5 class="cart-item-title media-heading">
+                    @if (Model.LinkToProduct)
+                    {
+                        <a class="cart-product-name" href="@Model.ProductUrl">
+                            @Model.ProductName.JoinTo("-", Model.VariantName)
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="cart-product-name">
+                            @Model.ProductName.JoinTo("-", Model.VariantName)
+                        </span>
+                    }
+                </h5>
+                @if (!string.IsNullOrEmpty(Model.ChosenSize) || !string.IsNullOrEmpty(Model.ChosenColor))
+                {
+                    <div class="cart-size-and-color cart-detail">
+                        @Model.ChosenSize.JoinTo(", ", @Model.ChosenColor)
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.TextOption))
+                {
+                    <div class="cart-text-option-wrap cart-detail">
+                        <span class="text-option-label">
+                            @Model.TextOptionLabel:
+                        </span>
+                        <span class="text-option">
+                            @Model.TextOption
+                        </span>
+                    </div>
+                }
+                @if (Model.IsAKit)
+                {
+                    <div class="cart-kit">
+                        @Html.EditorForMany(m => m.KitDetails, "CheckoutKitDetail")
+                    </div>
+                }
+                @if (Model.ShowSku)
+                {
+                    <div class="cart-detail cart-sku-wrap">
+                        <span class="cart-sku">@Html.StringResource("shoppingcart.cs.2"):</span>
+                        <span class="cart-sku">@Model.ProductSku</span>
+                    </div>
+                }
+                @if (Model.ShowEditLink)
+                {
+                    <a class="cart-edit-link" href="@Model.EditUrl">
+                        <i class="fa fa-pencil"></i>
+                        @Html.StringResource("common.edit")
+                    </a>
+                }
+                @if (Model.ShowRecurringDropDown)
+                {
+                    <div class="cart-recurring-variants-wrap">
+                        <span class="cart-recurring-variant-label">
+                            @Html.StringResource("shoppingcart.recurring.label")
+                        </span>
+                        @Html.DropDownListFor(m => m.RecurringVariantId, Model.RecurringIntervalOptions, new
+                   {
+                       @class = "form-control form-control-inline"
+                   })
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.LineItemPromotionText))
+                {
+                    <div class="cart-line-item-promo-text cart-detail">
+                        @Model.LineItemPromotionText
+                    </div>
+                }
+            </div>
+            <div class="col-sm-6 text-right-sm">
+                <div class="cart-item-quantity">
+                    @Html.LabelFor(m => m.Quantity)
+                    @if (Model.RestrictedQuantities.Any())
+                    {
+                        @Html.DropDownListFor(
+                            m => m.Quantity,
+                            Model.RestrictedQuantities,
+                            new
+                            {
+                                @class = "form-control form-control-inline text-4 input-sm",
+                                id = string.Format("quantity-{0}", Model.VariantId)
+                            });
+                    }
+                    else
+                    {
+                        @Html.EditorFor(
+                            expression: m => m.Quantity,
+                            additionalViewData: new
+                            {
+                                htmlAttributes = new
+                                {
+                                    @class = "form-control form-control-inline text-4 input-sm",
+                                    @type = "number",
+                                    min = 0,
+                                }
+                            })
+                    }
+
+                    @Html.ValidationMessageFor(m => m.Quantity)
+
+                    <a href="@Url.Action(ActionNames.DeleteItem, ControllerNames.ShoppingCart, new { id = Model.Id, returnurl = Url.Action(ActionNames.Index, ControllerNames.Checkout) }) "
+                       class="cart-delete-link">
+                        @Html.StringResource("common.delete")
+                    </a>
+                </div>
+
+                <div class="cart-subtotal-wrap">
+                    <span class="cart-subtotal-label">
+                        @Html.StringResource("shoppingcart.subtotal"):
+                    </span>
+                    <span class="cart-subtotal">
+                        @Model.SubTotalDisplay
+                    </span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.VatDisplay))
+                {
+                    <div class="cart-vat-wrap">
+                        <span class="cart-vat-label">
+                            @Html.StringResource("shoppingcart.aspx.17")
+                        </span>
+                        <span class="cart-vat">
+                            @Model.VatDisplay
+                        </span>
+                    </div>
+                }
+
+                @Html.HiddenFor(m => m.ProductId)
+                @Html.HiddenFor(m => m.VariantId)
+                @Html.HiddenFor(m => m.ChosenColorSkuModifier)
+                @Html.HiddenFor(m => m.ChosenSizeSkuModifier)
+                @* mwc *@
+                @Html.HiddenFor(m => m.IsPrescriptionRequired)
+            </div>
+        </div>
+        @* mwc *@
+        @if (Model.IsPrescriptionRequired)
+        {
+            <div class="prescriptionRequired" data-scid="@Model.Id">
+                <div style="background-color:#e3e3e3; padding:10px" id="petVet_@Model.Id">
+                    <div class="petVetWarning" style="display:none" data-scid="@Model.Id">
+                        <div class="alert alert-danger">
+                            <strong>PRESCRIPTION REQUIRED</strong> Please enter your pet's information.
+                        </div>
+                    </div>
+                    <div class="petVetList" data-scid="@Model.Id" style="display:none">
+
+                    </div>
+                    <div class="col-sm-4">
+                            <button class="btn btn-current btnGetPets ios" data-scid="@Model.Id" type="button">
+                                <i class="fa fa-paw"></i> Choose Pet
+                            </button>
+                        <div id="petDetails_@Model.Id" class="details" style="display:none">
+                            <div class="address-options">
+                                <div class="radio" id="petRadios_@Model.Id">
+                                </div>
+                            </div>
+                            <button class="btn btn-default ios" data-toggle="modal" id="openPetModal_@Model.Id" data-target="#addpet-modal" type="button">
+                                <i class="fa fa-plus"></i> Add New Pet
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                            <button class="btn btn-current btnGetVets ios" data-scid="@Model.Id" type="button" style="display:none;">
+                                <i class="fa fa-user"></i> Choose Vet
+                            </button>
+                        <div id="vetDetails_@Model.Id" class="details" style="display:none">
+                            <div class="address-options" id="vetRadios_@Model.Id">
+                            </div>
+                            <button class="btn btn-default ios" data-toggle="modal" id="openVetModal_@Model.Id"  data-target="#addvet-modal" type="button">
+                                <i class="fa fa-plus"></i> Add New Vet
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="saveContainer ios" data-scid="@Model.Id" style="display:none">
+                            @Html.LabelFor(x => Model.ItemPetVet.ContactType, "How will we receive your Prescription?", new { @class = "form-label form-label-required" })
+                            @Html.DropDownListFor(x => Model.ItemPetVet.ContactType, Model.ContactTypeOptions, new { @class = "form-control", id = "contactType_" + Model.Id })
+                            <br />
+                            <button class="btn btn-success btnSave" type="button" data-scid="@Model.Id">
+                                <i class="fa fa-save"></i> Save
+                            </button>
+                        </div>
+
+                        </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

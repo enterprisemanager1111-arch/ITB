@@ -1,0 +1,697 @@
+﻿@model ShoppingCartViewModel
+@{
+    var cartItemsCount = Model.CartItems.Count();
+}
+
+<style>
+    .ios {
+        cursor: pointer;
+    }
+
+    .checkout-page .btn {
+        margin-bottom: 5px;
+    }
+
+    .btn-current, .btn-current:focus, .btn-current:hover, .btn-current:active, .btn-current:visited {
+        background: #d9534f;
+        background-color: #d9534f;
+        color: #FFF;
+    }
+
+    .btn-complete, .btn-complete:focus, .btn-complete:hover, .btn-complete:active, .btn-complete:visited {
+        background: #FFF;
+        background-color: #FFF;
+        color: #d9534f;
+    }
+
+    .cart-item-image-wrap.media-left {
+        float: left;
+    }
+
+    .media-object.cart-item-image {
+        width: 60px;
+    }
+</style>
+
+<script src="/Scripts/datetimepicker_css.js"></script>
+
+@if (cartItemsCount > 0)
+{
+    using (Html.BeginForm(
+        actionName: ActionNames.CheckoutCart,
+        controllerName: ControllerNames.CheckoutCart,
+        method: FormMethod.Post,
+        htmlAttributes: new { @class = "cart-form" }))
+    {
+        <div class="cart-items">
+            @if (Model.UseMaximumCartItemBehavor)
+            {
+                var visibleItems = Model.CartItems.Take(Model.MaximumCartItemsToDisplay);
+                var hiddenItems = Model.CartItems.Skip(Model.MaximumCartItemsToDisplay);
+
+                <div class="visible-cart-items">
+                    @Html.EditorForCartMany(
+                        expression: o => visibleItems,
+                        templateName: "CheckoutCartItem",
+                        fieldName: "CartItems")
+                </div>
+                <div id="hidden-cart-items">
+                    @Html.EditorForCartMany(
+                        expression: o => hiddenItems,
+                        templateName: "CheckoutCartItem",
+                        fieldName: "CartItems",
+                        index: Model.MaximumCartItemsToDisplay)
+                </div>}
+            else
+            {
+                @Html.EditorForCartMany(model => model.CartItems, "CheckoutCartItem")
+            }
+        </div>
+        <div class="checkout-action-row cart-actions">
+            @if (Model.UseMaximumCartItemBehavor)
+            {
+                <button type="button" id="view-all-cart-items" class="btn btn-default view-all-cart-button on">
+                    @Html.StringResource("shoppingcart.viewall")
+                </button>
+                <button type="button" id="hide-cart-items" class="btn btn-default view-less-cart-button off">
+                    @Html.StringResource("shoppingcart.viewless")
+                </button>}
+            <input type="submit" class="btn btn-default update-cart-button" value="@Html.StringResource("checkout.updatecart")" />
+        </div>
+    }
+
+    <div id="addpet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+        <div class="modal-dialog" style="margin-bottom:50px;">
+            <div class="modal-content">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddPet" }))
+                {
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Add Pet</h4>
+
+                    </div>
+                    <div class="modal-body">
+                        <div class="form">
+                            @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.PetName)
+
+                            @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
+                            @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Species)
+
+                            @Html.LabelFor(x => Model.Pet.DOB)
+                            @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
+                            @Html.ValidationMessageFor(x => Model.Pet.DOB)
+
+                            @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Weight)
+
+                            @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Medications)
+
+                            @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Allergies)
+
+                            @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Conditions)
+
+                            <br />
+                            <span>To ensure prompt processing, please complete this form in its entirety.</span>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" id="btnSavePet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Pet</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div id="pet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+        <div class="modal-dialog" style="margin-bottom:50px;">
+            <div class="modal-content">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmPet" }))
+                {
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Edit Pet</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form">
+                            @Html.HiddenFor(x => Model.Pet.Id)
+
+                            @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.PetName)
+
+                            @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
+                            @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Species)
+
+                            @Html.LabelFor(x => Model.Pet.DOB)
+                            @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
+                            @Html.ValidationMessageFor(x => Model.Pet.DOB)
+
+                            @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Weight)
+
+                            @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Medications)
+
+                            @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Allergies)
+
+                            @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Pet.Conditions)
+
+                            <br />
+                            <span>To ensure prompt processing, please complete this form in its entirety.</span>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <button type="button" id="btnDeletePet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+                            </div>
+                            <div class="col-sm-8">
+                                <button type="button" id="btnEditPet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div id="addvet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+        <div class="modal-dialog" style="margin-bottom:50px;">
+            <div class="modal-content">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddVet" }))
+                {
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Add Vet</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form">
+                            <div style="background-color:#e3e3e3; padding:10px">
+                                <a class="btn btn-complete" id="btnZipLookup" href="#">
+                                    <i class="fa fa-search"></i>&nbsp;Lookup Vet by Zip Code
+                                </a>
+                                <div id="ZipLookup" class="form" style="display:none;">
+                                    <label class="form-label" for="Vet_Phone">Zip Code</label>
+                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Zipcode" id="LookupVetZip" class="form-control" type="text" value="">
+                                    <div id="VetResults">
+                                        Enter Zip Code
+                                    </div>
+                                </div>
+                            </div>
+                            @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
+
+                            @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.Phone)
+
+                            @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
+                            @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.Fax)
+                            <br />
+                            <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" id="btnSaveVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Vet</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div id="vet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+        <div class="modal-dialog" style="margin-bottom:50px;">
+            <div class="modal-content">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmVet" }))
+                {
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Edit Vet</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form">
+                            @Html.HiddenFor(x => Model.Vet.Id)
+
+                            @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
+
+                            @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.Phone)
+
+                            @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label form-label-required" })
+                            @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => Model.Vet.Fax)
+                            <br />
+                            <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <button type="button" id="btnDeleteVet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+                            </div>
+                            <div class="col-sm-8">
+                                <button type="button" id="btnEditVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <link href="~/Skins/Default/Css/bootstrap-datepicker.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap-datepicker.js"></script>
+    <script>
+        $('#btnZipLookup').click(function () {
+            $('#ZipLookup').slideDown();
+        });
+        $('input[id=LookupVetZip]').keyup(function () {
+            zip = $(this).val();
+            if(zip.length == 5)
+            {
+                LookupVets(zip);
+            }
+        });
+        //PAGE INIT
+        $('.datepicker').datepicker({
+            useCurrent: true,
+            format: 'mm/dd/yyyy',
+            ignoreReadonly: true,
+            todayHighlight: true
+        });
+
+        var date = new Date();
+        $('.datepicker').datepicker('setDate', new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+
+        $('.prescriptionRequired').each(function () {
+            var scId = $(this).attr('data-scid');
+            loadShoppingCartItems(scId);
+        });
+
+        //BEGIN PETS
+        $('.btnGetPets').on("click", function () {
+            populatePets($(this).attr('data-scid'));
+        });
+
+        $('#btnEditPet').on("click", function () {
+            var scId = $(this).attr('data-selectedscid');
+            var form = $('#frmPet').serialize();
+            var dialog = $('#pet-modal');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("EditPet", "CheckoutCart")',
+                dataType: 'json',
+                data: form,
+                success: function (result) {
+                    $.when(loadPetRadios(scId, result)).done(function () {
+                        dialog.modal('hide');
+                        var petId = $('#Pet_Id').val();
+                        $('input[name=radPet][value=' + petId + '][data-scid=' + scId + ']').prop('checked', true).change();
+                    });
+                }
+            });
+        });
+
+        $('#btnSavePet').on("click", function () {
+            var scId = $(this).attr('data-selectedScId');
+            var form = $('#frmAddPet').serialize();
+            var dialog = $('#addpet-modal');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("SavePet", "CheckoutCart")',
+                dataType: 'json',
+                data: form,
+                success: function (result) {
+                    $.when(loadPetRadios(scId, result)).done(function () {
+                        dialog.modal('hide');
+                        var petId = $('#Pet_Id').val();
+                        $('input[name=radPet][data-scid=' + scId + ']:last').prop('checked', true);
+                        $('.btnGetPets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+                        $('.btnGetVets[data-scid=' + scId + ']').show();
+                    });
+                },
+                error: function (result) {
+                    console.log(result);
+                }
+            });
+        });
+
+        $('#btnDeletePet').on("click", function () {
+            var scId = $(this).attr('data-selectedScId');
+            var form = $('#frmPet').serialize();
+            var dialog = $('#pet-modal');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("DeletePet", "CheckoutCart")',
+                dataType: 'json',
+                data: form,
+                success: function (result) {
+                    loadPetRadios(scId, result);
+                    loadShoppingCartItems(scId);
+                    dialog.modal('hide');
+                },
+                error: function (result) {
+                    console.log(result);
+                }
+            });
+        });
+
+        function populatePets(scId) {
+            $.getJSON('@Url.Action("GetPets", "CheckoutCart")', function (result) {
+                loadPetRadios(scId, result);
+            });
+        }
+
+
+        function loadPetRadios(scId, result) {
+            var html = '';
+            $.each(result, function (index, array) {
+                if (index == 0)
+                    html = html + '<div class="radio"><label><input type="radio" name="radPet" class="radPet ios" value="' + array['Id'] + '" data-scId="' + scId + '" checked />' + array['PetName'] + '</label> - <span class="address-options"><a class="editPet" data-toggle="modal" data-target="#pet-modal" href="#" data-scId="' + scId + '" data-Id="' + array['Id'] + '" data-PetName="' + array['PetName'] + '" data-DOB="' + ToJavaScriptDate(array['DOB']) + '" data-Weight="' + array['Weight'] + '" data-Allergies="' + array['Allergies'] + '" data-Medications="' + array['Medications'] + '" data-Conditions="' + array['Conditions'] + '" data-CustomerID="' + array['CustomerID'] + '" data-Species="' + array['Species'] + '"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a></span></div>';
+
+                else
+                    html = html + '<div class="radio"><label><input type="radio" name="radPet" class="radPet ios" value="' + array['Id'] + '" data-scId="' + scId + '" />' + array['PetName'] + '</label> - <span class="address-options"><a class="editPet" data-toggle="modal" data-target="#pet-modal" href="#" data-scId="' + scId + '" data-Id="' + array['Id'] + '" data-PetName="' + array['PetName'] + '" data-DOB="' + ToJavaScriptDate(array['DOB']) + '" data-Weight="' + array['Weight'] + '" data-Allergies="' + array['Allergies'] + '" data-Medications="' + array['Medications'] + '" data-Conditions="' + array['Conditions'] + '" data-CustomerID="' + array['CustomerID'] + '" data-Species="' + array['Species'] + '"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a></span></div>';
+
+            });
+            $('#petRadios_' + scId).html(html);
+            $('#petDetails_' + scId).show();
+            $('#btnEditPet').attr('data-selectedScId', scId);
+            $('#btnDeletePet').attr('data-selectedScId', scId);
+            $('#btnSavePet').attr('data-selectedScId', scId);
+
+            $('.btnGetPets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+            $('.btnGetVets[data-scId="' + scId + '"]').show();
+
+            //$('.radPet[data-scId=' + scId + ']').on("change", function () {
+            //    $('.btnGetPets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+            //    $('.btnGetVets[data-scId="' + scId + '"]').show();
+            //});
+
+            $('.editPet').on("click", function () {
+                $('input[id=Pet_Id]').val($(this).attr('data-Id'));
+                $('input[id=Pet_PetName]').val('' + $(this).attr('data-PetName') + '');
+                $('input[id=Pet_Species]').val($(this).attr('data-Species'));
+                $('input[id=Pet_DOB]').val($(this).attr('data-DOB'));
+                $('input[id=Pet_Weight]').val($(this).attr('data-Weight'));
+                $('input[id=Pet_Medications]').val($(this).attr('data-Medications'));
+                $('input[id=Pet_Allergies]').val($(this).attr('data-Allergies'));
+                $('input[id=Pet_Conditions]').val($(this).attr('data-Conditions'));
+                $('#pet-modal').modal('show');
+                return false;
+            });
+            if (result.length == 0) {
+                $('#openPetModal_' + scId).click();
+                return false;
+            }
+        }
+        //END PETS---
+
+        //BEGIN VETS---
+        $('.btnGetVets').on("click", function () {
+            populateVets($(this).attr('data-scid'));
+        });
+
+        $('#btnEditVet').on("click", function () {
+            var dialog = $('#vet-modal');
+            var scId = $(this).attr('data-selectedscId');
+            var form = $('#frmVet').serialize();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("EditVet", "CheckoutCart")',
+                dataType: 'json',
+                data: form,
+                success: function (result) {
+                    $.when(loadVetRadios(scId, result)).done(function () {
+                        dialog.modal('hide');
+                        var vetId = $('#Vet_Id').val();
+                        $('input[name=radVet][value=' + vetId + '][data-scid=' + scId + ']').prop('checked', true).change();
+                    });
+                }
+            });
+        });
+
+        $('#btnSaveVet').on("click", function () {
+            var scId = $(this).attr('data-selectedScId');
+            var form = $('#frmAddVet').serialize();
+            var dialog = $('#addvet-modal');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("SaveVet", "CheckoutCart")',
+                data: form,
+                dataType: 'json',
+                success: function (result) {
+                    $.when(loadVetRadios(scId, result)).done(function () {
+                        dialog.modal('hide');
+                        var vetId = $('#Vet_Id').val();
+                        $('input[name=radVet][data-scid=' + scId + ']:last').prop('checked', true);
+                        $('.btnGetVets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+                        $('.saveContainer[data-scid=' + scId + ']').show();
+                    });
+                }
+            });
+        });
+
+        $('#btnDeleteVet').on("click", function () {
+            var scId = $(this).attr('data-selectedScId');
+            var form = $('#frmVet').serialize();
+            var dialog = $('#vet-modal');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("DeleteVet", "CheckoutCart")',
+                dataType: 'json',
+                data: form,
+                success: function (result) {
+                    loadVetRadios(scId, result);
+                    loadShoppingCartItems(scId);
+                    dialog.modal('hide');
+                },
+                error: function (result) {
+                    console.log(result);
+                }
+            });
+        });
+
+        function populateVets(scId) {
+            $.getJSON('@Url.Action("GetVets", "CheckoutCart")', function (result) {
+                loadVetRadios(scId, result);
+            });
+        }
+
+        function loadVetRadios(scId, result) {
+            var html = '';
+            $.each(result, function (index, array) {
+                if (index == 0)
+                    html = html + '<div class="radio"><label><input type="radio" name="radVet" class="radVet ios" data-scId="' + scId + '" value="' + array['Id'] + '" data-Id="' + array['Id'] + '" checked />' + array['VeterinarianName'] + '</label> - <span class="address-options"><a class="editVet" data-scId="' + scId + '" value="' + array['Id'] + '" data-Id="' + array['Id'] + '" data-VeterinarianName="' + array['VeterinarianName'] + '" data-Phone="' + array['Phone'] + '" data-Fax="' + array['Fax'] + '" data-CustomerID="' + array['CustomerID'] + '" data-toggle="modal" data-target="#vet-modal" href="#"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a></span></div>';
+                else
+                    html = html + '<div class="radio"><label><input type="radio" name="radVet" class="radVet ios" data-scId="' + scId + '" value="' + array['Id'] + '" data-Id="' + array['Id'] + '"  />' + array['VeterinarianName'] + '</label> - <span class="address-options"><a class="editVet" data-scId="' + scId + '" value="' + array['Id'] + '" data-Id="' + array['Id'] + '" data-VeterinarianName="' + array['VeterinarianName'] + '" data-Phone="' + array['Phone'] + '" data-Fax="' + array['Fax'] + '" data-CustomerID="' + array['CustomerID'] + '" data-toggle="modal" data-target="#vet-modal" href="#"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a></span></div>';
+            });
+            $('#vetRadios_' + scId).html(html);
+            $('#vetDetails_' + scId).show();
+            $('#btnEditVet').attr('data-selectedScId', scId);
+            $('#btnDeleteVet').attr('data-selectedScId', scId);
+            $('#btnSaveVet').attr('data-selectedScId', scId);
+            //$('.radVet[data-scId=' + scId + ']').on("change", function () {
+            //    $('.btnGetVets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+            //    $('.saveContainer[data-scId="' + scId + '"]').show();
+            //});
+            $('.btnGetVets[data-scid=' + scId + ']').removeClass('btn-current').addClass('btn-complete');
+            $('.saveContainer[data-scId="' + scId + '"]').show();
+
+            $('.editVet').on("click", function () {
+                $('input[id=Vet_Id]').val($(this).attr('data-Id'));
+                $('input[id=Vet_VeterinarianName]').val('' + $(this).attr('data-VeterinarianName') + '');
+                $('input[id=Vet_Phone').val($(this).attr('data-Phone'));
+                $('input[id=Vet_Fax]').val($(this).attr('data-Fax'));
+                $('#vet-modal').modal('show');
+                return false;
+            });
+            if (result.length == 0) {
+                $('#openVetModal_' + scId).click();
+                return false;
+            }
+        }
+        //END VETS---
+
+        $('.btnSave').on("click", function () {
+            var scrId = $(this).attr('data-scid');
+            var petId = $('.radPet[data-scId="' + scrId + '"]:checked').val();
+            var vetId = $('.radVet[data-scId="' + scrId + '"]:checked').val();
+            var contactType = $('#contactType_' + scrId).val();
+
+            if (petId == null || vetId == null) {
+                alert("Please complete your pet and vet information before saving.");
+            }
+
+            $.ajax({
+                type: 'GET',
+                url: '/checkoutcart/savepetvet?petid=' + petId + '&vetid=' + vetId + '&shoppingcartid=' + scrId + '&contacttype=' + contactType,
+                dataType: 'json',
+                success: function (result) {
+                    addPetVetItems(result, scrId);
+                    $('.saveContainer[data-scId=' + scrId + ']').hide();
+                    $('.btnGetVets').hide();
+                    $('#petDetails_' + scrId).hide();
+                    $('#vetDetails_' + scrId).hide();
+                }
+            });
+            //return false;
+        });
+
+        function loadShoppingCartItems(scId) {
+            $.ajax({
+                type: 'GET',
+                url: '/checkoutcart/LoadShoppingCartItems?scId=' + scId,
+                dataType: 'json',
+                success: function (result) {
+                    addPetVetItems(result, scId);
+                    $('.saveContainer[data-scId="' + scId + '"]').hide();
+                }
+            });
+        }
+
+        function addPetVetItems(result, scId) {
+            var html = '';
+            if (result.length != 0) {
+                $.each(result, function (index, array) {
+                    html = html + '<div class="alert alert-success alert-dismissable"><a href="#" style="color:#d9534f;opacity:1;" class="btnRemovePetVet close" data-ipvid="' + array["Id"] + '" data-dismiss="alert" aria-label="close">&times;</a> <i class="fa fa-check" aria-hidden="true"></i> <strong>PRESCRIPTION ADDED!</strong> Pet name: ' + array["PetName"] + ' Vet name: ' + array["VetName"] + '</div>';
+                    $('.petVetWarning[data-scId="' + scId + '"]').hide();
+                });
+                $('.petVetList[data-scId="' + scId + '"]').show().html(html);
+            }
+            else {
+                $('.petVetList[data-scId="' + scId + '"]').hide().html('');
+                $('.petVetWarning[data-scId="' + scId + '"]').show();
+            }
+
+            $('.btnRemovePetVet').on("click", function () {
+                var id = $(this).attr('data-ipvId');
+                $.ajax({
+                    type: 'GET',
+                    url: '/checkoutcart/deletepetvet?id=' + id + '&scrid=' + scId,
+                    dataType: 'json',
+                    success: function (result) {
+                        if (result.length == 0) {
+                            $('.btnGetPets[data-scid=' + scId + '], .btnGetVets[data-scid=' + scId + ']').removeClass('btn-complete').addClass('btn-current');
+                            $('.petVetWarning[data-scId="' + scId + '"]').show();
+                            $('.petVetList[data-scId="' + scId + '"]').hide().html('');
+                        }
+                        else {
+                            addPetVetItems(result, scId);
+                        }
+                    }
+                });
+                //return false;
+            });
+        }
+
+        function ToJavaScriptDate(value) {
+            if (value != null) {
+                var pattern = /Date\(([^)]+)\)/;
+                var results = pattern.exec(value);
+                var dt = new Date(parseFloat(results[1]));
+                return (dt.getMonth() + 1) + "/" + dt.getDate() + "/" + dt.getFullYear();
+            }
+            else { return ""; }
+
+        }
+        function LookupVets(zip) {
+            $.ajax({
+                type: 'GET',
+                url: '/checkoutcart/lookupvets?zip=' + zip ,
+                dataType: 'json',
+                success: function (result) {
+                    if (result.length != 0) {
+                        var html = "<br/>";
+                        $.each(result, function (index, array) {
+                            html += "<a href='#' class='btn btn-warning btn-block' onclick='FillVetForm(\"";
+                            html += array["Vet_name"];
+                            html += "\",\"";
+                            html += array["Phone"];
+                            html += "\",\"";
+                            html += array["Vet_Fax"];
+                            html += "\");return false;'><i class='fa fa-plus'></i>&nbsp;";
+                            html += array["Vet_name"];
+                            html += "</a>";
+                        });
+                    }
+                    else {
+                        html = "No Vets Found at this Zip Code"
+                    }
+                    $('#VetResults').html(html);
+                }
+            });
+        }
+        function FillVetForm(vetName,vetPhone,vetFax) {
+            $('input[id=Vet_VeterinarianName]').val(vetName);
+            $('input[id=Vet_Phone]').val(vetPhone);
+            $('input[id=Vet_Fax]').val(vetFax);
+        }
+    </script>
+
+    if (Model.UseMaximumCartItemBehavor)
+    {
+        <script>
+            (function ($) {
+                function showCartItems() {
+                    $('#hidden-cart-items').show();
+                    $('#view-all-cart-items').hide();
+                    $('#hide-cart-items').show();
+                }
+                function hideCartItems() {
+                    $('#hidden-cart-items').hide();
+                    $('#hide-cart-items').hide();
+                    $('#view-all-cart-items').show();
+                }
+
+                $('#view-all-cart-items').on("click", function () {
+                    sessionStorage.setItem('showAllCartItems', true);
+                    showCartItems();
+                });
+                $('#hide-cart-items').on("click", function () {
+                    sessionStorage.setItem('showAllCartItems', false);
+                    hideCartItems();
+                });
+
+                var showAllCartItems = sessionStorage.getItem('showAllCartItems');
+                if (showAllCartItems === 'true') {
+                    showCartItems();
+                }
+                else {
+                    hideCartItems();
+                }
+
+            })(adnsf$);
+        </script>
+    }
+}

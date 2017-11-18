@@ -1,0 +1,28 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+
+@font-face {
+	font-family: 'gothic';
+	src: url('gothic.eot');
+	src: local('gothic'), url('gothic.woff') format('woff'), url('gothic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'CenturyGothicBold';
+    src: url('gothicb.eot');
+    src: url('gothicb.eot') format('embedded-opentype'),
+         url('gothicb.woff') format('woff'),
+         url('gothicb.ttf') format('truetype'),
+         url('gothicb.svg#CenturyGothicBold') format('svg');
+}
+body {
+    color: #333333;
+    font-family: 'gothic',Arial,Helvetica,sans-serif;
+    font-size: 14px;
+    background-color:#FFF!important
+}
+
+li{list-style: none outside none;display:list-item;text-align:-webkit-match-parent}
+.header{background:none repeat scroll 0 0 #f3f2f0;border-bottom:1px solid #CCC;padding:7px 10px}
+.objError{border:2px solid #ff6d00!important;-webkit-box-shadow:0 0 8px #ff6d00;-moz-box-shadow:0 0 8px #ff6d00;box-shadow:0 0 8px #ff6d00}
