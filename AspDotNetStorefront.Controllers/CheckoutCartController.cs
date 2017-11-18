@@ -1,0 +1,469 @@
+// --------------------------------------------------------------------------------
+// Copyright AspDotNetStorefront.com. All Rights Reserved.
+// http://www.aspdotnetstorefront.com
+// For details on this license please visit the product homepage at the URL above.
+// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// --------------------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using AspDotNetStorefront.Caching.ObjectCaching;
+using AspDotNetStorefront.Classes.Checkout;
+using AspDotNetStorefront.Filters;
+using AspDotNetStorefront.Models;
+using AspDotNetStorefront.Routing;
+using AspDotNetStorefrontCore;
+using System;
+
+namespace AspDotNetStorefront.Controllers
+{
+    [SecureAccessFilter(forceHttps: true)]
+    public class CheckoutCartController : Controller
+    {
+        readonly NoticeProvider NoticeProvider;
+        readonly ICachedShoppingCartProvider CachedShoppingCartProvider;
+        readonly CartActionProvider CartActionProvider;
+        private EntityDataContext db = new EntityDataContext();
+        private int customerId { get; set; }
+
+        public CheckoutCartController(NoticeProvider noticeProvider, ICachedShoppingCartProvider cachedShoppingCartProvider, CartActionProvider cartActionProvider)
+        {
+            NoticeProvider = noticeProvider;
+            CachedShoppingCartProvider = cachedShoppingCartProvider;
+            CartActionProvider = cartActionProvider;
+            customerId = Customer.Current.CustomerID;
+        }
+
+        [SecureAccessFilter(forceHttps: true)]
+        public ActionResult CheckoutCart()
+        {
+            var customer = HttpContext.GetCustomer();
+            var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+            var cartViewModel = GetShoppingCartViewModel(cart, customer);
+            return PartialView(ViewNames.CheckoutCartPartial, cartViewModel);
+        }
+
+        [HttpPost]
+        [SecureAccessFilter(forceHttps: true)]
+        public ActionResult CheckoutCart([Bind(Include = "CartItems")] ShoppingCartViewModel cartViewModel)
+        {
+            if (!ModelState.IsValid)
+                return RedirectToAction(ActionNames.CheckoutCart);
+
+            var customer = HttpContext.GetCustomer();
+            var notices = new List<Notice>();
+
+            // Make request, check status
+            var response = UpdateCartFromViewModel(cartViewModel, customer, CartTypeEnum.ShoppingCart);
+
+            switch (response.Status)
+            {
+                case CartActionStatus.Forbidden:
+                    throw new HttpException(403, "Forbidden");
+                case CartActionStatus.RequiresLogin:
+                case CartActionStatus.SessionTimeout:
+                    {
+                        foreach (var message in response.Messages)
+                            NoticeProvider.PushNotice(message.ConvertToNotice());
+                        return RedirectToAction(ActionNames.SignIn, ControllerNames.Account);
+                    }
+                default:
+                    break;
+            }
+
+            // Push any returned notices
+            if (response.Messages.Any())
+                foreach (var message in response.Messages)
+                    NoticeProvider.PushNotice(message.ConvertToNotice());
+
+            return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
+        }
+
+        #region Pet
+
+        [HttpGet]
+        public ActionResult GetPets()
+        {
+            return new JsonResult()
+            {
+                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult SavePet(FormCollection form)
+        {
+            DateTime dob;
+            DateTime.TryParse(form["Pet.DOB"], out dob);
+
+            int weight;
+            Int32.TryParse(form["Pet.Weight"], out weight);
+
+            db.Pets.InsertOnSubmit(new Pet()
+            {
+                PetName = form["Pet.PetName"],
+                Allergies = form["Pet.Allergies"],
+                Conditions = form["Pet.Conditions"],
+                CustomerID = customerId,
+                DOB = dob,
+                Medications = form["Pet.Medications"],
+                Species = form["Pet.Species"],
+                Weight = weight
+            });
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult EditPet(FormCollection form)
+        {
+            Pet pet = db.Pets.Where(x => x.Id == Int32.Parse(form["Pet.Id"])).FirstOrDefault();
+            pet.PetName = form["Pet.PetName"];
+            pet.Allergies = form["Pet.Allergies"];
+            pet.Conditions = form["Pet.Conditions"];
+            pet.CustomerID = customerId;
+            DateTime dob;
+            if (DateTime.TryParse(form["Pet.DOB"], out dob))
+                pet.DOB = dob;
+            pet.Medications = form["Pet.Medications"];
+            pet.Species = form["Pet.Species"];
+            int weight;
+            if (Int32.TryParse(form["Pet.Weight"], out weight))
+                pet.Weight = weight;
+
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult DeletePet(FormCollection form)
+        {
+            int petId = Int32.Parse(form["Pet.Id"]);
+            db.ItemPetVets.DeleteAllOnSubmit(db.ItemPetVets.Where(x => x.PetID == petId).ToList());
+
+            Pet pet = db.Pets.Where(x => x.Id == petId).FirstOrDefault();
+            db.Pets.DeleteOnSubmit(pet);
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        #endregion
+
+        #region Vet
+
+        [HttpGet]
+        public ActionResult GetVets()
+        {
+            return new JsonResult()
+            {
+                Data = db.Vets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult SaveVet(FormCollection form)
+        {
+            db.Vets.InsertOnSubmit(new Vet()
+            {
+                CustomerID = customerId,
+                VeterinarianName = form["Vet.VeterinarianName"],
+                Fax = form["Vet.Fax"],
+                Phone = form["Vet.Phone"]
+            });
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Vets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult EditVet(FormCollection form)
+        {
+            Vet vet = db.Vets.Where(x => x.Id == Int32.Parse(form["Vet.Id"])).FirstOrDefault();
+            vet.CustomerID = customerId;
+            vet.VeterinarianName = form["Vet.VeterinarianName"];
+            vet.Phone = form["Vet.Phone"];
+            vet.Fax = form["Vet.Fax"];
+
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Vets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpPost]
+        public ActionResult DeleteVet(FormCollection form)
+        {
+            int vetId = Int32.Parse(form["Vet.Id"]);
+            //delete future orphaned db entries...
+            db.ItemPetVets.DeleteAllOnSubmit(db.ItemPetVets.Where(x => x.VetID == vetId).ToList());
+
+            Vet vet = db.Vets.Where(x => x.Id == vetId).FirstOrDefault();
+            db.Vets.DeleteOnSubmit(vet);
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = db.Vets.Where(x => x.CustomerID == customerId).ToList(),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        #endregion
+
+        #region PetVet
+
+        [HttpGet]
+        public ActionResult LoadShoppingCartItems(int scId)
+        {
+            return new JsonResult()
+            {
+                Data = listShoppingCartItems(scId),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpGet]
+        public ActionResult SavePetVet(int petId, int vetId, int shoppingCartId, string contactType)
+        {
+            db.ItemPetVets.InsertOnSubmit(new ItemPetVet()
+            {
+                PetID = petId,
+                VetID = vetId,
+                ShoppingCartID = shoppingCartId,
+                ContactType = contactType
+            });
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = listShoppingCartItems(shoppingCartId),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpGet]
+        public ActionResult DeletePetVet(int id, int scrId)
+        {
+            db.ItemPetVets.DeleteOnSubmit(db.ItemPetVets.Where(x => x.Id == id).First());
+            db.SubmitChanges();
+
+            return new JsonResult()
+            {
+                Data = listShoppingCartItems(scrId),
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        #endregion
+
+        #region LookupVets
+
+        [HttpGet]
+        public ActionResult LookupVets(string Zip)
+        {
+            return new JsonResult()
+            {
+                Data = db.LookupVetDetails.Where(x => x.Zip_Code == Zip).ToList(), 
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        #endregion
+
+        #region Helpers
+
+        private List<ItemPetVetModel> listShoppingCartItems(int scId)
+        {
+            List<ItemPetVetModel> model = new List<ItemPetVetModel>();
+            foreach (var item in db.ItemPetVets.Where(x => x.ShoppingCartID == scId).ToList())
+            {
+                Pet pet = db.Pets.Where(x => x.Id == item.PetID).FirstOrDefault();
+
+                model.Add(new ItemPetVetModel()
+                {
+                    Id = item.Id,
+                    PetName = pet.PetName,
+                    VetName = db.Vets.Where(x => x.Id == item.VetID).Select(x => x.VeterinarianName).FirstOrDefault(),
+                    Species = pet.Species,
+                });
+            }
+
+            return model;
+        }
+
+        ShoppingCartViewModel GetShoppingCartViewModel(ShoppingCart cart, Customer customer)
+        {
+            var viewCartItems = new List<ShoppingCartItemViewModel>();
+            foreach (var cartItem in cart.CartItems)
+            {
+                var recurringVariants = ProductVariant.GetVariants(cartItem.ProductID, false)
+                    .Where(pc => pc.IsRecurring
+                        && pc.Published
+                        && !pc.Deleted);
+                var recurringIntervalOptions = new SelectList(recurringVariants, "VariantID", "LocaleName", cartItem.VariantID.ToString());
+
+                var promotionText = cartItem.ThisShoppingCart.DiscountResults
+                    .Where(dr => dr.DiscountedItems
+                        .Where(di => di.ShoppingCartRecordId == cartItem.ShoppingCartRecordID)
+                        .Any())
+                    .Select(dr => dr.Promotion.UsageText)
+                    .FirstOrDefault();
+
+                viewCartItems.Add(new ShoppingCartItemViewModel
+                {
+                    Id = cartItem.ShoppingCartRecordID,
+                    ProductId = cartItem.ProductID,
+                    VariantId = cartItem.VariantID,
+                    RecurringVariantId = cartItem.VariantID,    //Have to set this here for the dropdown's SelectedValue to be right
+                    ProductName = cartItem.ProductName,
+                    VariantName = cartItem.VariantName,
+                    ChosenColor = AppLogic.CleanSizeColorOption(cartItem.ChosenColor),
+                    ChosenColorSkuModifier = cartItem.ChosenColorSKUModifier,
+                    ChosenSize = AppLogic.CleanSizeColorOption(cartItem.ChosenSize),
+                    ChosenSizeSkuModifier = cartItem.ChosenColorSKUModifier,
+                    ProductSku = cartItem.SKU,
+                    Price = cartItem.Price,
+                    PriceDisplay = cartItem.RegularPriceRateDisplayFormat,
+                    Notes = cartItem.Notes,
+                    Quantity = cartItem.Quantity,
+                    ProductUrl = Url.BuildProductLink(
+                        id: cartItem.ProductID,
+                        seName: cartItem.SEName),
+                    ProductImageUrl = cartItem.ProductPicURL,
+                    ProductImageAlternateText = cartItem.SEAltText,
+                    ShowCartImages = true, // jwl test - AppLogic.AppConfigBool("ShowPicsInCart"),
+                    ShowRecurringDropDown = recurringVariants.Any() && AppLogic.AppConfigBool("AllowRecurringFrequencyChangeInCart"),
+                    RecurringIntervalOptions = recurringIntervalOptions,
+                    LinkToProduct = AppLogic.AppConfigBool("LinkToProductPageInCart"),
+                    TextOption = cartItem.TextOptionDisplayFormat,
+                    TextOptionLabel = cartItem.TextOptionPrompt,
+                    LineItemPromotionText = promotionText,
+                    SubTotalDisplay = cartItem.RegularPriceRateDisplayFormat,
+                    VatDisplay = cartItem.VatRateDisplayFormat,
+                    IsAKit = cartItem.IsAKit,
+                    KitDetails = cartItem.KitComposition.Compositions
+                        .Select(comp => new KitCartItemViewModel
+                        {
+                            Name = comp.Name,
+                            IsImage = comp.ContentIsImage,
+                            TextOption = comp.TextOption
+                        })
+                        .ToList(),
+                    ShowEditLink =
+                        (AppLogic.AppConfigBool("ShowEditButtonInCartForKitProducts") && cartItem.IsAKit)
+                        || (AppLogic.AppConfigBool("ShowEditButtonInCartForRegularProducts") && !cartItem.IsAKit),
+                    EditUrl = string.Format(
+                        "{0}?cartRecordId={1}",
+                        Url.BuildProductLink(
+                            id: cartItem.ProductID,
+                            seName: cartItem.SEName),
+                        cartItem.ShoppingCartRecordID),
+                    RestrictedQuantities = new SelectList(cartItem.RestrictedQuantities),
+                    ShowSku = !cartItem.IsSystem
+                        && cartItem.SKU.Length > 0,
+                    ContactTypeOptions = new List<SelectListItem>()
+                    {
+                    new SelectListItem() { Text = "Contact my vet", Value = "Contact my vet", Selected = true  },
+                    new SelectListItem() { Text = "I should have refills on file", Value = "I should have refills on file"  },
+                    new SelectListItem() { Text = "I will mail in original prescription", Value = "I will mail in original prescription" },
+                    new SelectListItem() { Text = "I will contact my vet", Value = "I will contact my vet" }
+                    },
+                    //jwl
+                    IsPrescriptionRequired = Prescription.PrescriptionRequired(cartItem.VariantID)
+                });
+                
+            }
+
+            var maximumCartItemsToDisplay = AppLogic.AppConfigNativeInt("MaximumNumberOfCartItemsToDisplay");
+
+            var cartViewModel = new ShoppingCartViewModel
+            {
+                CartItems = viewCartItems,
+                MaximumCartItemsToDisplay = maximumCartItemsToDisplay,
+                UseMaximumCartItemBehavor = maximumCartItemsToDisplay > 0 && viewCartItems.Count() > maximumCartItemsToDisplay,
+                SubTotal = Localization.CurrencyStringForDisplayWithExchangeRate(
+                    cart.SubTotal(false, false, true, true, true, true),
+                    customer.CurrencySetting),
+                SpeciesOptions = new List<SelectListItem>()
+                {
+                    new SelectListItem() { Text = "Dog", Value = "Dog", Selected = true  },
+                    new SelectListItem() { Text = "Cat", Value = "Cat" },
+                    new SelectListItem() { Text = "Horse", Value = "Horse" },
+                    new SelectListItem() { Text = "Other", Value = "Other" }
+                }
+            };
+
+            return cartViewModel;
+        }
+
+        CartActionResponse UpdateCartFromViewModel(ShoppingCartViewModel cartViewModel, Customer customer, CartTypeEnum cartType)
+        {
+            if (cartViewModel.CartItems == null)
+                return null;
+
+            var cart = CachedShoppingCartProvider.Get(customer, cartType, AppLogic.StoreID());
+            var messages = new List<CartActionMessage>();
+            CartActionResponse response = null;
+
+            foreach (var cartItem in cartViewModel.CartItems)
+            {
+                // Is this a Recurring Interval (Variant) change only?
+                if (cartItem.RecurringVariantId != 0
+                    && cartItem.VariantId != cartItem.RecurringVariantId
+                    && AppLogic.AppConfigBool("AllowRecurringFrequencyChangeInCart")) // Update Recurring Interval (Variant)
+                    response = CartActionProvider.ReplaceRecurringIntervalVariantInCart(
+                        customer: customer,
+                        cartType: cartType,
+                        shoppingCartRecId: cartItem.Id,
+                        oldVariantId: cartItem.VariantId,
+                        newVariantId: cartItem.RecurringVariantId);
+                else // Perform regular Qty Update
+                    response = CartActionProvider.UpdateItemQuantityInCart(new UpdateQuantityContext()
+                    {
+                        Customer = customer,
+                        CartType = cartType,
+                        ShoppingCartRecId = cartItem.Id,
+                        Quantity = cartItem.Quantity
+                    });
+
+                if (response.Status != CartActionStatus.Success)
+                    return response;
+
+                messages.AddRange(response.Messages.ToList());
+            }
+
+            return new CartActionResponse(
+                updatedCart: response.UpdatedCart ?? cart,
+                status: CartActionStatus.Success,
+                messages: messages);
+        }
+
+        #endregion
+    }
+}

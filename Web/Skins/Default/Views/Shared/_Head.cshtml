@@ -1,0 +1,60 @@
+﻿<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	
+@* Search appconfigs/settings for 'meta' to set the global page title and other meta tags *@
+@Html.Action(ActionNames.Detail, ControllerNames.MetaTag, new { metaTitle = @ViewBag.MetaTitle, metaDescription = @ViewBag.MetaDescription, metaKeywords = @ViewBag.MetaKeywords })
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+@* Bundle and minify jQuery. *@
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
+	bundlePath: "~/scripts/jquery",
+	filePaths: new []
+	{
+		"~/scripts/jquery.js",
+		"~/scripts/jquery.adnsfalias.js"
+	}
+)
+
+@* Bundle and minify CSS. *@
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
+	bundlePath: Url.SkinUrl("css/bundled"),
+	filePaths: new []
+	{
+		Url.AppRelativeSkinUrl("css/bootstrap.css"),
+		Url.AppRelativeSkinUrl("css/font-awesome.css"),
+		Url.AppRelativeSkinUrl("css/base.css"),
+		Url.AppRelativeSkinUrl("css/style.css"),
+        Url.AppRelativeSkinUrl("css/minicart-style.css"),
+	}
+)
+
+<script>
+    dataLayer = [];
+    $(document).ready(function () {
+        $('#search-box').focus(function () {
+            $('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-12');
+        });
+
+        $('#search-box').blur(function () {
+            if ($("#search-box").val() != "") { window.location.href = "t-search-results.aspx\#stq=" + $('#search-box').val() + "&stp=1"; }
+            $('#search-box').closest('div.form-group').removeClass('col-md-12').addClass('col-md-4');
+        });
+    });
+</script>
+
+<!-- Google Analytics -->
+@*<script>
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-1114271-1', 'auto');
+    ga('send', 'pageview');
+</script>*@
+<!-- End Google Analytics -->
+
+@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })

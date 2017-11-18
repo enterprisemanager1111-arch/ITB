@@ -1,0 +1,896 @@
+﻿<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>
+        Pharmacy
+    </title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8" />
+    <meta http-equiv="content-language" content="en-us" />
+    <script type="text/javascript" src="./rxPopup_files/jquery.min.v1.7.2.js"></script>
+    <script type="text/javascript" src="./rxPopup_files/placeholders.min.js"></script>
+    <script type="text/javascript" src="./rxPopup_files/jquery.reveal.js"></script>
+    <script type="text/javascript" src="./rxPopup_files/c_rx-api.js"></script>
+    <link rel="stylesheet" href="./rxPopup_files/c_reveal.css" type="text/css" media="screen" />
+    
+
+    <style type="text/css">
+        @charset "utf-8";
+
+        @font-face {
+            font-family: 'gothic';
+            src: url('./rxPopup_files/gothic.eot');
+            src: local('./rxPopup_files/gothic'), url('./rxPopup_files/gothic.woff') format('woff'), url('./rxPopup_files/gothic.ttf') format('truetype');
+        }
+
+        @media (max-width: 660px) {
+            .row1, .row2 {
+                width: 100%
+            }
+        }
+
+        @media (max-width: 980px) {
+            .w50 {
+                width: 100%
+            }
+
+            .info-one, .info-two, .container {
+                width: 100%
+            }
+
+            .div-tab-container {
+                width: 95%
+            }
+
+            .vipps, .f17, .checkout-btn, #pVippsAgreement, .divAddress span {
+                font-size: 20px
+            }
+
+            #tblPartnerRxItems select {
+                height: 40px;
+                padding: 5px
+            }
+
+            .checkout-btn, .add-pet-btn {
+                padding: 10px;
+                letter-spacing: -1px
+            }
+        }
+
+        @media (min-width: 661px) {
+            .row1 {
+                width: 39%;
+                margin-right: 1%
+            }
+
+            .row2 {
+                width: 60%
+            }
+        }
+
+        @media (min-width: 981px) {
+            .w50 {
+                width: 285px
+            }
+
+            .info-one, .info-two {
+                width: 48%
+            }
+
+            .container {
+                width: 80%
+            }
+
+            .div-tab-container {
+                width: 94%
+            }
+
+            .f17 {
+                font-size: 15px
+            }
+
+            .checkout-btn {
+                font-size: 16px
+            }
+
+            .divAddress span {
+                font-size: 15px
+            }
+
+            #tblPartnerRxItems select {
+                height: 30px
+            }
+
+            .checkout-btn {
+                padding: 5px 15px
+            }
+
+            .add-pet-btn {
+                padding: 4px 8px
+            }
+        }
+
+        .vam {
+            display: flex;
+            align-items: center
+        }
+
+        .divAddress {
+            float: left;
+            width: 170px
+        }
+
+        .rx-buttons {
+            float: left;
+            width: 230px
+        }
+
+        .autoship td a {
+            color: #41bfd3;
+            text-decoration: none
+        }
+
+        ::-webkit-input-placeholder {
+            color: #72706e;
+            font-weight: 400
+        }
+
+        body {
+            font-size: 15px;
+            background-color: #f3f2f0;
+            color: #333;
+            font-family: "gothic",Arial,Helvetica,sans-serif;
+            margin: 0;
+            padding: 0
+        }
+
+        #rx-checkout-buttons {
+            width: 80%;
+            float: right
+        }
+
+        .info {
+            width: 100%
+        }
+
+        #imgLogo {
+            float: right;
+            margin: 0 20px 12px;
+            width: 170px
+        }
+
+        #ibtnCheckout {
+            margin: 15px 0 0;
+            float: right
+        }
+
+        .nb {
+            font-weight: 400 !important
+        }
+
+        .checkout-btn {
+            background-color: #f84000;
+            border: medium none;
+            color: #fff;
+            cursor: pointer;
+            float: right;
+            font-family: "gothic",Arial,Helvetica,sans-serif;
+            font-weight: 700;
+            margin: 13px 0 0;
+            text-align: center;
+            text-transform: uppercase
+        }
+
+        .divRxExceeds {
+            width: 100%
+        }
+
+        .info-one, .info-two {
+            float: left
+        }
+
+        .info-one {
+            margin-right: 4%
+        }
+
+        .container {
+            margin: auto
+        }
+
+        #tblPartnerRxItems td {
+            vertical-align: top
+        }
+
+        .rxheader {
+            padding-bottom: 20px !important;
+            text-align: center
+        }
+
+        .row1 {
+            clear: both
+        }
+
+        #header {
+            margin: 0;
+            padding: 0;
+            width: 95%;
+            overflow: hidden
+        }
+
+        .logo {
+            float: left;
+            padding: 20px 0 15px 15px;
+            width: 440px
+        }
+
+        #tblPartnerRxItems select {
+            font-family: 'gothic'
+        }
+
+        #tblPartnerRxItems .pimg {
+            width: 120px;
+            float: left;
+            margin-right: 10px
+        }
+
+        #tblPartnerRxItems .rimg {
+            float: left;
+            margin-left: 10px;
+            margin-top: 50px
+        }
+
+        #tblPartnerRxItems b, .divReqField b {
+            color: red
+        }
+
+        .divReqField {
+            border-top: 4px solid silver;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 20px 0 0;
+            width: 100%
+        }
+
+        .pb-10 {
+            padding: 0 0 10px !important
+        }
+
+        .div-tab-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #777;
+            margin: 20px;
+            clear: both;
+            float: left
+        }
+
+            .div-tab-container .panel-container {
+                background-color: #fff;
+                border: 1px solid #e0e0e0;
+                padding: 10px;
+                overflow: hidden
+            }
+
+        .objError {
+            box-shadow: 0 0 8px #ff6d00
+        }
+
+        .div-rx-items-container {
+            padding: 20px;
+            margin: auto
+        }
+
+        .div-tab-header, .divVIPPSAgreementTitle h2 {
+            font-weight: 700;
+            font-size: 23px;
+            background: #41bfd3 none repeat scroll 0 0;
+            color: #005165;
+            height: 50px;
+            padding: 15px 5px 0 20px;
+            border-radius: 6px 6px 0 0;
+            text-align: left
+        }
+
+        .vipps, .pharmacyContact {
+            color: #333;
+            font-weight: 700
+        }
+
+        #btnContinueShopping {
+            float: right
+        }
+
+        .DivTopBar {
+            background: #e9c020 !important;
+            height: 5px;
+            width: 100%
+        }
+
+        .pharmacyContact > strong {
+            float: left
+        }
+
+        .add-pet-btn {
+            background-color: #ebebeb;
+            border: medium none;
+            color: #747474;
+            cursor: pointer;
+            float: left;
+            font-family: "gothic",Arial,Helvetica,sans-serif;
+            font-weight: 700;
+            margin: 0 10px 0 0;
+            text-align: center;
+            width: 85px
+        }
+
+        .cssPet, .cssVet, .cssRxDelivery {
+            text-transform: capitalize;
+            width: 270px;
+            float: left;
+            margin: 0 10px 5px 0
+        }
+
+        .mb-30 {
+            margin-bottom: 30px
+        }
+
+        #divVIPPSAgreement {
+            padding-top: 0 !important
+        }
+
+        .divVIPPSAgreementText {
+            float: left;
+            text-align: left;
+            padding: 10px
+        }
+
+        .divVIPPSAgreementTitle {
+            float: left;
+            text-align: left
+        }
+
+            .divVIPPSAgreementTitle h2 {
+                width: 585px;
+                margin-top: 0 !important
+            }
+
+        .btn-close-reveal {
+            background: #f7be24 none repeat scroll 0 0;
+            border: medium none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            float: right;
+            font-family: "gothic",Arial,Helvetica,sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 10px;
+            padding: 10px;
+            text-align: center;
+            width: 75px
+        }
+
+        a {
+            color: #41bfd3;
+            font-weight: 700
+        }
+
+        #VetVippsSection {
+            bottom: 0;
+            display: block;
+            right: 0;
+            position: fixed;
+            z-index: 1000
+        }
+
+        a.vipps2 {
+            position: relative;
+            text-decoration: none;
+            z-index: 25
+        }
+
+            a.vipps2 span {
+                display: none;
+                text-decoration: none
+            }
+
+        .divAddress span {
+            color: #333;
+            font-weight: 700;
+            text-transform: capitalize;
+            float: left
+        }
+
+        .divAddress label {
+            color: #ff6d00 !important;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 0;
+            text-transform: capitalize;
+            float: left;
+            clear: both
+        }
+
+        .divRxCard {
+            width: 270px;
+            color: #747474;
+            float: left;
+            font-size: 14px;
+            margin-bottom: 30px
+        }
+
+            .divRxCard span {
+                float: left;
+                margin-right: 5px
+            }
+
+            .divRxCard p, .divRxCard label, .divRxExceeds {
+                float: left;
+                text-transform: capitalize
+            }
+
+            .divRxCard p, .divRxExceeds {
+                color: #41bfd3;
+                font-weight: 700;
+                margin: 0
+            }
+
+            .divRxCard table {
+                border: 1px solid #ccc;
+                text-align: center;
+                width: 100%
+            }
+
+                .divRxCard table th {
+                    background: #ccc none repeat scroll 0 0;
+                    border-bottom: 1px solid #e0e0e0;
+                    color: #747474;
+                    font-weight: 700;
+                    padding: 2px !important;
+                    text-transform: uppercase;
+                    vertical-align: middle
+                }
+
+                .divRxCard table td {
+                    padding: 2px !important;
+                    border-top: 1px solid #f6f6f6;
+                    padding: 20px 10px;
+                    vertical-align: top
+                }
+
+        #lblMsgError {
+            background-color: #f2dede;
+            border: 1px solid #eed3d7;
+            border-radius: 4px;
+            color: #b94a48 !important;
+            font-size: 15px !important;
+            margin: 10px;
+            padding: 10px;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.5)
+        }
+
+        .mt10 {
+            margin-top: 10px
+        }
+
+        .mt20 {
+            margin-top: 20px
+        }
+
+        .mtb40 {
+            margin: 40px 0
+        }
+
+        .fr {
+            float: right
+        }
+
+        .fl {
+            float: left
+        }
+
+        .cb {
+            clear: both
+        }
+
+        .tal {
+            text-align: left
+        }
+
+        .w80 {
+            width: 50%
+        }
+    </style>
+    <!--GB_Stuff start-->
+    <script type="text/javascript">
+        var GB_ROOT_DIR = "./rxPopup_files/";
+    </script>
+    <script async="" type="text/javascript" src="./rxPopup_files/c_greybox.js"></script>
+    <link rel="stylesheet" href="./rxPopup_files/c_greybox.min.css" type="text/css" media="all" />
+    <!--GB_Stuff end-->
+</head>
+<body>
+    <form method="post" action="" id="frmOrderRx">
+        <div class="DivTopBar">
+        </div>
+        <div class="container">
+            <div id="header">
+                <div class="headerin">
+                    <div class="fl">
+                    </div>
+                    <input type="image" name="ibtnContinueShopping" id="ibtnContinueShopping" src="./rxPopup_files/continue.gif" style="display: none" />
+                </div>
+            </div>
+            <div class="div-tab-container">
+                <div class="div-tab-header">Your Pet &amp; Vet Info</div>
+                <div class="div-rx-items-container">
+                    <input type="hidden" name="hdnPreOrderID" id="hdnPreOrderID" value="ea8af1a8-7fd1-4884-90d2-1444184ef950" />
+                    <input type="hidden" name="hdnToken" id="hdnToken" value="fce4a857-09c9-4359-a734-3297d5b6206f" />
+                    <input type="hidden" name="hdnPartnerID" id="hdnPartnerID" value="VetDepot" />
+                    <input type="hidden" name="hdnPartnerCustomerID" id="hdnPartnerCustomerID" value="DEPOT-74381" />
+                    <table width="100%">
+                        <tbody>
+                            <tr>
+                                <td align="center"></td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <div id="divPartnerRxItems">
+                                        <table id="tblPartnerRxItems" width="100%" border="0" cellpadding="0" cellspacing="0">
+                                            <tbody>
+                                                <tr id="rxinforow">
+                                                    <td>
+
+                                                        <div id="ItemTemp" class="ItemCont">
+                                                            <div class="row1 fl">
+                                                                <div class="fl vam">
+                                                                    <img class="ItemImg pimg" src="" />
+                                                                    <strong class="f17">Quantity <span class="ItemQuantity"></span></strong>
+                                                                </div>
+                                                                <strong class="ItemName fl cb f17 mt10"></strong>
+                                                                <input id="hdnItemCode_lineNum" type="hidden" value="" class="ItemID cssItemCode" />
+                                                            </div>
+                                                            <div class="row2 fl">
+                                                                <div id="divPetVetInfo_lineNum" class="fl">
+                                                                    <div id="divPetInfo_lineNum" class="fl w50 mt10 h90">
+                                                                        <div class="fl w50 f17">
+                                                                            <strong>Pet Info</strong>
+                                                                            <b>*</b>
+                                                                        </div>
+                                                                        <select id="petcode_lineNum" name="petcode_lineNum" class="cssPet f17">
+                                                                            <option value="0">Choose a Pet</option>
+                                                                        </select>
+                                                                        <div class="rx-buttons">
+                                                                            <input onclick="javascript:return addPet('_lineNum');" value="Add Pet" class="add-pet-btn f17" id="btAddNewPet_lineNum" />
+                                                                            <input onclick="javascript:return editPet('_lineNum');" value="Edit Pet" class="add-pet-btn f17" id="btEditPet_lineNum" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id="divVetInfo_lineNum" class="fl w50 mt10 h90">
+                                                                        <div class="fl w50 f17">
+                                                                            <strong>Vet Clinic Info</strong>
+                                                                            <b>*</b>
+                                                                        </div>
+                                                                        <select id="vetcode_lineNum" name="vetcode_lineNum" class="cssVet f17">
+                                                                            <option value="0">Choose a Vet</option>
+                                                                        </select>
+                                                                        <br />
+                                                                        <input onclick="javascript:return addVet('_lineNum');" value="Add Vet" class="add-pet-btn f17" id="btAddNewVet_lineNum" />
+                                                                        <input onclick="javascript:return editVet('_lineNum');" value="Edit Vet" class="add-pet-btn f17" id="btEditVet_lineNum" />
+                                                                    </div>
+                                                                    <div id="divRxDelivery_lineNum" class="h90 fl w50 mt10">
+                                                                        <div class="fl w50 f17">
+                                                                            <strong>Rx Delivery</strong>
+                                                                            <b>*</b>
+                                                                        </div>
+                                                                        <select id="rxdelivery_lineNum" name="rxdelivery_lineNum" class="cssRxDelivery f17">
+                                                                            <option value="I want the supplier to contact my Vet" selected="selected">HL Contacts Vet</option><option value="I will mail my Prescription">Mail in Rx</option><option value="My Vet will call or fax Prescription">My Vet will call or fax Rx</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div id="divAddress_lineNum" class="divAddress mt10 h90" style="display:none">
+                                                                    <span>Mail to</span>
+                                                                    <label>HL<br />HL address</label>
+                                                                </div>
+                                                                <div id="divRxCardContainer_lineNum" class="fl w50 mt10"></div>
+                                                            </div>
+
+                                                        </div>
+
+
+
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td id="tblSubmitButton">
+                                    <div class="divReqField f17">
+                                        <div class="fr tar">
+                                            <div class="f17">
+                                                <b>*</b> Indicates a required field
+                                            </div>
+                                        </div>
+                                        <div class="fl tal">
+                                            <div class="f17" id="pVippsAgreement">
+                                                <input id="chkVippsAgreement" type="checkbox" checked="checked" />
+                                                I agree to the
+                                                <a href="javascript:void(1);" data-reveal-id="divVIPPSAgreement" data-animation="fade">Vet-VIPPS terms and conditions</a>.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="fl cb">
+                                        <input type="submit" name="btnContinueShopping" value="Edit Your Cart" id="btnContinueShopping" class="checkout-btn" />
+                                    </div>
+                                    <div class="fr">
+                                        <input type="submit" name="btnCheckout" value="Save and Continue" onclick="javascript:return validateRxFields();" id="btnCheckout" class="checkout-btn" />
+                                        <input type="image" name="ibtnCheckout" id="ibtnCheckout" src="./rxPopup_files/checkout.gif" style="display: none" />
+                                    </div>
+                                    <div class="fr">
+                                        <img id="imgLogo" src="./rxPopup_files/logo.gif" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fl f17 mt20">
+                                        <div class="info-one">
+                                            <b class="cb f17 fl">You have added prescription items to your cart.</b>
+                                            <b class="cb f17 fl nb mt10">Just assign a Pet and Vet to each medication and we will take care of the rest! You're almost done!</b>
+                                            <b class="cb f17 fl mt20">Refills</b>
+                                            <b class="cb f17 fl nb mt10">We will let you know how many refills your Vet has allocated. We'll even remind you when it's time for your next refill. Your Vet sets the final medication quantity and number of refills. </b>
+                                            
+
+                                        </div>
+                                        <div class="info-two">
+                                            <b class="cb f17 fl">How It Works</b>
+                                            <b class="cb f17 fl nb mt10">We will either contact your Vet about your prescription request or you may mail in an original hard copy prescription.  Once prescription information is received it is forwarded to our Pharmacists and your order is filled. Specify above if you'll be sending us the prescription or we will be contacting your vet on your behalf. If we are already aware your Vet requires a written prescription for Home Delivery orders that will be your only option of prescription delivery above.</b>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div id="pnlBotPages"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <input type="submit" name="btnSaveRefresh" value="Save&amp;Refresh" id="btnSaveRefresh" style="display: none;" />
+                </div>
+            </div>
+        </div>
+
+        <div align="center" id="VetVippsSection">
+            <a onclick="javascript:window.open('t-accreditation.aspx','pc','scrollbars=1,toolbar=1,menubar=1,address=1,status=1,resizable=1, width=700, height=' + screen.height * .70 + '');" title="Vet-VIPPS" href="javascript:void(1);" class="vipps2">
+                <img width="156" border="0" alt="Vet-VIPPS" src="./rxPopup_files/VetVipps.png" />
+                <span>
+                    VETERINARY-VERIFIED INTERNET PHARMACY PRACTICE SITES(CM) Online Veterinary Pharmacy Services
+
+                    <br />
+                    <!--
+                     has earned<br />
+                    <b>Veterinary-Verified Internet Pharmacy Practice Sites(CM) (Vet-VIPPS(CM))</b> accreditation through the National Association of Boards of Pharmacy® (NABP®).
+                        -->
+                </span>
+            </a>
+        </div>
+        <div id="divVIPPSAgreement" class="reveal-modal large">
+            <div class="divVIPPSAgreementTitle">
+                <h2>Client Attestation</h2>
+                <img id="imgCloseVIPPSAgreement" src="./rxPopup_files/close-btn.png" class="close-reveal-modal" alt="Close" />
+            </div>
+            <div class="divVIPPSAgreementText">
+                I agree that the person placing this order is a legal adult (18 years of age or older), is the legitimate and designated caregiver for this pet and prescription, and is authorized to submit this order request. I understand that prescription items may only be sold based on a valid-veterinarian-pet owner-pet patient relationship.
+            </div>
+            <input class="btn-close-reveal" value="OK" onclick="javascript: $('#imgCloseVIPPSAgreement').click();" />
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+        function savePartnerRxDelivery(RxDeliveryID, CounterID) {
+            if (RxDeliveryID == 'I will mail my Prescription') {
+                $("#divAddress_" + CounterID).show();
+                $("#divVetInfo_" + CounterID).hide();
+                $("#vetcode_" + CounterID).val("0");
+                savePartnerVet("0", CounterID);
+            }
+            else {
+                $("#divAddress_" + CounterID).hide();
+                $("#divVetInfo_" + CounterID).show();
+            }
+            var params = { RxDelivery: RxDeliveryID, Counter: CounterID, Token: $('#hdnToken').val() };
+            callWebService(params, "HL_SavePartnerRxDelivery");
+        }
+
+
+        $(document).ready(function () {
+            //var winW = parseInt(rxAPIDeviceWidth());
+            //alert(winW);
+            $('.cssPet').each(function () {
+                if ($(this).val() == "0") {
+                    var selectedCartID = $(this).attr("id").replace("petcode_", "");
+                    var vdlstPetCode = document.getElementById("petcode_" + selectedCartID);
+                    if (vdlstPetCode.length > 1 && vdlstPetCode.selectedIndex == 0) {
+                        //2015-11-02 NETTIE: SHOULD DEFAULT THE FIRST IN THE LIST
+                        vdlstPetCode.selectedIndex = 1;
+                        var selectedPetCode = vdlstPetCode.options[1].value;
+                        vdlstPetCode.value = selectedPetCode;
+                        savePartnerPet(selectedPetCode, selectedCartID);
+                        $("#btAddEditPet_" + selectedCartID).show();
+                    }
+                }
+            });
+
+            $('.cssVet').each(function () {
+                if ($(this).val() == "0") {
+                    var selectedCartID = $(this).attr("id").replace("vetcode_", "");
+                    var vdlstVetCode = document.getElementById("vetcode_" + selectedCartID);
+                    if (vdlstVetCode.length > 1 && vdlstVetCode.selectedIndex == 0) {
+                        //2015-11-02 NETTIE: SHOULD DEFAULT THE FIRST IN THE LIST
+                        vdlstVetCode.selectedIndex = 1;
+                        var selectedVetCode = vdlstVetCode.options[1].value;
+                        vdlstVetCode.value = selectedVetCode;
+                        savePartnerVet(selectedVetCode, selectedCartID);
+                    }
+                }
+            });
+        })
+
+    </script>
+    <script type="text/javascript">
+
+        
+        var $dataXml = "";
+        
+        var rxToken = "";
+        var poid = "";
+
+        $(document).ready(function () {
+            rxToken = getParameterByName("rxToken");
+            poid = getParameterByName("poid");
+
+            if (rxToken != "" && poid!="")
+                loadData(rxToken, poid)
+            else
+            {
+                //error!
+                alert("invalid data, try again");
+            }
+
+        });
+        
+        function loadData(rxToken,poid) {
+            return $.ajax({
+                url: wsPath + "vdWS.asmx/GetVDPreOrder?rxToken=" + rxToken + "&poid=" + poid
+
+                , type: "GET"
+                //,data        : JSON.stringify({ itemNum: productId })
+                //,contentType : "application/json; charset=utf-8"
+                //,dataType    : "json"
+                ,contentType: "application/xml; charset=utf-8"
+                ,dataType: "xml"
+
+                , success: function (xml) {
+                    //Do Something
+                    console.log(xml);
+                    //xml = $(xml).find("message").html();
+                    $dataXml = $(xml);
+
+                    if ($dataXml.find("HL_errors").length)
+                    {
+                        alert($dataXml.find("HL_errors").html());
+                    }
+                    else
+                    {
+                        
+                        $dataXml.find("RxItems Item").each(function () {
+                            var $curDataItem = $(this);
+                            var curPetID = $curDataItem.find("PetID").html();
+                            var curVetID = $curDataItem.find("VetID").html();
+                            var curRxMethod = $curDataItem.find("RxMethod").html();
+
+                            var $curItem = $("#ItemTemp").clone();
+                            var curLineNum = $curDataItem.find("ItemLineID").html();
+                            $curItem.attr("id", "Item_" + curLineNum);
+                            $curItem.html($curItem.html().replace(/_lineNum/g, "_" + curLineNum));
+                            $curItem.find(".row1 img.ItemImg").attr("src", $curDataItem.find("ItemImgURL").html());
+                            $curItem.find(".row1 .ItemQuantity").html($curDataItem.find("ItemQuantity").html());
+                            $curItem.find(".row1 .ItemName").html($curDataItem.find("ItemName").html());
+                            $curItem.find(".row1 .ItemID").val($curDataItem.find("ItemID").html());
+
+                            $dataXml.find("Pets Pet").each(function () {
+                                $curItem.find(".row2 select#petcode_" + curLineNum)
+                                    .append("<option value='" + $(this).find("PetID").html() + "'>" + $(this).find("PetName").html() + "</option>");
+                            });
+                            if (curPetID != "")
+                                $curItem.find(".row2 select#petcode_" + curLineNum).val(curPetID);
+
+                            $dataXml.find("Vets Vet").each(function () {
+                                $curItem.find(".row2 select#vetcode_" + curLineNum)
+                                    .append("<option value='" + $(this).find("VetID").html() + "'>" + $(this).find("VetName").html() + "</option>");
+                            });
+                            if (curVetID != "")
+                                $curItem.find(".row2 select#vetcode_" + curLineNum).val(curVetID);
+
+                            if (curRxMethod != "")
+                                $curItem.find(".row2 select#rxdelivery_" + curLineNum).val(curRxMethod);
+
+                            $("#ItemTemp").parent().append($curItem);
+                        });
+
+                        $dataXml.find("Pets Pet").each(function () {
+                            $(this).find("PetDateOfBirth").html(dateTo_mm_dd_yyyy($(this).find("PetDateOfBirth").html()));
+                            if ($(this).find("PetIsPregnant").html() == "1")
+                                $(this).find("PetIsPregnant").html("y");
+                            else
+                                $(this).find("PetIsPregnant").html("n");
+                        });
+
+                        $("#ItemTemp").hide();
+                    }
+                }
+
+                , error: function (xhr, ajaxOptions, thrownError) {
+                    console.log(xhr.status);
+                    console.log(thrownError);
+                    alert("error occured, try again");
+                }
+
+            });
+        }
+
+        var rxItems = "";
+
+        $("#frmOrderRx").submit(function (event) {
+            
+            $dataXml.find("Items").each(function () {
+
+                var curLineNum = $(this).find("ItemLineID").html();
+
+                var $curItem = $("#Item_" + curLineNum);
+                $(this).find("PetID").html($curItem.find(".row2 select#petcode_" + curLineNum).val());
+                $(this).find("VetID").html($curItem.find(".row2 select#vetcode_" + curLineNum).val());
+                $(this).find("RxMethod").html($curItem.find(".row2 select#rxdelivery_" + curLineNum).val());
+
+                rxItems += curLineNum + "_" + $(this).find("ItemID").html() + "_" + $(this).find("ItemQuantity").html() + ",";
+   
+            });
+
+            $dataXml.find("Pets Pet").each(function () {
+                $(this).find("PetDateOfBirth").html(dateTo_yyyy_mm_dd($(this).find("PetDateOfBirth").html()));
+            });
+
+
+            if (rxItems.length > 0) {
+                rxItems = rxItems.substring(0, rxItems.length - 1);
+            }
+            
+            var params = { str_rxToken: rxToken, poid: poid, xml: $dataXml.html() };
+            var result = callWebServiceHL(params, "UpdateVDPreOrder");
+            if (result.msg == "success") {
+                if (result.result.indexOf("error") == 0) {
+                    alert(result.result);
+                }
+                else {
+                    location.href = "https://www.vetdepot.com/allivetRxReturn.html?rxValid=true&preOrderId=" + poid + "&rXToken=" + rxToken + "&rxItems=" + rxItems;
+                }
+            }
+            else {
+                alert("error occured. try again");
+            }
+
+            event.preventDefault();
+
+        });
+
+    </script>
+
+
+</body>
+</html>

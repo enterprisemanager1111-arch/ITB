@@ -1,0 +1,6 @@
+﻿@using(Html.BeginForm("Index", "Search", FormMethod.Get))
+{
+	<div class="form-group search-form-group">
+		<input name="searchterm" class="form-control form-control-inline search-box" placeholder="@Html.StringResource("search.prompt")" type="text"><button value="@Html.StringResource("search.go")" class="btn btn-default search-go" type="submit"></button>
+	</div>
+} 

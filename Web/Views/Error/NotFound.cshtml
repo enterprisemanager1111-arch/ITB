@@ -1,0 +1,29 @@
+﻿@model NotFoundViewModel
+
+@{
+	ViewBag.MetaTitle = Model.Title;
+}
+
+<div id="pnlTopic">
+	@Html.Raw(@Model.Content)
+</div>
+
+<h3>@Html.StringResource("PageNotFound.SuggestionTitleMessage")</h3>
+
+<div class="not-found-suggestions-wrap">
+
+
+    @*@foreach (var v in Model.Suggestions)
+    {
+        <a href="@v.Url">@v.Name</a>*@
+       
+         @*<div>
+           @Html.Raw(@v.Description)
+        </div>*@
+       @*<br />
+       <br />
+    }*@
+
+
+    @*@Html.EditorForMany(model => model.Suggestions, "NotFoundSuggestion")*@
+</div>

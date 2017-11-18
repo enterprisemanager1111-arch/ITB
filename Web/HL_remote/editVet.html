@@ -1,0 +1,406 @@
+﻿
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>
+	Select a Vet
+</title>
+    <link href="./rxPopup_files/lightbox.css" type="text/css" rel="Stylesheet" />
+    <link href="./rxPopup_files/lightbox2.css" type="text/css" rel="Stylesheet" />
+
+    <script type="text/javascript" src="./rxPopup_files/jquery.min.v1.7.2.js"></script>
+    <script type="text/javascript" src="./rxPopup_files/placeholders.min.js"></script>
+    <script type="text/javascript" src="./rxPopup_files/c_rx-api.js"></script>
+
+    <style type="text/css">
+     #gvVets{margin-top:20px}
+     #lblAddNewVet{color:#23b4ca!important;font-size:15px;font-weight:700}
+    .btnClass{background:#41bfd3 none repeat scroll 0 0;border:medium none;color:#fff;cursor:pointer;font-size:18px;padding:5px 10px;text-align:center}
+    .myBtnSmall,.pagingcss a{border:none;background: #41bfd3; color: #FFFFFF;cursor: pointer;font-size: 12px;line-height: normal;padding: 4px!important;}
+    .pagingcss a{text-decoration:none;}
+    #GenericPopUpContainer{width:99%;margin-right:auto;margin-left:auto;padding:0;margin-top:0;font-family:'gothic',Arial,Helvetica,sans-serif;line-height:22px;font-size:13px}
+    .w80{width:80px;display:inline-block}
+    .w50p{width:350px;margin-bottom:2px}
+    .w40p{width:250px;margin-bottom:2px}
+    .w215{width:215px!important}
+    input[type="radio"],input[type="checkbox"]{border:none 0}
+    OPTION,SELECT,input[type="text"],TEXT,TEXTAREA,SUBMIT,SPAN,LABEL{color:#747474;font-family:'gothic',Arial,Helvetica,sans-serif}
+    SPAN,input[type="text"],SELECT{padding: 4px 2px}
+    SELECT,input[type="text"],TEXT,TEXTAREA{border:solid 1px #e4e4e4;width:203px}
+    .poperror{text-transform:capitalize;text-align:center;padding-top:5px;padding-bottom:5px;line-height:20px;color:#D20030;font-weight:700}
+    .fr{float:right}
+    .cb{clear:both}
+    .isrow{width:100%;padding:0;margin:5px 0 0 10px;float:left;clear:both}
+    #gvVets td, #gvVets span {line-height: 13px;}
+    SPAN{padding-right:5px}
+    #lblSearchByCaption,#rblstSearchBy,#rblstSearchBy input,#rblstSearchBy label{float:left}
+    </style>
+    
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            setSearchOption(false);
+            $("input[name='rblstSearchBy']").click(function () {
+                setSearchOption(true);
+            });
+            $("#btnSearch").click(function () {
+                return validateSearch(this);
+            });
+            $("#btnCloseMyVets").click(function () {
+                closeMyVets();
+            });
+
+            $("#btnAddNewVet1").click(function () {
+                return validateBeforeSaving();
+            });
+        });
+
+        function validateBeforeSaving() {
+            var vVetName = $("#txtVetName").val().trim().replace('  ', ' ').replace('  ', ' ').replace('  ', ' ');
+            if (vVetName.trim().length == 0) {
+                alert("Please enter the Vet's name");
+                $("#txtVetName").focus();
+                return false;
+            }
+
+            var str = vVetName.split(" ");
+            var firstName = "";
+            var lastName = "";
+            if (str.length > 1) {
+                firstName = str[0].trim();
+                lastName = str[1].trim();
+            }
+
+            if (str.length < 2 || firstName.length < 1 || lastName.length < 1) {
+                    alert("Please enter full Vet's name!");
+                    $("#txtVetName").focus();
+                    return false;
+            }
+
+            var vPhone = $("#txtPhone").val();
+            if (vPhone.trim().length < 10) {
+                alert("Please enter a 10 digit phone number");
+                $("#txtPhone").focus();
+                return false;
+            }
+            return true;
+        }
+
+        function validateSearch(thisObj) {
+            var vrblstSearchBy = $("input[name='rblstSearchBy']:checked").val();
+            if (vrblstSearchBy == "Phone") {
+                var vPhone = $("#txtPhoneSearch").val();
+                if (vPhone.trim().length < 7) {
+                    alert("Please enter at least 7 digits in the vet phone field");
+                    $("#txtPhoneSearch").focus();
+                    return false;
+                }
+            }
+            else {
+                var vVetName = $("#txtVetNameSearch").val().trim();
+                var vVetState = $("#dlstVetStateSearch").val();
+                if (vVetName.length < 3) {
+                    alert('Please enter at least 3 characters in the vet name field');
+                    $("#txtVetNameSearch").focus();
+                    return false;
+                }
+
+                if (vVetState == "") {
+                    alert('Please select your vet state');
+                    $("#dlstVetStateSearch").focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function setSearchOption(IsClearFields) {
+            var vrblstSearchBy = $("input[name='rblstSearchBy']:checked").val();
+            if (vrblstSearchBy == "Phone") {
+                $("#divPhoneSearch").show();
+                $("#divVetNameSearch").hide();
+                if (IsClearFields) {
+                    $("#txtPhoneSearch").val("");
+                    $("#txtPhoneSearch").focus();
+                }
+            }
+            else {
+                $("#divPhoneSearch").hide();
+                $("#divVetNameSearch").show();
+                if (IsClearFields) {
+                    $("#txtVetNameSearch").val("");
+                    $("#txtVetNameSearch").focus();
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <form method="post" action="" id="frmMyVets">
+        <div id="GenericPopUpContainer">
+            <div class="poperror">
+                
+            </div>
+            <div id="pnlEdit">
+	
+                <span id="Span2" class="fr">
+                    <span id="lblReq2"></span>Required fields<b class='red'>*</b>
+                </span>
+
+                <div class="isrow">
+                    <div class="w50p fl">
+                        <span id="lblVetName" class="fl w80">Vet Name<b class='red'>*</b></span>
+                        <input name="txtVetName" type="text" value="david" maxlength="100" id="txtVetName" autocomplete="off" class="fl" />
+                    </div>
+                    <div class="w50p fl">
+                        <span id="lblClinic" class="fl w80">Clinic</span>
+                        <input name="txtClinicName" type="text" maxlength="100" id="txtClinicName" autocomplete="off" class="fl" />
+                    </div>
+                </div>
+                <div class="isrow">
+                    <div class="w50p fl">
+                        <span id="lblCity" class="fl w80">City</span>
+                        <input name="txtCity" type="text" maxlength="50" id="txtCity" autocomplete="off" class="fl" />
+                    </div>
+                    <div class="w50p fl">
+                        <span id="lblState" class="fl w80">State</span>
+                        <select name="dlstState" id="dlstState" class="fl w215">
+		<option value="">Select</option>
+		<option value="AA">AA-Armed Forces Americas</option>
+		<option value="AE">AE-Armed Forces Europe</option>
+		<option value="AK">AK-Alaska</option>
+		<option value="AL">AL-Alabama</option>
+		<option value="AP">AP-Armed Forces Pacific</option>
+		<option value="AR">AR-Arkansas</option>
+		<option value="AS">AS-American Samoa</option>
+		<option value="AZ">AZ-Arizona</option>
+		<option value="CA">CA-California</option>
+		<option value="CO">CO-Colorado</option>
+		<option value="CT">CT-Connecticut</option>
+		<option value="DC">DC-District of Columbia</option>
+		<option value="DE">DE-Delaware</option>
+		<option value="FL">FL-Florida</option>
+		<option value="FM">FM-Federated States of Micronesia</option>
+		<option selected="selected" value="GA">GA-Georgia</option>
+		<option value="GU">GU-Guam</option>
+		<option value="HI">HI-Hawaii</option>
+		<option value="IA">IA-Iowa</option>
+		<option value="ID">ID-Idaho</option>
+		<option value="IL">IL-Illinois</option>
+		<option value="IN">IN-Indiana</option>
+		<option value="KS">KS-Kansas</option>
+		<option value="KY">KY-Kentucky</option>
+		<option value="LA">LA-Louisiana</option>
+		<option value="MA">MA-Massachusetts</option>
+		<option value="MD">MD-Maryland</option>
+		<option value="ME">ME-Maine</option>
+		<option value="MH">MH-Marshall Islands</option>
+		<option value="MI">MI-Michigan</option>
+		<option value="MN">MN-Minnesota</option>
+		<option value="MO">MO-Missouri</option>
+		<option value="MP">MP-Northern Mariana Islands</option>
+		<option value="MS">MS-Mississippi</option>
+		<option value="MT">MT-Montana</option>
+		<option value="NC">NC-North Carolina</option>
+		<option value="ND">ND-North Dakota</option>
+		<option value="NE">NE-Nebraska</option>
+		<option value="NH">NH-New Hampshire</option>
+		<option value="NJ">NJ-New Jersey</option>
+		<option value="NM">NM-New Mexico</option>
+		<option value="NV">NV-Nevada</option>
+		<option value="NY">NY-New York</option>
+		<option value="OH">OH-Ohio</option>
+		<option value="OK">OK-Oklahoma</option>
+		<option value="OR">OR-Oregon</option>
+		<option value="PA">PA-Pennsylvania</option>
+		<option value="PR">PR-Puerto Rico</option>
+		<option value="PW">PW-Palau</option>
+		<option value="RI">RI-Rhode Island</option>
+		<option value="SC">SC-South Carolina</option>
+		<option value="SD">SD-South Dakota</option>
+		<option value="TN">TN-Tennessee</option>
+		<option value="TX">TX-Texas</option>
+		<option value="UT">UT-Utah</option>
+		<option value="VA">VA-Virginia</option>
+		<option value="VI">VI-Virgin Islands</option>
+		<option value="VT">VT-Vermont</option>
+		<option value="WA">WA-Washington</option>
+		<option value="WI">WI-Wisconsin</option>
+		<option value="WV">WV-West Virginia</option>
+		<option value="WY">WY-Wyoming</option>
+
+	</select>
+                    </div>
+                </div>
+                <div class="isrow">
+                    <div class="w50p fl">
+                        <span id="Label5" class="fl w80">Phone<b class='red'>*</b></span>
+                        <table cellpadding="0" cellspacing="0" class="fl">
+                            <tr>
+                                <td>
+                                    <input name="txtPhone" type="text" maxlength="50" id="txtPhone" autocomplete="off" placeholder="###-###-####" class="fl" />
+
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label class="red fl">###-###-####</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="w50p fl">
+                        <span id="lblPostCode" class="fl w80">Zip Code</span>
+                        <input name="txtPostCode" type="text" maxlength="15" id="txtPostCode" autocomplete="off" class="fl" />
+                    </div>
+                </div>
+
+                <div class="isrow" style="display: none">
+                    <div class="w50p fl">
+                        <span id="Label1" class="fl w80">Fax</span>
+
+                        <table cellpadding="0" cellspacing="0" class="fl">
+                            <tr>
+                                <td>
+                                    <input name="txtFax" type="text" maxlength="50" id="txtFax" autocomplete="off" placeholder="###-###-####" class="fl" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label class="red fl">###-###-####</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="isrow" style="display: none">
+                    <div class="w50p fl">
+                        <span id="Label2" class="fl">How do we comunicate with your Vet?</span>
+                    </div>
+                    <div class="w50p fl">
+                        <table id="chklstComunicateVet" class="fl">
+		<tr>
+			<td><input id="chklstComunicateVet_0" type="checkbox" name="chklstComunicateVet$0" checked="checked" tabindex="99" value="OK to Call" /><label for="chklstComunicateVet_0">OK to Call</label></td>
+		</tr><tr>
+			<td><input id="chklstComunicateVet_1" type="checkbox" name="chklstComunicateVet$1" tabindex="99" value="OK to Fax" /><label for="chklstComunicateVet_1">OK to Fax</label></td>
+		</tr>
+	</table>
+                    </div>
+                </div>
+            
+</div>
+            
+            <div class="isrow" style="clear: both; float: left; width: 100%; text-align: center;">
+                
+                <input type="submit" name="btnAddNewVet1" value="Save" id="btnAddNewVet1" tabindex="2" class="btnClass mrt8" />
+                <input type="submit" name="btnCancel" value="Cancel" id="btnCancel" tabindex="3" class="btnClass mrt8" />
+            </div>
+            
+            
+        </div>
+        
+        
+        
+    
+
+<script type="text/javascript">
+
+
+        var $dataXml = "";
+        var VetID = "";
+        var rxToken = "";
+        var poid = "";
+        var scid = "";
+
+        $(document).ready(function () {
+            VetID = getParameterByName("VetID");
+            scid = getParameterByName("scid");
+            rxToken = parent.parent.getParameterByName("rxToken");
+            poid = parent.parent.getParameterByName("poid");
+
+            $dataXml = $(parent.parent.$dataXml);
+
+            if (VetID != "")
+                loadVet(VetID);
+
+        });
+
+        function loadVet(VetID) {
+
+            $dataXml.find("Vets Vet").each(function () {
+
+                if ($(this).find("VetID").html() == VetID) {
+
+                    $("#txtVetName").val($(this).find("VetName").html());
+                    $("#txtClinicName").val($(this).find("VetClinic").html());
+                    $("#dlstState").val($(this).find("VetStateCode").html());
+                    $("#txtPhone").val($(this).find("VetPhone").html());
+                    $("#txtFax").val($(this).find("VetFax").html());
+                    $("#txtPostCode").val($(this).find("VetPostalCode").html());
+                }
+                
+            });
+
+        }
+
+        $("#frmMyVets").submit(function (event) {
+
+            $dataXml.find("RxItems Item").each(function () {
+
+                var curLineNum = $(this).find("ItemLineID").html();
+
+                var $curItem = parent.parent.$("#Item_" + curLineNum);
+                $(this).find("PetID").html($curItem.find(".row2 select#petcode_" + curLineNum).val());
+                $(this).find("VetID").html($curItem.find(".row2 select#vetcode_" + curLineNum).val());
+                $(this).find("RxMethod").html($curItem.find(".row2 select#rxdelivery_" + curLineNum).val());
+
+                if (curLineNum == scid) {
+                    if (VetID == "")
+                        $(this).find("VetID").html("NEW");
+                }
+
+            });
+
+            $dataXml.find("Vets Vet").each(function () {
+
+                if ($(this).find("VetID").html() == VetID) {
+
+                    $(this).find("VetName").html($("#txtVetName").val());
+                    $(this).find("VetClinic").html($("#txtClinicName").val());
+                    $(this).find("VetStateCode").html($("#dlstState").val());
+                    $(this).find("VetPhone").html($("#txtPhone").val());
+                    $(this).find("VetFax").html($("#txtFax").val());
+                    $(this).find("VetPostalCode").html($("#txtPostCode").val());
+
+                }
+            });
+
+            var params = { str_rxToken: rxToken, poid: poid, xml: "<RxInfo>" + $dataXml.find("RxInfo").html() + "</RxInfo>" };
+            var result = callWebServiceHL(params, "UpdateVDPreOrder");
+            if (result.msg == "success") {
+                if (result.result.indexOf("error") == 0) {
+                    alert(result.result);
+                }
+                else {
+                    parent.parent.loadData(rxToken, poid);
+                    $("#GB_Close").click();
+                }
+            }
+            else {
+                alert("err/fail!");
+            }
+
+            event.preventDefault();
+
+        });
+
+   
+
+</script>
+
+
+</form>
+</body>
+</html>

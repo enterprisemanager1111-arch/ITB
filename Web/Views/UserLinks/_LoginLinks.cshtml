@@ -1,0 +1,32 @@
+﻿@model LoginLinksViewModel
+
+@if (Model.UserIsRegistered)
+{
+    <a href="/account.aspx" class="user-link log-out-link bdr ellip">
+        <i class="fa fa-user"></i>
+        Welcome @Customer.Current.FirstName
+    </a>
+    <span>|</span>
+    
+   
+     <a href="/account.aspx" title="Your account"><i class="fa fa-sign-in"></i> My Account</a>
+        <span>|</span>
+
+    <a href="@Url.Action(ActionNames.SignOut, ControllerNames.Account)" class="user-link log-out-link bdr" title="Logout">
+        <i class="fa fa-power-off"></i>
+        @*@Html.StringResource("skinbase.cs.5")*@
+    </a>
+
+}
+
+else
+{
+    <a href="@Url.Action(ActionNames.SignIn, ControllerNames.Account)" class="user-link log-in-link bdr">
+        <i class="fa fa-user"></i>
+        @Html.StringResource("skinbase.cs.4")
+    </a>
+
+    <span>|</span>
+       <a href="/account.aspx" title="Your account"><i class="fa fa-sign-in"></i> My Account</a>
+        
+}
