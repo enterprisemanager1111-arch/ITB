@@ -493,7 +493,7 @@ namespace AspDotNetStorefrontCore
             {
                 Method = System.Net.Http.HttpMethod.Post,
                 Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + xst + "&apikey=" + apikey + "&recipientname=" + recipient + "&recipientfax=" + faxNumber)
+                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" +  HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
             };
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
