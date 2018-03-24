@@ -27,13 +27,23 @@ using System.Net.Http;
 using AspDotNetStorefrontCore.Fax;
 using iTextSharp.text.pdf;
 using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontCore
 {
     public delegate void ApplicationStartRoutine();
 
+    public class SFaxResponse
+    {
+        public string SendFaxQueueId { get; set; }
+        public bool IsSuccess { get; set; }
+        public string Message { get; set; }
+    }
+
     public partial class AppLogic
     {
+        static string apikey = "7C710747232C4A37B27FBCA83A1B3E94";
         public const string IsAdminSiteKey = "IsAdminSite";
 
         public static int NumProductsInDB = 0; // set to # of products in the db on Application_Start. Not updated thereafter
@@ -486,14 +496,13 @@ namespace AspDotNetStorefrontCore
 
         public static string SendSecureFax(string recipient, string faxNumber, MultipartFormDataContent content)
         {
-            string apikey = "7C710747232C4A37B27FBCA83A1B3E94";
             string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
-                Method = System.Net.Http.HttpMethod.Post,
+                Method = HttpMethod.Post,
                 Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" +  HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
+                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
             };
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
@@ -501,6 +510,25 @@ namespace AspDotNetStorefrontCore
             task.Wait();
 
             return task.Id.ToString();
+        }
+
+        public static async Task<SFaxResponse> SendSecureFaxReturnResponse(string recipient, string faxNumber, MultipartFormDataContent content)
+        {
+            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+
+            HttpRequestMessage message = new HttpRequestMessage()
+            {
+                Method = HttpMethod.Post,
+                Content = content,
+                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
+            };
+
+            HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+            var task = await client.SendAsync(message);
+            var response = await task.Content.ReadAsStringAsync();
+            var sFaxResponse = JsonConvert.DeserializeObject<SFaxResponse>(response);
+
+            return sFaxResponse;
         }
 
         private static void ResponseFinished(HttpResponseMessage response)
