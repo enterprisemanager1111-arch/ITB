@@ -43,7 +43,8 @@ namespace AspDotNetStorefrontAdmin
 		private int StoreId { get; set; }
 		private Customer OrderCustomer { get; set; }
 		private Order CurrentOrder { get; set; }
-		private bool HasDownloadItemsDelayed { get; set; }
+	    private PrescriptionToFax FaxedPrescription { get; set; }
+        private bool HasDownloadItemsDelayed { get; set; }
 
 		protected void Page_Load(object sender, EventArgs e)
 		{
@@ -69,9 +70,11 @@ namespace AspDotNetStorefrontAdmin
 
 				dpShippedOn.Culture = Thread.CurrentThread.CurrentUICulture;
 			}
-		}
 
-		protected override void OnPreRender(EventArgs e)
+		    SetupFaxDisplay();
+        }
+
+        protected override void OnPreRender(EventArgs e)
 		{
 			base.OnPreRender(e);
 
@@ -337,7 +340,24 @@ namespace AspDotNetStorefrontAdmin
 			SetupCancelActions();
 		}
 
-		void SetButtonState()
+	    void SetupFaxDisplay()
+	    {
+	        divFaxInfo.Visible = false;
+	        if (OrderNumber > 0)
+	        {
+	            FaxedPrescription = PrescriptionToFax.GetPrescriptionToFax(OrderNumber.ToString());
+	            if (FaxedPrescription != null)
+	            {
+	                divFaxInfo.Visible = true;
+	                lblCountFaxesSent.Text = FaxedPrescription.CountFaxesSent.ToString();
+	                lblLastDateFaxSent.Text = FaxedPrescription.LastDateFaxSent.ToString("MM/dd/yyyy");
+	                btnStopFaxes.Visible = !FaxedPrescription.StopFaxes;
+	                lblFaxesStopped.Visible = FaxedPrescription.StopFaxes;
+	            }
+	        }
+	    }
+
+        void SetButtonState()
 		{
 			var transactionState = CurrentOrder.TransactionState;
 
@@ -561,10 +581,16 @@ namespace AspDotNetStorefrontAdmin
 			grdDownloadItems.DataSource = downloadItems;
 			grdDownloadItems.DataBind();
 		}
-		#endregion
+        #endregion
 
-		#region Events
-		public void btnChangeEmail_Click(object sender, EventArgs e)
+        #region Events
+	    protected void btnStopFaxes_Click(object sender, EventArgs e)
+	    {
+	        PrescriptionToFax.ToggleSendFaxes(FaxedPrescription.OrderNumber, enableFaxes: false);
+	        SetupFaxDisplay();
+	    }
+
+        public void btnChangeEmail_Click(object sender, EventArgs e)
 		{
 			string status = Gateway.OrderManagement_ChangeOrderEMail(CurrentOrder, ThisCustomer.LocaleSetting, txtCustomerEmail.Text.Trim());
 			ShowMessage(status, status != AppLogic.ro_OK);
