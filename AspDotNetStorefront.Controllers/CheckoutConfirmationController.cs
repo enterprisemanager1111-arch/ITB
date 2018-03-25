@@ -111,6 +111,15 @@ namespace AspDotNetStorefront.Controllers
 
                                         if (confirmationId != string.Empty)
                                             DB.ExecuteSQL("UPDATE Orders_ShoppingCart SET IsGift = " + confirmationId + " WHERE ShoppingCartRecId = " + item.ShoppingCartRecordID);
+
+                                        try
+                                        {
+                                            PrescriptionToFax.Insert(orderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
+                                        }
+                                        catch
+                                        {
+
+                                        }
                                     }
                                 }
                             }
