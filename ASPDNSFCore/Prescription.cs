@@ -10,6 +10,131 @@ using System.Text;
 
 namespace AspDotNetStorefrontCore
 {
+    public class PrescriptionToFaxHistory
+    {
+        public string SendFaxQueueId { get; set; }
+        public string OrderNumber { get; set; }
+        public string Note { get; set; }
+        public string FaxNumber { get; set; }
+        public DateTime SentDate { get; set; }
+
+        public static void UpdateFaxHistory(string sendFaxQueueId, string note)
+        {
+            try
+            {
+                var cmd = new SqlCommand(string.Format(@"UPDATE PrescriptionToFaxHistory set Note=@note
+                                                                                      where SendFaxQueueId=@sendFaxQueueId"));
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@note", note);
+                        cmd.Parameters.AddWithValue("@sendFaxQueueId", sendFaxQueueId);
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+        }
+
+        public static void Insert(string orderNumber, string sFaxId, string note, string faxNumber)
+        {
+            try
+            {
+                var cmd = new SqlCommand(@"INSERT INTO [dbo].[PrescriptionToFaxHistory]
+           ([SendFaxQueueId]
+            ,OrderNumber
+           ,[Note]
+           ,FaxNumber
+           )
+     VALUES
+           (@sFaxId,
+            @orderNumber,
+            @note, @faxNumber)");
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@sFaxId", sFaxId);
+                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
+                        cmd.Parameters.AddWithValue("@note", note);
+                        cmd.Parameters.AddWithValue("@faxNumber", faxNumber);
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+        }
+
+        public static List<PrescriptionToFaxHistory> GetPrescriptionToFaxHistoryForUpdates()
+        {
+            string query = "SELECT * from PrescriptionToFaxHistory where Note = 'Fax is received and being processed' and SendFaxQueueId != '-1'";
+            DataTable dataTable = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+                dataTable.Load(DB.GetRS(query, conn));
+                conn.Close();
+            }
+
+            List<PrescriptionToFaxHistory> faxHistories = new List<PrescriptionToFaxHistory>();
+            foreach (DataRow dr in dataTable.Rows)
+            {
+                var pres = ConvertObject(dr);
+                faxHistories.Add(pres);
+            }
+
+            return faxHistories;
+        }
+
+        public static List<PrescriptionToFaxHistory> GetPrescriptionToFaxHistory(string orderNumber)
+        {
+            string query = "SELECT * from PrescriptionToFaxHistory where OrderNumber = " + orderNumber;
+            DataTable dataTable = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+                dataTable.Load(DB.GetRS(query, conn));
+                conn.Close();
+            }
+
+            List<PrescriptionToFaxHistory> faxHistories = new List<PrescriptionToFaxHistory>();
+            foreach (DataRow dr in dataTable.Rows)
+            {
+                var pres = ConvertObject(dr);
+                faxHistories.Add(pres);
+            }
+
+            return faxHistories;
+        }
+
+        private static PrescriptionToFaxHistory ConvertObject(DataRow dr)
+        {
+            var p = new PrescriptionToFaxHistory
+            {
+                SendFaxQueueId = dr["SendFaxQueueId"].ToString(),
+                SentDate = Convert.ToDateTime(dr["SentDate"].ToString()),
+                OrderNumber = dr["OrderNumber"].ToString(),
+                Note = dr["Note"].ToString(),
+                FaxNumber = dr["FaxNumber"].ToString()
+            };
+
+            return p;
+        }
+    }
+
     public class PrescriptionToFax
     {
         public int PrescriptionToFaxID { get; set; }
@@ -37,7 +162,7 @@ namespace AspDotNetStorefrontCore
 
         public static List<PrescriptionToFax> GetPrescriptionsToFax()
         {
-            string query = "SELECT * from PrescriptionToFax";
+            string query = "SELECT * from PrescriptionToFax where StopFax = 0";
             DataTable dataTable = new DataTable();
             using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
             {

@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
+
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -34,11 +35,46 @@ namespace AspDotNetStorefrontCore
 {
     public delegate void ApplicationStartRoutine();
 
+    //SFax SendFax API response
     public class SFaxResponse
     {
         public string SendFaxQueueId { get; set; }
         public bool IsSuccess { get; set; }
         public string Message { get; set; }
+    }
+
+    //SFfax ReceiveOutboundFax API Response
+    public class SFaxOutboundFaxItem
+    {
+        public string SendFaxQueueId { get; set; }
+        public bool IsSuccess { get; set; }
+        public int ResultCode { get; set; }
+        public int ErrorCode { get; set; }
+        public string ResultMessage { get; set; }
+        public string RecipientName { get; set; }
+        public string RecipientFax { get; set; }
+        public string TrackingCode { get; set; }
+        public DateTime FaxDateUtc { get; set; }
+        public object FaxId { get; set; }
+        public int Pages { get; set; }
+        public int Attempts { get; set; }
+        public string SenderFax { get; set; }
+        public object BarcodeItems { get; set; }
+        public string FaxSuccess { get; set; }
+        public string OutboundFaxId { get; set; }
+        public string FaxPages { get; set; }
+        public DateTime FaxDateIso { get; set; }
+        public string WatermarkId { get; set; }
+    }
+
+    public class SFaxReceiveOutboundFaxResponse
+    {
+        public List<SFaxOutboundFaxItem> OutboundFaxItems { get; set; }
+        public int FaxCount { get; set; }
+        public string LastWatermark { get; set; }
+        public string HasMoreItems { get; set; }
+        public bool isSuccess { get; set; }
+        public string message { get; set; }
     }
 
     public partial class AppLogic
@@ -527,6 +563,29 @@ namespace AspDotNetStorefrontCore
             var task = await client.SendAsync(message);
             var response = await task.Content.ReadAsStringAsync();
             var sFaxResponse = JsonConvert.DeserializeObject<SFaxResponse>(response);
+
+            return sFaxResponse;
+        }
+
+
+        public static async Task<SFaxReceiveOutboundFaxResponse> GetUpdatedFaxInformation()
+        {
+            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+
+            const string universalTimeFormat = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'";
+            var startDate = DateTime.Now.AddHours(-12).ToUniversalTime().ToString(universalTimeFormat);
+            var endDate = DateTime.Now.ToUniversalTime().ToString(universalTimeFormat);
+
+            HttpRequestMessage message = new HttpRequestMessage()
+            {
+                Method = HttpMethod.Get,
+                RequestUri = new Uri("https://api.sfaxme.com/api/ReceiveOutboundFax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&StartDateUTC=" + HttpUtility.UrlEncode(startDate) + "&EndDateUTC=" + HttpUtility.UrlEncode(endDate) + "&")
+            };
+
+            HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+            var task = await client.SendAsync(message);
+            var response = await task.Content.ReadAsStringAsync();
+            var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
 
             return sFaxResponse;
         }

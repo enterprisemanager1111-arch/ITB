@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
@@ -41,7 +42,7 @@ namespace AspDotNetStorefront.Controllers
         }
 
         [HttpPost]
-        public JsonResult SendAutomatedFaxes(AutomatedFaxesRequest request)
+        public async Task<JsonResult> SendAutomatedFaxes(AutomatedFaxesRequest request)
         {
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
             if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
@@ -52,6 +53,7 @@ namespace AspDotNetStorefront.Controllers
             {
                 try
                 {
+                    var fax = p.VeterinaryFax;
                     MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName, p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
                         p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies, p.PetMedications, p.PetConditions, p.PetAllergies,
                         p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
@@ -64,10 +66,14 @@ namespace AspDotNetStorefront.Controllers
                             p.VeterinaryFax = "1" + p.VeterinaryFax;
                         }
 
-                        AppLogic.SendSecureFax(p.VeterinaryName, p.VeterinaryFax, requestForm);
-                        response.FaxNumbersSent.Add(p.VeterinaryFax);
+                        var sFaxResponse = await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax, requestForm);
 
-                        PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
+                        if (sFaxResponse != null)
+                        {
+                            response.FaxNumbersSent.Add(p.VeterinaryFax);
+                            PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
+                            PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId, sFaxResponse.Message, fax);
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -79,6 +85,45 @@ namespace AspDotNetStorefront.Controllers
 
             return Json(response);
         }
+
+        [HttpPost]
+        public async Task<JsonResult> UpdateAutomatedFaxStatuses(AutomatedFaxesRequest request)
+        {
+            if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
+
+            var response = new AutomatedFaxesResponse { FaxNumbersSent = new List<string>() };
+            var prescriptionsToFax = PrescriptionToFaxHistory.GetPrescriptionToFaxHistoryForUpdates();
+            if (prescriptionsToFax != null && prescriptionsToFax.Any())
+            {
+                var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
+                if (sFaxResponse != null && sFaxResponse.isSuccess)
+                {
+                    foreach (var p in prescriptionsToFax)
+                    {
+                        try
+                        {
+                            var faxResponse = sFaxResponse.OutboundFaxItems.FirstOrDefault(f =>
+                                f.SendFaxQueueId.Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+                            if (faxResponse != null)
+                            {
+                                response.FaxNumbersSent.Add(faxResponse.RecipientFax);
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId, faxResponse.ResultMessage);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            response.Result = ex.Message;
+                            break;
+                        }
+                    }
+                }
+
+            }
+
+            return Json(response);
+        }
+
     }
 
     public class AutomatedFaxesRequest
