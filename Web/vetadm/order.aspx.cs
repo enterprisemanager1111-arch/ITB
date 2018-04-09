@@ -43,7 +43,8 @@ namespace AspDotNetStorefrontAdmin
 		private int StoreId { get; set; }
 		private Customer OrderCustomer { get; set; }
 		private Order CurrentOrder { get; set; }
-	    private PrescriptionToFax FaxedPrescription { get; set; }
+        private PrescriptionToFax FaxedPrescription { get; set; }
+        private List<PrescriptionToFaxHistory> PrescriptionFaxes { get; set; }
         private bool HasDownloadItemsDelayed { get; set; }
 
 		protected void Page_Load(object sender, EventArgs e)
@@ -345,7 +346,8 @@ namespace AspDotNetStorefrontAdmin
 	        divFaxInfo.Visible = false;
 	        if (OrderNumber > 0)
 	        {
-	            FaxedPrescription = PrescriptionToFax.GetPrescriptionToFax(OrderNumber.ToString());
+                FaxedPrescription = PrescriptionToFax.GetPrescriptionToFax(OrderNumber.ToString());
+                PrescriptionFaxes = PrescriptionToFaxHistory.GetPrescriptionToFaxHistory(OrderNumber.ToString());
 	            if (FaxedPrescription != null)
 	            {
 	                divFaxInfo.Visible = true;
@@ -353,6 +355,14 @@ namespace AspDotNetStorefrontAdmin
 	                lblLastDateFaxSent.Text = FaxedPrescription.LastDateFaxSent.ToString("MM/dd/yyyy");
 	                btnStopFaxes.Visible = !FaxedPrescription.StopFaxes;
 	                lblFaxesStopped.Visible = FaxedPrescription.StopFaxes;
+
+	                var faxedRecordsAvailable = PrescriptionFaxes != null && PrescriptionFaxes.Any();
+	                faxesGrid.Visible = faxedRecordsAvailable;
+                    if (faxedRecordsAvailable)
+	                {
+	                    faxesGrid.DataSource = PrescriptionFaxes;
+	                    faxesGrid.DataBind();
+	                }
 	            }
 	        }
 	    }

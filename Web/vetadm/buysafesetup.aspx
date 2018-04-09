@@ -54,7 +54,7 @@
         #buysafeContent .topNote { font-size: 10px; color: #656565; padding: 10px 0 8px 0; }
         #buysafeContent a { text-decoration: underline; color: #00305e; }
         #buysafeContent a:hover { text-decoration: none; }
-        #buysafeContent blockquote { 	font-family: verdana; 	padding-left:24px; 	font-size:10px; 	margin:0px; 	text-align:left; 	line-height:14px; 	font-weight:normal; 	color:#565a5c; 	background-image:url(http://www.buysafe.com/images/blockquote.gif); 	background-repeat:no-repeat; 	} 	
+        #buysafeContent blockquote { 	font-family: verdana; 	padding-left:24px; 	font-size:10px; 	margin:0px; 	text-align:left; 	line-height:14px; 	font-weight:normal; 	color:#565a5c; 	background-image:url(https://www.buysafe.com/images/blockquote.gif); 	background-repeat:no-repeat; 	} 	
         #buysafeContent, #buysafeContent td { color: #333; font-size: 12px; line-height: 14px; font-family: Verdana, Arial, Helvetica, sans-serif; }
         #buysafeContent H1.callout { 	font-size:30px; 	line-height:30px; 	letter-spacing:-2px; 	word-spacing:2px; 	color:#009933; 	padding-top:2px; 	margin-top:2px; 	margin-bottom:2px; 	padding-bottom:2px; 	} 	
         #buysafeContent H1{ 	font-size:14px; 	line-height:20px; 	color:#00305E; 	padding-top:2px; 	margin-top:2px; 	margin-bottom:2px; 	padding-bottom:2px; 	} 	
