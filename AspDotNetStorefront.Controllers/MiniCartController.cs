@@ -558,12 +558,15 @@ namespace AspDotNetStorefront.Controllers
 				subTotal: Localization.CurrencyStringForDisplayWithExchangeRate(
 					subtotal,
 					customer.CurrencySetting),
-				discount: discountTotal != 0
-					? Localization.CurrencyStringForDisplayWithExchangeRate(
-						discountTotal,
-						customer.CurrencySetting)
-					: null,
-				total: Localization.CurrencyStringForDisplayWithExchangeRate(
+				//discount: discountTotal != 0
+				//	? Localization.CurrencyStringForDisplayWithExchangeRate(
+				//		discountTotal,
+				//		customer.CurrencySetting)
+				//	: null,
+				discount: Localization.CurrencyStringForDisplayWithExchangeRate(
+				        discountTotal,
+				        customer.CurrencySetting),
+                total: Localization.CurrencyStringForDisplayWithExchangeRate(
 					displayTotal,
 					customer.CurrencySetting)
 			);

@@ -360,6 +360,17 @@
                         </div>
                         <div id="div1" runat="server">
                             <div class="row">
+                                <div class="col-md-12">
+                                    <asp:GridView ID="faxesGrid" runat="server" AutoGenerateColumns="False" >
+                                        <Columns>
+                                            <asp:BoundField   ItemStyle-Width="200" HeaderText="Fax Number" DataField="FaxNumber"/>
+                                            <asp:BoundField  ItemStyle-Width="200" HeaderText="Sent Date" DataField="SentDate" DataFormatString="{0:MM/dd/yyyy}" HtmlEncode="False" />
+                                            <asp:BoundField   ItemStyle-Width="200" HeaderText="Result" DataField="Note"/>
+                                        </Columns>
+                                    </asp:GridView>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-4">
                                     <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.LastDateFaxSent %>" />
                                 </div>
