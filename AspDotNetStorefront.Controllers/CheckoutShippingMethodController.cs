@@ -78,6 +78,16 @@ namespace AspDotNetStorefront.Controllers
                 .Where(shippingMethod => shippingMethod.Id == 15)
                 .FirstOrDefault();
             }
+            //Make sure that the SelectedShippingMethodId is respected when the user changes it
+            else if (checkoutContext.SelectedShippingMethodId.HasValue)
+            {
+                selectedShippingMethodModel = shippingMethodModels
+                    .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                    .FirstOrDefault();
+                selectedShippingMethod = shippingMethods
+                    .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                    .FirstOrDefault();
+            }
             else
             {
                 selectedShippingMethodModel = shippingMethodModels

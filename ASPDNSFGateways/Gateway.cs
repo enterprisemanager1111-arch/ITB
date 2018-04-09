@@ -3201,7 +3201,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     //if (ord.PaymentMethod.Equals("REQUEST QUOTE", StringComparison.InvariantCultureIgnoreCase))
                     //    subjectLine.AppendFormat(" {0}", AppLogic.GetString("order.cs.18", ord.SkinID, ord.LocaleSetting));
 
-                    AppLogic.SendMail(subject: "Note From HVS Customer Service",
+                    AppLogic.SendMail(subject: $"Note From HVS Customer Service - Order # {ord.OrderNumber}",
                         body: CSNote + AppLogic.AppConfig("MailFooter", orderStoreId, true),
                         useHtml: true,
                         fromAddress: AppLogic.AppConfig("ReceiptEMailFrom", orderStoreId, true),
