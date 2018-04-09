@@ -506,8 +506,8 @@ namespace AspDotNetStorefrontCore
                             break;
                     }
                     fields.SetField("CxDog", CxDog);
-                    fields.SetField("CxCat", CxCat);
-                    fields.SetField("CxHorse", CxHorse);
+                    fields.SetField("CxCat", CxHorse); //Reversed?
+                    fields.SetField("CxHorse", CxCat); //Reversed?
                     fields.SetField("CxOther", CxOther);
                     fields.SetField("Species", species);
                     //fields.SetField("no generics", "0");
