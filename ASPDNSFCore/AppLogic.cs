@@ -5340,6 +5340,24 @@ namespace AspDotNetStorefrontCore
             return Customer.Current;
         }
 
+        /// <summary>
+        /// Purges records from dbo.Profile and dbo.HL_Errors tables
+        /// </summary>
+        /// <returns></returns>
+        public static async Task<int> PurgeData()
+        {
+            using (var dbconn = new SqlConnection(DB.GetDBConn()))
+            {
+                dbconn.Open();
+                using (var cmd = new SqlCommand("HL_PurgeData", dbconn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    var recordsDeleted = await cmd.ExecuteNonQueryAsync();
+                    return recordsDeleted;
+                }
+            }
+        }
+
         public static void LowInventoryWarning(List<int> variantIds)
         {
             bool sendWarning = false;
