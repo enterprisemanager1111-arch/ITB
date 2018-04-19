@@ -51,35 +51,46 @@ namespace AspDotNetStorefront.Controllers
             var prescriptionsToFax = PrescriptionToFax.GetPrescriptionsToFax().Where(p => !p.StopFaxes && p.CountFaxesSent < 3);
             foreach (var p in prescriptionsToFax)
             {
-                try
+                //Check that 48 hours have passed
+                //If the current date is greater than the last fax sent date plus 48 hours, then send
+                var enoughHoursPassed = DateTime.Now > p.LastDateFaxSent.AddHours(48);
+                if (enoughHoursPassed)
                 {
-                    var fax = p.VeterinaryFax;
-                    MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName, p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
-                        p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies, p.PetMedications, p.PetConditions, p.PetAllergies,
-                        p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
-
-                    if (requestForm != null)
+                    try
                     {
-                        p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
-                        if (!p.VeterinaryFax.StartsWith("1"))
-                        {
-                            p.VeterinaryFax = "1" + p.VeterinaryFax;
-                        }
+                        var fax = p.VeterinaryFax;
+                        MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
+                            p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
+                            p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
+                            p.PetMedications, p.PetConditions, p.PetAllergies,
+                            p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
 
-                        var sFaxResponse = await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax, requestForm);
-
-                        if (sFaxResponse != null)
+                        if (requestForm != null)
                         {
-                            response.FaxNumbersSent.Add(p.VeterinaryFax);
-                            PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
-                            PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId, sFaxResponse.Message, fax);
+                            p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
+                            if (!p.VeterinaryFax.StartsWith("1"))
+                            {
+                                p.VeterinaryFax = "1" + p.VeterinaryFax;
+                            }
+
+                            var sFaxResponse =
+                                await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
+                                    requestForm);
+
+                            if (sFaxResponse != null)
+                            {
+                                response.FaxNumbersSent.Add(p.VeterinaryFax);
+                                PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
+                                PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
+                                    sFaxResponse.Message, fax);
+                            }
                         }
                     }
-                }
-                catch (Exception ex)
-                {
-                    response.Result = ex.Message;
-                    break;
+                    catch (Exception ex)
+                    {
+                        response.Result = ex.Message;
+                        break;
+                    }
                 }
             }
 
@@ -124,6 +135,35 @@ namespace AspDotNetStorefront.Controllers
             return Json(response);
         }
 
+        [HttpPost]
+        public async Task<JsonResult> PurgeData(PurgeDataRequest request)
+        {
+            if (request == null) return Json(new PurgeDataResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new PurgeDataResponse { Result = "Invalid Request" });
+
+            var response = new PurgeDataResponse();
+            try
+            {
+                response.RecordsDeleted = await AppLogic.PurgeData();
+            }
+            catch (Exception ex)
+            {
+                response.Result = ex.Message;
+            }
+
+            return Json(response);
+        }
+    }
+
+    public class PurgeDataRequest
+    {
+        public string AccessCode { get; set; }
+    }
+
+    public class PurgeDataResponse
+    {
+        public string Result { get; set; }
+        public int RecordsDeleted { get; set; }
     }
 
     public class AutomatedFaxesRequest
