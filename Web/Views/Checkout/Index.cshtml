@@ -146,7 +146,7 @@
                     <div class="checkout-block shipping-method @GetStatusCssClass(Model.ShippingMethodStageState)">
                         <h3 class="checkout-header">
                             <i class="checkout-status @GetStatusIcon(Model.ShippingMethodStageState)"></i>
-                            @Html.StringResource("checkout.header.shippingvia")
+                            @Html.StringResource("checkout.header.shippingvia") <span style="font-size: small; color: red">(method does not include processing time). Cooler items will ship on Monday-Thursday only</span>
                         </h3>
                         <div class="checkout-content">
                             @Html.Action(ActionNames.ShippingMethod, ControllerNames.CheckoutShippingMethod)
