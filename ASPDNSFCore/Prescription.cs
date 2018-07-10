@@ -293,9 +293,7 @@ namespace AspDotNetStorefrontCore
         public static void Insert(string orderNumber, int vetId, string vetPhone, string vetFax, string vetName, int customerId, string fullName, string prescription, string quantity, int petId, string petName,
             string petSpecies, string petMedications, string petConditions, string petAllergies, string shippingAddress, string orderDate, string petDOB, string petWeight)
         {
-            try
-            {
-                var cmd = new SqlCommand(@"INSERT INTO [dbo].[PrescriptionToFax]
+            var cmd = new SqlCommand(@"INSERT INTO [dbo].[PrescriptionToFax]
            ([OrderNumber]
            ,[VeterinaryID]
            ,[VeterinaryName]
@@ -321,39 +319,34 @@ namespace AspDotNetStorefrontCore
            @veterinaryId,
             @veterinaryName, @veterinaryPhone, @veterinaryFax, @customerId, @customerName, @prescription, @prescriptionQuantity, @petId, @petName, @petSpecies, @petMedications, @petConditions,
 @petAllergies, @shipppingAddress, @orderDate, @petDob, @petWeight)");
-                using (var cn = new SqlConnection(DB.GetDBConn()))
-                {
-                    cmd.Connection = cn;
-                    cn.Open();
-                    using (cmd)
-                    {
-                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
-                        cmd.Parameters.AddWithValue("@veterinaryId", vetId);
-                        cmd.Parameters.AddWithValue("@veterinaryName", vetName);
-                        cmd.Parameters.AddWithValue("@veterinaryPhone", vetPhone);
-                        cmd.Parameters.AddWithValue("@veterinaryFax", vetFax);
-                        cmd.Parameters.AddWithValue("@customerId", customerId);
-                        cmd.Parameters.AddWithValue("@customerName", fullName);
-                        cmd.Parameters.AddWithValue("@prescription", prescription);
-                        cmd.Parameters.AddWithValue("@prescriptionQuantity", quantity);
-                        cmd.Parameters.AddWithValue("@petId", petId);
-                        cmd.Parameters.AddWithValue("@petName", petName);
-                        cmd.Parameters.AddWithValue("@petSpecies", petSpecies);
-                        cmd.Parameters.AddWithValue("@petMedications", petMedications);
-                        cmd.Parameters.AddWithValue("@petConditions", petConditions);
-                        cmd.Parameters.AddWithValue("@petAllergies", petAllergies);
-                        cmd.Parameters.AddWithValue("@shipppingAddress", shippingAddress);
-                        cmd.Parameters.AddWithValue("@orderDate", orderDate);
-                        cmd.Parameters.AddWithValue("@petDob", petDOB);
-                        cmd.Parameters.AddWithValue("@petWeight", petWeight);
-
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-            }
-            catch (Exception ex)
+            using (var cn = new SqlConnection(DB.GetDBConn()))
             {
-                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                cmd.Connection = cn;
+                cn.Open();
+                using (cmd)
+                {
+                    cmd.Parameters.AddWithValue("@orderNumber", orderNumber ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@veterinaryId", vetId);
+                    cmd.Parameters.AddWithValue("@veterinaryName", vetName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@veterinaryPhone", vetPhone ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@veterinaryFax", vetFax ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@customerId", customerId);
+                    cmd.Parameters.AddWithValue("@customerName", fullName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@prescription", prescription ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@prescriptionQuantity", quantity ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petId", petId);
+                    cmd.Parameters.AddWithValue("@petName", petName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petSpecies", petSpecies ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petMedications", petMedications ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petConditions", petConditions ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petAllergies", petAllergies ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@shipppingAddress", shippingAddress ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@orderDate", orderDate ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petDob", petDOB ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petWeight", petWeight ?? string.Empty);
+
+                    cmd.ExecuteNonQuery();
+                }
             }
         }
     }

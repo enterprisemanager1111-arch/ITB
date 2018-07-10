@@ -36,9 +36,11 @@ namespace AspDotNetStorefront.Models
 
         //jwl
         public List<SelectListItem> ZipLookupVet { get; set; }
+
+        //public List<SelectListItem> StateOptions { get; set; }
     }
 
-	public class ShoppingCartItemViewModel
+    public class ShoppingCartItemViewModel
 	{
 		public int Id
 		{ get; set; }

@@ -187,7 +187,7 @@
                     <div class="col-sm-4">
                         <div class="saveContainer ios" data-scid="@Model.Id" style="display:none">
                             @Html.LabelFor(x => Model.ItemPetVet.ContactType, "How will we receive your Prescription?", new { @class = "form-label form-label-required" })
-                            @Html.DropDownListFor(x => Model.ItemPetVet.ContactType, Model.ContactTypeOptions, new { @class = "form-control", id = "contactType_" + Model.Id })
+                            @Html.DropDownListFor(x => Model.ItemPetVet.ContactType, Model.ContactTypeOptions, "Select Method", new { @class = "form-control", id = "contactType_" + Model.Id })
                             <br />
                             <button class="btn btn-success btnSave" type="button" data-scid="@Model.Id">
                                 <i class="fa fa-save"></i> Save

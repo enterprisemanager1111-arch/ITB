@@ -116,9 +116,17 @@ namespace AspDotNetStorefront.Controllers
                                         {
                                             PrescriptionToFax.Insert(orderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
                                         }
-                                        catch
+                                        catch (Exception firstEx)
                                         {
+                                            //Trying to log random prescription to fax errors
+                                            try
+                                            {
+                                                new ErrorMessage($"OrderNumber: {orderNumber.ToString()} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
+                                            }
+                                            catch
+                                            {
 
+                                            }
                                         }
                                     }
                                 }
