@@ -66,7 +66,7 @@
                         @Model.OffsiteCheckoutError
                     </div>
                 }
-                
+
                 @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
 
                 <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
@@ -154,6 +154,18 @@
                     </div>
                 }
 
+                <div class="order-details cart-details">
+                    <h3 class="checkout-header">
+                        @Html.StringResource("checkout.header.shoppingcart")
+                    </h3>
+
+                    <div class="checkout-content">
+                        @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
+                    </div>
+                </div>
+
+                @Html.Action(ActionNames.ShoppingCartUpsells, ControllerNames.UpsellProducts)
+
                 @if (!Model.CheckoutIsOffsiteOnly)
                 {
                     <div class="checkout-block payment-method @GetStatusCssClass(Model.PaymentMethodStageState)">
@@ -197,18 +209,6 @@
                         </div>
                     </div>
                 }
-
-                <div class="order-details cart-details">
-                    <h3 class="checkout-header">
-                        @Html.StringResource("checkout.header.shoppingcart")
-                    </h3>
-
-                    <div class="checkout-content">
-                        @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
-                    </div>
-                </div>
-
-                @Html.Action(ActionNames.ShoppingCartUpsells, ControllerNames.UpsellProducts)
 
             </div>
         </div>

@@ -34,6 +34,7 @@
 </style>
 
 <script src="/Scripts/datetimepicker_css.js"></script>
+<script src="https://unpkg.com/imask"></script>
 
 @if (cartItemsCount > 0)
 {
@@ -210,30 +211,58 @@
                     <div class="modal-body">
                         <div class="form">
                             <div style="background-color:#e3e3e3; padding:10px">
-                                <a class="btn btn-complete" id="btnZipLookup" href="#">
-                                    <i class="fa fa-search"></i>&nbsp;Lookup Vet by Zip Code
-                                </a>
-                                <div id="ZipLookup" class="form" style="display:none;">
-                                    <label class="form-label" for="Vet_Phone">Zip Code</label>
+                                <div>
+                                    <h4>
+                                        <i class="fa fa-search"></i>&nbsp;To search for your vet, enter Zip, City or Phone number of your vet
+                                    </h4>
+                                </div>
+
+                                <div id="ZipLookup" class="form" style="margin-top: 10px">
+                                    <label class="form-label" for="LookupVetZip">Zip Code</label>
                                     <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Zipcode" id="LookupVetZip" class="form-control" type="text" value="">
-                                    <div id="VetResults">
-                                        Enter Zip Code
-                                    </div>
+
+                                </div>
+                                <div id="CityLookup" class="form">
+                                    <label class="form-label" for="LookupVetCity">City</label>
+                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="City" id="LookupVetCity" class="form-control" type="text" value="">
+
+                                </div>
+                                <div id="PhoneLookup" class="form">
+                                    <label class="form-label" for="LookupVetPhone">Phone</label>
+                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Phone" id="LookupVetPhone" class="form-control" type="text" value="">
+
+                                </div>
+                                @*<div id="StateLookup" class="form">
+                                        <label class="form-label" for="LookupVetState">State</label>
+                                        @Html.DropDownList(
+                                        "LookupVetState",
+                                         Model.StateOptions,
+                                        "",
+                                        htmlAttributes: new { @class="form-control" })
+                                    </div>*@
+                                <div id="VetResults">
+                                </div>
+                                <div style="margin-top: 10px">
+                                    <a class="btn btn-complete" id="btnShowVetFillForm" href="#">
+                                        If your Vet not listed, Click here to enter your Vet
+                                    </a>
                                 </div>
                             </div>
-                            @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
+                            <div style="display: none" id="VetFillForm">
+                                @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
+                                @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
 
-                            @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.Phone)
+                                @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
+                                @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => Model.Vet.Phone)
 
-                            @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
-                            @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.Fax)
-                            <br />
-                            <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                                @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
+                                @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => Model.Vet.Fax)
+                                <br />
+                                <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -247,6 +276,7 @@
             </div>
         </div>
     </div>
+
 
     <div id="vet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
         <div class="modal-dialog" style="margin-bottom:50px;">
@@ -293,14 +323,59 @@
     <link href="~/Skins/Default/Css/bootstrap-datepicker.css" rel="stylesheet" />
     <script src="~/Scripts/bootstrap-datepicker.js"></script>
     <script>
+        var phoneSearchMask = new IMask(
+            document.getElementById('LookupVetPhone'), {
+                mask: '(000)000-0000'
+            });
+        var phoneMask1 = new IMask(
+            document.getElementsByName('Vet.Phone')[0], {
+                mask: '(000)000-0000'
+            });
+        var faxMask1 = new IMask(
+            document.getElementsByName('Vet.Fax')[0], {
+                mask: '(000)000-0000'
+            });
+        var phoneMask2 = new IMask(
+            document.getElementsByName('Vet.Phone')[1], {
+                mask: '(000)000-0000'
+            });
+        var faxMask2 = new IMask(
+            document.getElementsByName('Vet.Fax')[1], {
+                mask: '(000)000-0000'
+            });
+        $("#btnShowVetFillForm").click(function () {
+            FillVetForm('', '', '');
+            $("#VetFillForm").show();
+        });
         $('#btnZipLookup').click(function () {
             $('#ZipLookup').slideDown();
+            $('#CityLookup').slideDown();
         });
-        $('input[id=LookupVetZip]').keyup(function () {
-            zip = $(this).val();
-            if(zip.length == 5)
+        //$('#LookupVetState').change(function () {
+        //    $("#LookupVetCity").val('');
+        //    $("#LookupVetZip").val('');
+        //    var state = $(this).val();
+        //        LookupVets('', '', state);
+        //});
+        $('input[id=LookupVetZip]').keydown(function () {
+            $("#LookupVetCity").val('');
+            $('#LookupVetPhone').val('');
+        });
+        $('input[id=LookupVetCity]').keydown(function () {
+            $("#LookupVetZip").val('');
+            $('#LookupVetPhone').val('');
+        });
+        $('input[id=LookupVetPhone]').keydown(function () {
+            $("#LookupVetCity").val('');
+            $("#LookupVetZip").val('');
+        });
+        $('input[id=LookupVetZip],input[id=LookupVetCity],input[id=LookupVetPhone]').keyup(function () {
+            var zip = $("#LookupVetZip").val();
+            var city = $("#LookupVetCity").val();
+            var phone = phoneSearchMask.unmaskedValue;// $("#LookupVetPhone").val();
+            if(zip.length == 5 || city.length > 5 || phone.length == 10)
             {
-                LookupVets(zip);
+                LookupVets(zip, city, phone);
             }
         });
         //PAGE INIT
@@ -549,8 +624,9 @@
             var vetId = $('.radVet[data-scId="' + scrId + '"]:checked').val();
             var contactType = $('#contactType_' + scrId).val();
 
-            if (petId == null || vetId == null) {
-                alert("Please complete your pet and vet information before saving.");
+            if (petId == null || vetId == null || contactType == '') {
+                alert("Please complete your pet, vet and contact information before saving.");
+                return;
             }
 
             $.ajax({
@@ -625,10 +701,11 @@
             else { return ""; }
 
         }
-        function LookupVets(zip) {
+        function LookupVets(zip, city, phone) {
+            $("#VetFillForm").hide();
             $.ajax({
                 type: 'GET',
-                url: '/checkoutcart/lookupvets?zip=' + zip ,
+                url: '/checkoutcart/lookupvets?zip=' + zip + '&city=' + city + '&phone=' + phone,
                 dataType: 'json',
                 success: function (result) {
                     if (result.length != 0) {
@@ -646,7 +723,8 @@
                         });
                     }
                     else {
-                        html = "No Vets Found at this Zip Code"
+                        html = "No Vets Found";
+                        FillVetForm('', '', '');
                     }
                     $('#VetResults').html(html);
                 }
@@ -656,6 +734,9 @@
             $('input[id=Vet_VeterinarianName]').val(vetName);
             $('input[id=Vet_Phone]').val(vetPhone);
             $('input[id=Vet_Fax]').val(vetFax);
+            if (vetName != '') {
+                $("#VetFillForm").show();
+            }
         }
     </script>
 

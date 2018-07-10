@@ -16,6 +16,11 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using System;
+using System.Configuration;
+using System.Net;
+using System.Threading.Tasks;
+using System.IO;
+using Newtonsoft.Json;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -285,11 +290,83 @@ namespace AspDotNetStorefront.Controllers
         #region LookupVets
 
         [HttpGet]
-        public ActionResult LookupVets(string Zip)
+        public ActionResult LookupVets(string Zip, string city, string phone)
         {
+            string keyId = null;
+            string url = null;
+
+            #region get values from config
+
+            if (ConfigurationManager.AppSettings.AllKeys.Contains("PetToolsVetApiKeyId"))
+            {
+                keyId = ConfigurationManager.AppSettings["PetToolsVetApiKeyId"];
+            }
+
+            if (ConfigurationManager.AppSettings.AllKeys.Contains("PetToolsVetApiUrl"))
+            {
+                url = ConfigurationManager.AppSettings["PetToolsVetApiUrl"];
+            }
+
+            #endregion
+
+            var externalVetDetails = Enumerable.Empty<LookupVetDetails>();
+            if (!string.IsNullOrEmpty(Zip) || !string.IsNullOrEmpty(city) || !string.IsNullOrEmpty(phone))
+            {
+                Int64 retval = 0;
+                var st = new DateTime(1970, 1, 1);
+                TimeSpan t = (DateTime.Now.ToUniversalTime() - st);
+                retval = (Int64)(t.TotalMilliseconds + 0.5);
+
+                if (!string.IsNullOrEmpty(keyId) && !string.IsNullOrEmpty(url))
+                {
+                    var petToolsApi = $"{url}?key_id={keyId}";
+                    if (!string.IsNullOrEmpty(Zip))
+                    {
+                        petToolsApi += $"&zip={Zip}";
+                    }
+                    if (!string.IsNullOrEmpty(city))
+                    {
+                        petToolsApi += $"&city={city}";
+                    }
+                    if (!string.IsNullOrEmpty(phone))
+                    {
+                        petToolsApi += $"&phone={phone}";
+                    }
+                    petToolsApi += $"&expires={Math.Floor((decimal)retval / 1000 + 120)}"; //http://tickstodatetime.com/
+
+                    WebRequest request = WebRequest.Create(petToolsApi);
+                    request.Headers.Add("Origin", "https://www.heartlandvetsupply.com");
+                    // Get the response.  
+                    WebResponse response = request.GetResponse();
+                    // Get the stream containing content returned by the server.  
+                    Stream dataStream = response.GetResponseStream();
+                    // Open the stream using a StreamReader for easy access.  
+                    StreamReader reader = new StreamReader(dataStream);
+                    // Read the content.  
+                    string responseFromServer = reader.ReadToEnd();
+                    var result = VetApiData.FromJson(responseFromServer);
+                    if (result.Clinics != null && result.Clinics.Any())
+                    {
+                        externalVetDetails = result.Clinics.Select(c => new LookupVetDetails
+                        {
+                            City = c.City,
+                            Phone = c.Phone,
+                            State = c.State,
+                            Vet_Fax = c.Fax,
+                            Street_Name = c.Address,
+                            Vet_name = c.Name,
+                            Zip_Code = c.Zip.ToString()
+                        });
+                    }
+                }
+            }
+
+            var databaseVets = db.LookupVetDetails.Where(x => x.Zip_Code == Zip || (city != "" && x.City.ToLower().Contains(city.ToLower())) || x.Phone == phone).ToList();
+            var finalResult = databaseVets.Concat(externalVetDetails).OrderBy(v => v.Vet_name).ToList();
+
             return new JsonResult()
             {
-                Data = db.LookupVetDetails.Where(x => x.Zip_Code == Zip).ToList(), 
+                Data = finalResult,
                 JsonRequestBehavior = JsonRequestBehavior.AllowGet
             };
         }
@@ -389,7 +466,7 @@ namespace AspDotNetStorefront.Controllers
                         && cartItem.SKU.Length > 0,
                     ContactTypeOptions = new List<SelectListItem>()
                     {
-                    new SelectListItem() { Text = "Contact my vet", Value = "Contact my vet", Selected = true  },
+                    new SelectListItem() { Text = "Contact my vet", Value = "Contact my vet" },
                     new SelectListItem() { Text = "I should have refills on file", Value = "I should have refills on file"  },
                     new SelectListItem() { Text = "I will mail in original prescription", Value = "I will mail in original prescription" },
                     new SelectListItem() { Text = "I will contact my vet", Value = "I will contact my vet" }
@@ -397,7 +474,7 @@ namespace AspDotNetStorefront.Controllers
                     //jwl
                     IsPrescriptionRequired = Prescription.PrescriptionRequired(cartItem.VariantID)
                 });
-                
+
             }
 
             var maximumCartItemsToDisplay = AppLogic.AppConfigNativeInt("MaximumNumberOfCartItemsToDisplay");
@@ -416,7 +493,13 @@ namespace AspDotNetStorefront.Controllers
                     new SelectListItem() { Text = "Cat", Value = "Cat" },
                     new SelectListItem() { Text = "Horse", Value = "Horse" },
                     new SelectListItem() { Text = "Other", Value = "Other" }
-                }
+                },
+                //StateOptions = State
+                //    .GetAllStatesForCountry(1).ToList().Select(c => new SelectListItem
+                //    {
+                //        Text = c.Abbreviation,
+                //        Value = c.Abbreviation
+                //    }).ToList()
             };
 
             return cartViewModel;
@@ -465,5 +548,48 @@ namespace AspDotNetStorefront.Controllers
         }
 
         #endregion
+    }
+
+    public partial class VetApiData
+    {
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
+        [JsonProperty("clinics")]
+        public Clinic[] Clinics { get; set; }
+    }
+
+    public partial class Clinic
+    {
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        [JsonProperty("address")]
+        public string Address { get; set; }
+
+        [JsonProperty("city")]
+        public string City { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("zip")]
+        public long Zip { get; set; }
+
+        [JsonProperty("phone")]
+        public string Phone { get; set; }
+
+        [JsonProperty("fax")]
+        public string Fax { get; set; }
+    }
+
+    public partial class VetApiData
+    {
+        public static VetApiData FromJson(string json) => JsonConvert.DeserializeObject<VetApiData>(json);
+    }
+
+    public static class Serialize
+    {
+        public static string ToJson(this VetApiData self) => JsonConvert.SerializeObject(self);
     }
 }
