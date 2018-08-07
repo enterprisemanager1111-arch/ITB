@@ -250,11 +250,11 @@
                             </div>
                             <div style="display: none" id="VetFillForm">
                                 @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
-                                @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
+                                @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control create-vet-name" })
                                 @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
 
-                                @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
-                                @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
+                                @Html.LabelFor(x => Model.Vet.Phone, "Phone (Required)", new { @class = "form-label form-label-required" })
+                                @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control create-vet-phone" })
                                 @Html.ValidationMessageFor(x => Model.Vet.Phone)
 
                                 @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
@@ -537,6 +537,14 @@
         });
 
         $('#btnSaveVet').on("click", function () {
+
+            var vetName = $(".create-vet-name").val();
+            var vetPhone = $(".create-vet-phone").val();
+            if (vetName.trim() == "" || vetPhone.trim().length < 10) {
+                alert("Please enter the required information for veterinary");
+                return false;
+            }
+
             var scId = $(this).attr('data-selectedScId');
             var form = $('#frmAddVet').serialize();
             var dialog = $('#addvet-modal');
