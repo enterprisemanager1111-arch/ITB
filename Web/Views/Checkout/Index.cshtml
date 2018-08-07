@@ -7,13 +7,13 @@
         case CheckoutStageDisplayState.Passing:
         case CheckoutStageDisplayState.Disabled:
             @:block-success
-			break;
+            break;
         case CheckoutStageDisplayState.Failing:
-        @:block-danger
-			break;
+            @:block-danger
+            break;
         default:
-        @:block-normal
-			break;
+            @:block-normal
+            break;
     }
 }
 
@@ -24,13 +24,13 @@
         case CheckoutStageDisplayState.Passing:
         case CheckoutStageDisplayState.Disabled:
             @:fa fa-check
-			break;
+            break;
         case CheckoutStageDisplayState.Failing:
-        @:fa fa-exclamation
-			break;
+            @:fa fa-exclamation
+            break;
         case CheckoutStageDisplayState.Unknown:
-        @:fa fa-pencil
-			break;
+            @:fa fa-pencil
+            break;
     }
 }
 
@@ -48,11 +48,11 @@
 
 <div class="checkout-page">
     <div class="row">
-      
+
         <div class="col-md-8 js-checkout-update-container">
-            
+
             @*<div style="color:red"> <b>NOTE : <u> <i> If RX form is not completed in its entirety, your order will be delayed.</i></u></b>  </div>
-            <hr style="color:red" />*@
+                <hr style="color:red" />*@
 
 
             @if (Model.PayPalBanner != null)
@@ -70,11 +70,14 @@
                 @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
 
                 <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
-                    <h3 class="checkout-header">
+                    <h3 class="checkout-header" style="width:300px; display:block; float:left; border-bottom: 0">
                         <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
                         @Html.StringResource("checkout.header.account")
                     </h3>
-                    <div class="checkout-content">
+                    <div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
+                        (If ordering prescription items, you must FIRST log in/create an account to complete your order)
+                    </div>
+                    <div class="checkout-content" style="float: left; width:100%">
                         @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
                     </div>
                 </div>
@@ -158,7 +161,7 @@
                     <h3 class="checkout-header">
                         @Html.StringResource("checkout.header.shoppingcart")
                     </h3>
-
+                    <div><b><span style="color:red">Prescription items ordered must match written prescription or order will be delayed/not processed</span></b></div>
                     <div class="checkout-content">
                         @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
                     </div>

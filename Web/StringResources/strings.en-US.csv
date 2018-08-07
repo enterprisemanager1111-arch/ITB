@@ -1091,7 +1091,7 @@ signin.newpassword.mismatch,The new password and the confirmation password do no
 signin.newpassword.normalRegexFailure,The new password you created does not meet the minimum requirements. Please make sure that your password is at least 7 characters long and includes at least one letter and at least one number.,1
 signin.newpassword.strongRegexFailure,"The new password you created is not a strong password. Please make sure that your password is at least 8 characters long and includes at least one upper case character, one lower case character, one number, and one ""symbol"" character (e.g. ?,&,#,$,%,etc).",1
 signin.newpassword.unknownError,There was a problem signing in. Please try again or contact customer service.,1
-signin.oldpassword.label,Old Password,1
+signin.oldpassword.label,Temporary Password,1
 signin.password.example,password,1
 signin.password.label,My password is,1
 signin.password.length,You password must be 100 characters or less,1

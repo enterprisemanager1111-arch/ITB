@@ -361,7 +361,9 @@ namespace AspDotNetStorefront.Controllers
                 }
             }
 
-            var databaseVets = db.LookupVetDetails.Where(x => x.Zip_Code == Zip || (city != "" && x.City.ToLower().Contains(city.ToLower())) || x.Phone == phone).ToList();
+            var databaseVets = db.LookupVetDetails.Where(x => (Zip != "" && x.Zip_Code == Zip) 
+                                                           || (city != "" && x.City.ToLower().Contains(city.ToLower())) 
+                                                           || (phone != "" && x.Phone == phone)).ToList();
             var finalResult = databaseVets.Concat(externalVetDetails).OrderBy(v => v.Vet_name).ToList();
 
             return new JsonResult()
@@ -466,10 +468,10 @@ namespace AspDotNetStorefront.Controllers
                         && cartItem.SKU.Length > 0,
                     ContactTypeOptions = new List<SelectListItem>()
                     {
-                    new SelectListItem() { Text = "Contact my vet", Value = "Contact my vet" },
-                    new SelectListItem() { Text = "I should have refills on file", Value = "I should have refills on file"  },
-                    new SelectListItem() { Text = "I will mail in original prescription", Value = "I will mail in original prescription" },
-                    new SelectListItem() { Text = "I will contact my vet", Value = "I will contact my vet" }
+                    new SelectListItem() { Text = "I want Heartland to contact my vet", Value = "I want Heartland to contact my vet" },//
+                    new SelectListItem() { Text = "I have refills on file", Value = "I have refills on file"  },
+                    new SelectListItem() { Text = "I will mail in the prescription", Value = "I will mail in the prescription" },
+                    //new SelectListItem() { Text = "I will contact my vet", Value = "I will contact my vet" }
                     },
                     //jwl
                     IsPrescriptionRequired = Prescription.PrescriptionRequired(cartItem.VariantID)
