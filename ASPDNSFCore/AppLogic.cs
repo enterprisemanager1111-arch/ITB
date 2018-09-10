@@ -454,6 +454,83 @@ namespace AspDotNetStorefrontCore
             return VATRegistrationIDIsValid(country, regID);
         }
 
+        //public static MultipartFormDataContent CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        //{
+        //    MultipartFormDataContent content = new MultipartFormDataContent();
+
+        //    string newFile = CommonLogic.SafeMapPath("~/images/HVSRXForm" + Guid.NewGuid() + ".pdf");
+
+        //    using (FileStream stream = new FileStream(newFile, FileMode.Create))
+        //    {
+        //        PdfReader reader = new PdfReader(CommonLogic.SafeMapPath("~/images/HVSRXForm.pdf"));
+        //        using (PdfStamper stamper = new PdfStamper(reader, stream))
+        //        {
+        //            AcroFields fields = stamper.AcroFields;
+
+        //            fields.SetField("VeterinarianName", vetName);
+        //            fields.SetField("Customer PO Number", orderNumber);
+        //            fields.SetField("Phone", phoneNumber);
+        //            fields.SetField("Fax", faxNumber);
+        //            fields.SetField("Item Description", rxName);
+        //            fields.SetField("PetName", petName);
+        //            fields.SetField("QTY", rxQuantity);
+        //            fields.SetField("Customer Name", ownerName);
+        //            fields.SetField("Medications", otherRX);
+        //            fields.SetField("Allergies", allergies);
+        //            fields.SetField("Conditions", conditions);
+        //            //JWL test
+        //            fields.SetField("Date of Request", OrderDate);
+        //            fields.SetField("Patient Date of Birth", DOB);
+        //            fields.SetField("Pet Weight", Weight);
+        //            fields.SetField("Owner Address", ShippingAddress);
+        //            string CxDog = "0";
+        //            string CxCat = "0";
+        //            string CxHorse = "0";
+        //            string CxOther = "0";
+        //            string OtherSpecies = "";
+
+        //            switch (species)
+        //            {
+        //                case "Dog":
+        //                    CxDog = "Yes";
+        //                    break;
+        //                case "Cat":
+        //                    CxCat = "Yes";
+        //                    break;
+        //                case "Horse":
+        //                    CxHorse = "Yes";
+        //                    break;
+        //                default:
+        //                    CxOther = "Yes";
+        //                    OtherSpecies = species;
+        //                    break;
+        //            }
+        //            fields.SetField("CxDog", CxDog);
+        //            fields.SetField("CxCat", CxHorse); //Reversed?
+        //            fields.SetField("CxHorse", CxCat); //Reversed?
+        //            fields.SetField("CxOther", CxOther);
+        //            fields.SetField("Species", species);
+        //            //fields.SetField("no generics", "0");
+        //            //fields.SetField("18+", "Yes");
+        //            fields.SetField("CxNoGenerics", "0");
+        //            fields.SetField("Cx18", "Yes");
+
+        //            stamper.FormFlattening = true;
+        //        }
+
+        //        var fileContent = new ByteArrayContent(File.ReadAllBytes(newFile));
+        //        fileContent.Headers.ContentDisposition = new ContentDispositionHeaderValue("attachment")
+        //        {
+        //            FileName = newFile
+        //        };
+
+        //        content.Add(fileContent, "file");
+        //    }
+
+        //    return content;
+        //}
+
+
         public static MultipartFormDataContent CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
         {
             MultipartFormDataContent content = new MultipartFormDataContent();
@@ -467,21 +544,21 @@ namespace AspDotNetStorefrontCore
                 {
                     AcroFields fields = stamper.AcroFields;
 
-                    fields.SetField("VeterinarianName", vetName);
-                    fields.SetField("Customer PO Number", orderNumber);
+                    fields.SetField("DVM clinic", vetName);
+                    fields.SetField("Pending Order", orderNumber);
                     fields.SetField("Phone", phoneNumber);
                     fields.SetField("Fax", faxNumber);
-                    fields.SetField("Item Description", rxName);
-                    fields.SetField("PetName", petName);
-                    fields.SetField("QTY", rxQuantity);
-                    fields.SetField("Customer Name", ownerName);
-                    fields.SetField("Medications", otherRX);
-                    fields.SetField("Allergies", allergies);
-                    fields.SetField("Conditions", conditions);
+                    fields.SetField("Medication Name and Strength", rxName);
+                    fields.SetField("Patient Name", petName);
+                    fields.SetField("Quantity Requested", rxQuantity);
+                    fields.SetField("Owner Name", ownerName);
+                    fields.SetField("Pet Other Medications", otherRX);
+                    fields.SetField("Pet Allergies", allergies);
+                    fields.SetField("Pet Other Conditions", conditions);
                     //JWL test
                     fields.SetField("Date of Request", OrderDate);
                     fields.SetField("Patient Date of Birth", DOB);
-                    fields.SetField("Pet Weight", Weight);
+                    fields.SetField("Patient Weight", Weight);
                     fields.SetField("Owner Address", ShippingAddress);
                     string CxDog = "0";
                     string CxCat = "0";
@@ -505,15 +582,19 @@ namespace AspDotNetStorefrontCore
                             OtherSpecies = species;
                             break;
                     }
-                    fields.SetField("CxDog", CxDog);
-                    fields.SetField("CxCat", CxHorse); //Reversed?
-                    fields.SetField("CxHorse", CxCat); //Reversed?
-                    fields.SetField("CxOther", CxOther);
-                    fields.SetField("Species", species);
+                    fields.SetField("Canine", CxDog);
+                    fields.SetField("Equine", CxHorse); 
+                    fields.SetField("Feline", CxCat); 
+                    fields.SetField("Other", CxOther);
+                    if (CxOther == "Yes")
+                    {
+                        fields.SetField("other", species);
+                    }
+
                     //fields.SetField("no generics", "0");
-                    //fields.SetField("18+", "Yes");
-                    fields.SetField("CxNoGenerics", "0");
-                    fields.SetField("Cx18", "Yes");
+                    fields.SetField("is18Plus", "Yes");
+                    //fields.SetField("noGeneric", "X");
+                    //fields.SetField("undefined", "");
 
                     stamper.FormFlattening = true;
                 }
