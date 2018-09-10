@@ -224,6 +224,14 @@
     <Content Include="App_Code\vdWS.cs">
       <SubType>Component</SubType>
     </Content>
+    <Compile Include="Feeds\AdTaxiFeed.aspx.cs">
+      <DependentUpon>AdTaxiFeed.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Feeds\SidecarFeed.aspx.cs">
+      <DependentUpon>SidecarFeed.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="vetadm\301Redirects.aspx.cs">
       <DependentUpon>301Redirects.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1682,6 +1690,8 @@
       <DependentUpon>WebForm1.aspx</DependentUpon>
     </Compile>
     <Content Include="bin\itextsharp.dll" />
+    <Content Include="Feeds\AdTaxiFeed.aspx" />
+    <Content Include="Feeds\SidecarFeed.aspx" />
     <Content Include="HL_remote\editPet.html" />
     <Content Include="HL_remote\editVet.html" />
     <Content Include="HL_remote\rxPopup.html" />
@@ -2219,8 +2229,10 @@
     <Content Include="HL_remote\rxPopup_files\gothic.eot" />
     <Content Include="HL_remote\rxPopup_files\gothic.ttf" />
     <Content Include="HL_remote\rxPopup_files\gothic.woff" />
+    <Content Include="images\HVSRXForm_bak.pdf" />
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
+    <None Include="Properties\PublishProfiles\Local.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\datetimepicker_css.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
@@ -2734,6 +2746,16 @@
     <Content Include="XmlPackages\product.Blog.xml.config">
       <SubType>Designer</SubType>
     </Content>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Staging.config">
+      <DependentUpon>Web.config</DependentUpon>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="XmlPackages\xmlpackage.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2907,6 +2929,9 @@
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
