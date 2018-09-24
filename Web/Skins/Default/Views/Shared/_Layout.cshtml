@@ -127,13 +127,6 @@
             </div>
 
             <div id="navWrap">
-                <!-- PROMOTION -->
-                <div class="row" style="padding-top: 5px; background-color: #f8f8f8;">
-                    <div style="width: 50%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px;">
-                        SAVE 10% SITEWIDE! Use Code:&nbsp;<span style="color: #ff0000;">LABORDAY
-                        </span></div>
-                </div>
-                <!-- END PROMOTION -->
                 <div class="container">
                     @Html.Topic("Top_vertical_menu")
                     @*<div class="navbar navbar-default topnav" role="navigation">
@@ -233,6 +226,15 @@
 
 
             <div class="container">
+                <!-- PROMOTION -->
+                <div class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom:-10px">
+                    <div style="width: 50%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px;">
+                        SAVE 5% SITEWIDE! Use Code:&nbsp;<span style="color: #ff0000;">
+                            HVSFALL5
+                        </span>
+                    </div>
+                </div>
+                <!-- END PROMOTION -->
                 <div class="notices">
                     @Html.Action(ActionNames.Index, ControllerNames.Notice)
                 </div>
