@@ -67,8 +67,6 @@
                     </div>
                 }
 
-                @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
-
                 <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
                     <h3 class="checkout-header" style="width:300px; display:block; float:left; border-bottom: 0">
                         <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
