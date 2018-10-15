@@ -1,20 +1,6 @@
 ﻿<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="(!METADESCRIPTION!)" />
-    <meta name="keywords" content="(!METAKEYWORDS!)" />
-    <meta name="google-site-verification" content="9JsNFD9LOJrhs8et4RzibYcS2haTQ2C1hhid2YAtW0Q" />
-    <meta name="author" content="" />
-    <meta name="google-site-verification" content="99aDHOakboRb04_l4is-zZd7MXZW7SeR0Pjq_84X6p4" />
-    <meta name="msvalidate.01" content="A4928880DC646EA1494259417BE8C15E" />
-    <link rel="shortcut icon" href="skins/Skin_(!SKINID!)/ico/logo-icon.gif" />
-
-    <!--google validation 4/23/2015 -->
-    <meta name="google-site-verification" content="zcFGtdU1bweapHbH_dXeu71NxEAUYjXpLFf9VJ5X0l0" />
-
     <link rel="shortcut icon" href="/Skins/Default/Images/icons/logo-icon.gif" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
     @Html.Partial("_Head")
@@ -32,36 +18,36 @@
         _st('install', 'cJN_r4jaqi9N1N_vjbNL', '2.0.0');
     </script>
     <!-- Google Tag Manager 8/25/2015 -->
-    <noscript>
-        <iframe src="//www.googletagmanager.com/ns.html?id=GTM-MZGTG3"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <script>
-        (function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
+    @*<noscript>
+            <iframe src="//www.googletagmanager.com/ns.html?id=GTM-MZGTG3"
+                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start':
                     new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
+                }); var f = d.getElementsByTagName(s)[0],
                 j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-MZGTG3');
-    </script>
+                '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-MZGTG3');
+        </script>*@
 
     <!-- End Google Tag Manager -->
     <!-- Google Tracking Code -->
-    <script type="text/javascript">
+    @*<script type="text/javascript">
 
-        var _gaq = _gaq || [];
-        _gaq.push(['_setAccount', 'UA-1114271-1']);
-        _gaq.push(['_trackPageview']);
+            var _gaq = _gaq || [];
+            _gaq.push(['_setAccount', 'UA-1114271-1']);
+            _gaq.push(['_trackPageview']);
 
-        (function () {
-            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-        })();
+            (function () {
+                var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+                ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+            })();
 
-    </script>
+        </script>*@
 
     <!-- Facebook Root (not diplayed)
     =============================================================== -->
@@ -226,11 +212,9 @@
 
             <div class="container">
                 <!-- PROMOTION -->
-                <div class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom:-10px">
-                    <div style="width: 50%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px;">
-                        SAVE 5% SITEWIDE! Use Code:&nbsp;<span style="color: #ff0000;">
-                            HVSFALL5
-                        </span>
+                <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -10px; height: 40px">
+                    <div id="promoMessage" style="width: 50%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
+                        FREE SHIPPING OVER $75
                     </div>
                 </div>
                 <!-- END PROMOTION -->
@@ -313,10 +297,23 @@
                 return false;
             });
         });
+
+
     </script>
+
     <script type="text/javascript" src="//downloads.mailchimp.com/js/signup-forms/popup/unique-methods/embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
-    <script type="text/javascript">
-    window.dojoRequire(["mojo/signup-forms/Loader"], function (L) { L.start({ "baseUrl": "mc.us8.list-manage.com", "uuid": "ba57f38a0124a8222ae070209", "lid": "53a2fd97af", "uniqueMethods": true }) })
+    <script type="text/javascript">window.dojoRequire(["mojo/signup-forms/Loader"], function (L) { L.start({ "baseUrl": "mc.us8.list-manage.com", "uuid": "ba57f38a0124a8222ae070209", "lid": "53a2fd97af", "uniqueMethods": true }) })</script>
+
+    <script>
+        $(document).ready(function () {
+            $.get("https://www.pet-tools.co/api/mkbanner/hvrx/global").done(function (result) {
+                if (result && result.messages && result.messages.length && result.messages[0].message) {
+                    $('#announcement-bar').html(result.messages[0].message);
+                }
+            }).fail(function () {
+                $('#promoMessage').show();
+            });
+        });
     </script>
 </body>
 </html>
