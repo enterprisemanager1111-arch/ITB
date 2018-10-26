@@ -300,10 +300,6 @@
     </Compile>
     <Compile Include="vetadm\App_Code\DashboardStatistics.cs" />
     <Compile Include="vetadm\App_Code\ImpersonationHandler.cs" />
-    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
-      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="vetadm\Controls\Listing\ShippingMethodFilter.ascx.cs">
       <DependentUpon>ShippingMethodFilter.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1781,7 +1777,6 @@
     <Content Include="vetadm\buysafeframe.aspx" />
     <Content Include="vetadm\buysafesetup.aspx" />
     <Content Include="vetadm\changeencryptkey.aspx" />
-    <Content Include="vetadm\Compunix_ExistingRedirects.aspx" />
     <Content Include="vetadm\config.aspx" />
     <Content Include="vetadm\ConfigurationAtoms\PaymentMethod.AmazonPayments.xml">
       <SubType>Designer</SubType>
