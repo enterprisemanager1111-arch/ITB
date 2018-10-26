@@ -228,3 +228,45 @@ K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Auth\bin\Debug
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.dll
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefront.Auth.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefront.Auth.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.AspNet.Identity.Core.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.Security.Cookies.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.Security.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Owin.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Helpers.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\itextsharp.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Avalara.AvaTax.Adapter.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Newtonsoft.Json.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\CMPCDotNet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\GemBox.Spreadsheet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefrontCore.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.AspNet.Identity.Core.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.Security.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Microsoft.Owin.Security.Cookies.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Helpers.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\bin\Debug\Newtonsoft.Json.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Auth\obj\Debug\AspDotNetStorefront.Auth.pdb

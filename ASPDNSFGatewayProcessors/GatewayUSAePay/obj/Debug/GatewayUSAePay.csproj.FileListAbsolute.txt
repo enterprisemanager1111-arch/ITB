@@ -188,3 +188,40 @@ K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUS
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.dll
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\GatewayUSAePay.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\GatewayUSAePay.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontGateways.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\itextsharp.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\Avalara.AvaTax.Adapter.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\Newtonsoft.Json.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\CMPCDotNet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\GatewayAmazonPayments.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\GemBox.Spreadsheet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\OffAmazonPaymentsService.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontCore.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontGateways.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontGateways.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\Newtonsoft.Json.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\GatewayAmazonPayments.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Debug\GatewayUSAePay.pdb

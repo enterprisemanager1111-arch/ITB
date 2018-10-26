@@ -22,3 +22,9 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\bin\Debug\XsltObje
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\bin\Debug\XsltObjects.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\bin\Debug\XsltObjects.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\obj\Debug\XsltObjects.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\XsltObjects\obj\Debug\XsltObjects.pdb

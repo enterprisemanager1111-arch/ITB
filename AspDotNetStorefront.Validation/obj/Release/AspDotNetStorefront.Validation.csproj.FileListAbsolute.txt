@@ -176,3 +176,36 @@ C:\Heartland Vet Supply\AspDotNetStorefront.Validation\bin\Release\AspDotNetStor
 C:\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.dll
 C:\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.pdb
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefront.Validation.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefront.Validation.pdb
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefrontCore.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Helpers.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Mvc.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Razor.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.Razor.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\itextsharp.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\Newtonsoft.Json.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\CMPCDotNet.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\ASPDNSFEncrypt.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\ExcelWrapper.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\GemBox.Spreadsheet.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Helpers.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Mvc.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.Razor.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\System.Web.WebPages.Razor.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\Newtonsoft.Json.xml
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.csprojAssemblyReference.cache
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.csproj.CoreCompileInputs.cache
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.csproj.CopyComplete
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefront.Validation\obj\Release\AspDotNetStorefront.Validation.pdb

@@ -210,3 +210,43 @@ K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Models\bin\Deb
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.dll
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Models.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Models.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Models.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Checkout.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Validation.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\EntityFramework.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Helpers.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\itextsharp.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\Avalara.AvaTax.Adapter.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\Newtonsoft.Json.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\CMPCDotNet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\GemBox.Spreadsheet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefrontCore.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Checkout.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefront.Validation.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Helpers.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\bin\Debug\Newtonsoft.Json.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Models\obj\Debug\AspDotNetStorefront.Models.pdb
