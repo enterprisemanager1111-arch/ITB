@@ -49,10 +49,6 @@
             $("#btnCloseMyVets").click(function () {
                 closeMyVets();
             });
-
-            $("#btnAddNewVet1").click(function () {
-                return validateBeforeSaving();
-            });
         });
 
         function validateBeforeSaving() {
@@ -83,6 +79,14 @@
                 $("#txtPhone").focus();
                 return false;
             }
+
+            var vFax = $("#txtFax").val();
+            if (vFax.trim().length < 10) {
+                alert("Please enter a 10 digit fax number");
+                $("#txtFax").focus();
+                return false;
+            }
+
             return true;
         }
 
@@ -150,7 +154,7 @@
                 <div class="isrow">
                     <div class="w50p fl">
                         <span id="lblVetName" class="fl w80">Vet Name<b class='red'>*</b></span>
-                        <input name="txtVetName" type="text" value="david" maxlength="100" id="txtVetName" autocomplete="off" class="fl" />
+                        <input name="txtVetName" type="text" value="" maxlength="100" id="txtVetName" autocomplete="off" class="fl" />
                     </div>
                     <div class="w50p fl">
                         <span id="lblClinic" class="fl w80">Clinic</span>
@@ -165,7 +169,7 @@
                     <div class="w50p fl">
                         <span id="lblState" class="fl w80">State</span>
                         <select name="dlstState" id="dlstState" class="fl w215">
-		<option value="">Select</option>
+		<option selected="selected" value="">Select</option>
 		<option value="AA">AA-Armed Forces Americas</option>
 		<option value="AE">AE-Armed Forces Europe</option>
 		<option value="AK">AK-Alaska</option>
@@ -181,7 +185,7 @@
 		<option value="DE">DE-Delaware</option>
 		<option value="FL">FL-Florida</option>
 		<option value="FM">FM-Federated States of Micronesia</option>
-		<option selected="selected" value="GA">GA-Georgia</option>
+		<option value="GA">GA-Georgia</option>
 		<option value="GU">GU-Guam</option>
 		<option value="HI">HI-Hawaii</option>
 		<option value="IA">IA-Iowa</option>
@@ -238,15 +242,10 @@
                         <table cellpadding="0" cellspacing="0" class="fl">
                             <tr>
                                 <td>
-                                    <input name="txtPhone" type="text" maxlength="50" id="txtPhone" autocomplete="off" placeholder="###-###-####" class="fl" />
+                                    <input name="txtPhone" type="text" maxlength="50" id="txtPhone" autocomplete="off" placeholder="" class="fl" />
 
                                 </td>
                                 <td></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label class="red fl">###-###-####</label>
-                                </td>
                             </tr>
                         </table>
                     </div>
@@ -256,23 +255,28 @@
                     </div>
                 </div>
 
-                <div class="isrow" style="display: none">
+                <div class="isrow">
                     <div class="w50p fl">
-                        <span id="Label1" class="fl w80">Fax</span>
+                        <span id="Label1" class="fl w80">Fax<b class='red'>*</b></span>
 
                         <table cellpadding="0" cellspacing="0" class="fl">
                             <tr>
                                 <td>
-                                    <input name="txtFax" type="text" maxlength="50" id="txtFax" autocomplete="off" placeholder="###-###-####" class="fl" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label class="red fl">###-###-####</label>
+                                    <input name="txtFax" type="text" maxlength="50" id="txtFax" autocomplete="off" placeholder="" class="fl" />
+                                    
                                 </td>
                             </tr>
                         </table>
                     </div>
+                </div>
+
+                <div class="isrow">
+                    <div class="w100p fl">
+                        <span class="f1" style="color: red; font-weight: bold;">ATTENTION: An incorrect fax number for your vet will drastically slow down order processing.</span>
+                    </div>
+                </div>
+
+                <div id="divLookup" class="isrow" style="width: 100%;">
                 </div>
 
                 <div class="isrow" style="display: none">
@@ -293,11 +297,10 @@
 </div>
             
             <div class="isrow" style="clear: both; float: left; width: 100%; text-align: center;">
-                
-                <input type="submit" name="btnAddNewVet1" value="Save" id="btnAddNewVet1" tabindex="2" class="btnClass mrt8" />
+                <input type="button" name="btnLookup" value="Lookup.." id="btnLookup" tabindex="2" class="btnClass mrt8" />
+                <input type="submit" name="btnAddNewVet1" value="Save" id="btnAddNewVet1" tabindex="2" class="btnClass mrt8" style="display: none;" />
                 <input type="submit" name="btnCancel" value="Cancel" id="btnCancel" tabindex="3" class="btnClass mrt8" />
             </div>
-            
             
         </div>
         
@@ -314,6 +317,8 @@
         var poid = "";
         var scid = "";
         var vetXML = "";
+        var lookupArray;
+        var shownAddButton = false;
         $(document).ready(function () {
             VetID = getParameterByName("VetID");
             scid = getParameterByName("scid");
@@ -322,8 +327,11 @@
 
             $dataXml = $(parent.parent.$dataXml);
 
-            if (VetID != "")
+            if (VetID != "") {
                 loadVet(VetID);
+                $("#btnAddNewVet1").toggle();
+                shownAddButton = true;
+            }
             else {
                 //p1 = $($.parseXML(p)).find("Pet")
                 p = "<Vet><VetID></VetID><VetName></VetName><VetClinic></VetClinic><VetPhone></VetPhone><VetFax></VetFax><VetStateCode></VetStateCode><VetPostalCode></VetPostalCode></Vet>";
@@ -350,20 +358,127 @@
             });
 
         }
+
+        var hasLookupItemBeenClicked = false;
         $("#btnCancel").click(function () {
             $("#GB_Close", top.document).click();
             event.preventDefault();
             
         });
 
+        function LookupItemClick(lookupIndex)
+        {
+            hasLookupItemBeenClicked = true;
+
+            var vetString = lookupArray[lookupIndex];
+            var innerArray = vetString.split("|");
+            var innerName = innerArray[0];
+            var innerClinic = innerArray[1];
+            var innerCity = innerArray[2];
+            var innerState = innerArray[3];
+            var innerZip = innerArray[4];
+            var innerPhone = innerArray[5];
+            var innerFax = innerArray[6];
+
+            $("#txtVetName").val(innerName);
+            $("#txtClinicName").val(innerClinic);
+            $("#txtCity").val(innerCity);
+            $("#dlstState").val(innerState);
+            $("#txtPhone").val(innerPhone);
+            $("#txtFax").val(innerFax);
+            $("#txtPostCode").val(innerZip);
+        }
+
+        $("#btnAddNewVet1").click(function () {
+            //if no lookup items have been clicked,
+            //prompt here if they are sure they want to continue?
+            if(hasLookupItemBeenClicked == false)
+            {
+                if (confirm('We recommend you validate your input by selecting an vet from the lookup results.\r\n\r\nDo you want to continue anyway?') == false)
+                    return false;
+            }
+
+            return validateBeforeSaving();
+        });
+
+        $("#btnLookup").click(function () {
+
+            var vetName = $("#txtVetName").val();
+            var vetClinic = $("#txtClinicName").val();
+            var vetCity = $("#txtCity").val();
+            var vetState = $("#dlstState").val();
+            var vetPhone = $("#txtPhone").val();
+
+            var infoFilledOut = false;
+            if(vetCity != "" && vetState != "") infoFilledOut = true;
+            if(vetName != "" || vetClinic != "") infoFilledOut = true;
+
+            if(infoFilledOut == false)
+                alert('To use lookup, please fill out either the vet name, vet clinic name, or city/state combo.');
+            else
+            {
+                var theWSPath = "vdWS.asmx/VetLookup?vetName=" + encodeURIComponent(vetName) + "&clinicName=" + encodeURIComponent(vetClinic) + "&city=" + encodeURIComponent(vetCity) + "&state=" + encodeURIComponent(vetState) + "&phone=" + encodeURIComponent(vetPhone);
+                var xVets = $.ajax({
+                    url: wsPath + theWSPath
+                    , type: "GET"
+                    , contentType: "application/xml; charset=utf-8"
+                    , dataType: "xml"
+                    , success: function (xml) {
+                        //alert($(xml));
+
+                        var serviceReturn = "";
+                        $(xml).find("data").each(function () {
+                            var $curDataItem = $(this);
+                            serviceReturn = $curDataItem.html();
+                        });
+
+                        //vets are separated by ^ character
+                        //fields within a vet are separated by | character
+                        //   NAME|CLINIC|CITY|STATE|ZIP|PHONE|FAX^NAME|CLINIC|CITY|STATE|ZIP|PHONE|FAX^NAME|CLINIC|CITY|STATE|ZIP|PHONE|FAX
+                        //var serviceReturn = "Dr. James Donald|Donald's Great Clinic|San Jose|CA|95035|(408) 444-4444|(408) 555-5555^Dr. John Colorado|John's CO Clinic|Arvada|CO|80007|(303) 444-4444|(303) 555-5555";
+                        lookupArray = serviceReturn.split("^");
+                        var arrayLength = lookupArray.length;
+                        var divHTML = "";
+                        if (arrayLength > 0) {
+                            divHTML = "<span>Search Results (click to select):</span><br/>";
+                            for (var i = 0; i < arrayLength; i++) {
+                                var innerArray = lookupArray[i].split("|");
+                                var innerName = innerArray[0];
+                                var innerClinic = innerArray[1];
+                                var innerCity = innerArray[2];
+                                var innerState = innerArray[3];
+                                var innerZip = innerArray[4];
+                                var innerPhone = innerArray[5];
+                                var innerFax = innerArray[6];
+
+                                var vetShortName = innerName + "/" + innerClinic + " (" + innerCity + ", " + innerState + ")";
+                                divHTML = divHTML + "<a href=\"javascript:LookupItemClick(" + i + ");\" class=\"fl\">" + vetShortName + "</a><br/>"
+                            }
+                        }
+                        else
+                            divHTML = "<span>No Results Found.  Please change parameters and try again, or enter manually.</span>";
+
+                        $('#divLookup').html(divHTML);
+                        //$("#divLookup").toggle();
+
+                        if (shownAddButton == false) {
+                            $("#btnAddNewVet1").toggle();
+                            shownAddButton = true;
+                        }
+
+
+                    }
+                    , error: function (xhr, ajaxOptions, thrownError) {
+                        alert(xhr.status + "  " + thrownError);
+                    }
+                });
+            }
+        });
+
         $("#frmMyVets").submit(function (event) {
 
             event.preventDefault();
        
-            
-
-                
-                    
             $(vetXML).find("VetName").html($("#txtVetName").val());
             $(vetXML).find("VetClinic").html($("#txtClinicName").val());
             $(vetXML).find("VetStateCode").html($("#dlstState").val());
@@ -394,7 +509,7 @@
                 }
             }
             else {
-                alert("err/fail!");
+                alert("err/fail - result: " + result.msg);
             }
 
             event.preventDefault();

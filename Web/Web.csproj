@@ -1725,6 +1725,42 @@
     <Content Include="HL_remote\rxPopup_files\w_close.png" />
     <Content Include="HL_remote\test.html" />
     <Content Include="rxPopup.html" />
+    <Content Include="rxPopup_files\AJS.js" />
+    <Content Include="rxPopup_files\AJS_fx.js" />
+    <Content Include="rxPopup_files\Atopica-10mg-Green-15-Capsules.jpg" />
+    <Content Include="rxPopup_files\AUTHORS.txt" />
+    <Content Include="rxPopup_files\checkout.gif" />
+    <Content Include="rxPopup_files\close-btn.png" />
+    <Content Include="rxPopup_files\continue.gif" />
+    <Content Include="rxPopup_files\c_greybox.js" />
+    <Content Include="rxPopup_files\c_greybox.min.css" />
+    <Content Include="rxPopup_files\c_reveal.css" />
+    <Content Include="rxPopup_files\c_rx-api.js" />
+    <Content Include="rxPopup_files\c_rx-api2.js" />
+    <Content Include="rxPopup_files\external\jquery.js" />
+    <Content Include="rxPopup_files\g_close.gif" />
+    <Content Include="rxPopup_files\index.html" />
+    <Content Include="rxPopup_files\jquery-3.3.1.min.js" />
+    <Content Include="rxPopup_files\jquery-ui.css" />
+    <Content Include="rxPopup_files\jquery-ui.js" />
+    <Content Include="rxPopup_files\jquery-ui.min.css" />
+    <Content Include="rxPopup_files\jquery-ui.min.js" />
+    <Content Include="rxPopup_files\jquery-ui.structure.css" />
+    <Content Include="rxPopup_files\jquery-ui.structure.min.css" />
+    <Content Include="rxPopup_files\jquery-ui.theme.css" />
+    <Content Include="rxPopup_files\jquery-ui.theme.min.css" />
+    <Content Include="rxPopup_files\jquery.min.v1.7.2.js" />
+    <Content Include="rxPopup_files\jquery.popupoverlay.js" />
+    <Content Include="rxPopup_files\jquery.reveal.js" />
+    <Content Include="rxPopup_files\jquery.reveal2.js" />
+    <Content Include="rxPopup_files\lightbox.css" />
+    <Content Include="rxPopup_files\lightbox2.css" />
+    <Content Include="rxPopup_files\loader_frame.html" />
+    <Content Include="rxPopup_files\logo.gif" />
+    <Content Include="rxPopup_files\nexgard-for-dogs-10-24-lbs-3-pack.jpg" />
+    <Content Include="rxPopup_files\placeholders.min.js" />
+    <Content Include="rxPopup_files\VetVipps.png" />
+    <Content Include="rxPopup_files\w_close.png" />
     <Content Include="vdAPI567\vdWS.asmx" />
     <Content Include="vetadm\301Redirects.aspx" />
     <Content Include="vetadm\about.aspx" />
@@ -2242,6 +2278,9 @@
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
+    <Content Include="rxPopup_files\gothic.eot" />
+    <Content Include="rxPopup_files\gothic.ttf" />
+    <Content Include="rxPopup_files\gothic.woff" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\datetimepicker_css.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
@@ -2775,6 +2814,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="rxPopup_files\images\" />
     <Folder Include="Skins\Default\Images\paymentOptions\" />
   </ItemGroup>
   <ItemGroup>
