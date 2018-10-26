@@ -1,6 +1,5 @@
 
 var wsPath = "../vdAPI567/";
-
 var htmlOnFile = "";
 
 function rxAPIDeviceWidth() {
@@ -214,14 +213,14 @@ function callWebServiceHL(params, webServceName) {
 
         success: function (result) {
             result=$(result).find("message").html();
-            r= ({msg:"success", result});
+            r = ({ msg: "success", result: result });
         },
         error: function (message, textStatus, exception) {
-            r= ({ msg:"error", message, textStatus, exception });
+            r = ({ msg: "error", message: message, textStatus: textStatus, exception: exception });
         },
         fail: function (result) {
             //alert("Was not posible to save the selected option");
-            r= ({ msg: "fail", result });
+            r= ({ msg: "fail", result: result });
         }
     });
     return r;
