@@ -167,3 +167,35 @@ K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontBuySafe\bin\Deb
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.dll
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontBuySafe.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontBuySafe.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontBuySafe.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\itextsharp.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\Avalara.AvaTax.Adapter.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\Newtonsoft.Json.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\CMPCDotNet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\GemBox.Spreadsheet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontCore.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\Newtonsoft.Json.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\bin\Debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontBuySafe\obj\Debug\AspDotNetStorefrontBuySafe.pdb

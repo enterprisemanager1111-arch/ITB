@@ -13,3 +13,7 @@ C:\Heartland Vet Supply\XsltObjects\bin\Release\XsltObjects.dll
 C:\Heartland Vet Supply\XsltObjects\obj\Release\XsltObjects.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\XsltObjects\obj\Release\XsltObjects.csproj.CoreCompileInputs.cache
 C:\Heartland Vet Supply\XsltObjects\obj\Release\XsltObjects.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\XsltObjects\bin\Release\XsltObjects.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\XsltObjects\obj\Release\XsltObjects.csproj.CoreCompileInputs.cache
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\XsltObjects\obj\Release\XsltObjects.dll
+C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\XsltObjects\obj\Release\XsltObjects.csprojAssemblyReference.cache

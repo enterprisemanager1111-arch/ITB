@@ -174,3 +174,35 @@ K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\bin\debug\System.Web.W
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\eWorld.UI.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\itextsharp.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb

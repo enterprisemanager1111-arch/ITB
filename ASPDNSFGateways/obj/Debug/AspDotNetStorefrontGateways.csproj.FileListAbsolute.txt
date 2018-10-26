@@ -154,3 +154,31 @@ K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGateways\bin\Debug\System.W
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.dll
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\AspDotNetStorefrontGateways.dll.config
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\AspDotNetStorefrontGateways.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\AspDotNetStorefrontGateways.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\ASPDNSFEncrypt.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\ExcelWrapper.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\GatewayAmazonPayments.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\Microsoft.Web.Infrastructure.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Helpers.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Mvc.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.Deployment.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.Razor.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\OffAmazonPaymentsService.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\GatewayAmazonPayments.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Helpers.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Mvc.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.Deployment.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\bin\Debug\System.Web.WebPages.Razor.xml
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.csprojAssemblyReference.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.csproj.CoreCompileInputs.cache
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.csproj.CopyComplete
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.dll
+C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGateways\obj\Debug\AspDotNetStorefrontGateways.pdb
