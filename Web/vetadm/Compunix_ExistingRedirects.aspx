@@ -10,7 +10,8 @@
                         Now In : &nbsp;
                     </td>
                     <td class="">
-                        <big>301 Redirects </big>
+                        <big>Redirects for AspDotNetStorefront by <a href="http://www.compunix.us" target="_blank">
+                            Compunix, LLC</a></big>
                     </td>
                 </tr>
             </table>
