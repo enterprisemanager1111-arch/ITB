@@ -23,9 +23,3 @@ C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStore
 C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
 C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
 C:\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache

@@ -182,37 +182,3 @@ C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefro
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.dll
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.pdb
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Mvc.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\itextsharp.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\Avalara.AvaTax.Adapter.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\Newtonsoft.Json.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\CMPCDotNet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\ASPDNSFEncrypt.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\Microsoft.Web.Infrastructure.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\GemBox.Spreadsheet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Deployment.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Mvc.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\Newtonsoft.Json.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Deployment.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csprojAssemblyReference.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll

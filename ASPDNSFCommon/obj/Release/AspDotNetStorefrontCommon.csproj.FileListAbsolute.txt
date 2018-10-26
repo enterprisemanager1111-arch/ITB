@@ -28,11 +28,3 @@ C:\Heartland Vet Supply\ASPDNSFCommon\bin\Release\GemBox.Spreadsheet.dll
 C:\Heartland Vet Supply\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
 C:\Heartland Vet Supply\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\bin\Release\AspDotNetStorefrontCommon.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\bin\Release\ASPDNSFEncrypt.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\bin\Release\GemBox.Spreadsheet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csprojAssemblyReference.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.dll

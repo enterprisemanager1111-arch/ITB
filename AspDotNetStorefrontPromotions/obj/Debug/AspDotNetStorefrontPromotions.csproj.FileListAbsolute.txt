@@ -22,9 +22,3 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb

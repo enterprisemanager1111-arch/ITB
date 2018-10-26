@@ -37,9 +37,6 @@
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
-    <OutputPath>bin\Staging\</OutputPath>
-  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Braintree-2.46.0">
       <HintPath>..\..\AssemblyReferences\Braintree-2.46.0.dll</HintPath>

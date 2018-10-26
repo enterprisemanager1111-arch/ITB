@@ -112,24 +112,3 @@ C:\Heartland Vet Supply\ASPDNSFWSI\bin\Release\System.Web.WebPages.Razor.xml
 C:\Heartland Vet Supply\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.dll
 C:\Heartland Vet Supply\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\AspDotNetStorefrontWSI.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\AspDotNetStorefrontWSI.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\Microsoft.Web.Infrastructure.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Helpers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Mvc.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.Deployment.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Helpers.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Mvc.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.Deployment.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\bin\Release\System.Web.WebPages.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFWSI\obj\Release\AspDotNetStorefrontWSI.csprojAssemblyReference.cache
