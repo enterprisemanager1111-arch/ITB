@@ -224,6 +224,9 @@
     <Content Include="App_Code\vdWS.cs">
       <SubType>Component</SubType>
     </Content>
+    <Content Include="App_Code\VDService.cs">
+      <SubType>Component</SubType>
+    </Content>
     <Compile Include="Feeds\AdTaxiFeed.aspx.cs">
       <DependentUpon>AdTaxiFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -297,6 +300,10 @@
     </Compile>
     <Compile Include="vetadm\App_Code\DashboardStatistics.cs" />
     <Compile Include="vetadm\App_Code\ImpersonationHandler.cs" />
+    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
+      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="vetadm\Controls\Listing\ShippingMethodFilter.ascx.cs">
       <DependentUpon>ShippingMethodFilter.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1717,6 +1724,7 @@
     <Content Include="HL_remote\rxPopup_files\VetVipps.png" />
     <Content Include="HL_remote\rxPopup_files\w_close.png" />
     <Content Include="HL_remote\test.html" />
+    <Content Include="rxPopup.html" />
     <Content Include="vdAPI567\vdWS.asmx" />
     <Content Include="vetadm\301Redirects.aspx" />
     <Content Include="vetadm\about.aspx" />
@@ -1737,6 +1745,7 @@
     <Content Include="vetadm\buysafeframe.aspx" />
     <Content Include="vetadm\buysafesetup.aspx" />
     <Content Include="vetadm\changeencryptkey.aspx" />
+    <Content Include="vetadm\Compunix_ExistingRedirects.aspx" />
     <Content Include="vetadm\config.aspx" />
     <Content Include="vetadm\ConfigurationAtoms\PaymentMethod.AmazonPayments.xml">
       <SubType>Designer</SubType>
@@ -2746,6 +2755,8 @@
     <Content Include="XmlPackages\product.Blog.xml.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Views\Compunix\Redirect.cshtml" />
+    <Content Include="Skins\Default\XmlPackages\ExistingRedirectTesting.xml.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

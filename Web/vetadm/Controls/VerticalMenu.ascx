@@ -63,10 +63,26 @@
 			<li>
 				<a href="reports.aspx"><i class="fa fa-table"></i><asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.menu.reports %>" /></a>
 			</li> 
+		    <li class="flyout" style="background-image: url('https://www.compunix.us/images/profile-image35.png'); background-repeat: no-repeat; background-position: top center; margin-top: 10px;">
+		        <a href="http://www.compunix.us" class="toggle" style="padding-top: 32px;"><i class="fa"></i>Compunix Add-Ons</a>
+		        <ul class="admin-menu">
+		            <li><a href="http://www.compunix.us" target="_blank">Powered by Compunix</a></li>
+		            <li><a href="http://www.ecommercecartmods.com" target="_blank">>>> Get More Add-ons <<<</a></li>
+		            <li><a href="mailto:sales@compunix.us" target="_blank">Need custom modifications?</a></li>
+		            <li><a href="mailto:support@compunix.us">Need support?</a></li>
+		            <li></li>
+		            <!--add add-on links/lines below -->
+		            <li><a href="http://documentation.ecommercecartmods.com/ExistingRedirects.aspx" target="_blank">Existing Pages URL Redirects instructions</a></li>
+		            <li><a href="Compunix_ExistingRedirects.aspx">Compunix Existing URL</a></li>
+		            <!--add add-on links/lines above -->
+		            <li></li>                 
+		            <li><a href="http://www.compunix.us" target="_blank">Thank you for your support!</a></li>
+		        </ul>
+		    </li>
             <%--JWL--%>
-            <li>
+          <%--  <li>
 				<a href="Compunix_ExistingRedirects.aspx"><i class="fa fa-arrow"></i><asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.menu.redirect %>" /></a>
-			</li>
+			</li>--%>
             <%--END JWL--%> 
             <%--JWL--%>
             <li>
