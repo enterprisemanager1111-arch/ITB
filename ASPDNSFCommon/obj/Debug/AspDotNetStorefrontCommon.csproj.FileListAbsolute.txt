@@ -37,13 +37,3 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\bin\Debug\GemBox
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\bin\Debug\ASPDNSFEncrypt.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\bin\Debug\ExcelWrapper.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\bin\Debug\GemBox.Spreadsheet.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csprojAssemblyReference.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CopyComplete
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.pdb

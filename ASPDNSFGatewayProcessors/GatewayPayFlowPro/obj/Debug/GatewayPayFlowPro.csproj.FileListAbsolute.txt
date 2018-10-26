@@ -187,39 +187,3 @@ K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPa
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.dll
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\GatewayPayFlowPro.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\GatewayPayFlowPro.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontCore.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontGateways.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.Mvc.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\itextsharp.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\Avalara.AvaTax.Adapter.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontPromotions.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\Newtonsoft.Json.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\CMPCDotNet.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\ASPDNSFEncrypt.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\ExcelWrapper.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\GatewayAmazonPayments.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\Microsoft.Web.Infrastructure.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\GemBox.Spreadsheet.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\OffAmazonPaymentsService.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.Deployment.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontCore.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontCore.dll.config
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontGateways.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontGateways.dll.config
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.Mvc.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\AspDotNetStorefrontPromotions.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\Newtonsoft.Json.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\GatewayAmazonPayments.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\bin\Debug\System.Web.WebPages.Deployment.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.csproj.CoreCompileInputs.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.csproj.CopyComplete
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFGatewayProcessors\GatewayPayFlowPro\obj\Debug\GatewayPayFlowPro.pdb

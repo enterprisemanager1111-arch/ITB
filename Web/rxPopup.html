@@ -287,8 +287,8 @@
         .div-tab-header, .divVIPPSAgreementTitle h2 {
             font-weight: 700;
             font-size: 23px;
-            background: #f84000 none repeat scroll 0 0;
-            color: white;
+            background: #41bfd3 none repeat scroll 0 0;
+            color: #005165;
             height: 50px;
             padding: 15px 5px 0 20px;
             border-radius: 6px 6px 0 0;
@@ -587,11 +587,9 @@
                                                                             <b>*</b>
                                                                         </div>
                                                                         <select id="rxdelivery_lineNum" name="rxdelivery_lineNum" class="cssRxDelivery f17">
-                                                                            <option value="Pharmacy Contacts Vet" selected="selected">Pharmacy Contacts Vet</option>
-                                                                            <option value="I have prescription on file">I have prescription on file</option>
-                                                                            <option value="I will mail my Prescription">I will mail my Prescription</option>
+                                                                            <option value="I want the supplier to contact my Vet" selected="selected">HL Contacts Vet</option><option value="I will mail my Prescription">Mail in Rx</option><option value="My Vet will call or fax Prescription">My Vet will call or fax Rx</option>
                                                                         </select>
-                                                                     </div>
+                                                                    </div>
                                                                 </div>
                                                                 <div id="divAddress_lineNum" class="divAddress mt10 h90" style="display:none">
                                                                     <span>Mail to</span>
@@ -623,30 +621,19 @@
                                             <div class="f17" id="pVippsAgreement">
                                                 <input id="chkVippsAgreement" type="checkbox" checked="checked" />
                                                 I agree to the
-                                                <a href="javascript:void(1);" data-reveal-id="divVIPPSAgreement" data-animation="fade">pharmacy terms and conditions</a>.
+                                                <a href="javascript:void(1);" data-reveal-id="divVIPPSAgreement" data-animation="fade">Vet-VIPPS terms and conditions</a>.
                                             </div>
                                         </div>
                                     </div>
                                     <div class="fl cb">
-                                        <input type="submit" name="btnContinueShopping" value="BACK" id="btnContinueShopping" class="checkout-btn" />
+                                        <input type="submit" name="btnContinueShopping" value="Edit Your Cart" id="btnContinueShopping" class="checkout-btn" />
                                     </div>
                                     <div class="fr">
-                                        <input type="submit" name="btnCheckout" value="Save and Complete" onclick="javascript:return validateRxFields();" id="btnCheckout" class="checkout-btn" />
+                                        <input type="submit" name="btnCheckout" value="Save and Continue" onclick="javascript:return validateRxFields();" id="btnCheckout" class="checkout-btn" />
                                         <input type="image" name="ibtnCheckout" id="ibtnCheckout" src="./rxPopup_files/checkout.gif" style="display: none" />
                                     </div>
                                     <div class="fr">
                                         <img id="imgLogo" src="./rxPopup_files/logo.gif" />
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div id="divRxDeliveryMail_lineNum">
-                                        <span style="color: black; font-weight: bold;">If selecting Mail in Rx, send to:</span><br />
-                                        <span style="color: red; font-weight: bold;">Vetdepot</span><br />
-                                        <span style="color: red; font-weight: bold;">401 W 33rd St</span><br />
-                                        <span style="color: red; font-weight: bold;">Hastings, NE 68901, USA</span><br />
-                                        <span style="color: black; font-style: italic;">(please add order number to prescription)</span>
                                     </div>
                                 </td>
                             </tr>
@@ -680,7 +667,7 @@
             </div>
         </div>
 
-        <!--<div align="center" id="VetVippsSection">
+        <div align="center" id="VetVippsSection">
             <a onclick="javascript:window.open('t-accreditation.aspx','pc','scrollbars=1,toolbar=1,menubar=1,address=1,status=1,resizable=1, width=700, height=' + screen.height * .70 + '');" title="Vet-VIPPS" href="javascript:void(1);" class="vipps2">
                 <img width="156" border="0" alt="Vet-VIPPS" src="./rxPopup_files/VetVipps.png" />
                 <span>
@@ -690,10 +677,10 @@
                     <!--
                      has earned<br />
                     <b>Veterinary-Verified Internet Pharmacy Practice Sites(CM) (Vet-VIPPS(CM))</b> accreditation through the National Association of Boards of Pharmacy® (NABP®).
-                       
+                        -->
                 </span>
             </a>
-        </div>-->
+        </div>
         <div id="divVIPPSAgreement" class="reveal-modal large">
             <div class="divVIPPSAgreementTitle">
                 <h2>Client Attestation</h2>
@@ -732,12 +719,11 @@
                     var selectedCartID = $(this).attr("id").replace("petcode_", "");
                     var vdlstPetCode = document.getElementById("petcode_" + selectedCartID);
                     if (vdlstPetCode.length > 1 && vdlstPetCode.selectedIndex == 0) {
-                        //DH 3-21-18 - taking off default of select first item
-                        //vdlstPetCode.selectedIndex = 1;
-                        //var selectedPetCode = vdlstPetCode.options[1].value;
-                        //vdlstPetCode.value = selectedPetCode;
-                        //savePartnerPet(selectedPetCode, selectedCartID);
-                        //alert('here!');
+                        //2015-11-02 NETTIE: SHOULD DEFAULT THE FIRST IN THE LIST
+                        vdlstPetCode.selectedIndex = 1;
+                        var selectedPetCode = vdlstPetCode.options[1].value;
+                        vdlstPetCode.value = selectedPetCode;
+                        savePartnerPet(selectedPetCode, selectedCartID);
                         $("#btAddEditPet_" + selectedCartID).show();
                     }
                 }
@@ -746,9 +732,7 @@
             $('.cssVet').each(function () {
                 if ($(this).val() == "0") {
                     var selectedCartID = $(this).attr("id").replace("vetcode_", "");
-                    //alert(selectedCartID);
                     var vdlstVetCode = document.getElementById("vetcode_" + selectedCartID);
-                    //alert(vdlstVetCode.length);
                     if (vdlstVetCode.length > 1 && vdlstVetCode.selectedIndex == 0) {
                         //2015-11-02 NETTIE: SHOULD DEFAULT THE FIRST IN THE LIST
                         vdlstVetCode.selectedIndex = 1;
@@ -772,25 +756,23 @@
         $(document).ready(function () {
             rxToken = getParameterByName("rxToken");
             poid = getParameterByName("poid");
-            
-            if (rxToken != "" && poid != "") {
-                loadData(rxToken, poid);
-            }
-            else {
+
+            if (rxToken != "" && poid!="")
+                loadData(rxToken, poid)
+            else
+            {
                 //error!
                 alert("invalid data, try again");
             }
+
         });
         function loadData1() {
             location.reload();
             }
         
-        var rxItemsInitial = "";
-
         function loadData(rxToken, poid) {
-
+            
             return $.ajax({
-                //from_popup=1&
                 url: wsPath + "vdWS.asmx/GetVDPreOrder?rxToken=" + rxToken + "&poid=" + poid
 
                 , type: "GET"
@@ -802,52 +784,17 @@
 
                 , success: function (xml) {
                     //Do Something
-                    //console.log(xml);
+                    console.log(xml);
                     //xml = $(xml).find("message").html();
                     $dataXml = $(xml);
 
                     if ($dataXml.find("HL_errors").length)
                     {
                         alert($dataXml.find("HL_errors").html());
-
-                        try {
-                            var xEmail = $.ajax({
-                                url: wsPath + "vdWS.asmx/PopupOpenNotify?data=ERROR-" + poid + encodeURIComponent($dataXml.find("HL_errors").html())
-                                , type: "GET"
-                                , contentType: "application/xml; charset=utf-8"
-                                , dataType: "xml"
-                                , success: function (xml) {
-                                }
-                                , error: function (xhr, ajaxOptions, thrownError) {
-                                    //alert(xhr.status + "  " + thrownError);
-                                }
-
-                            });
-                        }
-                        catch (ex) {
-                            //alert(ex.message);
-                        }
                     }
                     else
                     {
-                        try {
-                            var xEmail = $.ajax({
-                                url: wsPath + "vdWS.asmx/PopupOpenNotify?data=" + poid
-                                , type: "GET"
-                                , contentType: "application/xml; charset=utf-8"
-                                , dataType: "xml"
-                                , success: function (xml) {
-                                }
-                                , error: function (xhr, ajaxOptions, thrownError) {
-                                    //alert(xhr.status + "  " + thrownError);
-                                }
-
-                            });
-                        }
-                        catch (ex) {
-                            //alert(ex.message);
-                        }
-
+                        
                         $dataXml.find("RxItems Item").each(function () {
                             var $curDataItem = $(this);
                             var curPetID = $curDataItem.find("PetID").html();
@@ -863,69 +810,33 @@
                             $curItem.find(".row1 .ItemName").html($curDataItem.find("ItemName").html());
                             $curItem.find(".row1 .ItemID").val($curDataItem.find("ItemID").html());
 
-                            //rxItems += curLineNum + "_" + $(this).find("ItemID").html() + "_" + $(this).find("ItemQuantity").html() + ",";
-                            var lineData = curLineNum + "_" + $curDataItem.find("ItemID").html() + "_" + $curDataItem.find("ItemQuantity").html();
-                            if (rxItemsInitial == "")
-                                rxItemsInitial = lineData;
-                            else
-                                rxItemsInitial = rxItemsInitial + "," + lineData;
-
-                            var lastPetID = 0;
-                            var lastVetID = 0;
                             $dataXml.find("Pets Pet").each(function () {
                                 $curItem.find(".row2 select#petcode_" + curLineNum)
                                     .append("<option value='" + $(this).find("PetID").html() + "'>" + $(this).find("PetName").html() + "</option>");
-                                lastPetID = $(this).find("PetID").html();
                             });
-
-                            if (curPetID != null && curPetID != "") {
-                                //$curItem.find(".row2 select#petcode_" + curLineNum).val(curPetID);
-                            }
-                            else if (lastPetID != null && lastPetID > 0) {
-                                //if there are items in the dropdown, buy none are set here, we need to set to the last one
-                                //first get last line id
-                                //$curItem.find(".row2 select#petcode_" + curLineNum).val(lastPetID);
-                            }
+                            if (curPetID != "")
+                                $curItem.find(".row2 select#petcode_" + curLineNum).val(curPetID);
 
                             $dataXml.find("Vets Vet").each(function () {
                                 $curItem.find(".row2 select#vetcode_" + curLineNum)
                                     .append("<option value='" + $(this).find("VetID").html() + "'>" + $(this).find("VetName").html() + "</option>");
-                                lastVetID = $(this).find("VetID").html();
                             });
-
-                            if (curVetID != null && curVetID != "") {
-                                //$curItem.find(".row2 select#vetcode_" + curLineNum).val(curVetID);
-                            }
-                            else if (lastVetID != null && lastVetID > 0) {
-                                //if there are items in the dropdown, buy none are set here, we need to set to the last one
-                                //first get last line id
-                                //$curItem.find(".row2 select#vetcode_" + curLineNum).val(lastVetID);
-                            }
+                            if (curVetID != "")
+                                $curItem.find(".row2 select#vetcode_" + curLineNum).val(curVetID);
 
                             if (curRxMethod != "")
                                 $curItem.find(".row2 select#rxdelivery_" + curLineNum).val(curRxMethod);
 
-                            //divRxDeliveryMail_lineNum
-                            //$(".row2 select#rxdelivery_" + curLineNum).on('change', function () {
-                                //if (this.value == "I will mail my Prescription")
-                                    //alert('1');
-                                //divRxDeliveryMail
-                            //});
-
                             $("#ItemTemp").parent().append($curItem);
                         });
 
-						try
-						{
-							$dataXml.find("Pets Pet").each(function () {
-								$(this).find("PetDateOfBirth").html(dateTo_mm_dd_yyyy($(this).find("PetDateOfBirth").html()));
-								if ($(this).find("PetIsPregnant").html() == "1")
-									$(this).find("PetIsPregnant").html("y");
-								else
-									$(this).find("PetIsPregnant").html("n");
-							});
-						}
-						catch(ex) {}
+                        $dataXml.find("Pets Pet").each(function () {
+                            $(this).find("PetDateOfBirth").html(dateTo_mm_dd_yyyy($(this).find("PetDateOfBirth").html()));
+                            if ($(this).find("PetIsPregnant").html() == "1")
+                                $(this).find("PetIsPregnant").html("y");
+                            else
+                                $(this).find("PetIsPregnant").html("n");
+                        });
 
                         $("#ItemTemp").hide();
                     }
@@ -934,25 +845,6 @@
                 , error: function (xhr, ajaxOptions, thrownError) {
                     console.log(xhr.status);
                     console.log(thrownError);
-
-                    try {
-                        var xEmail = $.ajax({
-                            url: wsPath + "vdWS.asmx/PopupOpenNotify?data=ERROR-" + poid + encodeURIComponent(thrownError)
-                            , type: "GET"
-                            , contentType: "application/xml; charset=utf-8"
-                            , dataType: "xml"
-                            , success: function (xml) {
-                            }
-                            , error: function (xhr, ajaxOptions, thrownError) {
-                                //alert(xhr.status + "  " + thrownError);
-                            }
-
-                        });
-                    }
-                    catch (ex) {
-                        //alert(ex.message);
-                    }
-
                     alert("error occured, try again");
                 }
 
@@ -962,103 +854,37 @@
         var rxItems = "";
 
         $("#frmOrderRx").submit(function (event) {
-
-            var proceed = true;
+            
             //$dataXml.find("Items").each(function () {
             $dataXml.find("RxItems").each(function () {
                 var curLineNum = $(this).find("ItemLineID").html();
 
                 var $curItem = $("#Item_" + curLineNum);
-
-                var pID = $curItem.find(".row2 select#petcode_" + curLineNum).val();
-                var vID = $curItem.find(".row2 select#vetcode_" + curLineNum).val();
-                var rxM = $curItem.find(".row2 select#rxdelivery_" + curLineNum).val();
-
-                if (pID == null || pID == "" || pID == "-1" || pID == "0")
-                {
-                    alert("You must select a pet for each RxItem before proceeding.");
-                    event.preventDefault();
-                    proceed = false;
-                    return false;
-                }
-
-                if (vID == null || vID == "" || vID == "-1" || vID == "0") {
-                    alert("You must select a vet for each RxItem before proceeding.");
-                    event.preventDefault();
-                    proceed = false;
-                    return false;
-                }
-
-                $(this).find("PetID").html(pID);
-                $(this).find("VetID").html(vID);
-                $(this).find("RxMethod").html(rxM);
+                $(this).find("PetID").html($curItem.find(".row2 select#petcode_" + curLineNum).val());
+                $(this).find("VetID").html($curItem.find(".row2 select#vetcode_" + curLineNum).val());
+                $(this).find("RxMethod").html($curItem.find(".row2 select#rxdelivery_" + curLineNum).val());
 
                 rxItems += curLineNum + "_" + $(this).find("ItemID").html() + "_" + $(this).find("ItemQuantity").html() + ",";
    
             });
 
             $dataXml.find("Pets Pet").each(function () {
-                try {
-                    $(this).find("PetDateOfBirth").html(dateTo_yyyy_mm_dd($(this).find("PetDateOfBirth").html()));
-                }
-                catch (ex) { }
+                $(this).find("PetDateOfBirth").html(dateTo_yyyy_mm_dd($(this).find("PetDateOfBirth").html()));
             });
 
-            if (proceed == false)
-            {
-                event.preventDefault();
-                return false;
-            }
 
             if (rxItems.length > 0) {
                 rxItems = rxItems.substring(0, rxItems.length - 1);
             }
-
-            var postXml = "<RxItemAssoc>";
-            var x = 1;
-            for (; ;) {
-                var $curItem = $("#Item_" + x);
-                if ($curItem.find(".row1 .ItemName").html() == null)
-                    break;
-                else {
-                    postXml = postXml + "<Item>"
-                    var itemName = $curItem.find(".row1 .ItemName").html();
-                    var itemQty = $curItem.find(".row1 .ItemQuantity").html();
-                    var itemID = $curItem.find(".row1 .ItemID").val();
-                    postXml = postXml + "<Name>" + itemName + "</Name><Qty>" + itemQty + "</Qty><ID>" + itemID + "</ID>";
-
-                    var petID = $curItem.find(".row2 select#petcode_" + x).val();
-                    var petName = $curItem.find(".row2 select#petcode_" + x).find("option:selected").text();
-                    postXml = postXml + "<PetID>" + petID + "</PetID><PetName>" + petName + "</PetName>";
-
-                    var vetID = $curItem.find(".row2 select#vetcode_" + x).val();
-                    var vetName = $curItem.find(".row2 select#vetcode_" + x).find("option:selected").text();
-                    postXml = postXml + "<VetID>" + vetID + "</VetID><VetName>" + vetName + "</VetName>";
-
-                    var deliveryID = $curItem.find(".row2 select#rxdelivery_" + x).val();
-                    var deliveryName = $curItem.find(".row2 select#rxdelivery_" + x).find("option:selected").text();
-                    postXml = postXml + "<DeliveryID>" + deliveryID + "</DeliveryID><DeliveryName>" + deliveryName + "</DeliveryName>";
-                    postXml = postXml + "</Item>"
-
-                    x = x + 1;
-                }
-            }
-            postXml = postXml + "</RxItemAssoc>";
-
-            var params = { str_rxToken: rxToken, poid: poid, xml: $dataXml.html(), rxXml: postXml };
+            
+            var params = { str_rxToken: rxToken, poid: poid, xml: $dataXml.html() };
             var result = callWebServiceHL(params, "UpdateVDPreOrder");
             if (result.msg == "success") {
                 if (result.result.indexOf("error") == 0) {
                     alert(result.result);
                 }
                 else {
-                    redirectParam = getParameterByName("later_rx");
-
-                    var newLoc = "https://www.vetdepot.com/allivetRxReturn.html?rxValid=true&preOrderId=" + poid + "&rXToken=" + rxToken + "&rxItems=" + rxItemsInitial;
-                    if (redirectParam != null && redirectParam == "1")
-                        newLoc = "https://www.vetdepot.com/popup-redirect.html";
-
-                    location.href = newLoc;
+                    location.href = "https://www.vetdepot.com/allivetRxReturn.html?rxValid=true&preOrderId=" + poid + "&rXToken=" + rxToken + "&rxItems=" + rxItems;
                 }
             }
             else {

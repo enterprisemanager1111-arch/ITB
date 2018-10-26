@@ -174,36 +174,3 @@ K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Validation\bin
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.dll
 K:\Website\devwid\050117\Heartland Vet Supply\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefront.Validation.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefront.Validation.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefrontCore.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\Microsoft.Web.Infrastructure.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Helpers.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Mvc.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.Deployment.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\itextsharp.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\Avalara.AvaTax.Adapter.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefrontPromotions.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\Newtonsoft.Json.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\CMPCDotNet.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\ASPDNSFEncrypt.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\ExcelWrapper.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\GemBox.Spreadsheet.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefrontCore.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefrontCore.dll.config
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Helpers.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Mvc.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.Deployment.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\System.Web.WebPages.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\AspDotNetStorefrontPromotions.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\bin\Debug\Newtonsoft.Json.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.csprojAssemblyReference.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.csproj.CoreCompileInputs.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.csproj.CopyComplete
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\AspDotNetStorefront.Validation\obj\Debug\AspDotNetStorefront.Validation.pdb

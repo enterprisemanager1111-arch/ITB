@@ -111,24 +111,3 @@ K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFWSI\bin\Debug\System.Web.We
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.csprojResolveAssemblyReference.cache
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.dll
 K:\Website\devwid\050117\Heartland Vet Supply\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\AspDotNetStorefrontWSI.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\AspDotNetStorefrontWSI.pdb
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\ExcelWrapper.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\Microsoft.Web.Infrastructure.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Helpers.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Mvc.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.Deployment.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.Razor.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Helpers.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Mvc.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.Deployment.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\bin\Debug\System.Web.WebPages.Razor.xml
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.csprojAssemblyReference.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.csproj.CoreCompileInputs.cache
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.csproj.CopyComplete
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.dll
-C:\Users\FJ\Desktop\Repositories\iTechnologyBuilders\hvs_itb\ASPDNSFWSI\obj\Debug\AspDotNetStorefrontWSI.pdb

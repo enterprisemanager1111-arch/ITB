@@ -154,31 +154,3 @@ C:\Heartland Vet Supply\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.xm
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.dll
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\ASPDNSFEncrypt.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\GatewayAmazonPayments.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\Microsoft.Web.Infrastructure.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Helpers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Mvc.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.Deployment.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\OffAmazonPaymentsService.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\GatewayAmazonPayments.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Helpers.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Mvc.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.Deployment.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csprojAssemblyReference.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.XmlSerializers.dll

@@ -193,39 +193,3 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\Asp
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\GatewayMicropay.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\GatewayMicropay.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontCore.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontGateways.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.Mvc.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\itextsharp.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\Avalara.AvaTax.Adapter.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\Newtonsoft.Json.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\CMPCDotNet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\ASPDNSFEncrypt.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\GatewayAmazonPayments.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\Microsoft.Web.Infrastructure.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\GemBox.Spreadsheet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\OffAmazonPaymentsService.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.Deployment.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontCore.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontGateways.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.Mvc.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\Newtonsoft.Json.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\GatewayAmazonPayments.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\System.Web.WebPages.Deployment.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFGatewayProcessors\GatewayMicropay\obj\Release\GatewayMicropay.pdb

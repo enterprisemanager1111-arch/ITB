@@ -175,35 +175,3 @@ C:\Heartland Vet Supply\ASPDNSFCore\bin\Release\System.Web.WebPages.Razor.xml
 C:\Heartland Vet Supply\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.dll
 C:\Heartland Vet Supply\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\AspDotNetStorefrontCore.dll.config
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\AspDotNetStorefrontCore.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\ASPDNSFEncrypt.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\AspDotNetStorefrontPromotions.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\Avalara.AvaTax.Adapter.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\CMPCDotNet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\eWorld.UI.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\ExcelWrapper.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\itextsharp.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\Microsoft.Web.Infrastructure.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\Newtonsoft.Json.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Helpers.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Mvc.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.Deployment.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.Razor.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\GemBox.Spreadsheet.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\AspDotNetStorefrontPromotions.pdb
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\Newtonsoft.Json.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Helpers.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Mvc.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.Deployment.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\bin\Release\System.Web.WebPages.Razor.xml
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.csprojAssemblyReference.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.csproj.CoreCompileInputs.cache
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.csproj.CopyComplete
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.dll
-C:\Users\PVS-017\Documents\ITB Repositories\hvs_itb\ASPDNSFCore\obj\Release\AspDotNetStorefrontCore.XmlSerializers.dll
