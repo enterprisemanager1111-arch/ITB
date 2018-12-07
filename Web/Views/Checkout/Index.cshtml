@@ -72,9 +72,9 @@
                         <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
                         @Html.StringResource("checkout.header.account")
                     </h3>
-                    <div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
+                    @*<div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
                         (If ordering prescription items, you must FIRST log in/create an account to complete your order)
-                    </div>
+                    </div>*@
                     <div class="checkout-content" style="float: left; width:100%">
                         @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
                     </div>
@@ -147,7 +147,7 @@
                     <div class="checkout-block shipping-method @GetStatusCssClass(Model.ShippingMethodStageState)">
                         <h3 class="checkout-header">
                             <i class="checkout-status @GetStatusIcon(Model.ShippingMethodStageState)"></i>
-                            @Html.StringResource("checkout.header.shippingvia") <span style="font-size: small; color: red">(method does not include processing time). Cooler items will ship on Monday-Thursday only</span>
+                            @Html.StringResource("checkout.header.shippingvia") @*<span style="font-size: small; color: red">(method does not include processing time). Cooler items will ship on Monday-Thursday only</span>*@
                         </h3>
                         <div class="checkout-content">
                             @Html.Action(ActionNames.ShippingMethod, ControllerNames.CheckoutShippingMethod)
@@ -159,7 +159,7 @@
                     <h3 class="checkout-header">
                         @Html.StringResource("checkout.header.shoppingcart")
                     </h3>
-                    <div><b><span style="color:red">Prescription items ordered must match written prescription or order will be delayed/not processed</span></b></div>
+                    @*<div><b><span style="color:red">Prescription items ordered must match written prescription or order will be delayed/not processed</span></b></div>*@
                     <div class="checkout-content">
                         @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
                     </div>
