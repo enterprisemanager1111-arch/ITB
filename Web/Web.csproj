@@ -231,6 +231,10 @@
       <DependentUpon>AdTaxiFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Feeds\GMCFeed.aspx.cs">
+      <DependentUpon>GMCFeed.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Feeds\SidecarFeed.aspx.cs">
       <DependentUpon>SidecarFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1189,6 +1193,13 @@
     <Compile Include="vetadm\orderoptions.aspx.designer.cs">
       <DependentUpon>orderoptions.aspx</DependentUpon>
     </Compile>
+    <Compile Include="vetadm\orderreceivedfaxes.aspx.cs">
+      <DependentUpon>orderreceivedfaxes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\orderreceivedfaxes.aspx.designer.cs">
+      <DependentUpon>orderreceivedfaxes.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\orders.aspx.cs">
       <DependentUpon>orders.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1637,6 +1648,13 @@
     <Compile Include="vetadm\voidorder.aspx.designer.cs">
       <DependentUpon>voidorder.aspx</DependentUpon>
     </Compile>
+    <Compile Include="vetadm\prescription.aspx.cs">
+      <DependentUpon>prescription.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\prescription.aspx.designer.cs">
+      <DependentUpon>prescription.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\wizard.aspx.cs">
       <DependentUpon>wizard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1694,6 +1712,7 @@
     </Compile>
     <Content Include="bin\itextsharp.dll" />
     <Content Include="Feeds\AdTaxiFeed.aspx" />
+    <Content Include="Feeds\GMCFeed.aspx" />
     <Content Include="Feeds\SidecarFeed.aspx" />
     <Content Include="HL_remote\editPet.html" />
     <Content Include="HL_remote\editVet.html" />
@@ -1720,6 +1739,10 @@
     <Content Include="HL_remote\rxPopup_files\VetVipps.png" />
     <Content Include="HL_remote\rxPopup_files\w_close.png" />
     <Content Include="HL_remote\test.html" />
+    <Content Include="images\logo-pharmacy.png" />
+    <Content Include="images\logo.png" />
+    <Content Include="images\Rx_hours.jpg" />
+    <Content Include="images\Rx_hours.png" />
     <Content Include="rxPopup.html" />
     <Content Include="rxPopup_files\AJS.js" />
     <Content Include="rxPopup_files\AJS_fx.js" />
@@ -1757,6 +1780,7 @@
     <Content Include="rxPopup_files\placeholders.min.js" />
     <Content Include="rxPopup_files\VetVipps.png" />
     <Content Include="rxPopup_files\w_close.png" />
+    <Content Include="Scripts\imask.js" />
     <Content Include="vdAPI567\vdWS.asmx" />
     <Content Include="vetadm\301Redirects.aspx" />
     <Content Include="vetadm\about.aspx" />
@@ -1952,6 +1976,7 @@
     <Content Include="vetadm\order.aspx" />
     <Content Include="vetadm\orderoption.aspx" />
     <Content Include="vetadm\orderoptions.aspx" />
+    <Content Include="vetadm\orderreceivedfaxes.aspx" />
     <Content Include="vetadm\orders.aspx" />
     <Content Include="vetadm\PageNotFound.aspx" />
     <Content Include="vetadm\paypalreauthorder.aspx" />
@@ -2033,6 +2058,7 @@
     <Content Include="vetadm\variantsizecolorinventory.aspx" />
     <Content Include="vetadm\versioninfo.aspx" />
     <Content Include="vetadm\voidorder.aspx" />
+    <Content Include="vetadm\prescription.aspx" />
     <Content Include="vetadm\wizard.aspx" />
     <Content Include="vetadm\XmlPackages\ExcelPricingImport.xslt" />
     <Content Include="vetadm\XmlPackages\ExcelVetImport.xslt" />
@@ -2270,6 +2296,7 @@
     <Content Include="HL_remote\rxPopup_files\gothic.ttf" />
     <Content Include="HL_remote\rxPopup_files\gothic.woff" />
     <Content Include="images\HVSRXForm_bak.pdf" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
@@ -2626,7 +2653,9 @@
     <Content Include="XmlPackages\entitygridpage.xml.config" />
     <Content Include="XmlPackages\event.default.xml.config" />
     <Content Include="XmlPackages\giftcardassignment.xml.config" />
-    <Content Include="XmlPackages\notification.adminneworder.xml.config" />
+    <Content Include="XmlPackages\notification.adminneworder.xml.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="XmlPackages\notification.distributor.xml.config" />
     <Content Include="XmlPackages\notification.downloadreleased.xml.config" />
     <Content Include="XmlPackages\notification.emailgiftcard.xml.config" />
@@ -2694,7 +2723,7 @@
     <Content Include="Views\RecurringOrder\Edit.cshtml" />
     <Content Include="Views\ShoppingCart\_CallToOrder.cshtml" />
     <Content Include="Views\SessionTimeout\_AddTimer.cshtml" />
-    <Content Include="Views\RequestCatalog\Index.cshtml" />
+    <Content Include="Views\UserLinks\RequestCatalog\Index.cshtml" />
     <Content Include="Views\SiteDisclaimer\Index.cshtml" />
     <Content Include="Views\Topic\Password.cshtml" />
     <Content Include="Views\Checkout\Index.cshtml" />
@@ -2791,6 +2820,9 @@
     </Content>
     <Content Include="Views\Compunix\Redirect.cshtml" />
     <Content Include="Skins\Default\XmlPackages\ExistingRedirectTesting.xml.config" />
+    <Content Include="Skins\Default\Views\Shared\_Slider.cshtml" />
+    <Content Include="Views\CheckoutAddress\_AddressEdit.cshtml" />
+    <Content Include="Views\Address\_Detail.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

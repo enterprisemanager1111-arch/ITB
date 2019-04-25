@@ -192,7 +192,24 @@ namespace AspDotNetStorefront.Controllers
 				JsonRequestBehavior.AllowGet);
 		}
 
-		[HttpPost]
+        [HttpPost]
+        [RequireCustomerRecordFilter]
+        public ActionResult GetMiniCart()
+        {
+            var customer = HttpContext.GetCustomer();
+            var response = CartActionProvider.GetMiniCart(customer);
+            var notices = response.Messages
+                .Select(n => n.ConvertToAjaxNotice());
+            var cart = response.UpdatedCart;
+            return Json(
+                data: new AjaxAddToCartData(
+                    status: response.Status.ToString(),
+                    messages: notices,
+                    minicartData: GetMinicartData(customer, cart, notices)),
+                behavior: JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
 		[RequireCustomerRecordFilter]
 		public ActionResult AjaxAddToCart(AddToCartPostModel model)
 		{

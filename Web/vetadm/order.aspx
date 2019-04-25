@@ -18,8 +18,20 @@
 
         <asp:Panel ID="pnlOrderDetails" runat="server" Visible="true">
             <div class="item-action-bar">
+                <div id="divFaxes" runat="server">
+                    <label style="font-size: medium">View Faxes:</label>
+                    <asp:ListView runat="server" ID="lstFaxes">
+                        <ItemTemplate>
+                            <asp:Button ID="btnViewFax" CssClass="btn btn-primary" CommandArgument="<%# Container.DataItem.ToString() %>"
+                                Text='<%# Container.DataItem.ToString().Length > 10 ? Container.DataItem.ToString().Substring(0, 9) + "..." :  Container.DataItem.ToString() %>'
+                                runat="server"
+                                OnClick="btnViewFax_OnClick" />
+                        </ItemTemplate>
+                    </asp:ListView>
+                </div>
                 <asp:HyperLink runat="server" ID="btnCloseTop" CssClass="btn btn-default" NavigateUrl="<%# ReturnUrlTracker.GetHyperlinkReturnUrl() %>" Text="<%$Tokens:StringResource, admin.common.close %>" />
                 <asp:Button ID="btnViewReceipt" CssClass="btn btn-primary" Text="<%$Tokens:StringResource, admin.orderframe.OpenNewReceiptWindowHere %>" runat="server" OnClick="btnViewReceipt_Click" />
+
             </div>
 
             <div id="divOrderContents" runat="server" class="white-ui-box" visible="true">
@@ -361,16 +373,17 @@
                         <div id="div1" runat="server">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <asp:GridView ID="faxesGrid" runat="server" AutoGenerateColumns="False" >
+                                    <asp:GridView ID="faxesGrid" runat="server" AutoGenerateColumns="False">
                                         <Columns>
-                                            <asp:BoundField   ItemStyle-Width="200" HeaderText="Fax Number" DataField="FaxNumber"/>
-                                            <asp:BoundField  ItemStyle-Width="200" HeaderText="Sent Date" DataField="SentDate" DataFormatString="{0:MM/dd/yyyy}" HtmlEncode="False" />
-                                            <asp:BoundField   ItemStyle-Width="200" HeaderText="Result" DataField="Note"/>
+                                            <asp:BoundField ItemStyle-Width="200" HeaderText="Fax Number" DataField="FaxNumber" />
+                                            <asp:BoundField ItemStyle-Width="200" HeaderText="Sent Date" DataField="SentDate" DataFormatString="{0:MM/dd/yyyy}" HtmlEncode="False" />
+                                            <asp:BoundField ItemStyle-Width="200" HeaderText="Result" DataField="Note" />
+                                            <asp:BoundField ItemStyle-Width="200" HeaderText="Prescription" DataField="Prescription" />
                                         </Columns>
                                     </asp:GridView>
                                 </div>
                             </div>
-                            <div class="row">
+                            <%--  <div class="row">
                                 <div class="col-md-4">
                                     <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.LastDateFaxSent %>" />
                                 </div>
@@ -385,15 +398,66 @@
                                 <div class="col-md-8">
                                     <asp:Literal runat="server" ID="lblCountFaxesSent" />
                                 </div>
-                            </div>
-                            <div class="row">
+                            </div>--%>
+                            <%-- <div class="row">
                                 <div class="col-md-4">
                                     <asp:Button ID="btnStopFaxes" runat="server" OnClick="btnStopFaxes_Click" CssClass="btn btn-primary" Text="<%$Tokens:StringResource, admin.orderframe.StopSendFax %>" />
                                     <asp:Literal runat="server" ID="lblFaxesStopped" Text="<%$Tokens:StringResource, admin.orderframe.FaxesStopped %>" />
                                 </div>
+                            </div>--%>
+                        </div>
+                    </div>
+
+                    <div id="divPrescriptionsToFax" class="white-ui-box" runat="server">
+                        <div class="white-box-heading">
+                            <asp:Literal runat="server" Text="Prescriptions To Fax" />
+                        </div>
+                        <div id="div3" runat="server">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            Prescription Name
+                                        </div>
+                                        <div class="col-md-2">
+                                            Sent Count
+                                        </div>
+                                        <div class="col-md-3">
+                                            Last Date Sent
+                                        </div>
+                                        <div class="col-md-2">
+                                        </div>
+                                    </div>
+                                    <asp:ListView runat="server" ID="lstPrescriptions">
+                                        <ItemTemplate>
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <a href='<%# "prescription.aspx?id=" + DataBinder.Eval(Container.DataItem, "Id") %>'>
+                                                        <%# DataBinder.Eval(Container.DataItem, "Prescription").ToString().Length > 40 ? 
+                                                       DataBinder.Eval(Container.DataItem, "Prescription").ToString().Substring(0, 39) + "..." : 
+                                                       DataBinder.Eval(Container.DataItem, "Prescription") %>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <%# DataBinder.Eval(Container.DataItem, "CountFaxesSent") %>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <%# DataBinder.Eval(Container.DataItem, "LastDateFaxSent") %>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <asp:Button ID="btnViewFax" CssClass="btn btn-primary" Visible='<%# !Convert.ToBoolean(DataBinder.Eval(Container.DataItem, "StopFaxes")) %>'
+                                                        Text='Stop Fax' CommandArgument='<%# DataBinder.Eval(Container.DataItem, "Id") %>' OnClick="btnStopFax_OnClick"
+                                                        runat="server" /> 
+                                                    <asp:Literal runat="server" ID="lblFaxesStopped" Text="Fax Stopped" Visible='<%# Convert.ToBoolean(DataBinder.Eval(Container.DataItem, "StopFaxes")) %>' />
+                                                </div>
+                                            </div>
+                                        </ItemTemplate>
+                                    </asp:ListView>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 <div id="divRightColumn" runat="server" class="col-md-6" visible="true">
@@ -509,7 +573,8 @@
                                     <asp:Repeater ID="rptChildOrders" runat="server" OnItemDataBound="rptChildOrders_ItemDataBound">
                                         <ItemTemplate>
                                             <div>
-                                                <asp:HyperLink ID="childLink" runat="server" Text='<%# Eval("OrderNumber") %>' Target="_blank" /></div>
+                                                <asp:HyperLink ID="childLink" runat="server" Text='<%# Eval("OrderNumber") %>' Target="_blank" />
+                                            </div>
                                         </ItemTemplate>
                                     </asp:Repeater>
                                 </div>

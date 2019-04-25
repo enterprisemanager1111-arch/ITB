@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" CodeFile="GMCFeed.aspx.cs" Inherits="GMCFeed" %>

@@ -7,19 +7,25 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Mime;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Mvc;
+using System.Xml.Serialization;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
+using Newtonsoft.Json;
 
 namespace AspDotNetStorefront.Controllers
 {
     public class HomeController : Controller
     {
+        private const string API_KEY = "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51";
+
         [PageTypeFilter(PageTypes.Home)]
         public ActionResult Index()
         {
@@ -45,7 +51,7 @@ namespace AspDotNetStorefront.Controllers
         public async Task<JsonResult> SendAutomatedFaxes(AutomatedFaxesRequest request)
         {
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
-            if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
 
             var response = new AutomatedFaxesResponse { FaxNumbersSent = new List<string>() };
             var prescriptionsToFax = PrescriptionToFax.GetPrescriptionsToFax().Where(p => !p.StopFaxes && p.CountFaxesSent < 3);
@@ -82,7 +88,7 @@ namespace AspDotNetStorefront.Controllers
                                 response.FaxNumbersSent.Add(p.VeterinaryFax);
                                 PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
                                 PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                    sFaxResponse.Message, fax);
+                                    sFaxResponse.Message, fax, p.Prescription);
                             }
                         }
                     }
@@ -101,7 +107,7 @@ namespace AspDotNetStorefront.Controllers
         public async Task<JsonResult> UpdateAutomatedFaxStatuses(AutomatedFaxesRequest request)
         {
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
-            if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
 
             var response = new AutomatedFaxesResponse { FaxNumbersSent = new List<string>() };
             var prescriptionsToFax = PrescriptionToFaxHistory.GetPrescriptionToFaxHistoryForUpdates();
@@ -139,7 +145,7 @@ namespace AspDotNetStorefront.Controllers
         public async Task<JsonResult> PurgeData(PurgeDataRequest request)
         {
             if (request == null) return Json(new PurgeDataResponse { Result = "Invalid Request" });
-            if ((request.AccessCode ?? string.Empty) != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return Json(new PurgeDataResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new PurgeDataResponse { Result = "Invalid Request" });
 
             var response = new PurgeDataResponse();
             try
@@ -153,28 +159,93 @@ namespace AspDotNetStorefront.Controllers
 
             return Json(response);
         }
+
+        [HttpPost]
+        public async Task<JsonResult> NewFaxReceived(ReceivedFaxRequest request)
+        {
+            if (request == null) return Json(new ReceivedFaxResponse { Result = "Invalid Request" });
+            if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new ReceivedFaxResponse { Result = "Invalid Request" });
+
+            var response = new ReceivedFaxResponse();
+            try
+            {
+                response.Success = await PrescriptionToFax.AddFaxReceivedBackFromVet(request.OrderNumber, request.FaxFileName);
+            }
+            catch (Exception ex)
+            {
+                response.Result = ex.Message;
+            }
+
+            return Json(response);
+        }
+
+        //[HttpPost]
+        //public async Task<XmlResult> ProductFeed()
+        //{
+        //    //if (key != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return new XmlResult(new ProductFeedResponse { Status = "Invalid Request" });
+
+        //    //var products = await AppLogic.GetProductFeed();
+        //    var response = new ProductFeedResponse
+        //    {
+        //        Status = "OK",
+        //        Products = new List<ProductDTO>()
+        //    };
+
+        //    return new XmlResult(response);
+        //}
+
+        [HttpGet]
+        public ContentResult GetHomeSliders()
+        {
+            var homeSlidersXML = new Topic("Home.Sliders");
+
+            XmlSerializer serializer = new XmlSerializer(typeof(Sliders));
+            Sliders homeSliders;
+            using (TextReader reader = new StringReader(homeSlidersXML.ContentsRAW))
+            {
+                homeSliders = (Sliders)serializer.Deserialize(reader);
+            }
+
+            var homeSlidersJson = JsonConvert.SerializeObject(homeSliders);
+            return Content(homeSlidersJson, contentType: "application/json");
+        }
     }
 
-    public class PurgeDataRequest
-    {
-        public string AccessCode { get; set; }
-    }
+    //public class XmlResult : ActionResult
+    //{
+    //    private object objectToSerialize;
 
-    public class PurgeDataResponse
-    {
-        public string Result { get; set; }
-        public int RecordsDeleted { get; set; }
-    }
+    //    /// <summary>
+    //    /// Initializes a new instance of the <see cref="XmlResult"/> class.
+    //    /// </summary>
+    //    /// <param name="objectToSerialize">The object to serialize to XML.</param>
+    //    public XmlResult(object objectToSerialize)
+    //    {
+    //        this.objectToSerialize = objectToSerialize;
+    //    }
 
-    public class AutomatedFaxesRequest
-    {
-        public string AccessCode { get; set; }
-    }
+    //    /// <summary>
+    //    /// Gets the object to be serialized to XML.
+    //    /// </summary>
+    //    public object ObjectToSerialize
+    //    {
+    //        get { return this.objectToSerialize; }
+    //    }
 
-    public class AutomatedFaxesResponse
-    {
-        public string Result { get; set; }
-        public List<string> FaxNumbersSent { get; set; } //Fax numbers where it was successfully sent
-    }
+    //    /// <summary>
+    //    /// Serialises the object that was passed into the constructor to XML and writes the corresponding XML to the result stream.
+    //    /// </summary>
+    //    /// <param name="context">The controller context for the current request.</param>
+    //    public override void ExecuteResult(ControllerContext context)
+    //    {
+    //        if (this.objectToSerialize != null)
+    //        {
+    //            context.HttpContext.Response.Clear();
+    //            var xs = new System.Xml.Serialization.XmlSerializer(this.objectToSerialize.GetType());
+    //            context.HttpContext.Response.ContentType = "text/xml";
+    //            xs.Serialize(context.HttpContext.Response.Output, this.objectToSerialize);
+    //        }
+    //    }
+    //}
 }
 

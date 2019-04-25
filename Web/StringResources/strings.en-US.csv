@@ -107,7 +107,7 @@ address.address1.label,Address Line 1,1
 address.address1.length,Your address lines must each be 100 characters or less,1
 address.address1.required,Please enter your street address,1
 address.address2.example,Fourth floor,1
-address.address2.label,Address Line 2,1
+address.address2.label,Address/Suite Line 2,1
 address.address2.length,Your address lines must each be 100 characters or less,1
 address.addshipping,Add New Shipping Address,1
 address.city.example,New York,1

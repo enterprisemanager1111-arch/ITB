@@ -46,6 +46,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string DeleteItem = "DeleteItem";
 		public static readonly string DeleteMinicartItem = "DeleteMinicartItem";
 		public static readonly string Detail = "Detail";
+        public static readonly string DetailPartial = "DetailPartial";
 		public static readonly string Download = "Download";
 		public static readonly string Edit = "Edit";
 		public static readonly string EmailProduct = "EmailProduct";

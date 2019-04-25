@@ -1,0 +1,79 @@
+﻿@model AddressDetailViewModel
+
+@{
+    var addressType = Request.QueryString["AddressType"];
+}
+
+<div class="row">
+    <div class="col-md-offset-1 col-md-10">
+
+        <h1>@Model.Header</h1>
+
+        <form action="@Request.Url.PathAndQuery" id="frmAddAddress" method="post">
+            @Html.Partial(ViewNames.EditAddressPartial, Model)
+
+            @Html.Hidden("AddressType", addressType)
+            @if (Model.Address.Id.HasValue)
+            {
+                <input type="submit" id="btnUpdateAddress"
+                       class="btn btn-primary update-button"
+                       value="@Html.StringResource("address.cs.66")" />
+
+                @*<a href="@Url.Action(ActionNames.Delete, new { addressId = Model.Address.Id.Value, returnUrl = Model.ReturnUrl })"
+                   class="btn btn-default delete-button"
+                   onclick="return confirm('@Html.JavascriptString(AppLogic.GetString("address.deleteconfirm"))');">@Html.StringResource("address.cs.67")</a>*@
+                <a id="btnCancelAddAddress" href="javascript:void(0);" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
+            }
+            else
+            {
+                <input type="submit" id="btnAddAddress"
+                       class="btn btn-primary update-button"
+                       value="@Html.StringResource("address.cs.65")" />
+                <a id="btnCancelAddAddress" href="javascript:void(0);" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
+            }
+        </form>
+    </div>
+</div>
+
+<script>
+    $('#btnAddAddress,#btnUpdateAddress').click(function (e) {
+        e.preventDefault();
+
+        var addressForm = $("#frmAddAddress");
+
+        var validForm = addressForm.valid();
+        if (!validForm) return;
+
+        var url = addressForm.attr("action");
+        var data = addressForm.serialize();
+        $.post(url,
+            data,
+            function (contentResult) {
+                //var addressType = addAddressForm.find('#AddressType').val();
+                //var addressOptions = $(".address-options-" + addressType);
+                //if (addressOptions) {
+                //    addressOptions.append(contentResult);
+                //}
+
+                //var otherRadioOptionsName = addressType == "Shipping" ? "Billing" : addressType;
+                //var otherRadioOptions = $(".address-options-" + otherRadioOptionsName);
+                //if (otherRadioOptions) {
+                //    debugger;
+                //    var otherRadioContent = $($.parseHTML(contentResult));
+                //    otherRadioContent.find('input[type=radio]').removeAttr('checked', false);
+
+                //    otherRadioOptions.append(otherRadioContent[1].outerHTML);
+                //}
+
+                var addressModal = $("#address-modal");
+                addressModal.modal('hide');
+
+                window.location.href = window.location.href;
+            });
+    });
+
+    $('#btnCancelAddAddress').click(function (e) {
+        var addressModal = $("#address-modal");
+        addressModal.modal('hide');
+    });
+</script>

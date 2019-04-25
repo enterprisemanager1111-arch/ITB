@@ -38,7 +38,8 @@
     {
         <li>
             <a id="js-header-checkout-link"
-               href="@Html.AttributeBool(Model.CartHasItems, Url.Action(ActionNames.Index, ControllerNames.Checkout))"
+               @*href="@Html.AttributeBool(Model.CartHasItems, Url.Action(ActionNames.Index, ControllerNames.Checkout))"*@
+               href="javascript:void(0)"
                class="user-link checkout-link"
                disabled="@Html.AttributeBool(!Model.CartHasItems, "disabled")">
 

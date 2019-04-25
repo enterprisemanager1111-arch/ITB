@@ -67,6 +67,24 @@ namespace AspDotNetStorefrontAdmin {
         protected global::System.Web.UI.WebControls.Panel pnlOrderDetails;
         
         /// <summary>
+        /// divFaxes control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divFaxes;
+        
+        /// <summary>
+        /// lstFaxes control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListView lstFaxes;
+        
+        /// <summary>
         /// btnCloseTop control.
         /// </summary>
         /// <remarks>
@@ -607,40 +625,31 @@ namespace AspDotNetStorefrontAdmin {
         protected global::System.Web.UI.WebControls.GridView faxesGrid;
         
         /// <summary>
-        /// lblLastDateFaxSent control.
+        /// divPrescriptionsToFax control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal lblLastDateFaxSent;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPrescriptionsToFax;
         
         /// <summary>
-        /// lblCountFaxesSent control.
+        /// div3 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal lblCountFaxesSent;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl div3;
         
         /// <summary>
-        /// btnStopFaxes control.
+        /// lstPrescriptions control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnStopFaxes;
-        
-        /// <summary>
-        /// lblFaxesStopped control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal lblFaxesStopped;
+        protected global::System.Web.UI.WebControls.ListView lstPrescriptions;
         
         /// <summary>
         /// divRightColumn control.

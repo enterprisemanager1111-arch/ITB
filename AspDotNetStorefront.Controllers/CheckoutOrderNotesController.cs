@@ -47,7 +47,7 @@ namespace AspDotNetStorefront.Controllers
 
 			customer.UpdateCustomer(orderNotes: model.OrderNotes.Trim());
 
-			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
-		}
+            return Content("");
+        }
 	}
 }

@@ -28,6 +28,14 @@ namespace AspDotNetStorefrontCore
 
 		#region Add To Cart methods
 
+        public CartActionResponse GetMiniCart(Customer customer)
+        {
+            return new CartActionResponse(
+                updatedCart: CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID()),
+                status: CartActionStatus.Success,
+                messages: null);
+        }
+
 		public CartActionResponse AddItemToCart(AddToCartContext context)
 		{
 			CartActionResponse response;

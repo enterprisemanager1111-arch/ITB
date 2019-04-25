@@ -1,5 +1,7 @@
 ﻿@model AccountCreateIndexViewModel
 
+<script src="/Scripts/imask.js"></script>
+
 <div class="page-wrap account-create-page">
 	<h1 class="account-page-header">
 		@Html.StringResource("Header.CreateAccount")
@@ -83,8 +85,8 @@
 					}
 
 					@Html.EditorEntryFor(
-						expression: (m => m.Account.IsOkToEmail),
-						@class: "okay-to-email")
+                        expression: (m => m.Account.IsOkToEmail),
+                        @class: "okay-to-email")
 
 					@if(Model.DisplayCaptcha)
 					{
@@ -104,3 +106,14 @@
 		</div>
 	}
 </div>
+
+<script>
+    var phoneSearchMask = new IMask(
+        document.getElementById('Account_Phone'), {
+            mask: '000-000-0000'
+        });
+
+    $(document).ready(function(){
+        $("input#Account_IsOkToEmail.check-box").prop("checked", true);
+    });
+</script>

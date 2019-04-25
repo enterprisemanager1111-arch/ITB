@@ -305,6 +305,17 @@ namespace AspDotNetStorefrontCore
 				new SqlParameter("customerId", customerId)) == 0;
 		}
 
+        public static void TransferCartToRegisteredCustomer(int temporaryCustomerId, int registeredCustomerId)
+        {
+                DB.ExecuteSQL(
+                    "Update ShoppingCart set CustomerID = @registeredCustomerId where CustomerID = @temporaryCustomerId",
+                    new []
+                    {
+                        new SqlParameter("@temporaryCustomerId", temporaryCustomerId),
+                        new SqlParameter("@registeredCustomerId", registeredCustomerId), 
+                    });
+        }
+
 		/// <summary>
 		/// Total quantity of CartItems.
 		/// </summary>
