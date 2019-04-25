@@ -44,6 +44,9 @@
 					<li><a href="recurringorders.aspx"><asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.menu.orderrecurringpending %>" /></a></li>
 				</ul>	
 			</li>	
+		    <li class="">
+		        <a href="orderreceivedfaxes.aspx"><i class="fa fa-fax"></i><asp:Literal runat="server" ID="faxesMenuItem" /></a>
+		    </li>	
 			<li class="flyout">
 				<a href="#" class="toggle"><i class="fa fa-copy"></i><asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.menu.Content %>" /></a>
 				<ul class="admin-menu">

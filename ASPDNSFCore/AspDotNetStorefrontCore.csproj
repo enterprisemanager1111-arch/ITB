@@ -77,6 +77,9 @@
     <Reference Include="CMPCDotNet">
       <HintPath>..\AssemblyReferences\CMPCDotNet.dll</HintPath>
     </Reference>
+    <Reference Include="Dapper, Version=1.50.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\AssemblyReferences\packages\Dapper.1.50.5\lib\net451\Dapper.dll</HintPath>
+    </Reference>
     <Reference Include="eWorld.UI">
       <HintPath>..\AssemblyReferences\eWorld.UI.dll</HintPath>
     </Reference>
@@ -86,6 +89,7 @@
     <Reference Include="itextsharp">
       <HintPath>..\AssemblyReferences\itextsharp.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\AssemblyReferences\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>

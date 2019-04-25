@@ -137,7 +137,11 @@
   <ItemGroup>
     <Compile Include="AccountController.cs" />
     <Compile Include="AddressController.cs" />
-    <Compile Include="BestSellersController.cs" />
+    <Compile Include="API Requests Responses\AutomatedFaxesRequest.cs" />
+    <Compile Include="API Requests Responses\AutomatedFaxesResponse.cs" />
+    <Compile Include="API Requests Responses\BestSellersController.cs" />
+    <Compile Include="API Requests Responses\ReceivedFaxRequest.cs" />
+    <Compile Include="API Requests Responses\ReceivedFaxResponse.cs" />
     <Compile Include="BraintreeController.cs" />
     <Compile Include="BreadcrumbController.cs" />
     <Compile Include="CaptchaController.cs" />
@@ -170,6 +174,11 @@
     <Compile Include="Classes\SendWelcomeEmailProvider.cs" />
     <Compile Include="Classes\TypeUtilities.cs" />
     <Compile Include="Classes\VariantAttributeType.cs" />
+    <Compile Include="API Requests Responses\ProductFeedResponse.cs" />
+    <Compile Include="API Requests Responses\PurgeDataRequest.cs" />
+    <Compile Include="API Requests Responses\PurgeDataResponse.cs" />
+    <Compile Include="API Requests Responses\Slider.cs" />
+    <Compile Include="API Requests Responses\Sliders.cs" />
     <Compile Include="UpsellProductsController.cs" />
     <Compile Include="ContactUsController.cs" />
     <Compile Include="CountryController.cs" />

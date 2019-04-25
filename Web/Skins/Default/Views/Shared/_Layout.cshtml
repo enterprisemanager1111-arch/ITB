@@ -66,50 +66,54 @@
 
     @Html.Partial("_BodyOpen")
     <div class="background">
-        <div class="body-background">
-            <div class="container">
-                <div class="row header-row">
-                    <div class="header-top">
+        <div class="body-background ">
+            <div style="background-color: #932729;">
+                <div class="container navwrap-container">
+                    <div class="row header-row">
+                        <div class="header-top">
 
-                        <div class="col-md-4 col-sm-4 col-xs-12">
-                            @Html.Topic("Template.Logo")
+                            <div class="col-md-4 col-sm-4 col-xs-12" style="padding-top: 10px;">
+                                @Html.Topic("Template.Logo")
+                            </div>
+
+                            <div id="logo-2" class="col-md-3 col-sm-3" style="padding-top: 10px;">
+                                @Html.Topic("Template.helpdesk")
+                            </div>
+
+                            <div class="col-md-3 col-sm-3 col-xs-12 account-sec" style="padding-top: 10px;">
+                                @Html.Action(ActionNames.Index, ControllerNames.UserLinks)
+                                <div style="clear: both;"></div>
+                                @Html.Topic("Template.Freeshipping")
+                            </div>
+
+                            @{
+                                @Html.Topic("Template.TrustGuard")
+
+                                @*if (CommonLogic.GetThisPageName(false) == "default.aspx" || CommonLogic.GetThisPageName(false) == "")
+                                    {
+                                         @Html.Topic("Template.TrustGuard")
+                                    }
+                                    elseHT
+                                    {
+                                          @Html.Topic("Template.AccreditedBusiness")
+                                    }*@
+                            }
+                            <div class="clearfix"></div>
                         </div>
 
-                        <div id="logo-2" class="col-md-3 col-sm-3">
-                            @Html.Topic("Template.helpdesk")
-                        </div>
+                        @Html.Topic("Template_Swiftype_Search")
 
-                        <div class="col-md-3 col-sm-3 col-xs-12 account-sec" style="padding-top: 10px;">
-                            @Html.Action(ActionNames.Index, ControllerNames.UserLinks)
-                            <div style="clear:both;"></div>
-                            @Html.Topic("Template.Freeshipping")
-                        </div>
+                        @*<div class="col-md-12 top-search">
+                                @Html.Partial(ViewNames.SearchPartial)
+                            </div>*@
 
-                        @{
-                            @Html.Topic("Template.TrustGuard")
-
-                            @*if (CommonLogic.GetThisPageName(false) == "default.aspx" || CommonLogic.GetThisPageName(false) == "")
-                                {
-                                     @Html.Topic("Template.TrustGuard")
-                                }
-                                else
-                                {
-                                      @Html.Topic("Template.AccreditedBusiness")
-                                }*@
-                        }
-                        <div class="clearfix"></div>
                     </div>
 
-                    @Html.Topic("Template_Swiftype_Search")
-
-                    @*<div class="col-md-12 top-search">
-                            @Html.Partial(ViewNames.SearchPartial)
-                        </div>*@
-
+                    <div class="clearfix"></div>
                 </div>
 
-                <div class="clearfix"></div>
             </div>
+
 
             <div id="navWrap">
                 <div class="container">
@@ -209,15 +213,25 @@
                 </div>
             </div>
 
+            @*NEW SLIDER*@
+            
+            <!-- PROMOTION -->
+            <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -4px; height: 40px">
+                <div id="promoMessage" style="width: 25%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
+                    FREE SHIPPING OVER $75
+                </div>
+            </div>
+            <!-- END PROMOTION -->
+
+            @if (Request.Url.AbsolutePath.Equals("/") || Request.Url.AbsolutePath.Equals("/default.aspx"))
+            {
+                Html.RenderPartial("_Slider");
+            }
+
+            @*END NEW SLIDER*@
 
             <div class="container">
-                <!-- PROMOTION -->
-                <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -10px; height: 40px">
-                    <div id="promoMessage" style="width: 50%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
-                        FREE SHIPPING OVER $75
-                    </div>
-                </div>
-                <!-- END PROMOTION -->
+
                 <div class="notices">
                     @Html.Action(ActionNames.Index, ControllerNames.Notice)
                 </div>

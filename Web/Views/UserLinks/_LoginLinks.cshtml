@@ -6,11 +6,11 @@
         <i class="fa fa-user"></i>
         Welcome @Customer.Current.FirstName
     </a>
-    <span>|</span>
-    
-   
-     <a href="/account.aspx" title="Your account"><i class="fa fa-sign-in"></i> My Account</a>
-        <span>|</span>
+    <span class="white-pipe">|</span>
+
+
+    <a href="/account.aspx" title="Your account" class="my-account"><i class="fa fa-sign-in"></i> My Account</a>
+    <span class="white-pipe">|</span>
 
     <a href="@Url.Action(ActionNames.SignOut, ControllerNames.Account)" class="user-link log-out-link bdr" title="Logout">
         <i class="fa fa-power-off"></i>
@@ -26,7 +26,7 @@ else
         @Html.StringResource("skinbase.cs.4")
     </a>
 
-    <span>|</span>
-       <a href="/account.aspx" title="Your account"><i class="fa fa-sign-in"></i> My Account</a>
-        
+    <span style="color:white">|</span>
+    <a href="/account.aspx" title="Your account" style="color:white"><i class="fa fa-sign-in"></i> My Account</a>
+
 }

@@ -19,7 +19,7 @@ using System.Xml.Serialization;
 public partial class AddTaxiFeed : System.Web.UI.Page
 {
     public string ROOT_PATH = AppDomain.CurrentDomain.BaseDirectory.ToString() + "/images";
-    public const string HL_CONN = "Data Source = 10.160.170.86; Initial Catalog = heartlandvetsupply; User Id = heartlandvetsupply; Password=xafRefu8;Persist Security Info=True;Packet Size = 4096";
+    public const string HL_CONN = "Data Source = 10.160.147.249; Initial Catalog = heartlandvetsupply; User Id = heartlandvetsupply; Password=xafRefu8;Persist Security Info=True;Packet Size = 4096";
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -86,7 +86,7 @@ public partial class AddTaxiFeed : System.Web.UI.Page
             sb.AppendLine("<g:sale_price>" + formatPriceSale(dr["saleprice"].ToString().Trim()) + "</g:sale_price>");
             sb.AppendLine("<g:sale_price_effective_date />");
             sb.AppendLine("<g:brand>" + xmlEscape(dr["Brand"].ToString().Trim()) + "</g:brand>");
-            
+
             if (dr["GTIN"].ToString().Trim().Length > 0)
                 sb.AppendLine("<g:gtin>" + xmlEscape(dr["GTIN"].ToString().Trim()) + "</g:gtin>");
             else
@@ -148,7 +148,7 @@ public partial class AddTaxiFeed : System.Web.UI.Page
         Response.ContentEncoding = System.Text.Encoding.UTF8;
         xDoc.Save(Response.Output);
     }
-    
+
     private string xmlEscape(string input)
     {
         return System.Security.SecurityElement.Escape(input);
@@ -218,7 +218,7 @@ public partial class AddTaxiFeed : System.Web.UI.Page
 
     private string GetProductImageUrl(string prodID)
     {
-        if(prodID.ToLower().IndexOf(".jpg") >= 0)
+        if (prodID.ToLower().IndexOf(".jpg") >= 0)
             return "https://www.heartlandvetsupply.com/images/product/medium/" + prodID;
         else
             return "https://www.heartlandvetsupply.com/images/product/medium/" + prodID + "_1_.jpg";

@@ -14,105 +14,127 @@
 <div class="address-control">
 
 
-	<div id="country-field">
-		@Html.DropDownListEntryFor(
-			expression: m => m.Address.Country,
-			values: Model.CountryOptions,
-			@class: "country js-country",
-			id: "ddlCountries")
-	</div>
+    <div id="country-field">
+        @Html.DropDownListEntryFor(
+            expression: m => m.Address.Country,
+            values: Model.CountryOptions,
+            @class: "country js-country",
+            id: "ddlCountries")
+    </div>
 
-	@if(Model.ShowNickName)
-	{
-		@Html.EditorEntryFor(
-			expression: m => m.Address.NickName,
-			@class: "nick-name")
-	}
-	<div class="row">
-		<div class="col-sm-6">
-			@Html.EditorEntryFor(
-				expression: m => m.Address.FirstName,
-				@class: "first-name")
-		</div>
-		<div class="col-sm-6">
-			@Html.EditorEntryFor(
-				expression: m => m.Address.LastName,
-				@class: "last-name")
-		</div>
-	</div>
+    @if (Model.ShowNickName)
+    {
+        @Html.EditorEntryFor(
+            expression: m => m.Address.NickName,
+            @class: "nick-name")
+    }
+    <div class="row">
+        <div class="col-sm-6">
+            @Html.EditorEntryFor(
+                expression: m => m.Address.FirstName,
+                @class: "first-name")
+        </div>
+        <div class="col-sm-6">
+            @Html.EditorEntryFor(
+                expression: m => m.Address.LastName,
+                @class: "last-name")
+        </div>
+    </div>
 
-	@Html.EditorEntryFor(
-		expression: m => m.Address.Phone,
-		@class: "phone-number phoneUS")
+    @Html.EditorEntryFor(
+        expression: m => m.Address.Phone,
+        @class: "phone-number phoneUS")
 
-	
-	@if(Model.ShowCompanyField)
-	{
-		@Html.EditorEntryFor(
+
+    @if (Model.ShowCompanyField)
+    {
+        @Html.EditorEntryFor(
         expression: m => m.Address.Company,
         @class: "company")
-	}
-    
-	
-	@Html.EditorEntryFor(
-		expression: m => m.Address.Address1,
-		@class: "address-one")
+    }
 
-	<div class="row">
-		<div class="col-sm-6">
-			@Html.EditorEntryFor(
-				expression: m => m.Address.Address2,
-				@class: "address-two")
-		</div>
-		<div class="col-sm-6">
-			@Html.EditorEntryFor(
-				expression: m => m.Address.Suite,
-				@class: "suite")
-		</div>
-	</div>
 
-	@if(Model.ShowResidenceTypeField)
-	{
-		<div class="row">
-			<div class="col-sm-6">
-				<div class="form-group">
-					<label class="form-label form-label-required">
-						<span class="form-label-prefix form-label-prefix-required">
-							@Html.StringResource("label.requiredPrefix")
-						</span>
-						<span class="form-label-wrap">@Html.StringResource("address.type.label")</span>
-						<span class="form-label-suffix form-label-suffix-required">@Html.StringResource("label.requiredSuffix")</span>
-					</label>
+    @Html.EditorEntryFor(
+        expression: m => m.Address.Address1,
+        @class: "address-one")
 
-					<div class="entry-feedback-wrapper">
-						@Html.DropDownListFor(m => m.Address.ResidenceType, Model.ResidenceTypeOptions, new
-						   {
-							   @class = "form-control"
-						   })
-					</div>
-				</div>
-			</div>
-		</div>
-	}
+    <div class="row">
+        <div class="col-sm-6">
+            @Html.EditorEntryFor(
+                expression: m => m.Address.Address2,
+                @class: "address-two")
+        </div>
+        @*Hide the Suite field*@
+        <div class="col-sm-6" style="display: none">
+            @Html.EditorEntryFor(
+                expression: m => m.Address.Suite,
+                @class: "suite")
+        </div>
+        @if (Model.ShowResidenceTypeField)
+        {
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="form-label form-label-required">
+                        <span class="form-label-prefix form-label-prefix-required">
+                            @Html.StringResource("label.requiredPrefix")
+                        </span>
+                        <span class="form-label-wrap">@Html.StringResource("address.type.label")</span>
+                        <span class="form-label-suffix form-label-suffix-required">@Html.StringResource("label.requiredSuffix")</span>
+                    </label>
 
-	@Html.EditorEntryFor(
-		expression: m => m.Address.Zip,
-		@class: "postal-code js-postal-code")
+                    <div class="entry-feedback-wrapper">
+                        @Html.DropDownListFor(m => m.Address.ResidenceType, Model.ResidenceTypeOptions, new
+                        {
+                            @class = "form-control"
+                        })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 
-	<div class="row">
-		<div class="col-sm-6">
-			@Html.EditorEntryFor(
-				expression: m => m.Address.City,
-				@class: "city")
-		</div>
-		<div class="col-sm-6">
-			@Html.DropDownListEntryFor(
-				expression: m => m.Address.State,
-				values: Model.StateOptions,
-				@class: "state js-state",
-				id: "ddlStates")
-		</div>
-	</div>
+    @*@if(Model.ShowResidenceTypeField)
+        {
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label form-label-required">
+                            <span class="form-label-prefix form-label-prefix-required">
+                                @Html.StringResource("label.requiredPrefix")
+                            </span>
+                            <span class="form-label-wrap">@Html.StringResource("address.type.label")</span>
+                            <span class="form-label-suffix form-label-suffix-required">@Html.StringResource("label.requiredSuffix")</span>
+                        </label>
+
+                        <div class="entry-feedback-wrapper">
+                            @Html.DropDownListFor(m => m.Address.ResidenceType, Model.ResidenceTypeOptions, new
+                               {
+                                   @class = "form-control"
+                               })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }*@
+
+    @Html.EditorEntryFor(
+        expression: m => m.Address.Zip,
+        @class: "postal-code js-postal-code")
+
+    <div class="row">
+        <div class="col-sm-6">
+            @Html.EditorEntryFor(
+                expression: m => m.Address.City,
+                @class: "city")
+        </div>
+        <div class="col-sm-6">
+            @Html.DropDownListEntryFor(
+                expression: m => m.Address.State,
+                values: Model.StateOptions,
+                @class: "state js-state",
+                id: "ddlStates")
+        </div>
+    </div>
 
 </div>
 

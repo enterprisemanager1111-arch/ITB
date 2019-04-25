@@ -29,6 +29,7 @@ using AspDotNetStorefrontCore.Fax;
 using iTextSharp.text.pdf;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
+using Dapper;
 using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontCore
@@ -552,9 +553,9 @@ namespace AspDotNetStorefrontCore
                     fields.SetField("Patient Name", petName);
                     fields.SetField("Quantity Requested", rxQuantity);
                     fields.SetField("Owner Name", ownerName);
-                    fields.SetField("Pet Other Medications", otherRX);
-                    fields.SetField("Pet Allergies", allergies);
-                    fields.SetField("Pet Other Conditions", conditions);
+                    //fields.SetField("Pet Other Medications", otherRX);
+                    //fields.SetField("Pet Allergies", allergies);
+                    //fields.SetField("Pet Other Conditions", conditions);
                     //JWL test
                     fields.SetField("Date of Request", OrderDate);
                     fields.SetField("Patient Date of Birth", DOB);
@@ -583,8 +584,8 @@ namespace AspDotNetStorefrontCore
                             break;
                     }
                     fields.SetField("Canine", CxDog);
-                    fields.SetField("Equine", CxHorse); 
-                    fields.SetField("Feline", CxCat); 
+                    fields.SetField("Equine", CxHorse);
+                    fields.SetField("Feline", CxCat);
                     fields.SetField("Other", CxOther);
                     if (CxOther == "Yes")
                     {
@@ -5527,6 +5528,27 @@ namespace AspDotNetStorefrontCore
             return regex.IsMatch(HttpContext.Current.Request.UserAgent.ToLower());
         }
 
+        public static async Task<List<ProductDTO>> GetProductFeed()
+        {
+            using (var conn = new SqlConnection(DB.GetDBConn()))
+            {
+                var lookup = new Dictionary<int, ProductDTO>();
+                await conn.QueryAsync<ProductDTO, ProductVariantDTO, ProductDTO>("FeedonomicsFeed", (p, pv) =>
+                {
+                    ProductDTO product;
+                    if (!lookup.TryGetValue(p.ProductID, out product))
+                    {
+                        lookup.Add(p.ProductID, product = p);
+                    }
+                    if (product.ProductVariants == null)
+                        product.ProductVariants = new List<ProductVariantDTO>();
+                    product.ProductVariants.Add(pv);
+                    return product;
+                }, splitOn: "ProductVariantID");
+                return lookup.Values.ToList();
+            }
+        }
+
 
         /// <summary>
         /// Checking for shopping record
@@ -5579,6 +5601,8 @@ namespace AspDotNetStorefrontCore
         /*end by citytech*/
     }
 
+
+
     public static class AppStartLogger
     {
         public static void WriteLine(String Message)
@@ -5607,5 +5631,41 @@ namespace AspDotNetStorefrontCore
         }
     }
 
+    public class ProductDTO
+    {
+        public int ProductID { get; set; }
+        public string ProductName { get; set; }
+        public string ProductSummary { get; set; }
+        public string ProductDescription { get; set; }
+        public string ProductMiscText { get; set; }
+        public string ProductSETitle { get; set; }
+        public string ProductSEAltText { get; set; }
+        public string ProductRelatedProductIDs { get; set; }
+        public string ProductUpsellProductIds { get; set; }
+        public string ProductImageFIleNameOverride { get; set; }
+        public string ProductSKU { get; set; }
+        public string ProductFroogleDescription { get; set; }
+        public string ProductSEKeywords { get; set; }
+        public string ProductManufacturerBrand { get; set; }
+        public string ProductLabel { get; set; }
+        public string ProductExtensionData3 { get; set; }
 
+        public List<ProductVariantDTO> ProductVariants { get; set; }
+    }
+
+    public class ProductVariantDTO
+    {
+        public int ProductVariantID { get; set; }
+        public string ProductVariantName { get; set; }
+        public string ProductVariantManufacturerPartNumber  { get; set; }
+        public string ProductVariantPrice { get; set; }
+        public string ProductVariantSalePrice { get; set; }
+        public string ProductVariantFroogleDescription { get; set; }
+        public string ProductVariantDescription { get; set; }
+        public string ProductVariantUPC { get; set; }
+        public string ProductVariantWeight { get; set; }
+        public string ProductVariantInventory { get; set; }
+        public string ProductVariantVaccine { get; set; }
+        public string ProductVariantFreeShipping { get; set; }
+    }
 }

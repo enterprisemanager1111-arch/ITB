@@ -1,5 +1,8 @@
-﻿<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	
+﻿<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
 @* Search appconfigs/settings for 'meta' to set the global page title and other meta tags *@
 @Html.Action(ActionNames.Detail, ControllerNames.MetaTag, new { metaTitle = @ViewBag.MetaTitle, metaDescription = @ViewBag.MetaDescription, metaKeywords = @ViewBag.MetaKeywords })
 
@@ -8,27 +11,27 @@
 
 @* Bundle and minify jQuery. *@
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
-	bundlePath: "~/scripts/jquery",
-	filePaths: new []
-	{
-		"~/scripts/jquery.js",
-		"~/scripts/jquery.adnsfalias.js"
-	}
+    bundlePath: "~/scripts/jquery",
+    filePaths: new []
+    {
+        "~/scripts/jquery.js",
+        "~/scripts/jquery.adnsfalias.js"
+    }
 )
 <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0077/8554.js" async="async"></script>
-<script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"25016218"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
+<script>(function (w, d, t, r, u) { var f, n, i; w[u] = w[u] || [], f = function () { var o = { ti: "25016218" }; o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad") }, n = d.createElement(t), n.src = r, n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && s !== "loaded" && s !== "complete" || (f(), n.onload = n.onreadystatechange = null) }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i) })(window, document, "script", "//bat.bing.com/bat.js", "uetq");</script>
 
 @* Bundle and minify CSS. *@
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
-	bundlePath: Url.SkinUrl("css/bundled"),
-	filePaths: new []
-	{
-		Url.AppRelativeSkinUrl("css/bootstrap.css"),
-		Url.AppRelativeSkinUrl("css/font-awesome.css"),
-		Url.AppRelativeSkinUrl("css/base.css"),
-		Url.AppRelativeSkinUrl("css/style.css"),
+    bundlePath: Url.SkinUrl("css/bundled"),
+    filePaths: new []
+    {
+        Url.AppRelativeSkinUrl("css/bootstrap.css"),
+        Url.AppRelativeSkinUrl("css/font-awesome.css"),
+        Url.AppRelativeSkinUrl("css/base.css"),
+        Url.AppRelativeSkinUrl("css/style.css"),
         Url.AppRelativeSkinUrl("css/minicart-style.css"),
-	}
+    }
 )
 
 <script>
@@ -47,16 +50,16 @@
 
 <!-- Google Analytics -->
 @*<script>
-    (function (i, s, o, g, r, a, m) {
-        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-            (i[r].q = i[r].q || []).push(arguments)
-        }, i[r].l = 1 * new Date(); a = s.createElement(o),
-        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-    ga('create', 'UA-1114271-1', 'auto');
-    ga('send', 'pageview');
-</script>*@
+        ga('create', 'UA-1114271-1', 'auto');
+        ga('send', 'pageview');
+    </script>*@
 <!-- End Google Analytics -->
 
 @Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })

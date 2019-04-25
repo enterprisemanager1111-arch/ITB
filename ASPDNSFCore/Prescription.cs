@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
-
+using System.Threading.Tasks;
 
 
 namespace AspDotNetStorefrontCore
@@ -17,6 +17,7 @@ namespace AspDotNetStorefrontCore
         public string Note { get; set; }
         public string FaxNumber { get; set; }
         public DateTime SentDate { get; set; }
+        public string Prescription { get; set; }
 
         public static void UpdateFaxHistory(string sendFaxQueueId, string note)
         {
@@ -43,7 +44,7 @@ namespace AspDotNetStorefrontCore
             }
         }
 
-        public static void Insert(string orderNumber, string sFaxId, string note, string faxNumber)
+        public static void Insert(string orderNumber, string sFaxId, string note, string faxNumber, string prescription)
         {
             try
             {
@@ -52,11 +53,12 @@ namespace AspDotNetStorefrontCore
             ,OrderNumber
            ,[Note]
            ,FaxNumber
+           , Prescription
            )
      VALUES
            (@sFaxId,
             @orderNumber,
-            @note, @faxNumber)");
+            @note, @faxNumber, @prescription)");
                 using (var cn = new SqlConnection(DB.GetDBConn()))
                 {
                     cmd.Connection = cn;
@@ -67,6 +69,7 @@ namespace AspDotNetStorefrontCore
                         cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
                         cmd.Parameters.AddWithValue("@note", note);
                         cmd.Parameters.AddWithValue("@faxNumber", faxNumber);
+                        cmd.Parameters.AddWithValue("@prescription", prescription);
 
                         cmd.ExecuteNonQuery();
                     }
@@ -128,7 +131,8 @@ namespace AspDotNetStorefrontCore
                 SentDate = Convert.ToDateTime(dr["SentDate"].ToString()),
                 OrderNumber = dr["OrderNumber"].ToString(),
                 Note = dr["Note"].ToString(),
-                FaxNumber = dr["FaxNumber"].ToString()
+                FaxNumber = dr["FaxNumber"].ToString(),
+                Prescription = Convert.ToString(dr["Prescription"])
             };
 
             return p;
@@ -137,7 +141,7 @@ namespace AspDotNetStorefrontCore
 
     public class PrescriptionToFax
     {
-        public int PrescriptionToFaxID { get; set; }
+        public int Id { get; set; }
         public string OrderNumber { get; set; }
         public string VeterinaryID { get; set; }
         public string VeterinaryName { get; set; }
@@ -160,6 +164,28 @@ namespace AspDotNetStorefrontCore
         public int CountFaxesSent { get; set; }
         public DateTime LastDateFaxSent { get; set; }
 
+        public static PrescriptionToFax GetPrescriptionToFax(int id)
+        {
+            string query = "SELECT * from PrescriptionToFax where Id = @Id";
+            DataTable dataTable = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+                var parameter = new SqlParameter("@Id", SqlDbType.Int);
+                parameter.Value = id;
+                dataTable.Load(DB.GetRS(query, conn, parameter));
+                conn.Close();
+            }
+
+            PrescriptionToFax prescription = new PrescriptionToFax();
+            if (dataTable.Rows.Count > 0)
+            {
+                prescription = ConvertObject(dataTable.Rows[0]);
+            }
+
+            return prescription;
+        }
+
         public static List<PrescriptionToFax> GetPrescriptionsToFax()
         {
             string query = "SELECT * from PrescriptionToFax where StopFax = 0";
@@ -181,7 +207,7 @@ namespace AspDotNetStorefrontCore
             return prescriptions;
         }
 
-        public static PrescriptionToFax GetPrescriptionToFax(string orderNumber)
+        public static List<PrescriptionToFax> GetPrescriptionsToFax(string orderNumber)
         {
             string query = "SELECT * from PrescriptionToFax where OrderNumber = " + orderNumber;
             DataTable dataTable = new DataTable();
@@ -201,10 +227,10 @@ namespace AspDotNetStorefrontCore
 
             if (prescriptions.Any())
             {
-                return prescriptions[0];
+                return prescriptions;
             }
 
-            return null;
+            return Enumerable.Empty<PrescriptionToFax>().ToList();
         }
 
 
@@ -213,6 +239,7 @@ namespace AspDotNetStorefrontCore
         {
             var p = new PrescriptionToFax
             {
+                Id = Convert.ToInt32(dr["Id"]),
                 CustomerName = dr["CustomerName"].ToString(),
                 CountFaxesSent = Convert.ToInt32(dr["FaxSentCount"]),
                 LastDateFaxSent = Convert.ToDateTime(dr["FaxLastSentDate"]),
@@ -239,12 +266,12 @@ namespace AspDotNetStorefrontCore
             return p;
         }
 
-        public static void ToggleSendFaxes(string orderNumber, bool enableFaxes = false)
+        public static void ToggleSendFaxes(int prescriptionToFaxId, bool enableFaxes = false)
         {
             try
             {
                 var cmd = new SqlCommand(string.Format(@"UPDATE PrescriptionToFax set StopFax=@stopFax 
-                                                                                      where OrderNumber=@orderNumber"));
+                                                                                      where Id = @id"));
                 using (var cn = new SqlConnection(DB.GetDBConn()))
                 {
                     cmd.Connection = cn;
@@ -252,7 +279,7 @@ namespace AspDotNetStorefrontCore
                     using (cmd)
                     {
                         cmd.Parameters.AddWithValue("@stopFax", !enableFaxes);
-                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
+                        cmd.Parameters.AddWithValue("@id", prescriptionToFaxId);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -290,7 +317,180 @@ namespace AspDotNetStorefrontCore
             }
         }
 
-        public static void Insert(string orderNumber, int vetId, string vetPhone, string vetFax, string vetName, int customerId, string fullName, string prescription, string quantity, int petId, string petName,
+        //Phase 2 fax functions
+        public static async Task<bool> AddFaxReceivedBackFromVet(string orderNumber, string faxFileName)
+        {
+            try
+            {
+                var cmd = new SqlCommand(string.Format(@"INSERT OrderFax (OrderNumber, FaxFileName) values(@orderNumber, @faxFileName)"));
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@faxFileName", faxFileName);
+                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
+
+                        await cmd.ExecuteNonQueryAsync();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                return false;
+            }
+        }
+
+        public static void UpdateFaxOpenedByCustomerService(string orderNumber, string faxFileName)
+        {
+            try
+            {
+                var cmd = new SqlCommand(@"UPDATE OrderFax set FaxOpened=1 where OrderNumber=@orderNumber and FaxFileName = @faxFileName");
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
+                        cmd.Parameters.AddWithValue("@faxFileName", faxFileName);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+        }
+
+        public static void ResetAutomaticFaxes(int id)
+        {
+            try
+            {
+                var cmd = new SqlCommand(@"UPDATE PrescriptionToFax set StopFax = 0, FaxSentCount = 0, FaxLastSentDate = dateadd(d,-3,cast(getDate() as date)) where Id=@id");
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+        }
+
+
+        public static int NumberOfUnopenedReceivedFaxes()
+        {
+            int unopenedFaxes = 0;
+            try
+            {
+                var cmd = new SqlCommand(@"select count(*) from OrderFax where FaxOpened = 0");
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        unopenedFaxes = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+
+            return unopenedFaxes;
+        }
+
+        public static List<int> GetUnopenedReceivedFaxOrders()
+        {
+            string query = "SELECT distinct OrderNumber from OrderFax where FaxOpened = 0";
+            DataTable dataTable = new DataTable();
+            using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+                dataTable.Load(DB.GetRS(query, conn));
+                conn.Close();
+            }
+
+            List<int> orderNumbers = new List<int>();
+            foreach (DataRow dr in dataTable.Rows)
+            {
+                orderNumbers.Add(Convert.ToInt32(dr["OrderNumber"]));
+            }
+
+            return orderNumbers;
+        }
+
+        //public static bool HasOrderReceivedFax(string orderNumber)
+        //{
+        //    bool faxReceived = false;
+        //    try
+        //    {
+        //        var cmd = new SqlCommand(@"OrderHasFax");
+        //        cmd.CommandType = CommandType.StoredProcedure;
+        //        using (var cn = new SqlConnection(DB.GetDBConn()))
+        //        {
+        //            cmd.Connection = cn;
+        //            cn.Open();
+        //            using (cmd)
+        //            {
+        //                cmd.Parameters.AddWithValue("@OrderNumber", orderNumber);
+        //                faxReceived = Convert.ToBoolean(cmd.ExecuteScalar());
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+        //    }
+
+        //    return faxReceived;
+        //}
+
+        public static List<string> FaxFileNamesForOrder(string orderNumber)
+        {
+            List<string> faxFileNames = new List<string>();
+            try
+            {
+                var cmd = new SqlCommand(@"select distinct FaxFileName from OrderFax where OrderNumber = @orderNumber");
+                using (var cn = new SqlConnection(DB.GetDBConn()))
+                {
+                    cmd.Connection = cn;
+                    cn.Open();
+                    using (cmd)
+                    {
+                        cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
+                        var reader = cmd.ExecuteReader();
+
+                        while (reader.Read())
+                        {
+                            faxFileNames.Add(reader["FaxFileName"].ToString());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+
+            return faxFileNames;
+        }
+
+        public static void Insert(string orderNumber, int vetId, string vetPhone, string vetFax, string vetName, int customerId, string customerName, string prescription, string quantity, int petId, string petName,
             string petSpecies, string petMedications, string petConditions, string petAllergies, string shippingAddress, string orderDate, string petDOB, string petWeight)
         {
             var cmd = new SqlCommand(@"INSERT INTO [dbo].[PrescriptionToFax]
@@ -331,7 +531,7 @@ namespace AspDotNetStorefrontCore
                     cmd.Parameters.AddWithValue("@veterinaryPhone", vetPhone ?? string.Empty);
                     cmd.Parameters.AddWithValue("@veterinaryFax", vetFax ?? string.Empty);
                     cmd.Parameters.AddWithValue("@customerId", customerId);
-                    cmd.Parameters.AddWithValue("@customerName", fullName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@customerName", customerName ?? string.Empty);
                     cmd.Parameters.AddWithValue("@prescription", prescription ?? string.Empty);
                     cmd.Parameters.AddWithValue("@prescriptionQuantity", quantity ?? string.Empty);
                     cmd.Parameters.AddWithValue("@petId", petId);
@@ -349,6 +549,52 @@ namespace AspDotNetStorefrontCore
                 }
             }
         }
+
+        public static void Update(int id, string vetPhone, string vetFax, string vetName, string customerName, string prescription, string quantity, string petName,
+    string petSpecies, string shippingAddress, string orderDate, string petDOB, string petWeight)
+        {
+            var cmd = new SqlCommand(@"Update [dbo].[PrescriptionToFax]
+            set
+           [VeterinaryName] = @veterinaryName
+           ,[VeterinaryPhone] = @veterinaryPhone
+           ,[VeterinaryFax] = @veterinaryFax
+           ,[CustomerName] = @customerName
+           ,[Prescription] = @prescription
+           ,[PrescriptionQuantity] = @prescriptionQuantity
+           ,[PetName] = @petName
+           ,[PetSpecies] = @petSpecies
+           ,[ShippingAddress] = @shippingAddress
+           ,[OrderDate] = @orderDate
+           ,[PetDOB] = @petDob
+           ,[PetWeight] = @petWeight
+            where Id = @id
+            ");
+            using (var cn = new SqlConnection(DB.GetDBConn()))
+            {
+                cmd.Connection = cn;
+                cn.Open();
+                using (cmd)
+                {
+                    cmd.Parameters.AddWithValue("@veterinaryName", vetName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@veterinaryPhone", vetPhone ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@veterinaryFax", vetFax ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@customerName", customerName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@shippingAddress", shippingAddress ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@prescription", prescription ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@prescriptionQuantity", quantity ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petName", petName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petSpecies", petSpecies ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@shipppingAddress", shippingAddress ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@orderDate", orderDate ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petDob", petDOB ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@petWeight", petWeight ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@id", id);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
     }
 
     public static class Prescription

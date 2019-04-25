@@ -226,7 +226,10 @@ namespace AspDotNetStorefront.Controllers
 
 			var registeredCustomer = ControllerHelper.CreateAccount(model.Account, customer);
 
-			ControllerHelper.Login(
+            //If a customer has stuff in the shopping cart, makes sure it gets transfered to the newly created account
+            ShoppingCart.TransferCartToRegisteredCustomer(customer.CustomerID, registeredCustomer.CustomerID);
+
+            ControllerHelper.Login(
 				signedInCustomer: registeredCustomer,
 				profile: HttpContext.Profile,
 				username: model.Account.Email,

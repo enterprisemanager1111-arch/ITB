@@ -34,7 +34,8 @@
 </style>
 
 <script src="/Scripts/datetimepicker_css.js"></script>
-<script src="https://unpkg.com/imask"></script>
+@*<script src="https://unpkg.com/imask"></script>*@
+<script src="/Scripts/imask.js"></script>
 
 @if (cartItemsCount > 0)
 {
@@ -400,6 +401,11 @@
         });
 
         $('#btnEditPet').on("click", function () {
+            var petName = $("#pet-modal #Pet_PetName").val().trim();
+            if (petName == '') {
+                alert('Please enter pet name');
+                return;
+            }
             var scId = $(this).attr('data-selectedscid');
             var form = $('#frmPet').serialize();
             var dialog = $('#pet-modal');
@@ -419,6 +425,11 @@
         });
 
         $('#btnSavePet').on("click", function () {
+            var petName = $("#addpet-modal #Pet_PetName").val().trim();
+            if (petName == '') {
+                alert('Please enter pet name');
+                return;
+            }
             var scId = $(this).attr('data-selectedScId');
             var form = $('#frmAddPet').serialize();
             var dialog = $('#addpet-modal');
