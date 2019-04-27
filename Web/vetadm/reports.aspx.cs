@@ -1045,7 +1045,15 @@ namespace AspDotNetStorefrontAdmin
             + "o.BillingFirstName + ' ' + o.BillingLastName AS Name, "
             + "o.PaymentMethod, "
             + "o.TransactionState, "
-            + "s.Name AS 'Store' "
+            + "s.Name AS 'Store', "
+            + "case when"
+            + "    o.Notes like '%This order was placed for the customer by%' and o.Notes like '%.com%' then "
+            + " substring(o.Notes, charindex('This order was placed for the customer by', o.Notes) + 42, charindex('.com', o.Notes) - charindex('This order was placed for the customer by', o.Notes) - 38)"
+            + " when "
+            + "    o.Notes like '%This order was placed for the customer by%' and o.Notes like '%.net%' then "
+            + " substring(o.Notes, charindex('This order was placed for the customer by', o.Notes) + 42, charindex('.net', o.Notes) - charindex('This order was placed for the customer by', o.Notes) - 38)"
+            + " else '' "
+            + " end as Rep "
             + "FROM Orders o "
             + "LEFT JOIN Orders_ShoppingCart os ON o.OrderNumber = os.OrderNumber "
             + "LEFT JOIN Store s ON o.StoreID = s.StoreID "
@@ -1054,7 +1062,7 @@ namespace AspDotNetStorefrontAdmin
             + "AND (o.StoreID = @StoreId OR 0 = @StoreId) "
             + "GROUP BY o.OrderNumber, o.OrderDate, o.OrderSubTotal, o.OrderTax, "
             + "o.OrderShippingCosts, o.Email, o.BillingFirstName + ' ' + o.BillingLastName, "
-            + "o.OrderTotal, o.PaymentMethod, o.TransactionState, s.Name "
+            + "o.OrderTotal, o.PaymentMethod, o.TransactionState, s.Name, o.Notes "
             + "ORDER BY o.OrderNumber ASC";
 
             PopulateDateParameters();
