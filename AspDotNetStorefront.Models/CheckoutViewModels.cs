@@ -41,7 +41,9 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.oktoemail.label")]
 		public bool OkToEmailSelected
 		{ get; set; }
-	}
+
+        public string OrderNotes { get; set; }
+    }
 
 	public class CheckoutIndexViewModel : CheckoutIndexPostModel
 	{

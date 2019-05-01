@@ -182,6 +182,12 @@ namespace AspDotNetStorefront.Models
 
 		public string OffsiteSource
 		{ get; set; }
+
+        public string AddressType
+        { get; set; }
+
+        public bool IsChecked
+        { get; set; }
 	}
 
 	public class SelectAddressViewModel
