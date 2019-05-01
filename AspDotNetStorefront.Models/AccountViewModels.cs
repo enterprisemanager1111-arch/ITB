@@ -287,8 +287,10 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.phone.label", Prompt = "account.phone.example")]
 		[Required(ErrorMessage = "account.phone.required")]
 		[WhatsThis("account.phone.whats-this.content")]
-		[StringLength(25, ErrorMessage = "account.phone.length")]
-		public string Phone
+		[StringLength(maximumLength: 12, MinimumLength = 12, ErrorMessage = "Please enter a valid phone number")]
+        [DataType(DataType.PhoneNumber)]
+        [Phone]
+        public string Phone
 		{ get; set; }
 		
 		[RequiredIfAppConfigTrue("RequireOver13Checked")]
@@ -296,7 +298,7 @@ namespace AspDotNetStorefront.Models
 		public bool IsOver13
 		{ get; set; }
 
-		[Display(Name = "account.oktoemail.label", Description = "account.aspx.27")]
+		[Display(Name = "account.oktoemail.label")]
 		public bool IsOkToEmail
 		{ get; set; }
 
