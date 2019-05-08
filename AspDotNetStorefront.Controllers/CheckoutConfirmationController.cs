@@ -105,8 +105,7 @@ namespace AspDotNetStorefront.Controllers
                                     Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
                                     string Name = item.ProductName + " - " + item.VariantName;
                                     string ShippingAddress = order.ShippingAddress.m_Address1 + " " + order.ShippingAddress.m_City + " " + order.ShippingAddress.m_State + " " + order.ShippingAddress.m_Zip;
-                                    if (!string.IsNullOrEmpty(vet.Fax) && vet.Fax.Length > 9)
-                                    {
+                                
                                         string confirmationId = sendRXRequestToVet(orderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
 
                                         if (confirmationId != string.Empty)
@@ -128,7 +127,7 @@ namespace AspDotNetStorefront.Controllers
 
                                             }
                                         }
-                                    }
+                                    
                                 }
                             }
                         }
