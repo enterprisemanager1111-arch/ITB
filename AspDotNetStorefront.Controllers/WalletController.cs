@@ -90,7 +90,7 @@ namespace AspDotNetStorefront.Controllers
 			var expirationDate = new DateTime(
 				year: int.Parse(paymentProfile.ExpirationYear),
 				month: int.Parse(paymentProfile.ExpirationMonth),
-				day: DateTime.Now.Day);
+				day: 1);
 
 			PersistedCheckoutContextProvider.SaveCheckoutContext(
 				customer: customer,
