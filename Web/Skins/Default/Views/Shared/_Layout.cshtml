@@ -7,12 +7,32 @@
 </head>
 
 <body>
+    @*Search script added by JK => 8/12/19*@
+    <script>
+        var acp_magento_options = {
+            show_all_results_path: '/',                     // TODO: change this to the relative destination of your search
+            show_all_results_query_param: 'q',              // TODO: change this to the search results query parameter if needed
+            UUID: '4bea51f1-5c8d-4247-9c13-5e98eb50d16c',
+            store_id: 1
+        };
+    </script>
+    <script src="https://control.instantsearchplus.com/js/acp-magento.js?&UUID=4bea51f1-5c8d-4247-9c13-5e98eb50d16c&mode=custom_csv"></script>
+    @*Search script added by JK => 8/12/19*@
+
+
+
     <script type="text/javascript">
         (function (w, d, t, u, n, s, e) {
-            w['SwiftypeObject'] = n; w[n] = w[n] || function () {
-                (w[n].q = w[n].q || []).push(arguments);
-            }; s = d.createElement(t);
-            e = d.getElementsByTagName(t)[0]; s.async = 1; s.src = u; e.parentNode.insertBefore(s, e);
+            w['SwiftypeObject'] = n;
+            w[n] = w[n] ||
+                function () {
+                    (w[n].q = w[n].q || []).push(arguments);
+                };
+            s = d.createElement(t);
+            e = d.getElementsByTagName(t)[0];
+            s.async = 1;
+            s.src = u;
+            e.parentNode.insertBefore(s, e);
         })(window, document, 'script', '//s.swiftypecdn.com/install/v2/st.js', '_st');
 
         _st('install', 'cJN_r4jaqi9N1N_vjbNL', '2.0.0');
@@ -56,7 +76,8 @@
         (function (d, s, id) {
             var js, fjs = d.getElementsByTagName(s)[0];
             if (d.getElementById(id)) return;
-            js = d.createElement(s); js.id = id;
+            js = d.createElement(s);
+            js.id = id;
             js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
             fjs.parentNode.insertBefore(js, fjs);
         }(document, 'script', 'facebook-jssdk'));
@@ -214,7 +235,7 @@
             </div>
 
             @*NEW SLIDER*@
-            
+
             <!-- PROMOTION -->
             <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -4px; height: 40px">
                 <div id="promoMessage" style="width: 25%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
@@ -239,10 +260,10 @@
                     actionName: "Detail",
                     controllerName: "Breadcrumb",
                     routeValues: new
-                    {
-                        PageTitle = ViewBag.PageTitle,
-                        PathInfo = ViewBag.PathInfo
-                    })
+                                 {
+                                     PageTitle = ViewBag.PageTitle,
+                                     PathInfo = ViewBag.PathInfo
+                                 })
 
                 <div class="body-wrapper">
                     <!-- Contents start -->
@@ -297,26 +318,36 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $('.navbar a.dropdown-toggle').on('click', function (e) {
-                var $el = $(this);
-                var $parent = $(this).offsetParent(".dropdown-menu");
-                $(this).parent("li").toggleClass('open');
+            $('.navbar a.dropdown-toggle').on('click',
+                function (e) {
+                    var $el = $(this);
+                    var $parent = $(this).offsetParent(".dropdown-menu");
+                    $(this).parent("li").toggleClass('open');
 
-                if (!$parent.parent().hasClass('nav')) {
-                    $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
-                }
+                    if (!$parent.parent().hasClass('nav')) {
+                        $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
+                    }
 
-                $('.nav li.open').not($(this).parents("li")).removeClass("open");
+                    $('.nav li.open').not($(this).parents("li")).removeClass("open");
 
-                return false;
-            });
+                    return false;
+                });
         });
 
 
     </script>
 
     <script type="text/javascript" src="//downloads.mailchimp.com/js/signup-forms/popup/unique-methods/embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
-    <script type="text/javascript">window.dojoRequire(["mojo/signup-forms/Loader"], function (L) { L.start({ "baseUrl": "mc.us8.list-manage.com", "uuid": "ba57f38a0124a8222ae070209", "lid": "53a2fd97af", "uniqueMethods": true }) })</script>
+    <script type="text/javascript">
+    window.dojoRequire(["mojo/signup-forms/Loader"],
+            function (L) {
+                L.start({
+                    "baseUrl": "mc.us8.list-manage.com",
+                    "uuid": "ba57f38a0124a8222ae070209",
+                    "lid": "53a2fd97af",
+                    "uniqueMethods": true
+                })
+            })</script>
 
     <script>
         $(document).ready(function () {
