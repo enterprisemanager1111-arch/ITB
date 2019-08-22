@@ -3783,6 +3783,12 @@ namespace AspDotNetStorefrontCore
             return Prices.GetVariantSalePrice(VariantID);
         }
 
+        //JK 8/19/2019
+        public static decimal GetMemberPrice(int variantId)
+        {
+            return Prices.GetMemberPrice(variantId);
+        }
+        //JK 8/19/2019
         public static decimal DetermineLevelPrice(int VariantID, int CustomerLevelID, out bool IsOnSale)
         {
             return Prices.DetermineLevelPrice(VariantID, CustomerLevelID, out IsOnSale);

@@ -324,7 +324,16 @@ namespace AspDotNetStorefront.Classes.Checkout
 					? customerEntersPricePrompt
 					: AppLogic.GetString("common.cs.23", customer.LocaleSetting);
 
-			var textOptionPrompt = XmlCommon.GetLocaleEntry(product.TextOptionPrompt, customer.LocaleSetting, true);
+            //JK 8/11/19 MemberPrice feature
+            if (variant.MemberPrice > 0)
+            {
+                //cartItem.Price = variant.MemberPrice;
+                customerEntersPricePrompt = "Member Price";
+            }
+            //JK 8/11/19 MemberPrice feature
+
+
+            var textOptionPrompt = XmlCommon.GetLocaleEntry(product.TextOptionPrompt, customer.LocaleSetting, true);
 			textOptionPrompt = !string.IsNullOrEmpty(textOptionPrompt)
 					? textOptionPrompt
 					: AppLogic.GetString("common.cs.70", customer.LocaleSetting);

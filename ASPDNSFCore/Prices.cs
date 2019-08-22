@@ -462,8 +462,13 @@ namespace AspDotNetStorefrontCore
 			var vatEnabled = AppLogic.AppConfigBool("VAT.Enabled");
 			var price = cartItem.Price;
 
-			// if retrieving the discounted price apply quantity discounts and coupons
-			if(includeDiscount)
+            // JK 8/11/19
+            if (customer.IsRegistered && cartItem.MemberPrice > 0)
+                price = cartItem.MemberPrice;
+            // JK 8/11/19
+
+            // if retrieving the discounted price apply quantity discounts and coupons
+            if (includeDiscount)
 			{
 				if(cartItem.QuantityDiscountID > 0)
 					price = GetQuantityDiscount(cartItem, customer);
@@ -851,7 +856,7 @@ namespace AspDotNetStorefrontCore
 		/// <param name="CustomerLevelID"></param>
 		/// <param name="IsOnSale"></param>
 		/// <returns></returns>
-		static public decimal DetermineLevelPrice(int VariantID, int CustomerLevelID, out bool IsOnSale)
+		public static decimal DetermineLevelPrice(int VariantID, int CustomerLevelID, out bool IsOnSale)
 		{
 			// the way the site is written, this should NOT be called with CustomerLevelID=0 but, you never know
 			// if that's the case, return the sale price if any, and if not, the regular price instead:
@@ -862,9 +867,12 @@ namespace AspDotNetStorefrontCore
 				using(var con = new SqlConnection(DB.GetDBConn()))
 				{
 					con.Open();
-					using(var rs = DB.GetRS(String.Format("select Price, SalePrice from productvariant with (NOLOCK) where VariantID = {0}", VariantID), con))
-					{
-						if(rs.Read())
+                    //JK 8/11/19
+                    //using(var rs = DB.GetRS(String.Format("select Price, SalePrice from productvariant with (NOLOCK) where VariantID = {0}", VariantID), con))
+                    using (var rs = DB.GetRS(String.Format("select Price, SalePrice, MemberPrice from productvariant with (NOLOCK) where VariantID = {0}", VariantID), con))
+                    //JK 8/11/19
+                    {
+                        if (rs.Read())
 						{
 							if(DB.RSFieldDecimal(rs, "SalePrice") != System.Decimal.Zero)
 							{
@@ -874,8 +882,13 @@ namespace AspDotNetStorefrontCore
 							else
 							{
 								pr = DB.RSFieldDecimal(rs, "Price");
-							}
-						}
+                                //JK 8/11/19
+                                var mp = DB.RSFieldDecimal(rs, "MemberPrice");
+                                if (mp > 0)
+                                    pr = mp;
+                                //JK 8/11/19
+                            }
+                        }
 						else
 						{
 							// well, this is bad, we can't return 0, and we don't have ANY valid price to return...stop the web page!
@@ -937,12 +950,136 @@ namespace AspDotNetStorefrontCore
 			return Decimal.Round(pr, 4, MidpointRounding.AwayFromZero);
 		}
 
-		/// <summary>
-		/// Used for backward compatibility with AppLogic.GetVariantPrice
-		/// </summary>
-		/// <param name="VariantID"></param>
-		/// <returns></returns>
-		static public decimal GetVariantPrice(int VariantID)
+
+        // JK 8/19/2019
+        public static decimal DetermineLevelPrice(int variantID, Customer customer, out bool IsOnSale)
+        {
+
+            decimal pr = System.Decimal.Zero;
+            IsOnSale = false;
+            if (customer.CustomerLevelID == 0)
+            {
+                using (var con = new SqlConnection(DB.GetDBConn()))
+                {
+                    con.Open();
+                    //JK 8/11/19 MemberPrice added to query
+                    //using(var rs = DB.GetRS(String.Format("select Price, SalePrice from productvariant with (NOLOCK) where VariantID = {0}", VariantID), con))
+                    using (var rs = DB.GetRS(String.Format("select Price, SalePrice, MemberPrice from productvariant with (NOLOCK) where VariantID = {0}", variantID), con))
+                    //JK 8/11/19
+                    {
+                        if (rs.Read())
+                        {
+                            if (DB.RSFieldDecimal(rs, "SalePrice") != System.Decimal.Zero)
+                            {
+                                pr = DB.RSFieldDecimal(rs, "SalePrice");
+                                IsOnSale = true;
+                            }
+                            else
+                            {
+                                //if not sales price, then use price BUT if the customer has logged in (IsRegistered) then use MemberPrice if it is > 0
+                                pr = DB.RSFieldDecimal(rs, "Price");
+                                //JK 8/11/19
+                                if (customer.IsRegistered)
+                                {
+                                    var mp = DB.RSFieldDecimal(rs, "MemberPrice");
+                                    if (mp > 0)
+                                        pr = mp;
+                                }
+                                //JK 8/11/19
+                            }
+                        }
+                        else
+                        {
+                            // well, this is bad, we can't return 0, and we don't have ANY valid price to return...stop the web page!
+                            throw (new ApplicationException("Invalid Variant Price Structure, VariantID=" + variantID.ToString()));
+                        }
+                    }
+
+
+                }
+            }
+            else
+            {
+                // ok, now for the hard part (e.g. the fun)
+                // determine the actual price for this thing, considering everything involved!
+                // If we have an extended price, get that first!
+                var ExtendedPriceFound = false;
+
+                using (var con = new SqlConnection(DB.GetDBConn()))
+                {
+                    con.Open();
+                    using (var rs = DB.GetRS("select Price from ExtendedPrice  with (NOLOCK)  where VariantID=" + variantID.ToString() + " and CustomerLevelID=" + customer.CustomerLevelID.ToString() + " and VariantID in (select VariantID from ProductVariant where ProductID in (select ProductID from ProductCustomerLevel where CustomerLevelID=" + customer.CustomerLevelID.ToString() + "))", con))
+                    {
+                        if (rs.Read())
+                        {
+                            pr = DB.RSFieldDecimal(rs, "Price");
+                            ExtendedPriceFound = true;
+                        }
+                    }
+                }
+
+                if (!ExtendedPriceFound)
+                {
+                    pr = GetVariantPrice(variantID);
+                }
+
+                // now get the "level" info:
+                using (var con = new SqlConnection(DB.GetDBConn()))
+                {
+                    con.Open();
+                    using (var rs = DB.GetRS("select * from CustomerLevel   with (NOLOCK)  where CustomerLevelID=" + customer.CustomerLevelID.ToString(), con))
+                    {
+                        if (rs.Read())
+                        {
+                            var DiscountPercent = DB.RSFieldDecimal(rs, "LevelDiscountPercent");
+                            var LevelDiscountsApplyToExtendedPrices = DB.RSFieldBool(rs, "LevelDiscountsApplyToExtendedPrices");
+                            rs.Close();
+                            if (DiscountPercent != 0.0M)
+                            {
+                                if (!ExtendedPriceFound || (ExtendedPriceFound && LevelDiscountsApplyToExtendedPrices))
+                                {
+                                    pr = pr * (decimal)(1.00M - (DiscountPercent / 100.0M));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // WEBOPIUS, was 2
+            // return the price, rounded to 4 decimal places
+            return Decimal.Round(pr, 4, MidpointRounding.AwayFromZero);
+        }
+
+        public static decimal GetMemberPrice(int variantId)
+        {
+            var pr = Decimal.Zero;
+
+            using (var con = new SqlConnection(DB.GetDBConn()))
+            {
+                con.Open();
+                using (var rs = DB.GetRS("select MemberPrice from productvariant   with (NOLOCK)  where VariantID=" + variantId.ToString(), con))
+                {
+                    if (rs.Read())
+                    {
+                        pr = DB.RSFieldDecimal(rs, "MemberPrice");
+                    }
+                }
+            }
+
+            return pr;
+        }
+        // JK 8/19/2019
+       
+
+
+
+        /// <summary>
+        /// Used for backward compatibility with AppLogic.GetVariantPrice
+        /// </summary>
+        /// <param name="VariantID"></param>
+        /// <returns></returns>
+        static public decimal GetVariantPrice(int VariantID)
 		{
 			var pr = Decimal.Zero;
 
@@ -1063,22 +1200,23 @@ namespace AspDotNetStorefrontCore
 			return pr;
 		}
 
-		/// <summary>
-		/// Used for backwards compatibility with XSLTExtensionBase.GetUpsellVariantPrice
-		/// </summary>
-		/// <param name="ThisCustomer"></param>
-		/// <param name="sVariantID"></param>
-		/// <param name="sHidePriceUntilCart"></param>
-		/// <param name="sPrice"></param>
-		/// <param name="sSalePrice"></param>
-		/// <param name="sExtPrice"></param>
-		/// <param name="sPoints"></param>
-		/// <param name="sSalesPromptName"></param>
-		/// <param name="sShowpricelabel"></param>
-		/// <param name="sTaxClassID"></param>
-		/// <param name="decUpSelldiscountPct"></param>
-		/// <returns></returns>
-		public static string GetUpsellVariantPrice(Customer ThisCustomer, String sVariantID, String sHidePriceUntilCart, string sPrice, string sSalePrice, string sExtPrice, String sPoints, string sSalesPromptName, String sShowpricelabel, string sTaxClassID, string decUpSelldiscountPct)
+       
+        /// <summary>
+        /// Used for backwards compatibility with XSLTExtensionBase.GetUpsellVariantPrice
+        /// </summary>
+        /// <param name="ThisCustomer"></param>
+        /// <param name="sVariantID"></param>
+        /// <param name="sHidePriceUntilCart"></param>
+        /// <param name="sPrice"></param>
+        /// <param name="sSalePrice"></param>
+        /// <param name="sExtPrice"></param>
+        /// <param name="sPoints"></param>
+        /// <param name="sSalesPromptName"></param>
+        /// <param name="sShowpricelabel"></param>
+        /// <param name="sTaxClassID"></param>
+        /// <param name="decUpSelldiscountPct"></param>
+        /// <returns></returns>
+        public static string GetUpsellVariantPrice(Customer ThisCustomer, String sVariantID, String sHidePriceUntilCart, string sPrice, string sSalePrice, string sExtPrice, String sPoints, string sSalesPromptName, String sShowpricelabel, string sTaxClassID, string decUpSelldiscountPct)
 		{
 			return GetUpsellVariantPrice(ThisCustomer, sVariantID, sHidePriceUntilCart, sPrice, sSalePrice, sExtPrice, sPoints, sSalesPromptName, sShowpricelabel, sTaxClassID, decUpSelldiscountPct, "0");
 		}

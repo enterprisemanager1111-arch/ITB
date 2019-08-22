@@ -342,10 +342,12 @@ namespace AspDotNetStorefrontAdmin
 						if(NumCustomerLevels > 0)
 						{
 							ltExtendedPricing.Text = "<a href=\"EditExtendedPrices.aspx?ProductID=" + productId.ToString() + "&VariantID=" + variantId.ToString() + "\">" + "admin.defineextendedprices".StringResource() + "</a>";
-						}
+						} 
 						txtSalePrice.Text = CommonLogic.IIF(DB.RSFieldDecimal(rs, "SalePrice") != Decimal.Zero, Localization.ParseNativeCurrency(DB.RSFieldDecimal(rs, "SalePrice").ToString()).ToString(), "");
+                        txtMemberPrice.Text = CommonLogic.IIF(DB.RSFieldDecimal(rs, "MemberPrice") != Decimal.Zero, Localization.ParseNativeCurrency(DB.RSFieldDecimal(rs, "MemberPrice").ToString()).ToString(), "");
+                        //JK 8/11/19 memberPrice
 
-						trCustomerEntersPrice1.Visible = false;
+                        trCustomerEntersPrice1.Visible = false;
 						trCustomerEntersPricePrompt.Visible = false;
 						if(IsAKit)
 						{
@@ -695,7 +697,12 @@ namespace AspDotNetStorefrontAdmin
 
 			decimal Price = Decimal.Zero;
 			decimal SalePrice = Decimal.Zero;
-			decimal MSRP = Decimal.Zero;
+
+            //JK 8/11/19 memberPrice
+            decimal MemberPrice = Decimal.Zero;
+            //JK 8/11/19 memberPrice
+
+            decimal MSRP = Decimal.Zero;
 			decimal Cost = Decimal.Zero;
 			int Points = 0;
 			int MinimumQuantity = 0;
@@ -708,7 +715,14 @@ namespace AspDotNetStorefrontAdmin
 				SalePrice = Localization.ParseNativeDecimal(txtSalePrice.Text);
 			}
 
-			if(txtMSRP.Text.Length != 0)
+            //JK 8/11/19 memberPrice
+            if (txtMemberPrice.Text.Length != 0)
+            {
+                MemberPrice = Localization.ParseNativeDecimal(txtMemberPrice.Text);
+            }
+            //JK 8/11/19 memberPrice
+
+            if (txtMSRP.Text.Length != 0)
 			{
 				MSRP = Localization.ParseNativeDecimal(txtMSRP.Text);
 			}
@@ -729,7 +743,7 @@ namespace AspDotNetStorefrontAdmin
 				// ok to ADD them:
 				String NewGUID = DB.GetNewGUID();
                 //sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
-                sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
+                sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MemberPrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
 				sql.Append(DB.SQuote(NewGUID) + ",");
 				sql.Append(productId.ToString() + ",");
 				sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
@@ -785,9 +799,16 @@ namespace AspDotNetStorefrontAdmin
 				{
 					sql.Append("NULL,");
 				}
+
+                ///Price,SalePrice,MemberPrice,MSRP
 				sql.Append(Localization.DecimalStringForDB(Price) + ",");
 				sql.Append(CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
-				sql.Append(CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
+
+                //JK 8/11/19 memberPrice
+                sql.Append(CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                //JK 8/11/19 memberPrice
+
+                sql.Append(CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
 				sql.Append(CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
 				sql.Append(Localization.IntStringForDB(Points) + ",");
 				sql.Append(CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
@@ -849,6 +870,7 @@ namespace AspDotNetStorefrontAdmin
 				try
 				{
 					DB.ExecuteSQL(sql.ToString());
+                    
 				}
 				catch(Exception ex)
 				{
@@ -915,7 +937,12 @@ namespace AspDotNetStorefrontAdmin
 				}
 				sql.Append("Price=" + Localization.DecimalStringForDB(Price) + ",");
 				sql.Append("SalePrice=" + CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
-				sql.Append("MSRP=" + CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
+
+                //JK 8/11/19 memberPrice
+                sql.Append("MemberPrice=" + CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                //JK 8/11/19 memberPrice
+
+                sql.Append("MSRP=" + CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
 				sql.Append("Cost=" + CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
 				sql.Append("Points=" + Localization.IntStringForDB(Points) + ",");
 				sql.Append("MinimumQuantity=" + CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
@@ -995,7 +1022,8 @@ namespace AspDotNetStorefrontAdmin
 				ViewState.Add("VariantEditID", variantId);
 
 				ctrlAlertMessage.PushAlertMessage("Variant Updated.", AlertMessage.AlertType.Success);
-			}
+
+            }
 
 			// handle shipping costs uploaded (if any):
 			if(ShipCalcID == Shipping.ShippingCalculationEnum.UseIndividualItemShippingCosts)

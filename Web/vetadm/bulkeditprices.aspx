@@ -41,6 +41,7 @@
 		<asp:Button ID="btnBulkClearSalesPrice" runat="server" Text="<%$ Tokens:StringResource, admin.bulkeditprices.BulkClearSalesPrice%>" CssClass="bulk-clear-prices btn btn-primary" OnClick="btnBulkClearSalesPrice_Click" />
 	</div>
 
+    <%--JK 8/11/19 Added v.MemberPrice to query --%>
 	<aspdnsf:FilteredListing runat="server"
 		ID="FilteredListing"
 		LocaleSelectionEnabled="true"
@@ -52,6 +53,9 @@
 							v.SKUSuffix,
 							v.Price, 
 							v.SalePrice, 
+
+                            v.MemberPrice,
+
 							v.Inventory, 
 							v.Published 
 					from ProductVariant v inner join Product p on p.ProductID = v.ProductID 
@@ -169,6 +173,14 @@
 								<td>
 									<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.common.SalePrice %>" />
 								</td>
+                                
+                                <%--Added by JK 8/10/19 --%>
+                                <td>
+                                    <%--<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.common.MemberPrice %>" />--%>
+                                    <asp:Literal runat="server" Text="Member Price" />
+                                </td>
+                                <%--Added by JK 8/10/19 --%>
+
 								<td>
 									<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.common.Inventory %>" />
 								</td>
@@ -203,6 +215,14 @@
 								<asp:TextBox ID="txtSalePrice" runat="server" Text='<%# Eval("SalePrice") %>' CssClass="text-xs" />
 								<asp:CompareValidator runat="server" ControlToValidate="txtSalePrice" Operator="DataTypeCheck" Type="Double" ErrorMessage="<%$ Tokens:StringResource, admin.bulkeditprices.invalidformat %>" CssClass="text-danger" Display="Dynamic" />
 							</td>
+                            
+                            <%--Added by JK 8/10/19 --%>
+                            <td>
+                                <asp:TextBox ID="txtMemberPrice" runat="server" Text='<%# Eval("MemberPrice") %>' CssClass="text-xs" />
+                                <asp:CompareValidator runat="server" ControlToValidate="txtMemberPrice" Operator="DataTypeCheck" Type="Double" ErrorMessage="<%$ Tokens:StringResource, admin.bulkeditprices.invalidformat %>" CssClass="text-danger" Display="Dynamic" />
+                            </td>
+                            <%--Added by JK 8/10/19 --%>
+
 							<td>
 								<asp:TextBox ID="txtInventory" runat="server" Text='<%# Eval("Inventory") %>' CssClass="text-xs" />
 								<asp:RequiredFieldValidator runat="server" ControlToValidate="txtInventory" ErrorMessage="*" CssClass="text-danger" Display="Dynamic" />

@@ -118,7 +118,45 @@ namespace AspDotNetStorefront.Controllers
 				htmlHelper: ControllerContext.GetHtmlHelper());
 
 			pageContent = AppLogic.RunXmlPackage(xmlpackage, parser, customer, customer.SkinID, true, true);
-			if(!string.IsNullOrEmpty(xmlpackage.SectionTitle))
+
+
+            // Modified by JK / 8/10/2019 
+            // Saving this code incase HVS wants button text enhancements when hidepriceuntilcart option is ON
+
+            //If this is toggled on - modify the Add to Cart button text
+            //if (product.HidePriceUntilCart)
+            //{
+            //    //var replStr = "Add to Cart for Price";
+            //    var sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonPrompt");
+            //    var findStr = sr.ConfigValue;
+            //    sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonAddToCartForPricePrompt");
+            //    var replStr = sr.ConfigValue;
+            //    replStr = "Add to cart for MEMBER Pricing!";
+            //    pageContent = pageContent.Replace(findStr, replStr);
+            //}
+            // Modified by JK / 8/10/2019 
+
+
+            // Modified by JK / 8/10/2019 
+            var pid = AppLogic.GetProductsDefaultVariantID(product.ProductID);
+            var salesPrice = AppLogic.GetVariantSalePrice(pid);
+            var memberPrice = AppLogic.GetMemberPrice(pid);
+            if (salesPrice == 0 && memberPrice > 0)
+            {
+                var sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonPrompt");
+                var findStr = sr.ConfigValue;
+
+                //TODO: Add string resource for AppConfig.CartButtonAddToCartForPricePrompt
+                sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonAddToCartForPricePrompt");
+                var replStr = sr.ConfigValue;
+                replStr = "Add To Cart For Price";
+
+                pageContent = pageContent.Replace(findStr, replStr);
+            }
+            // Modified by JK / 8/10/2019 
+
+
+            if (!string.IsNullOrEmpty(xmlpackage.SectionTitle))
 				pageTitle = xmlpackage.SectionTitle;
 
 			if(!string.IsNullOrEmpty(xmlpackage.SETitle))

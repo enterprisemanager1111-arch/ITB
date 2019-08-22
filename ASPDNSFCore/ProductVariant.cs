@@ -33,6 +33,9 @@ namespace AspDotNetStorefrontCore
         private String m_manufacturerpartnumber;
         private Decimal m_price;
         private Decimal m_saleprice;
+        //JK 8/10/19
+        private Decimal m_MemberPrice;
+        //JK 8/10/19
         private Decimal m_weight;
         private Decimal m_msrp;
         private Decimal m_cost;
@@ -124,6 +127,11 @@ namespace AspDotNetStorefrontCore
         public String ManufacturerPartNumber { get { return m_manufacturerpartnumber; } set { m_manufacturerpartnumber = value; } }
         public Decimal Price { get { return m_price; } set { m_price = value; } }
         public Decimal SalePrice { get { return m_saleprice; } set { m_saleprice = value; } }
+        
+        //JK 8/10/19
+        public Decimal MemberPrice { get { return m_MemberPrice; } set { m_MemberPrice = value; } }
+        //JK 8/10/19
+
         public Decimal Weight { get { return m_weight; } set { m_weight = value; } }
         public Decimal MSRP { get { return m_msrp; } set { m_msrp = value; } }
         public Decimal Cost { get { return m_cost; } set { m_cost = value; } }
@@ -213,6 +221,9 @@ namespace AspDotNetStorefrontCore
             m_manufacturerpartnumber = DB.RSField(rs, "ManufacturerPartNumber");
             m_price = DB.RSFieldDecimal(rs, "Price");
             m_saleprice = DB.RSFieldDecimal(rs, "SalePrice");
+            //JK 8/19/19
+            m_MemberPrice = DB.RSFieldDecimal(rs, "MemberPrice");
+            //JK 8/19/19
             m_weight = DB.RSFieldDecimal(rs, "Weight");
             m_msrp = DB.RSFieldDecimal(rs, "MSRP");
             m_cost = DB.RSFieldDecimal(rs, "Cost");

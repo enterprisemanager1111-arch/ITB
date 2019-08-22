@@ -53,7 +53,12 @@ namespace AspDotNetStorefrontCore
 		private Decimal m_Weight;
 		private String m_Dimensions;
 		private Decimal m_Price; // of one item! multiply by quantity to get this item subtotal
-		private bool m_CustomerEntersPrice;
+
+        //JK 8/11/19
+        private Decimal m_MemberPrice; // of one item! multiply by quantity to get this item subtotal
+        //JK 8/11/19
+
+        private bool m_CustomerEntersPrice;
 		private bool m_IsTaxable;
 		private int m_TaxClassID;
 		private Decimal m_TaxRate;
@@ -411,10 +416,19 @@ namespace AspDotNetStorefrontCore
 			set { m_Price = value; }
 		}
 
-		/// <summary>
-		/// Gets or sets the CustomerEntersPrice
-		/// </summary>
-		public bool CustomerEntersPrice
+        // JK 8/11/19
+        public Decimal MemberPrice
+        {
+            get { return m_MemberPrice; }
+            set { m_MemberPrice = value; }
+        }
+        // JK 8/11/19
+
+
+        /// <summary>
+        /// Gets or sets the CustomerEntersPrice
+        /// </summary>
+        public bool CustomerEntersPrice
 		{
 			get { return m_CustomerEntersPrice; }
 			set { m_CustomerEntersPrice = value; }
