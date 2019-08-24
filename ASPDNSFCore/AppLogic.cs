@@ -2236,7 +2236,51 @@ namespace AspDotNetStorefrontCore
             }
             return tmp.Trim();
         }
+         public static void sendAutoEmailForFax(string customerID,string customerName,string orderNumber)
+        {
+            var MailServer = AppLogic.MailServer();
+            if (MailServer.Length != 0 &&
+                false == MailServer.Equals(ro_TBD, StringComparison.InvariantCultureIgnoreCase))
+            {
+                
+                var SubjectReceipt = AppConfig("StoreName") + " - Update Notification, for Order # " + orderNumber;
+                var hyperLinkSubject = " <a href='mailto:info@heartlandvetsupply.com?subject=faxed prescription request for Order # " + orderNumber +  "' > info@heartlandvetsupply.com </a> ";
+                var body = "Hello <br />"
+                     + "     We regret to inform you that we have not yet received a response from your veterinarian to our previously faxed prescription request. <br />"
+                     + "  We are faxing another one to them in hopes that they will respond to this one quickly. <br />"
+                     + "  If you have any questions or comments regarding this please feel free to email us at "+ hyperLinkSubject + " or to call us at 1 (800) 934-9398. <br />"
+                     + "  Thank you for your patience in this matter. <br />"
+                     + AppConfig("StoreName"); 
 
+                     var sql = "select Email from Customer with (NOLOCK) where CustomerID = " + customerID;
+                using (var con = new SqlConnection(DB.GetDBConn()))
+                {
+                    con.Open();
+                    using (var rs = DB.GetRS(sql, con))
+                    {
+                        while (rs.Read())
+                        {
+                            if (!string.IsNullOrWhiteSpace(DB.RSField(rs, "Email")))
+                            {
+                                var toEmailAddress = DB.RSField(rs, "Email").Trim();
+                                try
+                                {
+                                    SendMail(subject: SubjectReceipt, body: body  + AppConfig("MailFooter"), useHtml: true, fromAddress: "info@heartlandvetsupply.com", fromName: "Customer Service", toAddress: toEmailAddress, toName: customerName, bccAddresses:  String.Empty, replyToAddress: "info@heartlandvetsupply.com");
+
+                                }
+                                catch(Exception e)
+                                {
+                                    var SQL = "insert into ErrorLog(errorDt,source,errormsg,UpdatedOn,CreatedOn)"
+                                   + "values(NEWID(), GETDATE(), 'AppLogic.CS -> sendAutoEmailForFax()'," + e.Message + ", GETDATE(), GETDATE())";
+
+                                    DB.ExecuteSQL(SQL);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         public static void SendDistributorNotifications(Order ord)
         {
             var MailServer = AppLogic.MailServer();
