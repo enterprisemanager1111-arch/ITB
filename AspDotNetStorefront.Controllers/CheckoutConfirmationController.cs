@@ -99,14 +99,14 @@ namespace AspDotNetStorefront.Controllers
                             //ItemPetVet ipv = db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID).First();
                             foreach (ItemPetVet ipv in db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID))
                             {
-                                if (ipv.ContactType == "I want Heartland to contact my vet")
+                                if (ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == "I have refills on file")
                                 {
                                     Pet pet = db.Pets.Where(x => x.Id == ipv.PetID).First();
                                     Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
                                     string Name = item.ProductName + " - " + item.VariantName;
                                     string ShippingAddress = order.ShippingAddress.m_Address1 + " " + order.ShippingAddress.m_City + " " + order.ShippingAddress.m_State + " " + order.ShippingAddress.m_Zip;
                                 
-                                        string confirmationId = sendRXRequestToVet(orderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
+                                        string confirmationId = sendRXRequestToVet(orderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(),ipv.ContactType);
 
                                         if (confirmationId != string.Empty)
                                             DB.ExecuteSQL("UPDATE Orders_ShoppingCart SET IsGift = " + confirmationId + " WHERE ShoppingCartRecId = " + item.ShoppingCartRecordID);
@@ -238,11 +238,11 @@ namespace AspDotNetStorefront.Controllers
 			return View(model);
 		}
 
-        private string sendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        private string sendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight,string fxType)
         {
             MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
-            if (requestForm != null  != "I have refills on file")
+            if (requestForm != null && fxType != "I have refills on file")
             {
                 faxNumber = Regex.Replace(faxNumber, "[^0-9]", "");
                 if (!faxNumber.StartsWith("1"))

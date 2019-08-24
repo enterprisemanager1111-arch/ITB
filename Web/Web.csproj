@@ -2823,6 +2823,7 @@
     <Content Include="Skins\Default\Views\Shared\_Slider.cshtml" />
     <Content Include="Views\CheckoutAddress\_AddressEdit.cshtml" />
     <Content Include="Views\Address\_Detail.cshtml" />
+    <Content Include="Views\Search\InstaSearch.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

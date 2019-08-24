@@ -82,5 +82,13 @@ namespace AspDotNetStorefront.Controllers
 
 			return searchResultHtml;
 		}
+
+
+        public ActionResult InstaSearchResult()
+        {
+            return View("InstaSearch");
+        }
+
+
 	}
 }

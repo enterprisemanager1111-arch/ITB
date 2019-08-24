@@ -22,3 +22,15 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\bin\Debug\XsltObje
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\XsltObjects\obj\Debug\XsltObjects.pdb
+G:\HVS_Source\ITB\XsltObjects\bin\Debug\XsltObjects.dll
+G:\HVS_Source\ITB\XsltObjects\bin\Debug\XsltObjects.pdb
+G:\HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
+G:\HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.dll
+G:\HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.pdb
+G:\HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyReference.cache
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\bin\Debug\XsltObjects.dll
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\bin\Debug\XsltObjects.pdb
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyReference.cache
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.dll
+G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.pdb

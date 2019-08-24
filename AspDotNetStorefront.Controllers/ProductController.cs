@@ -8,6 +8,7 @@ using System;
 using System.Data.SqlClient;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
@@ -146,12 +147,18 @@ namespace AspDotNetStorefront.Controllers
                 var sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonPrompt");
                 var findStr = sr.ConfigValue;
 
-                //TODO: Add string resource for AppConfig.CartButtonAddToCartForPricePrompt
+                
                 sr = StringResourceManager.GetStringResource(1, "en-US", "AppConfig.CartButtonAddToCartForPricePrompt");
                 var replStr = sr.ConfigValue;
-                replStr = "Add To Cart For Price";
-
                 pageContent = pageContent.Replace(findStr, replStr);
+
+                findStr = 
+                    "<button type=\"submit\" class=\"btn btn-primary add-to-cart js-add-to-cart-button\">";
+                replStr =
+                    "<button type=\"submit\" class=\"btn btn-info add-to-cart js-add-to-cart-button\">";
+                pageContent = pageContent.Replace(findStr, replStr);
+
+                
             }
             // Modified by JK / 8/10/2019 
 
@@ -293,6 +300,25 @@ namespace AspDotNetStorefront.Controllers
 
 			return RedirectToAction(ActionNames.EmailProduct, new { id = product.ProductID });
 		}
+
+
+        
+        //START -- JK Added 8/29/19 - ajax calls from Add To Cart Javascript in "product.TabbedUI.xml.config"
+        public string VariantHasMemberPrice(string id)
+        {
+            var variantId = Convert.ToInt32(id);
+            var memberPrice = AppLogic.GetMemberPrice(variantId);
+            var res = memberPrice > 0 ? "T" : "F";
+            var json = new JavaScriptSerializer().Serialize(res);
+            return json;
+        }
+        public string GetAddToCartButtonPrompt(string hasMemberPrice)
+        {
+            var sr = StringResourceManager.GetStringResource(1, "en-US", hasMemberPrice == "F" ? "AppConfig.CartButtonPrompt" : "AppConfig.CartButtonAddToCartForPricePrompt");
+            return new JavaScriptSerializer().Serialize(sr.ConfigValue);
+        }
+        //END -- JK Added 8/29/19 - ajax calls from Add To Cart Javascript in "product.TabbedUI.xml.config"
+
 
 		EntityInfo GetSourceEntityInfo(int productId, string locale)
 		{

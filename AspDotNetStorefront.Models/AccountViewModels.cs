@@ -53,6 +53,7 @@ namespace AspDotNetStorefront.Models
 			ReturnUrl = returnUrl;
 			DisplayCaptcha = displayCaptcha;
 			PasswordResetAvailable = passwordResetAvailable;
+			PersistLogin = true;
 		}
 
 		public AccountSignInViewModel(AccountSignInViewModel source, string email = null, string password = null, string captchaCode = null, bool? persistLogin = null, string returnUrl = null, bool? displayCaptcha = null, bool? passwordResetAvailable = null)
