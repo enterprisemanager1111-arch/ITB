@@ -22,3 +22,15 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.dll
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.pdb
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
+G:\HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.dll
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.pdb
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
+G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb

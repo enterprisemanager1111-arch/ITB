@@ -1,4 +1,5 @@
-﻿<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+﻿
+<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
 <script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -12,7 +13,7 @@
 @* Bundle and minify jQuery. *@
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
     bundlePath: "~/scripts/jquery",
-    filePaths: new []
+    filePaths: new[]
     {
         "~/scripts/jquery.js",
         "~/scripts/jquery.adnsfalias.js"
@@ -24,7 +25,7 @@
 @* Bundle and minify CSS. *@
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
     bundlePath: Url.SkinUrl("css/bundled"),
-    filePaths: new []
+    filePaths: new[]
     {
         Url.AppRelativeSkinUrl("css/bootstrap.css"),
         Url.AppRelativeSkinUrl("css/font-awesome.css"),
@@ -38,12 +39,13 @@
     dataLayer = [];
     $(document).ready(function () {
         $('#search-box').focus(function () {
-            $('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-12');
+            $('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
         });
 
         $('#search-box').blur(function () {
-            if ($("#search-box").val() != "") { window.location.href = "t-search-results.aspx\#stq=" + $('#search-box').val() + "&stp=1"; }
-            $('#search-box').closest('div.form-group').removeClass('col-md-12').addClass('col-md-4');
+            //if ($("#search-box").val() != "") { window.location.href = "t-search-results.aspx\#stq=" + $('#search-box').val() + "&stp=1"; }
+            if ($("#search-box").val() !== "") { window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val(); }
+            $('#search-box').closest('div.form-group').removeClass('col-md-10').addClass('col-md-4');
         });
     });
 </script>

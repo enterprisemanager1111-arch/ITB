@@ -163,6 +163,7 @@ namespace AspDotNetStorefrontCore
         public bool StopFaxes { get; set; }
         public int CountFaxesSent { get; set; }
         public DateTime LastDateFaxSent { get; set; }
+        public string CustomerID { get; set; }
 
         public static PrescriptionToFax GetPrescriptionToFax(int id)
         {
@@ -260,7 +261,8 @@ namespace AspDotNetStorefrontCore
                 VeterinaryFax = dr["VeterinaryFax"].ToString(),
                 VeterinaryID = dr["VeterinaryID"].ToString(),
                 VeterinaryName = dr["VeterinaryName"].ToString(),
-                VeterinaryPhone = dr["VeterinaryPhone"].ToString()
+                VeterinaryPhone = dr["VeterinaryPhone"].ToString(),
+                CustomerID = dr["CustomerID"].ToString()
             };
 
             return p;

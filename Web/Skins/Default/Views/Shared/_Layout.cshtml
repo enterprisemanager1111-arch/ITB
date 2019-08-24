@@ -10,7 +10,7 @@
     @*Search script added by JK => 8/12/19*@
     <script>
         var acp_magento_options = {
-            show_all_results_path: '/',                     // TODO: change this to the relative destination of your search
+            show_all_results_path: '/search/InstaSearchResult',                     // TODO: change this to the relative destination of your search
             show_all_results_query_param: 'q',              // TODO: change this to the search results query parameter if needed
             UUID: '4bea51f1-5c8d-4247-9c13-5e98eb50d16c',
             store_id: 1
@@ -111,22 +111,47 @@
                                 @Html.Topic("Template.TrustGuard")
 
                                 @*if (CommonLogic.GetThisPageName(false) == "default.aspx" || CommonLogic.GetThisPageName(false) == "")
-                                    {
-                                         @Html.Topic("Template.TrustGuard")
-                                    }
-                                    elseHT
-                                    {
-                                          @Html.Topic("Template.AccreditedBusiness")
-                                    }*@
+                {
+                     @Html.Topic("Template.TrustGuard")
+                }
+                elseHT
+                {
+                      @Html.Topic("Template.AccreditedBusiness")
+                }*@
                             }
                             <div class="clearfix"></div>
                         </div>
 
-                        @Html.Topic("Template_Swiftype_Search")
+
+
+                        @*InstantSearch changes JK 8/31/19*@
+                        @*Commented out swifttype search template - and build our own search data entry and button *@
+                        @*@Html.Topic("Template_Swiftype_Search")*@
+
+                        <div class="form-group col-md-4" style="display: inline-block;">
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <input class="form-control" style="height: 40px !important;"
+                                               id="search-box"
+                                               name="search-box"
+                                               type="text"
+                                               value="" />
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-default" onclick="onSearchButtonClicked(); return false;" style="height: 40px !important;"><span class="glyphicon glyphicon-search pull-right"></span> </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        @*InstantSearch changes JK 8/31/19*@
+
+
+
 
                         @*<div class="col-md-12 top-search">
-                                @Html.Partial(ViewNames.SearchPartial)
-                            </div>*@
+            @Html.Partial(ViewNames.SearchPartial)
+        </div>*@
 
                     </div>
 
@@ -238,7 +263,7 @@
 
             <!-- PROMOTION -->
             <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -4px; height: 40px">
-                <div id="promoMessage" style="width: 25%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
+                <div id="promoMessage" style="width: 25%; margin: auto; font-weight: 900; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
                     FREE SHIPPING OVER $75
                 </div>
             </div>
@@ -317,6 +342,13 @@
 
 
     <script type="text/javascript">
+
+        function onSearchButtonClicked() {
+            if ($("#search-box").val() !== "")
+                window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val();
+
+        }
+
         $(document).ready(function () {
             $('.navbar a.dropdown-toggle').on('click',
                 function (e) {
@@ -339,7 +371,7 @@
 
     <script type="text/javascript" src="//downloads.mailchimp.com/js/signup-forms/popup/unique-methods/embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
     <script type="text/javascript">
-    window.dojoRequire(["mojo/signup-forms/Loader"],
+        window.dojoRequire(["mojo/signup-forms/Loader"],
             function (L) {
                 L.start({
                     "baseUrl": "mc.us8.list-manage.com",

@@ -348,18 +348,26 @@
                             <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.Notes %>" />
                         </div>
                         <div class="form-group">
+                            <%--Order Notes As Entered By Customer (visible by customer YES / Editable here NO --%>
                             <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.OrderNotes %>" />
                             <asp:TextBox TextMode="MultiLine" Rows="2" runat="server" ID="txtOrderNotes" CssClass="form-control disabled" />
                         </div>
                         <div class="form-group">
+                            <%--Private Notes (visble by customer NO / Migrated from customer record on order creation, Editable here YES --%>
                             <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.PrivateNotes %>" />
                             <asp:TextBox TextMode="MultiLine" Rows="2" runat="server" ID="txtAdminNotes" CssClass="form-control" />
+                            <%--Currently Sends email--%>
                         </div>
                         <div class="form-group">
+
+                            <%--customer service notes (Visible by customer YES / Editable here YES --%>
                             <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.CustomerServiceNotes %>" />&nbsp;<asp:Literal runat="server" ID="litCustomerServiceVisible" />
                             <asp:TextBox TextMode="MultiLine" Rows="2" runat="server" ID="txtCustomerServiceNotes" CssClass="form-control" />
+                            <%--Currently Sends email--%>
+
                         </div>
                         <div class="form-group">
+                            <%--Finalization data (visible by costmer NO / editable here NO --%>
                             <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.orderframe.FinalizationData %>" />
                             <asp:TextBox TextMode="MultiLine" Rows="2" runat="server" ID="txtFinalizationData" CssClass="form-control disabled" />
                         </div>

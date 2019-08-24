@@ -37,3 +37,23 @@ D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\bin\Debug\GemBox
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csprojResolveAssemblyReference.cache
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.dll
 D:\HVS-169.45.108.249\050117\Heartland Vet Supply\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.pdb
+G:\HVS_Source\ITB\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.dll
+G:\HVS_Source\ITB\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.pdb
+G:\HVS_Source\ITB\ASPDNSFCommon\bin\Debug\ASPDNSFEncrypt.dll
+G:\HVS_Source\ITB\ASPDNSFCommon\bin\Debug\ExcelWrapper.dll
+G:\HVS_Source\ITB\ASPDNSFCommon\bin\Debug\GemBox.Spreadsheet.dll
+G:\HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csprojAssemblyReference.cache
+G:\HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
+G:\HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CopyComplete
+G:\HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.dll
+G:\HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.pdb
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.dll
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\bin\Debug\AspDotNetStorefrontCommon.pdb
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\bin\Debug\ASPDNSFEncrypt.dll
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\bin\Debug\ExcelWrapper.dll
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\bin\Debug\GemBox.Spreadsheet.dll
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csprojAssemblyReference.cache
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.csproj.CopyComplete
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.dll
+G:\FuckedUp_HVS_Source\ITB\ASPDNSFCommon\obj\Debug\AspDotNetStorefrontCommon.pdb
