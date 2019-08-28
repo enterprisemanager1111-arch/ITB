@@ -99,7 +99,7 @@ namespace AspDotNetStorefront.Controllers
                             //ItemPetVet ipv = db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID).First();
                             foreach (ItemPetVet ipv in db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID))
                             {
-                                if (ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == 'I have refills on file')
+                                if (ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == "I have refills on file")
                                 {
                                     Pet pet = db.Pets.Where(x => x.Id == ipv.PetID).First();
                                     Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
