@@ -242,6 +242,11 @@ namespace AspDotNetStorefront.Controllers
         {
             MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
+            if (fxType == "I have refills on file")
+            {
+                DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + orderNumber);
+            }
+
             if (requestForm != null && fxType != "I have refills on file")
             {
                 faxNumber = Regex.Replace(faxNumber, "[^0-9]", "");
