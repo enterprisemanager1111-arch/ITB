@@ -1,0 +1,4 @@
+#
+# Ignore .dll files in this folder and all its sub-folders
+*.dll
+*.pdb
