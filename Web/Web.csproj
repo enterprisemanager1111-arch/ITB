@@ -38,12 +38,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
     <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <ExcludeFoldersFromDeployment>images;</ExcludeFoldersFromDeployment>
@@ -1088,6 +1090,13 @@
     <Compile Include="vetadm\importvets.aspx.designer.cs">
       <DependentUpon>importvets.aspx</DependentUpon>
     </Compile>
+    <Compile Include="vetadm\Interval.aspx.cs">
+      <DependentUpon>Interval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\Interval.aspx.designer.cs">
+      <DependentUpon>Interval.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\invalidrequest.aspx.cs">
       <DependentUpon>invalidrequest.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1961,6 +1970,7 @@
     <Content Include="vetadm\importstringresourcefile1.aspx" />
     <Content Include="vetadm\importstringresourcefile2.aspx" />
     <Content Include="vetadm\importvets.aspx" />
+    <Content Include="vetadm\Interval.aspx" />
     <Content Include="vetadm\invalidrequest.aspx" />
     <Content Include="vetadm\inventorycontrol.aspx" />
     <Content Include="vetadm\jpegimage.aspx" />

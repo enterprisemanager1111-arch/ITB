@@ -660,7 +660,7 @@ namespace AspDotNetStorefrontGateways.Processors
         // returns AppLogic.ro_OK if successful, along with the out RecurringSubscriptionID
         // returns error message if not successful
         // SubscriptionDescription may usually best be passed in as the product description of the first cart item
-        public override string RecurringBillingCreateSubscription(String SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, Decimal RecurringAmount, DateTime StartDate, int RecurringInterval, DateIntervalTypeEnum RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext,  out String RecurringSubscriptionID, out String RecurringSubscriptionCommand, out String RecurringSubscriptionResult)
+        public override string RecurringBillingCreateSubscription(String SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, Decimal RecurringAmount, DateTime StartDate, int RecurringInterval, int RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext,  out String RecurringSubscriptionID, out String RecurringSubscriptionCommand, out String RecurringSubscriptionResult)
         {
             String result = AppLogic.ro_OK;
             RecurringSubscriptionID = "TBD";
@@ -734,46 +734,10 @@ namespace AspDotNetStorefrontGateways.Processors
             // NOTE: since our recurring products have no sunset, set max gateway allowed total occurrences to provide maxmimum
             // length of subscription time
             // MAX interval supported by the gateway is 3 years
-            switch (RecurringIntervalType)
-            {
-				case DateIntervalTypeEnum.NumberOfDays:
-					transactionCommand.Append("&PAYPERIOD=DAYS");
-					transactionCommand.Append("&FREQUENCY=" + RecurringInterval);
-					break;
-				case DateIntervalTypeEnum.Week:
-                    result = "INVALID RECURRING INTERVAL TYPE [WEEK], NOT SUPPORTED BY PAYFLOWPRO";
-                    break;
-                case DateIntervalTypeEnum.Month:
-                    result = "INVALID RECURRING INTERVAL TYPE [MONTH], NOT SUPPORTED BY PAYFLOWPRO";
-                    break;
-                case DateIntervalTypeEnum.Year:
-                    result = "INVALID RECURRING INTERVAL TYPE [YEAR], NOT SUPPORTED BY PAYFLOWPRO";
-                    break;
-                case DateIntervalTypeEnum.Weekly:
-                    transactionCommand.Append("&PAYPERIOD=WEEK");
-                    break;
-                case DateIntervalTypeEnum.BiWeekly:
-                    transactionCommand.Append("&PAYPERIOD=BIWK");
-                    break;
-                case DateIntervalTypeEnum.EveryFourWeeks:
-                    transactionCommand.Append("&PAYPERIOD=FRWK");
-                    break;
-                case DateIntervalTypeEnum.Monthly:
-                    transactionCommand.Append("&PAYPERIOD=MONT");
-                    break;
-                case DateIntervalTypeEnum.Quarterly:
-                    transactionCommand.Append("&PAYPERIOD=QTER");
-                    break;
-                case DateIntervalTypeEnum.SemiYearly:
-                    transactionCommand.Append("&PAYPERIOD=SMYR");
-                    break;
-                case DateIntervalTypeEnum.Yearly:
-                    transactionCommand.Append("&PAYPERIOD=YEAR");
-                    break;
-                default:
-                    transactionCommand.Append("&PAYPERIOD=MONT");
-                    break;
-            }
+
+            transactionCommand.Append("&PAYPERIOD=DAYS");
+            transactionCommand.Append("&FREQUENCY=" + RecurringInterval);
+
             if (result != AppLogic.ro_OK)
             {
                 // error setting up interval, don't even call the gateway

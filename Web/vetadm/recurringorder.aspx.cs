@@ -43,13 +43,13 @@ namespace AspDotNetStorefrontAdmin
 
 			OrderCustomer = new Customer(GetRecurringCartCustomerId());
 
-			if(OrderCustomer.IsAdminUser && !ThisCustomer.IsAdminSuperUser)
-			{
-				divContent.Visible = false;
-				AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.SecurityException", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
-			}
+            if (OrderCustomer.IsAdminUser && !ThisCustomer.IsAdminSuperUser)
+            {
+                divContent.Visible = false;
+                AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.SecurityException", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
+            }
 
-			if(!Page.IsPostBack)
+            if (!Page.IsPostBack)
 			{
 				dpNextShipDate.Culture = Thread.CurrentThread.CurrentUICulture;
 				dpNextShipDate.MinDate = DateTime.Today;
@@ -67,7 +67,7 @@ namespace AspDotNetStorefrontAdmin
 					Response.Redirect("recurringorders.aspx");
 				}
 
-				PopulateIntervalDropdown();
+				PopulateIntervalDropdown(recurringCart.CartItems[0].VariantID);
 				grdProducts.DataSource = recurringCart.CartItems;
 				grdProducts.DataBind();
 
@@ -80,7 +80,7 @@ namespace AspDotNetStorefrontAdmin
 					dpNextShipDate.MinDate = recurringItem.NextRecurringShipDate;
 
 				dpNextShipDate.SelectedDate = recurringItem.NextRecurringShipDate;
-				txtInterval.Text = recurringItem.RecurringInterval.ToString();
+				//txtInterval.Text = recurringItem.RecurringInterval.ToString();
 				ddIntervalType.SelectedValue = ((int)recurringItem.RecurringIntervalType).ToString();
 
 				addressFrame.Src = String.Format("editaddressrecurring.aspx?addressid={0}&originalrecurringordernumber={1}", OrderCustomer.PrimaryBillingAddressID, OriginalRecurringOrderNumber);
@@ -100,7 +100,7 @@ namespace AspDotNetStorefrontAdmin
 
 					//We can't modify the ship date, interval, or interval type in admin for GatewayInternalBilling.
 					//It must be done on the gateway itself. Ex: for payflow pro go to manager.paypal.com.
-					txtInterval.Enabled = false;
+					//txtInterval.Enabled = false;
 					ddIntervalType.Enabled = false;
 
 					//disable all the RadDatePicker properties
@@ -127,26 +127,35 @@ namespace AspDotNetStorefrontAdmin
 			return customerId;
 		}
 
-		private void PopulateIntervalDropdown()
+		private void PopulateIntervalDropdown(int variantId)
 		{
-			if(!AppLogic.UseSpecialRecurringIntervals())
-			{
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Day.ToString(), ((int)DateIntervalTypeEnum.Day).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Week.ToString(), ((int)DateIntervalTypeEnum.Week).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Month.ToString(), ((int)DateIntervalTypeEnum.Month).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Year.ToString(), ((int)DateIntervalTypeEnum.Year).ToString()));
-			}
-			else
-			{
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.NumberOfDays.ToString(), ((int)DateIntervalTypeEnum.NumberOfDays).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Weekly.ToString(), ((int)DateIntervalTypeEnum.Weekly).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.BiWeekly.ToString(), ((int)DateIntervalTypeEnum.BiWeekly).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Monthly.ToString(), ((int)DateIntervalTypeEnum.Monthly).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Quarterly.ToString(), ((int)DateIntervalTypeEnum.Quarterly).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.SemiYearly.ToString(), ((int)DateIntervalTypeEnum.SemiYearly).ToString()));
-				ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Yearly.ToString(), ((int)DateIntervalTypeEnum.Yearly).ToString()));
-			}
-		}
+
+             var variantInterval = VariantInterval.GetVariants(variantId);
+
+            foreach (var item in variantInterval)
+            {
+                ddIntervalType.Items.Add(new ListItem(string.Format("{0} [{1}%]",item.name,Math.Round(item.discountpercent,2)), (item.intervalid).ToString()));
+            }
+
+
+            //if (!AppLogic.UseSpecialRecurringIntervals())
+            //{
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Day.ToString(), ((int)DateIntervalTypeEnum.Day).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Week.ToString(), ((int)DateIntervalTypeEnum.Week).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Month.ToString(), ((int)DateIntervalTypeEnum.Month).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Year.ToString(), ((int)DateIntervalTypeEnum.Year).ToString()));
+            //}
+            //else
+            //{
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.NumberOfDays.ToString(), ((int)DateIntervalTypeEnum.NumberOfDays).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Weekly.ToString(), ((int)DateIntervalTypeEnum.Weekly).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.BiWeekly.ToString(), ((int)DateIntervalTypeEnum.BiWeekly).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Monthly.ToString(), ((int)DateIntervalTypeEnum.Monthly).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Quarterly.ToString(), ((int)DateIntervalTypeEnum.Quarterly).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.SemiYearly.ToString(), ((int)DateIntervalTypeEnum.SemiYearly).ToString()));
+            //    ddIntervalType.Items.Add(new ListItem(DateIntervalTypeEnum.Yearly.ToString(), ((int)DateIntervalTypeEnum.Yearly).ToString()));
+            //}
+        }
 
 		protected void btnStopBilling_Click(Object sender, EventArgs e)
 		{
@@ -197,7 +206,7 @@ namespace AspDotNetStorefrontAdmin
 
 			DateTime newShipDate = (DateTime)dpNextShipDate.SelectedDate;
 
-			int newInterval = int.Parse(txtInterval.Text.Trim());
+			//int newInterval = int.Parse(txtInterval.Text.Trim());
 			int newIntervalType = int.Parse(ddIntervalType.SelectedValue);
 
 			try
@@ -208,11 +217,11 @@ namespace AspDotNetStorefrontAdmin
 						DB.DateQuote(Localization.ToDBShortDateString(newShipDate)), OriginalRecurringOrderNumber));
 				}
 
-				if(newInterval != 0)
-				{
-					DB.ExecuteSQL(String.Format("update shoppingcart set RecurringInterval={0} where originalrecurringordernumber={1}",
-						newInterval, OriginalRecurringOrderNumber));
-				}
+				//if(newInterval != 0)
+				//{
+				//	DB.ExecuteSQL(String.Format("update shoppingcart set RecurringInterval={0} where originalrecurringordernumber={1}",
+				//		newInterval, OriginalRecurringOrderNumber));
+				//}
 
 				if(newIntervalType != 0)
 				{

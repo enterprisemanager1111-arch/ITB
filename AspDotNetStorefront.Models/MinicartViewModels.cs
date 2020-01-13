@@ -61,5 +61,8 @@ namespace AspDotNetStorefront.Models
 		public bool ShowEditLink { get; set; }
 		public string EditUrl { get; set; }
 		public SelectList RestrictedQuantities { get; set; }
-	}
+        public int IntervalID { get; set; }
+        public string RecurringDetail { get; set; }
+        public string NextShipmentDate { get; set; }
+    }
 }

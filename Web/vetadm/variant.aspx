@@ -607,6 +607,45 @@
                                 <asp:DropDownList ID="ddRecurringIntervalType" CssClass="text-xs" runat="server" />
                             </div>
                         </div>
+
+                        <div class="admin-row">
+                            <div class="col-sm-12">
+                                <asp:GridView ID="grdIntervalRows" CssClass="table table-detail" ShowHeader="true" PageIndex="0" AllowPaging="true" PageSize="10"
+                                    runat="server" GridLines="None" CellSpacing="-1" AutoGenerateColumns="false">
+                                    <Columns>
+                                        <asp:TemplateField>
+                                            <HeaderTemplate>
+                                                <asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.common.ID %>" />
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:Literal runat="server" ID="litIntervalID" Text='<%# Eval("IntervalID") %>' />
+                                            </ItemTemplate>
+                                            <ItemStyle CssClass="selectData" Width="11%" />
+                                        </asp:TemplateField>
+                                        <asp:TemplateField>
+                                            <HeaderTemplate>
+                                                <asp:Literal runat="server" Text="Name" />
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" Text='<%# Eval("Name") %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <ItemStyle CssClass="selectData" Width="26%" />
+                                        </asp:TemplateField>
+                                          <asp:TemplateField>
+                                            <HeaderTemplate>
+                                                <asp:Literal runat="server" Text="Discount Percentage" />
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:Textbox CssClass="form-control" ID="txtdiscountPercent" runat="server" Text='<%# Eval("DiscountPercent") %>'></asp:Textbox>
+                                            </ItemTemplate>
+                                            <ItemStyle CssClass="selectData" Width="26%" />
+                                        </asp:TemplateField>
+
+                                    </Columns>
+                                </asp:GridView>
+                            </div>
+                        </div>
+
                     </div>
                     <asp:ValidationSummary ID="validationSummary" runat="Server" ValidationGroup="Main" CssClass="text-danger" DisplayMode="BulletList" ShowMessageBox="true" ShowSummary="false" />
                     <div style="clear: both;"></div>
@@ -619,8 +658,8 @@
                     <asp:HyperLink runat="server" ID="btnClose" CssClass="btn btn-default" NavigateUrl="<%# ReturnUrlTracker.GetHyperlinkReturnUrl() %>" Text="<%$Tokens:StringResource, admin.common.close %>" />
                     <asp:Button ID="btnSaveAndClose" runat="server" CssClass="btn btn-default" OnClick="btnSaveAndClose_Click" ValidationGroup="Main" Text="<%$Tokens:StringResource, admin.common.saveandclose %>" NavigateUrl="products.aspx" />
                     <asp:Button ID="btnSubmitBottom" runat="server" CssClass="btn btn-primary" OnClick="btnSubmit_Click" ValidationGroup="Main" />
-                    
-                    
+
+
                 </div>
             </div>
         </asp:Panel>

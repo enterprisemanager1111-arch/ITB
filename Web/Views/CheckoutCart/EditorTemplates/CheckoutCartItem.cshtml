@@ -3,7 +3,7 @@
 <div class="cart-item media">
     <div class="media-body">
         <div class="row">
-            <div class="col-sm-6">
+            <div class="col-sm-8">
                 @if (Model.ShowCartImages)
                 {
                     <div class="cart-item-image-wrap media-left" style="float:left;">
@@ -63,14 +63,20 @@
                 }
                 @if (Model.ShowRecurringDropDown)
                 {
+                    @*<div class="cart-recurring-variants-wrap">
+                 <span class="cart-recurring-variant-label">
+                     @Html.StringResource("shoppingcart.recurring.label")
+                 </span>
+                 @Html.DropDownListFor(m => m.RecurringVariantId, Model.RecurringIntervalOptions, new
+            {
+                @class = "form-control form-control-inline"
+            })
+             </div>*@
                     <div class="cart-recurring-variants-wrap">
                         <span class="cart-recurring-variant-label">
                             @Html.StringResource("shoppingcart.recurring.label")
                         </span>
-                        @Html.DropDownListFor(m => m.RecurringVariantId, Model.RecurringIntervalOptions, new
-                   {
-                       @class = "form-control form-control-inline"
-                   })
+                       @Model.RecurringDetail
                     </div>
                 }
                 @if (!string.IsNullOrEmpty(Model.LineItemPromotionText))
@@ -80,7 +86,7 @@
                     </div>
                 }
             </div>
-            <div class="col-sm-6 text-right-sm">
+            <div class="col-sm-4 text-right-sm">
                 <div class="cart-item-quantity">
                     @Html.LabelFor(m => m.Quantity)
                     @if (Model.RestrictedQuantities.Any())

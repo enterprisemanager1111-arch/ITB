@@ -72,6 +72,7 @@ namespace AspDotNetStorefront.Controllers
 			var customer = HttpContext.GetCustomer();
 			var variant = new ProductVariant(variantId ?? 0);
 			var product = new Product(productId.Value);
+            
 
 			// Make sure we should show the add to cart form
 			if(product.ProductID == 0 

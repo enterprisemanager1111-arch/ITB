@@ -644,7 +644,7 @@ namespace AspDotNetStorefrontGateways.Processors
             return result;
         }
 
-        public override string RecurringBillingCreateSubscription(string SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, decimal RecurringAmount, DateTime StartDate, int RecurringInterval, DateIntervalTypeEnum RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext, out string RecurringSubscriptionID, out string RecurringSubscriptionCommand, out string RecurringSubscriptionResult)
+        public override string RecurringBillingCreateSubscription(string SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, decimal RecurringAmount, DateTime StartDate, int RecurringInterval, int RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext, out string RecurringSubscriptionID, out string RecurringSubscriptionCommand, out string RecurringSubscriptionResult)
         {
             String result = AppLogic.ro_OK;
             RecurringSubscriptionID = String.Empty;
@@ -731,101 +731,18 @@ namespace AspDotNetStorefrontGateways.Processors
 
             // NOTE: since our recurring products have no sunset, set max gateway allowed total occurrences to provide maxmimum
             // length of subscription time
-            switch (RecurringIntervalType)
+
+            if (RecurringInterval < 7)
             {
-                case DateIntervalTypeEnum.Day:
-                    if (RecurringInterval < 7)
-                    {
-                        result = "The minimum interval for Authorize.Net Recurring Billing is 7 days";
-                        return result;
-                    }
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                    sub.paymentSchedule.totalOccurrences = 9999; // According to docs, set to 9999 for no end date
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Week:
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 7;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Month:
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Year:
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 12;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Weekly:
-                    RecurringInterval = 1;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 7;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.BiWeekly:
-                    RecurringInterval = 2;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 7;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                //case DateIntervalTypeEnum.SemiMonthly:
-                //    RecurringInterval = 2;
-                //    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 7;
-                //    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                //    sub.paymentSchedule.totalOccurrences = 9999;
-                //    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                //    break;
-                case DateIntervalTypeEnum.EveryFourWeeks:
-                    RecurringInterval = 4;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval * 7;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Monthly:
-                    RecurringInterval = 1;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Quarterly:
-                    RecurringInterval = 3;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.SemiYearly:
-                    RecurringInterval = 6;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                case DateIntervalTypeEnum.Yearly:
-                    RecurringInterval = 12;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
-                default:
-                    RecurringInterval = 1;
-                    sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
-                    sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.months;
-                    sub.paymentSchedule.totalOccurrences = 9999;
-                    sub.paymentSchedule.totalOccurrencesSpecified = true;
-                    break;
+                result = "The minimum interval for Authorize.Net Recurring Billing is 7 days";
+                return result;
             }
+            sub.paymentSchedule.PaymentScheduleInterval.length = RecurringInterval;
+            sub.paymentSchedule.PaymentScheduleInterval.unit = AuthorizeNetRecurringAPI.SubscriptionUnitType.days;
+            sub.paymentSchedule.totalOccurrences = 9999; // According to docs, set to 9999 for no end date
+            sub.paymentSchedule.totalOccurrencesSpecified = true;
+
+            
             sub.paymentSchedule.intervalSpecified = true;
 
             // Any free trial?

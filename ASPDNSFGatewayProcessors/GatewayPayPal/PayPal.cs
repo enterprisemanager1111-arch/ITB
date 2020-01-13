@@ -559,7 +559,7 @@ namespace AspDotNetStorefrontGateways.Processors
             return "PayPal Payments Pro";
         }
 
-        public override string RecurringBillingCreateSubscription(String SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, Decimal RecurringAmount, DateTime StartDate, int RecurringInterval, DateIntervalTypeEnum RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext, out String RecurringSubscriptionID, out String RecurringSubscriptionCommand, out String RecurringSubscriptionResult)
+        public override string RecurringBillingCreateSubscription(String SubscriptionDescription, Customer ThisCustomer, Address UseBillingAddress, Address UseShippingAddress, Decimal RecurringAmount, DateTime StartDate, int RecurringInterval, int RecurringIntervalType, int OriginalRecurringOrderNumber, string XID, IDictionary<string, string> TransactionContext, out String RecurringSubscriptionID, out String RecurringSubscriptionCommand, out String RecurringSubscriptionResult)
         {
             string result = string.Empty;
 
@@ -598,10 +598,12 @@ namespace AspDotNetStorefrontGateways.Processors
                 recurringAmount.currencyID = (CurrencyCodeType)Enum.Parse(typeof(CurrencyCodeType), AppLogic.AppConfig("Localization.StoreCurrency"), true);
                 recurringAmount.Value = RecurringAmount.ToString();
 
-                DateIntervalTypeEnum recurringIntervalType = recurringCart.CartItems[0].RecurringIntervalType; //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
+                int recurringIntervalType = recurringCart.CartItems[0].RecurringIntervalType; //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
                 int recurringInterval = recurringCart.CartItems[0].RecurringInterval;
 
-                BillingPeriodDetailsType billingPeriodDetails = PayPalController.GetECRecurringPeriodDetails(recurringIntervalType, recurringInterval);
+                var IntervalDetail = VariantInterval.GetVariantIntervalDetail(recurringCart.CartItems[0].VariantID, recurringCart.CartItems[0].RecurringIntervalType);
+
+                BillingPeriodDetailsType billingPeriodDetails = PayPalController.GetECRecurringPeriodDetails(IntervalDetail.days, recurringInterval);
                 billingPeriodDetails.Amount = recurringAmount;
                 billingPeriodDetails.TotalBillingCyclesSpecified = false;
 

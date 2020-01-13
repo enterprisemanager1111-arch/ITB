@@ -380,7 +380,7 @@ namespace AspDotNetStorefront.Controllers
 			{
 				var recurringVariants = ProductVariant.GetVariants(cartItem.ProductID, false).Where(pc => pc.IsRecurring == true);
 				var recurringIntervalOptions = new SelectList(recurringVariants, "VariantID", "LocaleName", cartItem.VariantID.ToString());
-
+                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
 				var promotionText = cartItem.ThisShoppingCart.DiscountResults
 					.Where(dr => dr.DiscountedItems
 						.Where(di => di.ShoppingCartRecordId == cartItem.ShoppingCartRecordID)
@@ -388,58 +388,77 @@ namespace AspDotNetStorefront.Controllers
 					.Select(dr => dr.Promotion.UsageText)
 					.FirstOrDefault();
 
-				viewCartItems.Add(new MinicartItemViewModel
-				{
-					Id = cartItem.ShoppingCartRecordID,
-					ProductId = cartItem.ProductID,
-					VariantId = cartItem.VariantID,
-					RecurringVariantId = cartItem.VariantID,    //Have to set this here for the dropdown's SelectedValue to be right
-					ProductName = cartItem.ProductName,
-					VariantName = cartItem.VariantName,
-					ChosenColor = AppLogic.CleanSizeColorOption(cartItem.ChosenColor),
-					ChosenColorSkuModifier = cartItem.ChosenColorSKUModifier,
-					ChosenSize = AppLogic.CleanSizeColorOption(cartItem.ChosenSize),
-					ChosenSizeSkuModifier = cartItem.ChosenColorSKUModifier,
-					ProductSku = cartItem.SKU,
-					Notes = cartItem.Notes,
-					Quantity = cartItem.Quantity,
-					ProductUrl = Url.BuildProductLink(
-						id: cartItem.ProductID,
-						seName: cartItem.SEName),
-					ProductImageUrl = cartItem.ProductPicURL,
-					ProductImageAlternateText = cartItem.SEAltText,
-					ShowImage = showImages,
-					RecurringIntervalOptions = recurringIntervalOptions,
-					LinkToProduct = AppLogic.AppConfigBool("LinkToProductPageInCart"),
-					TextOption = cartItem.TextOptionDisplayFormat,
-					TextOptionLabel = cartItem.TextOptionPrompt,
-					LineItemPromotionText = promotionText,
-					SubTotalDisplay = cartItem.RegularPriceRateDisplayFormat,
-					VatDisplay = cartItem.VatRateDisplayFormat,
-					IsAKit = cartItem.IsAKit,
-					KitDetails = cartItem.KitComposition.Compositions
-						.Select(comp => new KitCartItemViewModel
-						{
-							Name = comp.Name,
-							IsImage = comp.ContentIsImage,
-							TextOption = comp.TextOption
-						})
-						.ToList(),
-					AllowQuantityUpdate = allowQuantityUpdate,
-					ShowEditLink = AppLogic.AppConfigBool("ShowEditButtonInCartForKitProducts") && cartItem.IsAKit
-						? true
-						: AppLogic.AppConfigBool("ShowEditButtonInCartForRegularProducts") && !cartItem.IsAKit
-							? true
-							: false,
-					EditUrl = string.Format(
-						"{0}?cartRecordId={1}",
-						Url.BuildProductLink(
-							id: cartItem.ProductID,
-							seName: cartItem.SEName),
-						cartItem.ShoppingCartRecordID),
-					RestrictedQuantities = new SelectList(cartItem.RestrictedQuantities),
-					ShowSku = !cartItem.IsSystem && AppLogic.AppConfigBool("Minicart.ShowSku")
-				});
+
+                decimal intervalCalculation =0;
+                DateTime nextShipment = DateTime.Now;
+                string intervalDetails = string.Empty;
+
+
+                if(intervalDetail!=null)
+                {
+                    // intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
+                     nextShipment = DateTime.Now.AddDays(intervalDetail.days);
+                    //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
+                    intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToShortDateString());
+                }
+
+
+                viewCartItems.Add(new MinicartItemViewModel
+                {
+                    Id = cartItem.ShoppingCartRecordID,
+                    ProductId = cartItem.ProductID,
+                    VariantId = cartItem.VariantID,
+                    RecurringVariantId = cartItem.VariantID,    //Have to set this here for the dropdown's SelectedValue to be right
+                    ProductName = cartItem.ProductName,
+                    VariantName = cartItem.VariantName,
+                    ChosenColor = AppLogic.CleanSizeColorOption(cartItem.ChosenColor),
+                    ChosenColorSkuModifier = cartItem.ChosenColorSKUModifier,
+                    ChosenSize = AppLogic.CleanSizeColorOption(cartItem.ChosenSize),
+                    ChosenSizeSkuModifier = cartItem.ChosenColorSKUModifier,
+                    ProductSku = cartItem.SKU,
+                    Notes = cartItem.Notes,
+                    Quantity = cartItem.Quantity,
+                    ProductUrl = Url.BuildProductLink(
+                        id: cartItem.ProductID,
+                        seName: cartItem.SEName),
+                    ProductImageUrl = cartItem.ProductPicURL,
+                    ProductImageAlternateText = cartItem.SEAltText,
+                    ShowImage = showImages,
+                    RecurringIntervalOptions = recurringIntervalOptions,
+                    LinkToProduct = AppLogic.AppConfigBool("LinkToProductPageInCart"),
+                    TextOption = cartItem.TextOptionDisplayFormat,
+                    TextOptionLabel = cartItem.TextOptionPrompt,
+                    LineItemPromotionText = promotionText,
+                    SubTotalDisplay = cartItem.RegularPriceRateDisplayFormat,
+                    VatDisplay = cartItem.VatRateDisplayFormat,
+                    IsAKit = cartItem.IsAKit,
+                    KitDetails = cartItem.KitComposition.Compositions
+                        .Select(comp => new KitCartItemViewModel
+                        {
+                            Name = comp.Name,
+                            IsImage = comp.ContentIsImage,
+                            TextOption = comp.TextOption
+                        })
+                        .ToList(),
+                    AllowQuantityUpdate = allowQuantityUpdate,
+                    ShowEditLink = AppLogic.AppConfigBool("ShowEditButtonInCartForKitProducts") && cartItem.IsAKit
+                        ? true
+                        : AppLogic.AppConfigBool("ShowEditButtonInCartForRegularProducts") && !cartItem.IsAKit
+                            ? true
+                            : false,
+                    EditUrl = string.Format(
+                        "{0}?cartRecordId={1}",
+                        Url.BuildProductLink(
+                            id: cartItem.ProductID,
+                            seName: cartItem.SEName),
+                        cartItem.ShoppingCartRecordID),
+                    RestrictedQuantities = new SelectList(cartItem.RestrictedQuantities),
+                    ShowSku = !cartItem.IsSystem && AppLogic.AppConfigBool("Minicart.ShowSku"),
+                    IntervalID = cartItem.IntervalID,
+                    NextShipmentDate = nextShipment.ToShortDateString(),
+                    RecurringDetail= intervalDetails
+
+                });
 			}
 
 			var maximumCartItemsToDisplay = AppLogic.AppConfigNativeInt("MaximumNumberOfCartItemsToDisplay");

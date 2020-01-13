@@ -551,7 +551,7 @@ namespace AspDotNetStorefrontCore
 						newItem.SKU = DB.RSField(reader, "ProductSKU");
 						newItem.ManufacturerPartNumber = DB.RSField(reader, "ManufacturerPartNumber");
 						newItem.Quantity = DB.RSFieldInt(reader, "Quantity");
-						newItem.RequiresCount = DB.RSFieldInt(reader, "RequiresCount");
+                        newItem.RequiresCount = DB.RSFieldInt(reader, "RequiresCount");
 						newItem.ChosenColor = DB.RSFieldByLocale(reader, "ChosenColor", ThisCustomer.LocaleSetting);
 						newItem.ChosenColorSKUModifier = DB.RSField(reader, "ChosenColorSKUModifier");
 						newItem.ChosenSize = DB.RSFieldByLocale(reader, "ChosenSize", ThisCustomer.LocaleSetting);
@@ -647,12 +647,14 @@ namespace AspDotNetStorefrontCore
 						if(newItem.RecurringInterval == 0)
 							newItem.RecurringInterval = 1; // for backwards compatability
 
-						newItem.RecurringIntervalType = (DateIntervalTypeEnum)DB.RSFieldInt(reader, "RecurringIntervalType");
-						if(newItem.RecurringIntervalType == DateIntervalTypeEnum.Unknown)
-							newItem.RecurringIntervalType = DateIntervalTypeEnum.Monthly; // for backwards compatibility
+                        //newItem.RecurringIntervalType = (DateIntervalTypeEnum)DB.RSFieldInt(reader, "RecurringIntervalType");
+                        //if(newItem.RecurringIntervalType == DateIntervalTypeEnum.Unknown)
+                        //	newItem.RecurringIntervalType = DateIntervalTypeEnum.Monthly; // for backwards compatibility
+                        newItem.RecurringIntervalType = DB.RSFieldInt(reader, "RecurringIntervalType");
+                        
 
-						// If the CartType = Recurring then use the ShoppingCart AddressIDs recorded at the order rather than the Customer Address IDs
-						if(newItem.CartType == CartTypeEnum.RecurringCart)
+                        // If the CartType = Recurring then use the ShoppingCart AddressIDs recorded at the order rather than the Customer Address IDs
+                        if (newItem.CartType == CartTypeEnum.RecurringCart)
 						{
 							newItem.BillingAddressID = DB.RSFieldInt(reader, "ShoppingCartBillingAddressID");
 							newItem.ShippingAddressID = DB.RSFieldInt(reader, "ShoppingCartShippingAddressID");

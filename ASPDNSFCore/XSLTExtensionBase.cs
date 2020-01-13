@@ -1214,7 +1214,7 @@ namespace AspDotNetStorefrontCore
 			return AddtoCartForm(sProductID, sVariantID, sColorChangeProductImage, sShowWishListButton, string.Empty, string.Empty);
 		}
 
-		public virtual string AddtoCartForm(string sProductId, string sVariantId, string sColorChangeProductImage, string sShowWishListButton, string selectedSize, string selectedColor)
+		public virtual string AddtoCartForm(string sProductId, string sVariantId, string sColorChangeProductImage, string sShowWishListButton, string selectedSize, string selectedColor,string Interval="")
         {
 			var inputValidator = new InputValidator("AddtoCartForm");
 			var productId = inputValidator.ValidateInt("ProductID", sProductId);
@@ -1241,13 +1241,47 @@ namespace AspDotNetStorefrontCore
 					showWishlistButton = showWishlistButton,
 					selectedSize = selectedSize,
 					selectedColor = selectedColor,
-					colorSelectorChangesImage = colorSelectorChangesImage
+					colorSelectorChangesImage = colorSelectorChangesImage,
+                    Interval=Interval
 				});
 
 			return addToCartHtml.ToString();
 		}
+        public virtual string AddtoCartForm(string sProductId, string sVariantId, string sColorChangeProductImage, string sShowWishListButton, string selectedSize, string selectedColor)
+        {
+            var inputValidator = new InputValidator("AddtoCartForm");
+            var productId = inputValidator.ValidateInt("ProductID", sProductId);
+            var variantId = inputValidator.ValidateInt("VariantID", sVariantId);
+            var colorSelectorChangesImage = inputValidator.ValidateBool("ColorChangeProductImage", sColorChangeProductImage);
+            var showWishlistButton = inputValidator.ValidateBool("ShowWishListButton", sShowWishListButton);
 
-		public virtual string SimpleAddToCartForm(string sProductId, string sShowWishListButton)
+            if (variantId == 0)
+                variantId = AppLogic.GetDefaultProductVariant(productId);
+
+            if (productId == 0 || variantId == 0)
+                throw new Exception("Please specify a valid product id");
+
+            if (HtmlHelper == null)
+                throw new Exception("An HtmlHelper is required for this method. Make sure to specify one when you call the RunXmlPackage method");
+
+            var addToCartHtml = HtmlHelper.Action(
+                actionName: ActionNames.AddToCartForm,
+                controllerName: ControllerNames.ShoppingCart,
+                routeValues: new
+                {
+                    productId = productId,
+                    variantId = variantId,
+                    showWishlistButton = showWishlistButton,
+                    selectedSize = selectedSize,
+                    selectedColor = selectedColor,
+                    colorSelectorChangesImage = colorSelectorChangesImage,
+                    Interval = ""
+                });
+
+            return addToCartHtml.ToString();
+        }
+
+        public virtual string SimpleAddToCartForm(string sProductId, string sShowWishListButton)
 		{
 			var inputValidator = new InputValidator("AddtoCartForm");
 			var productId = inputValidator.ValidateInt("ProductID", sProductId);

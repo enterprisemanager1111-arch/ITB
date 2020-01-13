@@ -88,7 +88,8 @@ namespace AspDotNetStorefront.Classes.Checkout
 
 				TemporaryImageNameStub = string.Empty,
 				KitData = null,
-				Composition = null
+				Composition = null,
+                IntervalID=addToCartPostModel.Interval
 			};
 		}
 
@@ -316,7 +317,8 @@ namespace AspDotNetStorefront.Classes.Checkout
 			bool colorSelectorChangesImage,
 			int defaultQuantity = 1,
 			string selectedSize = "",
-			string selectedColor = "")
+			string selectedColor = ""
+            )
 		{
 			// Build our options and prompts
 			var customerEntersPricePrompt = XmlCommon.GetLocaleEntry(variant.CustomerEntersPricePrompt, customer.LocaleSetting, true);

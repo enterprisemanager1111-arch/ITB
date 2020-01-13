@@ -70,7 +70,7 @@ namespace AspDotNetStorefrontCore
 		private int m_DistributorID;
 		private bool m_IsRecurring;
 		private int m_RecurringInterval;
-		private DateIntervalTypeEnum m_RecurringIntervalType;
+		private int m_RecurringIntervalType;
 		private int m_ShippingAddressID;
 		private int m_ShippingMethodID;
 		private String m_ShippingMethod;
@@ -88,6 +88,7 @@ namespace AspDotNetStorefrontCore
 		private Customer m_ThisCustomer;
 		private ShoppingCart m_ThisShoppingCart;
 		private bool m_IsGift;
+        private int m_IntervalID;
 
 		// computed fields
 		private decimal m_computedRegularPrice = System.Decimal.Zero;
@@ -127,7 +128,11 @@ namespace AspDotNetStorefrontCore
 			get { return m_CreatedOn; }
 			set { m_CreatedOn = value; }
 		}
-
+        public int IntervalID
+        {
+            get { return m_IntervalID; }
+            set { m_IntervalID = value; }
+        }
 		/// <summary>
 		/// Gets or sets the NextREcurringShipDate
 		/// </summary>
@@ -536,7 +541,7 @@ namespace AspDotNetStorefrontCore
 		/// <summary>
 		/// Gets or sets the RecurringIntervalType
 		/// </summary>
-		public DateIntervalTypeEnum RecurringIntervalType
+		public int RecurringIntervalType
 		{
 			get { return m_RecurringIntervalType; }
 			set { m_RecurringIntervalType = value; }
@@ -1067,6 +1072,11 @@ namespace AspDotNetStorefrontCore
 			get { return this.Select(ci => ci.ShippingAddressID).Distinct().Count() > 1; }
 		}
 
+        public int IntervalID
+        {
+            get { return this.Select(ci => ci.IntervalID).SingleOrDefault(); }
+        }
+
 		#endregion
 
 		#region Public Methods
@@ -1092,6 +1102,7 @@ namespace AspDotNetStorefrontCore
 				.DefaultIfEmpty(0)
 				.First();
 		}
+
 
 		#endregion
 	}

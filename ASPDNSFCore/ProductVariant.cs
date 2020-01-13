@@ -302,6 +302,36 @@ namespace AspDotNetStorefrontCore
 
             return variants;
         }
+        public static List<ProductVariant> GetInterval(int ProductID, bool includeDeleted)
+        {
+            var variants = new List<ProductVariant>();
+
+            var sql = "select * from dbo.ProductVariant with(NOLOCK) where ProductID=" + ProductID.ToString() + CommonLogic.IIF(includeDeleted, string.Empty, " and Deleted=0");
+
+            using (var conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+
+                using (var rs = DB.GetRS(sql, conn))
+                {
+
+                    while (rs.Read())
+                    {
+                        var pv = new ProductVariant(rs);
+
+                        variants.Add(pv);
+                    }
+
+                    rs.Close();
+                    rs.Dispose();
+                }
+
+                conn.Close();
+                conn.Dispose();
+            }
+
+            return variants;
+        }
 
         #endregion
     }
