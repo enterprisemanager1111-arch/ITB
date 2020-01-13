@@ -63,7 +63,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			decimal RecurringAmount, 
 			DateTime StartDate, 
 			int RecurringInterval, 
-			DateIntervalTypeEnum RecurringIntervalType, 
+			int RecurringIntervalType, 
 			int OriginalRecurringOrderNumber, 
 			string XID, 
 			IDictionary<string,string> TransactionContext, 
@@ -74,11 +74,11 @@ namespace AspDotNetStorefrontGateways.Processors
 			RecurringSubscriptionCommand = String.Empty;
 			RecurringSubscriptionResult = String.Empty;
 
-            if (String.IsNullOrEmpty(GetUSAePaySchedule(RecurringIntervalType)))
-            {
-                //order has product with invalid recurring interval - bail
-				return result = string.Format(CultureInfo.CurrentCulture, "USAePay - Not supported: Product set to invalid Recurring interval type: {0} or Recurring interval: {1}", RecurringIntervalType, RecurringInterval.ToString(CultureInfo.InvariantCulture));
-            }
+    //        if (String.IsNullOrEmpty(GetUSAePaySchedule(RecurringIntervalType)))
+    //        {
+    //            //order has product with invalid recurring interval - bail
+				//return result = string.Format(CultureInfo.CurrentCulture, "USAePay - Not supported: Product set to invalid Recurring interval type: {0} or Recurring interval: {1}", RecurringIntervalType, RecurringInterval.ToString(CultureInfo.InvariantCulture));
+    //        }
 
 			//set service configuration
 			GatewayUSAePay.USAePaySOAP.ueSoapServerPortType client = GetServiceClient(UseSandBox);			
@@ -106,14 +106,14 @@ namespace AspDotNetStorefrontGateways.Processors
 			}
         }
   
-		private GatewayUSAePay.USAePaySOAP.CustomerObject MakeRecurringUSAePayCustomer(Address UseBillingAddress, Customer ThisCustomer, DateIntervalTypeEnum RecurringIntervalType, DateTime StartDate, decimal RecurringAmount, int OriginalRecurringOrderNumber)
+		private GatewayUSAePay.USAePaySOAP.CustomerObject MakeRecurringUSAePayCustomer(Address UseBillingAddress, Customer ThisCustomer, int RecurringIntervalType, DateTime StartDate, decimal RecurringAmount, int OriginalRecurringOrderNumber)
 		{
             var addressBilling = GetUSAePayBillingAddress(UseBillingAddress);
             var customer = new GatewayUSAePay.USAePaySOAP.CustomerObject();
             customer.BillingAddress = addressBilling;
             customer.CustomerID = ThisCustomer.CustomerID.ToString(CultureInfo.InvariantCulture);//ADNSF CustomerId, not USAePay CustNum (SubscriptionId)
             //customer recurring setup http://wiki.usaepay.com/developer/soap-1.6/objects/customerobject
-            customer.Schedule = GetUSAePaySchedule(RecurringIntervalType);
+            //customer.Schedule = GetUSAePaySchedule(RecurringIntervalType);
 
             customer.Enabled = true; //enable recurring
             customer.NumLeft = "-1"; //unlimited transactions

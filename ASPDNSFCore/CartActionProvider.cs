@@ -201,7 +201,7 @@ namespace AspDotNetStorefrontCore
 						textOption: textOption,
 						isRequired: false,
 						customerEnteredPrice: customerEnteredPrice,
-						preferredComposition: context.Composition);
+						preferredComposition: context.Composition,false,context.IntervalID);
 
 				// Add Required products
 				AddRequiredProductsToCart(cart, product.RequiresProducts, quantity);
@@ -314,13 +314,15 @@ namespace AspDotNetStorefrontCore
 					customerEnteredPrice: 0);
 		}
 
-		int CreateSingleCartRecord(Customer customer, CartTypeEnum cartType, int shippingAddressId, int productId, int variantId, int quantity, string chosenColor, string chosenColorSkuModifier, string chosenSize, string chosenSizeSkuModifier, string textOption, bool isRequired, decimal customerEnteredPrice, KitComposition preferredComposition = null, bool isAGift = false)
+		int CreateSingleCartRecord(Customer customer, CartTypeEnum cartType, int shippingAddressId, int productId, int variantId, int quantity, string chosenColor, string chosenColorSkuModifier, string chosenSize, string chosenSizeSkuModifier, string textOption, bool isRequired, decimal customerEnteredPrice, KitComposition preferredComposition = null, bool isAGift = false,string IntervalID="1")
 		{
-			int newRecordId;
-			using(var connection = new SqlConnection(DB.GetDBConn()))
-			using(var command = connection.CreateCommand())
-			{
-				command.CommandText = @"
+            try
+            {
+                int newRecordId;
+                using (var connection = new SqlConnection(DB.GetDBConn()))
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = @"
 					SELECT
 						pv.Colors,
 						pv.Sizes,
@@ -332,55 +334,60 @@ namespace AspDotNetStorefrontCore
 						pv.VariantID = @VariantId
 						AND p.ProductID = @ProductId";
 
-				command.Parameters.AddWithValue("@VariantId", variantId);
-				command.Parameters.AddWithValue("@ProductId", productId);
-				connection.Open();
+                    command.Parameters.AddWithValue("@VariantId", variantId);
+                    command.Parameters.AddWithValue("@ProductId", productId);
+                    connection.Open();
 
-				using(var reader = command.ExecuteReader())
-					if(reader.Read())
-					{
-						// check for color & size price modifiers:
-						var priceMod = AppLogic.GetColorAndSizePriceDelta(chosenColor, chosenSize, DB.RSFieldInt(reader, "TaxClassID"), customer, false, false);
-						var isKit2 = preferredComposition != null
-							? 1
-							: 0;
+                    using (var reader = command.ExecuteReader())
+                        if (reader.Read())
+                        {
+                            // check for color & size price modifiers:
+                            var priceMod = AppLogic.GetColorAndSizePriceDelta(chosenColor, chosenSize, DB.RSFieldInt(reader, "TaxClassID"), customer, false, false);
+                            var isKit2 = preferredComposition != null
+                                ? 1
+                                : 0;
 
-						newRecordId = DB.ExecuteStoredProcInt(
-							"dbo.aspdnsf_AddItemToCart",
-							new[]
-							{
-								DB.CreateSQLParameter("@CustomerID", SqlDbType.Int, 4, customer.CustomerID, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ProductID", SqlDbType.Int, 4, productId, ParameterDirection.Input),
-								DB.CreateSQLParameter("@VariantID", SqlDbType.Int, 4, variantId, ParameterDirection.Input),
-								DB.CreateSQLParameter("@Quantity", SqlDbType.Int, 4, quantity, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ShippingAddressID", SqlDbType.Int, 4, shippingAddressId, ParameterDirection.Input),
-								DB.CreateSQLParameter("@BillingAddressID", SqlDbType.Int, 4, customer.PrimaryBillingAddressID, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ChosenColor", SqlDbType.NVarChar, 200, chosenColor, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ChosenColorSKUModifier", SqlDbType.NVarChar, 200, chosenColorSkuModifier, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ChosenSize", SqlDbType.NVarChar, 200, chosenSize, ParameterDirection.Input),
-								DB.CreateSQLParameter("@ChosenSizeSKUModifier", SqlDbType.NVarChar, 200, chosenSizeSkuModifier, ParameterDirection.Input),
-								DB.CreateSQLParameter("@CleanColorOption", SqlDbType.NVarChar, 200, AppLogic.CleanSizeColorOption(chosenColor), ParameterDirection.Input),
-								DB.CreateSQLParameter("@CleanSizeOption", SqlDbType.NVarChar, 200, AppLogic.CleanSizeColorOption(chosenSize), ParameterDirection.Input),
-								DB.CreateSQLParameter("@ColorAndSizePriceDelta", SqlDbType.Money, 8, priceMod, ParameterDirection.Input),
-								DB.CreateSQLParameter("@TextOption", SqlDbType.NText, 2000000000, textOption, ParameterDirection.Input),
-								DB.CreateSQLParameter("@CartType", SqlDbType.Int, 4, ((int)cartType), ParameterDirection.Input),
-								DB.CreateSQLParameter("@CustomerEnteredPrice", SqlDbType.Money, 4, customerEnteredPrice, ParameterDirection.Input),
-								DB.CreateSQLParameter("@CustomerLevelID", SqlDbType.Int, 4, customer.CustomerLevelID, ParameterDirection.Input),
-								DB.CreateSQLParameter("@RequiresCount", SqlDbType.Int, 4, 0, ParameterDirection.Input),
-								DB.CreateSQLParameter("@IsKit2", SqlDbType.TinyInt, 4, isKit2, ParameterDirection.Input),
-								DB.CreateSQLParameter("@NewShoppingCartRecID", SqlDbType.Int, 4, null, ParameterDirection.Output),
-								DB.CreateSQLParameter("@StoreID", SqlDbType.Int, 4, AppLogic.StoreID(), ParameterDirection.Input),
-								DB.CreateSQLParameter("@IsAGift", SqlDbType.Bit, 1, isAGift, ParameterDirection.Input)
-							});
+                            newRecordId = DB.ExecuteStoredProcInt(
+                                "dbo.aspdnsf_AddItemToCart",
+                                new[]
+                                {
+                                DB.CreateSQLParameter("@CustomerID", SqlDbType.Int, 4, customer.CustomerID, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ProductID", SqlDbType.Int, 4, productId, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@VariantID", SqlDbType.Int, 4, variantId, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@Quantity", SqlDbType.Int, 4, quantity, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ShippingAddressID", SqlDbType.Int, 4, shippingAddressId, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@BillingAddressID", SqlDbType.Int, 4, customer.PrimaryBillingAddressID, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ChosenColor", SqlDbType.NVarChar, 200, chosenColor, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ChosenColorSKUModifier", SqlDbType.NVarChar, 200, chosenColorSkuModifier, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ChosenSize", SqlDbType.NVarChar, 200, chosenSize, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ChosenSizeSKUModifier", SqlDbType.NVarChar, 200, chosenSizeSkuModifier, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@CleanColorOption", SqlDbType.NVarChar, 200, AppLogic.CleanSizeColorOption(chosenColor), ParameterDirection.Input),
+                                DB.CreateSQLParameter("@CleanSizeOption", SqlDbType.NVarChar, 200, AppLogic.CleanSizeColorOption(chosenSize), ParameterDirection.Input),
+                                DB.CreateSQLParameter("@ColorAndSizePriceDelta", SqlDbType.Money, 8, priceMod, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@TextOption", SqlDbType.NText, 2000000000, textOption, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@CartType", SqlDbType.Int, 4, ((int)cartType), ParameterDirection.Input),
+                                DB.CreateSQLParameter("@CustomerEnteredPrice", SqlDbType.Money, 4, customerEnteredPrice, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@CustomerLevelID", SqlDbType.Int, 4, customer.CustomerLevelID, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@RequiresCount", SqlDbType.Int, 4, 0, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@IsKit2", SqlDbType.TinyInt, 4, isKit2, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@NewShoppingCartRecID", SqlDbType.Int, 4, null, ParameterDirection.Output),
+                                DB.CreateSQLParameter("@StoreID", SqlDbType.Int, 4, AppLogic.StoreID(), ParameterDirection.Input),
+                                DB.CreateSQLParameter("@IsAGift", SqlDbType.Bit, 1, isAGift, ParameterDirection.Input),
+                                DB.CreateSQLParameter("@IntervalID", SqlDbType.Int, 4, int.Parse(IntervalID), ParameterDirection.Input)
+                                });
 
-						if(AppLogic.IsAKit(productId))
-							ProcessKitComposition(preferredComposition, productId, variantId, newRecordId, customer);
-					}
-					else
-						newRecordId = 0;
-			}
+                            if (AppLogic.IsAKit(productId))
+                                ProcessKitComposition(preferredComposition, productId, variantId, newRecordId, customer);
+                        }
+                        else
+                            newRecordId = 0;
+                }
 
-			return newRecordId;
+                return newRecordId;
+            }
+            catch(Exception ex) {
+                return 0;
+            }
 		}
 
 		public void ProcessKitComposition(KitComposition preferredComposition, int productId, int variantId, int shoppingCartRecID, Customer customer)
@@ -1649,6 +1656,8 @@ namespace AspDotNetStorefrontCore
 		public string TemporaryImageNameStub { get; set; }
 		public KitProductData KitData { get; set; }
 		public KitComposition Composition { get; set; }
+
+        public string IntervalID { get; set; }
 	}
 
 	public class UpdateQuantityContext

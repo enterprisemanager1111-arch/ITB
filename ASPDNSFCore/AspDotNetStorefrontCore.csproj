@@ -66,6 +66,11 @@
     <OutputPath>bin\Release\</OutputPath>
     <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>false</Prefer32Bit>
+    <Optimize>false</Optimize>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="ASPDNSFEncrypt">
@@ -313,6 +318,7 @@
     <Compile Include="Validation\AddressValidator\IAddressValidationProviderFactory.cs" />
     <Compile Include="Validation\EmailAddressValidator.cs" />
     <Compile Include="Validation\IPostalCodeLookupProvider.cs" />
+    <Compile Include="VariantInterval.cs" />
     <Compile Include="ViewEngineCollectionExtensions.cs" />
     <Compile Include="VariantAttribute.cs" />
     <Compile Include="Web References\RateServiceWebReference\Reference.cs">

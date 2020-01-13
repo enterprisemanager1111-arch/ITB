@@ -23,7 +23,7 @@
 		<div class="admin-row">
 			<div id="divOrderInfo" class="white-ui-box">
 				<div class="row">
-					<div class="col-md-4">
+					<div class="col-md-6">
 						<div class="form-group form-inline">
 							<asp:Label runat="server" Text="Original Recurring Order Number:" />
 							<asp:Literal runat="server" ID="litOrderNumber" />
@@ -37,19 +37,27 @@
 							<asp:Literal runat="server" ID="litOriginalDate" />
 						</div>
 						<div class="form-group form-inline">
-							<asp:Label runat="server" Text="Next Ship Date:" />
-							<telerik:RadDatePicker Width="100%" InputMode="DatePicker" ID="dpNextShipDate" runat="server" MaxDate="9999-12-31" MinDate="0001-01-01">
+                            <div class="row">
+                                <div class="col-sm-3"><asp:Label runat="server" Text="Next Ship Date:" /></div>
+                                <div class="col-sm-6"><telerik:RadDatePicker Width="100%" InputMode="DatePicker" ID="dpNextShipDate" runat="server" MaxDate="9999-12-31" MinDate="0001-01-01">
 								<Calendar runat="server" UseColumnHeadersAsSelectors="False" UseRowHeadersAsSelectors="False" ViewSelectorText="x" />
-							</telerik:RadDatePicker>
+							</telerik:RadDatePicker></div>
+                            </div>
+							
+							
 						</div>
-						<div class="form-group form-inline">
+						<%--<div class="form-group form-inline">
 							<asp:Label runat="server" Text="Recurring Interval:" />
 							<asp:TextBox runat="server" ID="txtInterval" /><br />
 							<asp:CompareValidator Operator="DataTypeCheck" Type="Integer" ErrorMessage="Please enter an integer value!" ControlToValidate="txtInterval" runat="server" Display="Dynamic" ValidationGroup="Main" />
-						</div>
+						</div>--%>
 						<div class="form-group form-inline">
-							<asp:Label runat="server" Text="Interval Type:" />
-							<asp:DropDownList runat="server" ID="ddIntervalType" AutoPostBack="false" />
+                             <div class="row">
+                                <div class="col-sm-3"><asp:Label runat="server" Text="Interval Type:" /></div>
+                                <div class="col-sm-6"><asp:DropDownList runat="server" ID="ddIntervalType" AutoPostBack="false" /></div>
+                            </div>
+							
+							
 						</div>
 						<div class="form-group form-inline">
 							<asp:Button runat="server" ID="btnUpdate" ValidationGroup="Main" CssClass="btn btn-primary" Text="<%$Tokens:StringResource, admin.common.Update %>" OnClick="btnUpdate_Click" />

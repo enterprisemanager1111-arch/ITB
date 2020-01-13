@@ -88,7 +88,7 @@ namespace AspDotNetStorefrontGateways.Processors
             Decimal RecurringAmount,
             DateTime StartDate,
             int RecurringInterval,
-            DateIntervalTypeEnum RecurringIntervalType,
+            int RecurringIntervalType,
             int OriginalRecurringOrderNumber,
             string XID,
             IDictionary<string, string> TransactionContext,

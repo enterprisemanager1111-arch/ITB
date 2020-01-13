@@ -132,6 +132,7 @@ namespace AspDotNetStorefront.Models
 		public bool IsAKit
 		{ get; set; }
 
+
 		public List<KitCartItemViewModel> KitDetails
 		{ get; set; }
 
@@ -149,6 +150,10 @@ namespace AspDotNetStorefront.Models
         public ItemPetVet ItemPetVet { get; set; }
         //mwc
         public List<SelectListItem> ContactTypeOptions { get; set; }
+
+        public int IntervalID { get; set; }
+
+        public string RecurringDetail { get; set; }
 
     }
 
@@ -199,7 +204,9 @@ namespace AspDotNetStorefront.Models
 
 		public string ReturnUrl
 		{ get; set; }
-	}
+
+        public string Interval { get; set; }
+    }
 
 	public class AddToCartViewModel : AddToCartPostModel
 	{
@@ -225,8 +232,9 @@ namespace AspDotNetStorefront.Models
 		public readonly bool ColorSelectorChangesImage;
 		public readonly bool IsSimpleProduct;
 		public readonly CartTypeEnum CartType;
+        public readonly IEnumerable<SelectListItem> LstInterval;
 
-		public AddToCartViewModel(
+        public AddToCartViewModel(
 			bool showQuantity,
 			SelectList restrictedQuantities,
 			bool customerEntersPrice,

@@ -633,36 +633,8 @@ namespace AspDotNetStorefrontGateways.Processors
             bool ResetSchedule = (firstcartrecurringitem.NextRecurringShipDate < System.DateTime.Now);
 
             DateTime NextRecurringShipDate = DateTime.MinValue;
-
-            switch (firstcartrecurringitem.RecurringIntervalType)
-            {
-				case DateIntervalTypeEnum.NumberOfDays:
-					NextRecurringShipDate = System.DateTime.Now.AddDays(firstcartrecurringitem.RecurringInterval);
-					break;
-				case DateIntervalTypeEnum.Weekly:
-                    NextRecurringShipDate = System.DateTime.Now.AddDays(7);
-                    break;
-                case DateIntervalTypeEnum.BiWeekly:
-                    NextRecurringShipDate = System.DateTime.Now.AddDays(14);
-                    break;
-                case DateIntervalTypeEnum.EveryFourWeeks:
-                    NextRecurringShipDate = System.DateTime.Now.AddDays(28);
-                    break;
-                case DateIntervalTypeEnum.Monthly:
-                    NextRecurringShipDate = System.DateTime.Now.AddMonths(1);
-                    break;
-                case DateIntervalTypeEnum.Quarterly:
-                    NextRecurringShipDate = System.DateTime.Now.AddMonths(3);
-                    break;
-                case DateIntervalTypeEnum.SemiYearly:
-                    NextRecurringShipDate = System.DateTime.Now.AddMonths(6);
-                    break;
-                case DateIntervalTypeEnum.Yearly:
-                    NextRecurringShipDate = System.DateTime.Now.AddYears(1);
-                    break;
-                default:
-                    return "Failed. Could not calculate new schedule.";
-            }
+            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstcartrecurringitem.VariantID, firstcartrecurringitem.RecurringIntervalType);
+            NextRecurringShipDate = System.DateTime.Now.AddDays(IntervalDetail.days);
 
             String sNewStart = NextRecurringShipDate.Month.ToString("00")
                                 + NextRecurringShipDate.Day.ToString("00")

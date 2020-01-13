@@ -430,14 +430,16 @@ namespace AspDotNetStorefrontGateways.Processors
 			Decimal CartTotalRecur = Decimal.Round(cartRecur.Total(true), 2, MidpointRounding.AwayFromZero);
 			Decimal RecurringAmount = CartTotalRecur - CommonLogic.IIF(cartRecur.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotalRecur < cartRecur.Coupon.DiscountAmount, CartTotalRecur, cartRecur.Coupon.DiscountAmount), 0);
 
-			DateIntervalTypeEnum ecRecurringIntervalType = cartRecur.CartItems[0].RecurringIntervalType;    //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
+			int ecRecurringIntervalType = cartRecur.CartItems[0].RecurringIntervalType;    //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
 			int ecRecurringInterval = cartRecur.CartItems[0].RecurringInterval;
+            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(cartRecur.CartItems[0].VariantID, cartRecur.CartItems[0].RecurringIntervalType);
+            
 
-			BasicAmountType ecRecurringAmount = new BasicAmountType();
+            BasicAmountType ecRecurringAmount = new BasicAmountType();
 			ecRecurringAmount.currencyID = (CurrencyCodeType)Enum.Parse(typeof(CurrencyCodeType), AppLogic.AppConfig("Localization.StoreCurrency"), true);
 			ecRecurringAmount.Value = RecurringAmount.ToString();
 
-			BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(ecRecurringIntervalType, ecRecurringInterval);
+			BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(IntervalDetail.days, ecRecurringInterval);
 			varECSchedulePaymentDetails.Amount = ecRecurringAmount;
 			varECSchedulePaymentDetails.TotalBillingCyclesSpecified = false;
 
@@ -622,62 +624,11 @@ namespace AspDotNetStorefrontGateways.Processors
 			IPayPalRefund.RequesterCredentials = CSecHeaderType;
 		}
 
-		public static BillingPeriodDetailsType GetECRecurringPeriodDetails(DateIntervalTypeEnum ecRecurringIntervalType, int ecRecurringInterval)
+		public static BillingPeriodDetailsType GetECRecurringPeriodDetails(int ecRecurringIntervalType, int ecRecurringInterval)
 		{
 			BillingPeriodDetailsType ecBillingPeriod = new BillingPeriodDetailsType();
-
-			switch(ecRecurringIntervalType)
-			{
-				case DateIntervalTypeEnum.Day:
-					ecBillingPeriod.BillingFrequency = ecRecurringInterval;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Day;
-					break;
-				case DateIntervalTypeEnum.Week:
-					ecBillingPeriod.BillingFrequency = ecRecurringInterval;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Week;
-					break;
-				case DateIntervalTypeEnum.Month:
-					ecBillingPeriod.BillingFrequency = ecRecurringInterval;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Month;
-					break;
-				case DateIntervalTypeEnum.Year:
-					ecBillingPeriod.BillingFrequency = ecRecurringInterval;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Year;
-					break;
-				case DateIntervalTypeEnum.Weekly:
-					ecBillingPeriod.BillingFrequency = 1;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Week;
-					break;
-				case DateIntervalTypeEnum.BiWeekly:
-					ecBillingPeriod.BillingFrequency = 1;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.SemiMonth;
-					break;
-				case DateIntervalTypeEnum.EveryFourWeeks:
-					ecBillingPeriod.BillingFrequency = 4;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Week;
-					break;
-				case DateIntervalTypeEnum.Monthly:
-					ecBillingPeriod.BillingFrequency = 1;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Month;
-					break;
-				case DateIntervalTypeEnum.Quarterly:
-					ecBillingPeriod.BillingFrequency = 3;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Month;
-					break;
-				case DateIntervalTypeEnum.SemiYearly:
-					ecBillingPeriod.BillingFrequency = 6;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Month;
-					break;
-				case DateIntervalTypeEnum.Yearly:
-					ecBillingPeriod.BillingFrequency = 1;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Year;
-					break;
-				default:    //Default to monthly like we do elsewhere
-					ecBillingPeriod.BillingFrequency = ecRecurringInterval;
-					ecBillingPeriod.BillingPeriod = BillingPeriodType.Month;
-					break;
-			}
-
+            ecBillingPeriod.BillingFrequency = ecRecurringIntervalType;
+            ecBillingPeriod.BillingPeriod = BillingPeriodType.Day;
 			return ecBillingPeriod;
 		}
 

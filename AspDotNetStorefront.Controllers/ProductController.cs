@@ -30,7 +30,7 @@ namespace AspDotNetStorefront.Controllers
 		public ActionResult Detail(int id, string searchEngineName, int? cartRecordId = null)
 		{
 			var product = new Product(id);
-
+            
 			// Make sure we should show the product
 			if(product.ProductID == 0 
 				|| !product.Published
@@ -111,15 +111,15 @@ namespace AspDotNetStorefront.Controllers
 				metaKeywords = Server.HtmlEncode(product.LocaleName);
 
 			var parser = new Parser();
+           
+                var xmlpackage = new XmlPackage(
+                    packageName: xmlpackageName,
+                    customer: customer,
+                    additionalRuntimeParms: runtimeParameters,
+                    htmlHelper: ControllerContext.GetHtmlHelper());
 
-			var xmlpackage = new XmlPackage(
-				packageName: xmlpackageName,
-				customer: customer,
-				additionalRuntimeParms: runtimeParameters,
-				htmlHelper: ControllerContext.GetHtmlHelper());
-
-			pageContent = AppLogic.RunXmlPackage(xmlpackage, parser, customer, customer.SkinID, true, true);
-
+                pageContent = AppLogic.RunXmlPackage(xmlpackage, parser, customer, customer.SkinID, true, true);
+           
 
             // Modified by JK / 8/10/2019 
             // Saving this code incase HVS wants button text enhancements when hidepriceuntilcart option is ON

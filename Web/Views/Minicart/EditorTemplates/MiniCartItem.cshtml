@@ -118,6 +118,15 @@
 					</div>
 				</div>
 			</div>
+
+            @if (!string.IsNullOrEmpty(Model.RecurringDetail))
+            {
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>Recurring order : @Model.RecurringDetail</span>
+                </div>
+            </div>
+            }
 		</div>
 
 		@Html.HiddenFor(m => m.ProductId)

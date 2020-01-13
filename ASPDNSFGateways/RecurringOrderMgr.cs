@@ -119,49 +119,9 @@ namespace AspDotNetStorefrontGateways.Processors
                 // safety check:
                 nextRecurringDate = System.DateTime.Now;
             }
-
-            switch (firstRecurringCartItem.RecurringIntervalType)
-            {
-                case DateIntervalTypeEnum.Day:
-                    nextRecurringDate = nextRecurringDate.AddDays(firstRecurringCartItem.RecurringInterval);
-                    break;
-                case DateIntervalTypeEnum.Week:
-                    nextRecurringDate = nextRecurringDate.AddDays(7 * firstRecurringCartItem.RecurringInterval);
-                    break;
-                case DateIntervalTypeEnum.Month:
-                    nextRecurringDate = nextRecurringDate.AddMonths(firstRecurringCartItem.RecurringInterval);
-                    break;
-                case DateIntervalTypeEnum.Year:
-                    nextRecurringDate = nextRecurringDate.AddYears(firstRecurringCartItem.RecurringInterval);
-                    break;
-				case DateIntervalTypeEnum.NumberOfDays:
-					nextRecurringDate = nextRecurringDate.AddDays(firstRecurringCartItem.RecurringInterval);
-					break;
-				case DateIntervalTypeEnum.Weekly:
-                    nextRecurringDate = nextRecurringDate.AddDays(7);
-                    break;
-                case DateIntervalTypeEnum.BiWeekly:
-                    nextRecurringDate = nextRecurringDate.AddDays(14);
-                    break;
-                case DateIntervalTypeEnum.EveryFourWeeks:
-                    nextRecurringDate = nextRecurringDate.AddDays(28);
-                    break;
-                case DateIntervalTypeEnum.Monthly:
-                    nextRecurringDate = nextRecurringDate.AddMonths(1);
-                    break;
-                case DateIntervalTypeEnum.Quarterly:
-                    nextRecurringDate = nextRecurringDate.AddMonths(3);
-                    break;
-                case DateIntervalTypeEnum.SemiYearly:
-                    nextRecurringDate = nextRecurringDate.AddMonths(6);
-                    break;
-                case DateIntervalTypeEnum.Yearly:
-                    nextRecurringDate = nextRecurringDate.AddYears(1);
-                    break;
-                default:    //Default to monthly like we do elsewhere
-                    nextRecurringDate = nextRecurringDate.AddMonths(1);
-                    break;
-            }
+            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstRecurringCartItem.VariantID, firstRecurringCartItem.RecurringIntervalType);
+            nextRecurringDate = nextRecurringDate.AddDays(IntervalDetail.days);
+           
 
             String cartUpdateSql = "UPDATE ShoppingCart SET NextRecurringShipDate = @NextRecurringShipDate WHERE OriginalRecurringOrderNumber = @OriginalRecurringOrderNumber AND CartType = @CartType";
 

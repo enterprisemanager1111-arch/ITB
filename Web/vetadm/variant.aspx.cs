@@ -92,94 +92,131 @@ namespace AspDotNetStorefrontAdmin
 
 		protected void Page_Load(object sender, EventArgs e)
 		{
-			Response.CacheControl = "private";
-			Response.Expires = 0;
-			Response.AddHeader("pragma", "no-cache");
+            try
+            {
+                SysLog.LogMessage(
+                    "start loading page",
+                    "testing",
+                    MessageTypeEnum.GeneralException,
+                    MessageSeverityEnum.Error);
+                Response.CacheControl = "private";
+                Response.Expires = 0;
+                Response.AddHeader("pragma", "no-cache");
 
-			if(!IsPostBack)
-			{
-				ViewState.Add("VariantEditID", 0);
-			}
+                if (!IsPostBack)
+                {
+                    ViewState.Add("VariantEditID", 0);
+                }
 
-			SkinProvider = new SkinProvider();
+                SkinProvider = new SkinProvider();
 
-			lblNoDeleteTop.Visible = false;
-			lblNoDeleteBottom.Visible = false;
+                lblNoDeleteTop.Visible = false;
+                lblNoDeleteBottom.Visible = false;
+              
+                // Determine HTML editor configuration
+                useHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
+                radDescription.Visible = useHtmlEditor;
+                txtDescriptionNoHtmlEditor.Visible = !useHtmlEditor;
 
-			// Determine HTML editor configuration
-			useHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
-			radDescription.Visible = useHtmlEditor;
-			txtDescriptionNoHtmlEditor.Visible = !useHtmlEditor;
 
-			UseSpecialRecurringIntervals = AppLogic.UseSpecialRecurringIntervals();
-			ShipCalcID = Shipping.GetActiveShippingCalculationID();
-			variantId = CommonLogic.QueryStringNativeInt("VariantID");
-			productId = CommonLogic.QueryStringNativeInt("ProductID");
+              
 
-			if(productId > 0)
-			{
-				BackLink = String.Format("variants.aspx?productid={0}", productId);
-				lnkManageVariants.NavigateUrl = BackLink;
+                UseSpecialRecurringIntervals = AppLogic.UseSpecialRecurringIntervals();
+                ShipCalcID = Shipping.GetActiveShippingCalculationID();
+                variantId = CommonLogic.QueryStringNativeInt("VariantID");
+                productId = CommonLogic.QueryStringNativeInt("ProductID");
 
-				ltProduct.Text = "<a href=\"" + AppLogic.AdminLinkUrl("product.aspx") + "?productid=" + productId + "\">" + AppLogic.GetProductName(productId, ThisCustomer.LocaleSetting) + " (" + productId + ")</a>&nbsp;";
-			}
+                if (productId > 0)
+                {
+                    BackLink = String.Format("variants.aspx?productid={0}", productId);
+                    lnkManageVariants.NavigateUrl = BackLink;
 
-			if(Localization.ParseNativeInt(ViewState["VariantEditID"].ToString()) > 0)
-			{
-				variantId = Localization.ParseNativeInt(ViewState["VariantEditID"].ToString());
-			}
+                    ltProduct.Text = "<a href=\"" + AppLogic.AdminLinkUrl("product.aspx") + "?productid=" + productId + "\">" + AppLogic.GetProductName(productId, ThisCustomer.LocaleSetting) + " (" + productId + ")</a>&nbsp;";
+                }
 
-			if(!IsPostBack)
-			{
-				if(ThisCustomer.ThisCustomerSession.Session("entityUserLocale").Length == 0)
-				{
-					ThisCustomer.ThisCustomerSession.SetVal("entityUserLocale", Localization.GetDefaultLocale());
-				}
+                if (Localization.ParseNativeInt(ViewState["VariantEditID"].ToString()) > 0)
+                {
+                    variantId = Localization.ParseNativeInt(ViewState["VariantEditID"].ToString());
+                }
 
-				ddRecurringIntervalType.Items.Clear();
-				//Only display PayFlowPro's supported intervals
-				if(UseSpecialRecurringIntervals)
-				{
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.NumberOfDays.ToString(),
-										((int)DateIntervalTypeEnum.NumberOfDays).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.Weekly.ToString(),
-										  ((int)DateIntervalTypeEnum.Weekly).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.BiWeekly.ToString(),
-										  ((int)DateIntervalTypeEnum.BiWeekly).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.Monthly.ToString(),
-										  ((int)DateIntervalTypeEnum.Monthly).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.EveryFourWeeks.ToString(),
-										  ((int)DateIntervalTypeEnum.EveryFourWeeks).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.Quarterly.ToString(),
-										  ((int)DateIntervalTypeEnum.Quarterly).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.SemiYearly.ToString(),
-										  ((int)DateIntervalTypeEnum.SemiYearly).ToString()));
-					ddRecurringIntervalType.Items.Add(
-							new ListItem(DateIntervalTypeEnum.Yearly.ToString(),
-										  ((int)DateIntervalTypeEnum.Yearly).ToString()));
-				}
-				else
-				{
-					foreach(DateIntervalTypeEnum intType in GWActual.GetAllowedRecurringIntervals())
-						ddRecurringIntervalType.Items.Add(new ListItem(intType.ToString(), ((int)intType).ToString()));
-				}
+                if (!IsPostBack)
+                {
+                    if (ThisCustomer.ThisCustomerSession.Session("entityUserLocale").Length == 0)
+                    {
+                        ThisCustomer.ThisCustomerSession.SetVal("entityUserLocale", Localization.GetDefaultLocale());
+                    }
 
-				Product kitCheck = new Product(productId);
-				if(kitCheck.IsAKit)    //Hide recurring options for kits
-				{
-					liRecurringTab.Visible = false;
-				}
 
-				LoadContent();
-			}
-		}
+
+                    //Only display PayFlowPro's supported intervals
+                    //if(UseSpecialRecurringIntervals)
+                    //{
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.NumberOfDays.ToString(),
+                    //						((int)DateIntervalTypeEnum.NumberOfDays).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.Weekly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.Weekly).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.BiWeekly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.BiWeekly).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.Monthly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.Monthly).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.EveryFourWeeks.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.EveryFourWeeks).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.Quarterly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.Quarterly).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.SemiYearly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.SemiYearly).ToString()));
+                    //	ddRecurringIntervalType.Items.Add(
+                    //			new ListItem(DateIntervalTypeEnum.Yearly.ToString(),
+                    //						  ((int)DateIntervalTypeEnum.Yearly).ToString()));
+                    //}
+                    //else
+                    //{
+                    //	foreach(DateIntervalTypeEnum intType in GWActual.GetAllowedRecurringIntervals())
+                    //		ddRecurringIntervalType.Items.Add(new ListItem(intType.ToString(), ((int)intType).ToString()));
+                    //}
+
+                    Product kitCheck = new Product(productId);
+                    if (kitCheck.IsAKit)    //Hide recurring options for kits
+                    {
+                        liRecurringTab.Visible = false;
+                    }
+
+                 
+                    SaveRows();
+                  
+                   
+                 
+                    LoadContent();
+
+                    //ddRecurringIntervalType.Items.Clear();
+
+                    //var variantInterval = VariantInterval.GetVariants(variantId);
+
+                    //foreach (var item in variantInterval)
+                    //{
+                    //    ddRecurringIntervalType.Items.Add(new ListItem(string.Format("{0}", item.name), (item.intervalid).ToString()));
+                    //}
+
+                }
+            }
+            catch (Exception exx)
+            {
+
+
+                SysLog.LogException(
+                    exx,
+                    MessageTypeEnum.GeneralException,
+                    MessageSeverityEnum.Error);
+            }
+
+        }
 
 		protected override void OnPreRender(EventArgs e)
 		{
@@ -189,9 +226,22 @@ namespace AspDotNetStorefrontAdmin
 			btnCloseTop.DataBind();
 		}
 
+       
+
 		protected void LoadContent()
 		{
-			bool Editing = false;
+
+            BindGrid();
+
+            ddRecurringIntervalType.Items.Clear();
+
+            var variantInterval = VariantInterval.GetVariants(variantId);
+
+            foreach (var item in variantInterval)
+            {
+                ddRecurringIntervalType.Items.Add(new ListItem(string.Format("{0}", item.name), (item.intervalid).ToString()));
+            }
+            bool Editing = false;
 
 			using(SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
 			{
@@ -315,10 +365,10 @@ namespace AspDotNetStorefrontAdmin
 
 						//force multiplier to 1 if interval isn't days. Only days supports multipliers other than 1
 						ddRecurringIntervalType.SelectedValue = DB.RSFieldInt(rs, "RecurringIntervalType").ToString();
-						if(GetSelectedRecurringInterval() != DateIntervalTypeEnum.NumberOfDays && txtRecurringIntervalMultiplier.Text != "1")
-							txtRecurringIntervalMultiplier.Text = "1";
-						else
-							txtRecurringIntervalMultiplier.Text = DB.RSFieldInt(rs, "RecurringInterval").ToString();
+						//if(GetSelectedRecurringInterval() != DateIntervalTypeEnum.NumberOfDays && txtRecurringIntervalMultiplier.Text != "1")
+						//	txtRecurringIntervalMultiplier.Text = "1";
+						//else
+						//	txtRecurringIntervalMultiplier.Text = DB.RSFieldInt(rs, "RecurringInterval").ToString();
 
 						//DESCRIPTION
 						if(useHtmlEditor)
@@ -611,9 +661,12 @@ namespace AspDotNetStorefrontAdmin
 
 				}
 			}
+          
+            DetermineKitItemMapppingVisibility();
+          
+            
 
-			DetermineKitItemMapppingVisibility();
-		}
+        }
 
 		#region formProperties
 
@@ -689,366 +742,369 @@ namespace AspDotNetStorefrontAdmin
 
 		protected Boolean UpdateVariant()
 		{
-			if(!RecurringIntervalIsValid())
-				return false;
+            //if(!RecurringIntervalIsValid())
+            //	return false;
+         
+                bool Editing = Localization.ParseBoolean(ViewState["VariantEdit"].ToString());
+                StringBuilder sql = new StringBuilder();
 
-			bool Editing = Localization.ParseBoolean(ViewState["VariantEdit"].ToString());
-			StringBuilder sql = new StringBuilder();
-
-			decimal Price = Decimal.Zero;
-			decimal SalePrice = Decimal.Zero;
-
-            //JK 8/11/19 memberPrice
-            decimal MemberPrice = Decimal.Zero;
-            //JK 8/11/19 memberPrice
-
-            decimal MSRP = Decimal.Zero;
-			decimal Cost = Decimal.Zero;
-			int Points = 0;
-			int MinimumQuantity = 0;
-			if(txtPrice.Text.Length != 0)
-			{
-				Price = Localization.ParseNativeDecimal(txtPrice.Text);
-			}
-			if(txtSalePrice.Text.Length != 0)
-			{
-				SalePrice = Localization.ParseNativeDecimal(txtSalePrice.Text);
-			}
-
-            //JK 8/11/19 memberPrice
-            if (txtMemberPrice.Text.Length != 0)
-            {
-                MemberPrice = Localization.ParseNativeDecimal(txtMemberPrice.Text);
-            }
-            //JK 8/11/19 memberPrice
-
-            if (txtMSRP.Text.Length != 0)
-			{
-				MSRP = Localization.ParseNativeDecimal(txtMSRP.Text);
-			}
-			if(txtActualCost.Text.Length != 0)
-			{
-				Cost = Localization.ParseNativeDecimal(txtActualCost.Text);
-			}
-
-			if(txtMinimumQuantity.Text.Length != 0)
-			{
-				MinimumQuantity = Localization.ParseNativeInt(txtMinimumQuantity.Text);
-			}
-
-			bool IsFirstVariantAdded = (DB.GetSqlN("select count(VariantID) as N from ProductVariant  with (NOLOCK)  where ProductID=" + productId.ToString() + " and Deleted=0") == 0);
-
-			if(!Editing)
-			{
-				// ok to ADD them:
-				String NewGUID = DB.GetNewGUID();
-                //sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
-                sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MemberPrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
-				sql.Append(DB.SQuote(NewGUID) + ",");
-				sql.Append(productId.ToString() + ",");
-				sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
-				sql.Append(DB.SQuote(txtImageOverride.Text) + ",");
-				if(txtSEAlt.Text.Length != 0)
-				{
-					sql.Append(DB.SQuote(txtSEAlt.Text) + ",");
-				}
-				else
-				{
-					sql.Append(DB.SQuote(txtName.Text) + ",");
-				}
-				if(IsFirstVariantAdded)
-				{
-					sql.Append("1,"); // IsDefault=1
-				}
-				else
-				{
-					sql.Append("0,"); // IsDefault=0
-				}
-				string temp = string.Empty;
-				if(useHtmlEditor)
-				{
-					temp = AppLogic.FormLocaleXmlVariant("Description", radDescription.Content, Locale, variantId);
-				}
-				else
-				{
-					temp = AppLogic.FormLocaleXmlEditorVariant("Description", txtDescriptionNoHtmlEditor.Text.Trim(), Locale, variantId);
-				}
-				if(temp.Length != 0)
-				{
-					sql.Append(DB.SQuote(temp) + ",");
-				}
-				else
-				{
-					sql.Append("NULL,");
-				}
-				if(txtRestrictedQuantities.Text.Length != 0)
-				{
-					sql.Append(DB.SQuote(txtRestrictedQuantities.Text) + ",");
-				}
-				else
-				{
-					sql.Append("NULL,");
-				}
-				temp =
-						AppLogic.FormLocaleXmlVariant("FroogleDescription", txtFroogle.Text, Locale, variantId);
-				if(temp.Length != 0)
-				{
-					sql.Append(DB.SQuote(temp) + ",");
-				}
-				else
-				{
-					sql.Append("NULL,");
-				}
-
-                ///Price,SalePrice,MemberPrice,MSRP
-				sql.Append(Localization.DecimalStringForDB(Price) + ",");
-				sql.Append(CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
+                decimal Price = Decimal.Zero;
+                decimal SalePrice = Decimal.Zero;
 
                 //JK 8/11/19 memberPrice
-                sql.Append(CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                decimal MemberPrice = Decimal.Zero;
                 //JK 8/11/19 memberPrice
 
-                sql.Append(CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
-				sql.Append(CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
-				sql.Append(Localization.IntStringForDB(Points) + ",");
-				sql.Append(CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
-
-				if(txtSKU.Text.Length != 0)
-					sql.Append(DB.SQuote(txtSKU.Text) + ",");
-				else
-					sql.Append("NULL,");
-
-				if(txtManufacturePartNumber.Text.Length != 0)
-					sql.Append(DB.SQuote(txtManufacturePartNumber.Text) + ",");
-				else
-					sql.Append("NULL,");
-
-				if(txtGTIN.Text.Length != 0)
-					sql.Append(DB.SQuote(txtGTIN.Text) + ",");
-				else
-					sql.Append("NULL,");
-
-				decimal Weight = Localization.ParseNativeDecimal(txtWeight.Text);
-				sql.Append(CommonLogic.IIF(Weight != 0.0M, Localization.DecimalStringForDB(Weight), "NULL") + ",");
-				if(txtWidth.Text.Length != 0 && txtHeight.Text.Length != 0 && txtDepth.Text.Length != 0)
-				{
-					sql.Append(DB.SQuote(string.Format("{0}x{1}x{2}", Convert.ToDecimal(txtWidth.Text.Trim()), Convert.ToDecimal(txtHeight.Text.Trim()), Convert.ToDecimal(txtDepth.Text.Trim()))) + ",");
-				}
-				else
-				{
-					sql.Append("NULL,");
-				}
-				sql.Append(CurrentInventory.ToString() + ",");
-				sql.Append(rblPublished.SelectedValue + ",");
-                
-                sql.Append(rblVaccine.SelectedValue + ",");
-
-                sql.Append(rblCustomerEntersPrice.SelectedValue + ",");
-				sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("CustomerEntersPricePrompt", txtCustomerEntersPricePrompt.Text, Locale, variantId)) + ",");
-				sql.Append(rblRecurring.SelectedValue + ",");
-				sql.Append(Localization.ParseNativeInt(txtRecurringIntervalMultiplier.Text).ToString() + ",");
-				sql.Append(ddRecurringIntervalType.SelectedValue + ",");
-				sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Colors", VariantColors, Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
-				sql.Append(DB.SQuote(txtColorSKUModifiers.Text.Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
-				sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Sizes", VariantSizes, Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
-				sql.Append(DB.SQuote(txtSizeSKUModifiers.Text.Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
-				sql.Append(rblTaxable.SelectedValue + ",");
-				sql.Append(rblShipSeparately.SelectedValue + ",");
-				sql.Append(rblDownload.SelectedValue + ",");
-				sql.Append(rblFreeShipping.SelectedValue + ",");
-				String DLoc = txtDownloadLocation.Text;
-				if(DLoc.StartsWith("/"))
-				{
-					DLoc = DLoc.Substring(1, DLoc.Length - 1); // remove leading / char!
-				}
-				sql.Append(DB.SQuote(DLoc) + ",");
-
-				int validDays = 0;
-				sql.Append((int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL") + ",");
-				sql.Append(rblCondition.SelectedValue);
-				sql.Append(")");
-				try
-				{
-					DB.ExecuteSQL(sql.ToString());
-                    
-				}
-				catch(Exception ex)
-				{
-					throw new ArgumentException("Error in EditVariant(.RunSql), Msg=[" + CommonLogic.GetExceptionDetail(ex, String.Empty) + "], Sql=[" + sql.ToString() + "]");
-				}
-
-				//Get variantID for editing
-				using(SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
-				{
-					dbconn.Open();
-					using(IDataReader rs = DB.GetRS("select VariantID from productvariant with (NOLOCK) where deleted=0 and VariantGUID=" + DB.SQuote(NewGUID), dbconn))
-					{
-						rs.Read();
-						variantId = DB.RSFieldInt(rs, "VariantID");
-						ViewState.Add("VariantEdit", true);
-						ViewState.Add("VariantEditID", variantId);
-
-					}
-				}
-				ctrlAlertMessage.PushAlertMessage("Variant Added.", AlertMessage.AlertType.Success);
-			}
-			else
-			{
-				// ok to update:
-				sql.Append("update productvariant set ");
-				sql.Append("ProductID=" + productId.ToString() + ",");
-				sql.Append("Name=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
-				sql.Append("ImageFilenameOverride=" + DB.SQuote(txtImageOverride.Text) + ",");
-				sql.Append("SEAltText=" + DB.SQuote(txtSEAlt.Text) + ",");
-				string temp = string.Empty;
-				if(useHtmlEditor)
-				{
-					temp = AppLogic.FormLocaleXmlVariant("Description", radDescription.Content, Locale, variantId);
-				}
-				else
-				{
-					temp = AppLogic.FormLocaleXmlVariant("Description", txtDescriptionNoHtmlEditor.Text.Trim(), Locale, variantId);
-				}
-				if(temp.Length != 0)
-				{
-					sql.Append("Description=" + DB.SQuote(temp) + ",");
-				}
-				else
-				{
-					sql.Append("Description=NULL,");
-				}
-				if(txtRestrictedQuantities.Text.Length != 0)
-				{
-					sql.Append("RestrictedQuantities=" + DB.SQuote(txtRestrictedQuantities.Text) + ",");
-				}
-				else
-				{
-					sql.Append("RestrictedQuantities=NULL,");
-				}
-				temp =
-						AppLogic.FormLocaleXmlVariant("FroogleDescription", txtFroogle.Text, Locale, variantId);
-				if(temp.Length != 0)
-				{
-					sql.Append("FroogleDescription=" + DB.SQuote(temp) + ",");
-				}
-				else
-				{
-					sql.Append("FroogleDescription=NULL,");
-				}
-				sql.Append("Price=" + Localization.DecimalStringForDB(Price) + ",");
-				sql.Append("SalePrice=" + CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
+                decimal MSRP = Decimal.Zero;
+                decimal Cost = Decimal.Zero;
+                int Points = 0;
+                int MinimumQuantity = 0;
+                if (txtPrice.Text.Length != 0)
+                {
+                    Price = Localization.ParseNativeDecimal(txtPrice.Text);
+                }
+                if (txtSalePrice.Text.Length != 0)
+                {
+                    SalePrice = Localization.ParseNativeDecimal(txtSalePrice.Text);
+                }
 
                 //JK 8/11/19 memberPrice
-                sql.Append("MemberPrice=" + CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                if (txtMemberPrice.Text.Length != 0)
+                {
+                    MemberPrice = Localization.ParseNativeDecimal(txtMemberPrice.Text);
+                }
                 //JK 8/11/19 memberPrice
 
-                sql.Append("MSRP=" + CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
-				sql.Append("Cost=" + CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
-				sql.Append("Points=" + Localization.IntStringForDB(Points) + ",");
-				sql.Append("MinimumQuantity=" + CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
+                if (txtMSRP.Text.Length != 0)
+                {
+                    MSRP = Localization.ParseNativeDecimal(txtMSRP.Text);
+                }
+                if (txtActualCost.Text.Length != 0)
+                {
+                    Cost = Localization.ParseNativeDecimal(txtActualCost.Text);
+                }
 
-				if(txtSKU.Text.Length != 0)
-					sql.Append("SKUSuffix=" + DB.SQuote(txtSKU.Text) + ",");
-				else
-					sql.Append("SKUSuffix=NULL,");
+                if (txtMinimumQuantity.Text.Length != 0)
+                {
+                    MinimumQuantity = Localization.ParseNativeInt(txtMinimumQuantity.Text);
+                }
 
-				if(txtManufacturePartNumber.Text.Length != 0)
-					sql.Append("ManufacturerPartNumber=" + DB.SQuote(txtManufacturePartNumber.Text) + ",");
-				else
-					sql.Append("ManufacturerPartNumber=NULL,");
+                bool IsFirstVariantAdded = (DB.GetSqlN("select count(VariantID) as N from ProductVariant  with (NOLOCK)  where ProductID=" + productId.ToString() + " and Deleted=0") == 0);
 
-				if(txtGTIN.Text.Length != 0)
-					sql.Append("GTIN=" + DB.SQuote(txtGTIN.Text) + ",");
-				else
-					sql.Append("GTIN=NULL,");
+                if (!Editing)
+                {
+                    // ok to ADD them:
+                    String NewGUID = DB.GetNewGUID();
+                    //sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
+                    sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MemberPrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
+                    sql.Append(DB.SQuote(NewGUID) + ",");
+                    sql.Append(productId.ToString() + ",");
+                    sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
+                    sql.Append(DB.SQuote(txtImageOverride.Text) + ",");
+                    if (txtSEAlt.Text.Length != 0)
+                    {
+                        sql.Append(DB.SQuote(txtSEAlt.Text) + ",");
+                    }
+                    else
+                    {
+                        sql.Append(DB.SQuote(txtName.Text) + ",");
+                    }
+                    if (IsFirstVariantAdded)
+                    {
+                        sql.Append("1,"); // IsDefault=1
+                    }
+                    else
+                    {
+                        sql.Append("0,"); // IsDefault=0
+                    }
+                    string temp = string.Empty;
+                    if (useHtmlEditor)
+                    {
+                        temp = AppLogic.FormLocaleXmlVariant("Description", radDescription.Content, Locale, variantId);
+                    }
+                    else
+                    {
+                        temp = AppLogic.FormLocaleXmlEditorVariant("Description", txtDescriptionNoHtmlEditor.Text.Trim(), Locale, variantId);
+                    }
+                    if (temp.Length != 0)
+                    {
+                        sql.Append(DB.SQuote(temp) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("NULL,");
+                    }
+                    if (txtRestrictedQuantities.Text.Length != 0)
+                    {
+                        sql.Append(DB.SQuote(txtRestrictedQuantities.Text) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("NULL,");
+                    }
+                    temp =
+                            AppLogic.FormLocaleXmlVariant("FroogleDescription", txtFroogle.Text, Locale, variantId);
+                    if (temp.Length != 0)
+                    {
+                        sql.Append(DB.SQuote(temp) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("NULL,");
+                    }
+
+                    ///Price,SalePrice,MemberPrice,MSRP
+                    sql.Append(Localization.DecimalStringForDB(Price) + ",");
+                    sql.Append(CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
+
+                    //JK 8/11/19 memberPrice
+                    sql.Append(CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                    //JK 8/11/19 memberPrice
+
+                    sql.Append(CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
+                    sql.Append(CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
+                    sql.Append(Localization.IntStringForDB(Points) + ",");
+                    sql.Append(CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
+
+                    if (txtSKU.Text.Length != 0)
+                        sql.Append(DB.SQuote(txtSKU.Text) + ",");
+                    else
+                        sql.Append("NULL,");
+
+                    if (txtManufacturePartNumber.Text.Length != 0)
+                        sql.Append(DB.SQuote(txtManufacturePartNumber.Text) + ",");
+                    else
+                        sql.Append("NULL,");
+
+                    if (txtGTIN.Text.Length != 0)
+                        sql.Append(DB.SQuote(txtGTIN.Text) + ",");
+                    else
+                        sql.Append("NULL,");
+
+                    decimal Weight = Localization.ParseNativeDecimal(txtWeight.Text);
+                    sql.Append(CommonLogic.IIF(Weight != 0.0M, Localization.DecimalStringForDB(Weight), "NULL") + ",");
+                    if (txtWidth.Text.Length != 0 && txtHeight.Text.Length != 0 && txtDepth.Text.Length != 0)
+                    {
+                        sql.Append(DB.SQuote(string.Format("{0}x{1}x{2}", Convert.ToDecimal(txtWidth.Text.Trim()), Convert.ToDecimal(txtHeight.Text.Trim()), Convert.ToDecimal(txtDepth.Text.Trim()))) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("NULL,");
+                    }
+                    sql.Append(CurrentInventory.ToString() + ",");
+                    sql.Append(rblPublished.SelectedValue + ",");
+
+                    sql.Append(rblVaccine.SelectedValue + ",");
+
+                    sql.Append(rblCustomerEntersPrice.SelectedValue + ",");
+                    sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("CustomerEntersPricePrompt", txtCustomerEntersPricePrompt.Text, Locale, variantId)) + ",");
+                    sql.Append(rblRecurring.SelectedValue + ",");
+                    sql.Append(Localization.ParseNativeInt(txtRecurringIntervalMultiplier.Text).ToString() + ",");
+                    sql.Append(ddRecurringIntervalType.SelectedValue + ",");
+                    sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Colors", VariantColors, Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
+                    sql.Append(DB.SQuote(txtColorSKUModifiers.Text.Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
+                    sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Sizes", VariantSizes, Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
+                    sql.Append(DB.SQuote(txtSizeSKUModifiers.Text.Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
+                    sql.Append(rblTaxable.SelectedValue + ",");
+                    sql.Append(rblShipSeparately.SelectedValue + ",");
+                    sql.Append(rblDownload.SelectedValue + ",");
+                    sql.Append(rblFreeShipping.SelectedValue + ",");
+                    String DLoc = txtDownloadLocation.Text;
+                    if (DLoc.StartsWith("/"))
+                    {
+                        DLoc = DLoc.Substring(1, DLoc.Length - 1); // remove leading / char!
+                    }
+                    sql.Append(DB.SQuote(DLoc) + ",");
+
+                    int validDays = 0;
+                    sql.Append((int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL") + ",");
+                    sql.Append(rblCondition.SelectedValue);
+                    sql.Append(")");
+                    try
+                    {
+                        DB.ExecuteSQL(sql.ToString());
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ArgumentException("Error in EditVariant(.RunSql), Msg=[" + CommonLogic.GetExceptionDetail(ex, String.Empty) + "], Sql=[" + sql.ToString() + "]");
+                    }
+
+                    //Get variantID for editing
+                    using (SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
+                    {
+                        dbconn.Open();
+                        using (IDataReader rs = DB.GetRS("select VariantID from productvariant with (NOLOCK) where deleted=0 and VariantGUID=" + DB.SQuote(NewGUID), dbconn))
+                        {
+                            rs.Read();
+                            variantId = DB.RSFieldInt(rs, "VariantID");
+                            ViewState.Add("VariantEdit", true);
+                            ViewState.Add("VariantEditID", variantId);
+
+                        }
+                    }
+                    ctrlAlertMessage.PushAlertMessage("Variant Added.", AlertMessage.AlertType.Success);
+                }
+                else
+                {
+                    // ok to update:
+                    sql.Append("update productvariant set ");
+                    sql.Append("ProductID=" + productId.ToString() + ",");
+                    sql.Append("Name=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
+                    sql.Append("ImageFilenameOverride=" + DB.SQuote(txtImageOverride.Text) + ",");
+                    sql.Append("SEAltText=" + DB.SQuote(txtSEAlt.Text) + ",");
+                    string temp = string.Empty;
+                    if (useHtmlEditor)
+                    {
+                        temp = AppLogic.FormLocaleXmlVariant("Description", radDescription.Content, Locale, variantId);
+                    }
+                    else
+                    {
+                        temp = AppLogic.FormLocaleXmlVariant("Description", txtDescriptionNoHtmlEditor.Text.Trim(), Locale, variantId);
+                    }
+                    if (temp.Length != 0)
+                    {
+                        sql.Append("Description=" + DB.SQuote(temp) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("Description=NULL,");
+                    }
+                    if (txtRestrictedQuantities.Text.Length != 0)
+                    {
+                        sql.Append("RestrictedQuantities=" + DB.SQuote(txtRestrictedQuantities.Text) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("RestrictedQuantities=NULL,");
+                    }
+                    temp =
+                            AppLogic.FormLocaleXmlVariant("FroogleDescription", txtFroogle.Text, Locale, variantId);
+                    if (temp.Length != 0)
+                    {
+                        sql.Append("FroogleDescription=" + DB.SQuote(temp) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("FroogleDescription=NULL,");
+                    }
+                    sql.Append("Price=" + Localization.DecimalStringForDB(Price) + ",");
+                    sql.Append("SalePrice=" + CommonLogic.IIF(SalePrice != Decimal.Zero, Localization.DecimalStringForDB(SalePrice), "NULL") + ",");
+
+                    //JK 8/11/19 memberPrice
+                    sql.Append("MemberPrice=" + CommonLogic.IIF(MemberPrice != Decimal.Zero, Localization.DecimalStringForDB(MemberPrice), "NULL") + ",");
+                    //JK 8/11/19 memberPrice
+
+                    sql.Append("MSRP=" + CommonLogic.IIF(MSRP != Decimal.Zero, Localization.DecimalStringForDB(MSRP), "NULL") + ",");
+                    sql.Append("Cost=" + CommonLogic.IIF(Cost != Decimal.Zero, Localization.DecimalStringForDB(Cost), "NULL") + ",");
+                    sql.Append("Points=" + Localization.IntStringForDB(Points) + ",");
+                    sql.Append("MinimumQuantity=" + CommonLogic.IIF(MinimumQuantity != 0, Localization.IntStringForDB(MinimumQuantity), "NULL") + ",");
+
+                    if (txtSKU.Text.Length != 0)
+                        sql.Append("SKUSuffix=" + DB.SQuote(txtSKU.Text) + ",");
+                    else
+                        sql.Append("SKUSuffix=NULL,");
+
+                    if (txtManufacturePartNumber.Text.Length != 0)
+                        sql.Append("ManufacturerPartNumber=" + DB.SQuote(txtManufacturePartNumber.Text) + ",");
+                    else
+                        sql.Append("ManufacturerPartNumber=NULL,");
+
+                    if (txtGTIN.Text.Length != 0)
+                        sql.Append("GTIN=" + DB.SQuote(txtGTIN.Text) + ",");
+                    else
+                        sql.Append("GTIN=NULL,");
 
 
 
-				decimal Weight = Localization.ParseNativeDecimal(txtWeight.Text);
-				sql.Append("Weight=" +
-							CommonLogic.IIF(Weight != 0.0M, Localization.DecimalStringForDB(Weight), "NULL") + ",");
-				if(txtWidth.Text.Length != 0 && txtHeight.Text.Length != 0 && txtDepth.Text.Length != 0)
-				{
-					sql.Append("Dimensions=" + DB.SQuote(string.Format("{0}x{1}x{2}", Convert.ToDecimal(txtWidth.Text.Trim()), Convert.ToDecimal(txtHeight.Text.Trim()), Convert.ToDecimal(txtDepth.Text.Trim()))) + ",");
-				}
-				else
-				{
-					sql.Append("Dimensions=NULL,");
-				}
-				sql.Append("Inventory=" + CurrentInventory.ToString() + ",");
-				sql.Append("Published=" + rblPublished.SelectedValue + ",");
+                    decimal Weight = Localization.ParseNativeDecimal(txtWeight.Text);
+                    sql.Append("Weight=" +
+                                CommonLogic.IIF(Weight != 0.0M, Localization.DecimalStringForDB(Weight), "NULL") + ",");
+                    if (txtWidth.Text.Length != 0 && txtHeight.Text.Length != 0 && txtDepth.Text.Length != 0)
+                    {
+                        sql.Append("Dimensions=" + DB.SQuote(string.Format("{0}x{1}x{2}", Convert.ToDecimal(txtWidth.Text.Trim()), Convert.ToDecimal(txtHeight.Text.Trim()), Convert.ToDecimal(txtDepth.Text.Trim()))) + ",");
+                    }
+                    else
+                    {
+                        sql.Append("Dimensions=NULL,");
+                    }
+                    sql.Append("Inventory=" + CurrentInventory.ToString() + ",");
+                    sql.Append("Published=" + rblPublished.SelectedValue + ",");
 
-                sql.Append("IsImport=" + rblVaccine.SelectedValue + ",");
+                    sql.Append("IsImport=" + rblVaccine.SelectedValue + ",");
 
-				sql.Append("CustomerEntersPrice=" + rblCustomerEntersPrice.SelectedValue + ",");
-				sql.Append("CustomerEntersPricePrompt=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("CustomerEntersPricePrompt", txtCustomerEntersPricePrompt.Text, Locale, variantId)) + ",");
-				sql.Append("IsRecurring=" + rblRecurring.SelectedValue + ",");
-				sql.Append("RecurringInterval=" + Localization.ParseNativeInt(txtRecurringIntervalMultiplier.Text).ToString() + ",");
-				sql.Append("RecurringIntervalType=" + ddRecurringIntervalType.SelectedValue + ",");
-				sql.Append("Colors=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Colors",
-					XmlCommon.GetLocaleEntry(VariantColors, Locale, false),
-					Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
-				sql.Append("ColorSKUModifiers=" + DB.SQuote(XmlCommon.GetLocaleEntry(txtColorSKUModifiers.Text, Locale, false).Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
-				sql.Append("Sizes=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Sizes",
-					XmlCommon.GetLocaleEntry(VariantSizes, Locale, false),
-					Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
-				sql.Append("SizeSKUModifiers=" + DB.SQuote(XmlCommon.GetLocaleEntry(txtSizeSKUModifiers.Text, Locale, false).Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
-				sql.Append("IsTaxable=" + rblTaxable.SelectedValue + ",");
-				sql.Append("IsShipSeparately=" + rblShipSeparately.SelectedValue + ",");
-				sql.Append("IsDownload=" + rblDownload.SelectedValue + ",");
-				sql.Append("FreeShipping=" + rblFreeShipping.SelectedValue + ",");
-				String DLoc = txtDownloadLocation.Text;
-				if(DLoc.StartsWith("/"))
-				{
-					DLoc = DLoc.Substring(1, DLoc.Length - 1); // remove leading / char!
-				}
-				sql.Append("DownloadLocation=" + DB.SQuote(DLoc) + ",");
+                    sql.Append("CustomerEntersPrice=" + rblCustomerEntersPrice.SelectedValue + ",");
+                    sql.Append("CustomerEntersPricePrompt=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("CustomerEntersPricePrompt", txtCustomerEntersPricePrompt.Text, Locale, variantId)) + ",");
+                    sql.Append("IsRecurring=" + rblRecurring.SelectedValue + ",");
+                    sql.Append("RecurringInterval=" + Localization.ParseNativeInt(txtRecurringIntervalMultiplier.Text).ToString() + ",");
+                    sql.Append("RecurringIntervalType=" + ddRecurringIntervalType.SelectedValue + ",");
+                    sql.Append("Colors=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Colors",
+                        XmlCommon.GetLocaleEntry(VariantColors, Locale, false),
+                        Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
+                    sql.Append("ColorSKUModifiers=" + DB.SQuote(XmlCommon.GetLocaleEntry(txtColorSKUModifiers.Text, Locale, false).Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
+                    sql.Append("Sizes=" + DB.SQuote(AppLogic.FormLocaleXmlVariant("Sizes",
+                        XmlCommon.GetLocaleEntry(VariantSizes, Locale, false),
+                        Locale, variantId).Replace(", ", ",").Replace(" ,", ",").Replace("'", "").Trim()) + ",");
+                    sql.Append("SizeSKUModifiers=" + DB.SQuote(XmlCommon.GetLocaleEntry(txtSizeSKUModifiers.Text, Locale, false).Replace(", ", ",").Replace(" ,", ",").Trim()) + ",");
+                    sql.Append("IsTaxable=" + rblTaxable.SelectedValue + ",");
+                    sql.Append("IsShipSeparately=" + rblShipSeparately.SelectedValue + ",");
+                    sql.Append("IsDownload=" + rblDownload.SelectedValue + ",");
+                    sql.Append("FreeShipping=" + rblFreeShipping.SelectedValue + ",");
+                    String DLoc = txtDownloadLocation.Text;
+                    if (DLoc.StartsWith("/"))
+                    {
+                        DLoc = DLoc.Substring(1, DLoc.Length - 1); // remove leading / char!
+                    }
+                    sql.Append("DownloadLocation=" + DB.SQuote(DLoc) + ",");
 
-				int validDays = 0;
-				sql.Append(string.Format("DownloadValidDays={0},", (int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL")));
+                    int validDays = 0;
+                    sql.Append(string.Format("DownloadValidDays={0},", (int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL")));
 
-				sql.Append("Condition=" + rblCondition.SelectedValue);
-				sql.Append(" where VariantID=" + variantId.ToString());
-				try
-				{
-					DB.ExecuteSQL(sql.ToString());
-				}
-				catch(Exception ex)
-				{
-					throw new ArgumentException("Error in EditVariant(.RunSql), Msg=[" + CommonLogic.GetExceptionDetail(ex, String.Empty) + "], Sql=[" + sql.ToString() + "]");
-				}
+                    sql.Append("Condition=" + rblCondition.SelectedValue);
+                    sql.Append(" where VariantID=" + variantId.ToString());
+                    try
+                    {
+                        DB.ExecuteSQL(sql.ToString());
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ArgumentException("Error in EditVariant(.RunSql), Msg=[" + CommonLogic.GetExceptionDetail(ex, String.Empty) + "], Sql=[" + sql.ToString() + "]");
+                    }
 
-				ViewState.Add("VariantEdit", true);
-				ViewState.Add("VariantEditID", variantId);
+                    ViewState.Add("VariantEdit", true);
+                    ViewState.Add("VariantEditID", variantId);
 
-				ctrlAlertMessage.PushAlertMessage("Variant Updated.", AlertMessage.AlertType.Success);
+                    ctrlAlertMessage.PushAlertMessage("Variant Updated.", AlertMessage.AlertType.Success);
 
-            }
+                }
 
-			// handle shipping costs uploaded (if any):
-			if(ShipCalcID == Shipping.ShippingCalculationEnum.UseIndividualItemShippingCosts)
-			{
-				DB.ExecuteSQL("delete from ShippingByProduct where VariantID=" + variantId.ToString());
+                // handle shipping costs uploaded (if any):
+                if (ShipCalcID == Shipping.ShippingCalculationEnum.UseIndividualItemShippingCosts)
+                {
+                    DB.ExecuteSQL("delete from ShippingByProduct where VariantID=" + variantId.ToString());
 
-				using(SqlConnection conn = new SqlConnection(DB.GetDBConn()))
-				{
-					conn.Open();
-					using(IDataReader rs3 = DB.GetRS("select * from ShippingMethod  with (NOLOCK)  where IsRTShipping=0 order by DisplayOrder", conn))
-					{
-						while(rs3.Read())
-						{
-							String FldName = "ShippingCost_" + DB.RSFieldInt(rs3, "ShippingMethodID");
-							decimal ShippingCost = CommonLogic.FormUSDecimal(FldName);
-							DB.ExecuteSQL("insert ShippingByProduct(VariantID,ShippingMethodID,ShippingCost) values(" + variantId.ToString() + "," + DB.RSFieldInt(rs3, "ShippingMethodID").ToString() + "," + Localization.CurrencyStringForDBWithoutExchangeRate(ShippingCost) + ")");
-						}
-					}
-				}
-			}
+                    using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+                    {
+                        conn.Open();
+                        using (IDataReader rs3 = DB.GetRS("select * from ShippingMethod  with (NOLOCK)  where IsRTShipping=0 order by DisplayOrder", conn))
+                        {
+                            while (rs3.Read())
+                            {
+                                String FldName = "ShippingCost_" + DB.RSFieldInt(rs3, "ShippingMethodID");
+                                decimal ShippingCost = CommonLogic.FormUSDecimal(FldName);
+                                DB.ExecuteSQL("insert ShippingByProduct(VariantID,ShippingMethodID,ShippingCost) values(" + variantId.ToString() + "," + DB.RSFieldInt(rs3, "ShippingMethodID").ToString() + "," + Localization.CurrencyStringForDBWithoutExchangeRate(ShippingCost) + ")");
+                            }
+                        }
+                    }
+                }
 
-			//Upload Images
-			HandleImageSubmits();
+                //Upload Images
+                HandleImageSubmits();
+                //save recuuring order variant data
+                SaveRows();
 
-			LoadContent();
+                LoadContent();
+            
 			return true;
 		}
 
@@ -1285,6 +1341,145 @@ namespace AspDotNetStorefrontAdmin
 			}
 		}
 
-		#endregion
-	}
+        #endregion
+
+
+        #region Recurring order
+        private void BindGrid()
+        {
+            
+            bool hasRow = false;
+            using (SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
+            {
+                try
+                {
+                    string sql = String.Format("SELECT I.IntervalID, I.Name, IV.DiscountPercent from [Intervals] I left join Interval_Variant IV on IV.IntervalID=I.IntervalID Where IV.ProductVariantID={0}", variantId);
+
+                    dbconn.Open();
+                    using (IDataReader rs = DB.GetRS(sql, dbconn))
+                    {
+
+                        using (DataTable dt = new DataTable())
+                        {
+                            if (rs.Read())
+                            {
+                                hasRow = true;
+                                dt.Load(rs);
+                                grdIntervalRows.DataSource = dt;
+                                grdIntervalRows.DataBind();
+                            }
+                        }
+                    }                   
+                    if (!hasRow)
+                    {
+                        sql = String.Format("SELECT * from [Intervals]");
+                        List<SqlParameter> intervalRowinsParams = new List<SqlParameter>();
+                        decimal disocuntRS = 0;
+                        using (IDataReader rs = DB.GetRS(sql, dbconn))
+                        {                           
+                            while (rs.Read())
+                            {
+                               
+                                int IntervalId = DB.RSFieldInt(rs, "IntervalID");                               
+                                intervalRowinsParams.Clear();
+                                string inssql = "INSERT INTO Interval_Variant (IntervalID, ProductVariantID, DiscountPercent, UpdatedOn) VALUES (@IntervalID, @ProductVariantID, @DiscountPercent, getDate())";
+                                intervalRowinsParams.Add(new SqlParameter("@IntervalID", IntervalId));
+                                intervalRowinsParams.Add(new SqlParameter("@ProductVariantID", variantId));
+                                intervalRowinsParams.Add(new SqlParameter("@DiscountPercent", disocuntRS));
+                                DB.ExecuteSQL(inssql, intervalRowinsParams.ToArray());                              
+                            }
+                            BindGrid();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    SysLog.LogException(
+                   ex,
+                   MessageTypeEnum.GeneralException,
+                   MessageSeverityEnum.Error);
+                }
+            }
+        }
+
+        private bool SaveRows()
+        {
+            bool saved = false;
+
+           
+                string sql = string.Empty;
+                bool Editing = CheckIntervalData();
+
+                foreach (GridViewRow row in grdIntervalRows.Rows)
+                {
+                    //Updating
+                    if (row.RowType == DataControlRowType.DataRow)
+                    {
+                        try
+                        {
+                            List<SqlParameter> intervalRowParams = new List<SqlParameter>();
+
+                            int intervalID = 0;                           
+                            decimal discountPercent = 0.0M;
+                            
+
+                            if (Editing)
+                                sql = "UPDATE Interval_Variant SET DiscountPercent = @DiscountPercent WHERE IntervalID = @IntervalID and ProductVariantID=@ProductVariantID";
+                            else
+                                sql = "INSERT INTO Interval_Variant (IntervalID, ProductVariantID, DiscountPercent, UpdatedOn) VALUES (@IntervalID, @ProductVariantID, @DiscountPercent, getDate())";
+
+                            Literal litIntervalID = row.FindControl("litIntervalID") as Literal;
+                            TextBox txtDiscountPercent = row.FindControl("txtDiscountPercent") as TextBox;
+
+                            if (litIntervalID != null)
+                                int.TryParse(litIntervalID.Text, out intervalID);
+
+                            if (txtDiscountPercent != null)
+                                decimal.TryParse(txtDiscountPercent.Text.Trim(), out discountPercent);
+
+                            intervalRowParams.Add(new SqlParameter("@IntervalID", intervalID));                           
+                            intervalRowParams.Add(new SqlParameter("@DiscountPercent", discountPercent));
+                            intervalRowParams.Add(new SqlParameter("@ProductVariantID", variantId));
+
+                            DB.ExecuteSQL(sql, intervalRowParams.ToArray());
+                            saved = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            ctrlAlertMessage.PushAlertMessage(ex.Message, AlertMessage.AlertType.Error);
+                            saved = false;
+                            return saved;   //Bail early so the error doesn't get swallowed by the next update
+                        }
+                    }
+                }
+            return saved;
+        }
+
+
+        private bool CheckIntervalData()
+        {
+            using (SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
+            {
+                string sql = String.Format("SELECT * from [Interval_Variant] Where ProductVariantID={0}", variantId);
+
+                dbconn.Open();
+                using (IDataReader rs = DB.GetRS(sql, dbconn))
+                {
+
+                    using (DataTable dt = new DataTable())
+                    {
+                        if (rs.Read())
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+
+
+        #endregion
+    }
 }

@@ -1518,52 +1518,13 @@ namespace AspDotNetStorefrontGateways
 						String ThisOrderDate = Localization.ToNativeDateTimeString(System.DateTime.Now);
 						foreach(CartItem c in cart.CartItems)
 						{
-							if(c.IsRecurring)
+                            
+                            if (c.IsRecurring)
 							{
-								switch(c.RecurringIntervalType)
-								{
-									case DateIntervalTypeEnum.Day:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(c.RecurringInterval);
-										break;
-									case DateIntervalTypeEnum.Week:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(7 * c.RecurringInterval);
-										break;
-									case DateIntervalTypeEnum.Month:
-										NextRecurringShipDate = System.DateTime.Now.AddMonths(c.RecurringInterval);
-										break;
-									case DateIntervalTypeEnum.Year:
-										NextRecurringShipDate = System.DateTime.Now.AddYears(c.RecurringInterval);
-										break;
-									case DateIntervalTypeEnum.NumberOfDays:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(c.RecurringInterval);
-										break;
-									case DateIntervalTypeEnum.Weekly:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(7);
-										break;
-									case DateIntervalTypeEnum.BiWeekly:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(14);
-										break;
-									case DateIntervalTypeEnum.EveryFourWeeks:
-										NextRecurringShipDate = System.DateTime.Now.AddDays(28);
-										break;
-									case DateIntervalTypeEnum.Monthly:
-										NextRecurringShipDate = System.DateTime.Now.AddMonths(1);
-										break;
-									case DateIntervalTypeEnum.Quarterly:
-										NextRecurringShipDate = System.DateTime.Now.AddMonths(3);
-										break;
-									case DateIntervalTypeEnum.SemiYearly:
-										NextRecurringShipDate = System.DateTime.Now.AddMonths(6);
-										break;
-									case DateIntervalTypeEnum.Yearly:
-										NextRecurringShipDate = System.DateTime.Now.AddYears(1);
-										break;
-									default:
-										NextRecurringShipDate = System.DateTime.Now.AddMonths(c.RecurringInterval);
-										break;
-								}
+                                var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
+                                NextRecurringShipDate = System.DateTime.Now.AddDays(IntervalDetail.days);
 
-								if(AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
+                                if (AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
 								{
 									int MigrateDays = RecurringOrderMgr.ProcessAutoBillMigrateExisting(customer.CustomerID);
 									if(MigrateDays != 0)
@@ -1689,15 +1650,15 @@ namespace AspDotNetStorefrontGateways
 
 								if(GW == Gateway.ro_GWPAYPAL && PM == AppLogic.ro_PMCreditCard)
 									XID = CardExtraCode;
+                                var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstcartrecurringitem.VariantID, firstcartrecurringitem.RecurringIntervalType);
 
-
-								RecurringSubscriptionSetupStatus = processor.RecurringBillingCreateSubscription(firstcartrecurringitem.ProductName,
+                                RecurringSubscriptionSetupStatus = processor.RecurringBillingCreateSubscription(firstcartrecurringitem.ProductName,
 													customer,
 													UseBillingAddress,
 													UseShippingAddress,
 													RecurringAmount,
 													NextRecurringShipDate,
-													firstcartrecurringitem.RecurringInterval,
+                                                    IntervalDetail.days,
 													firstcartrecurringitem.RecurringIntervalType,
 													OrderNumber,
 													XID,
@@ -1769,49 +1730,9 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 						
 						foreach(CartItem c in cart.CartItems)
 						{
-							switch(c.RecurringIntervalType)
-							{
-								case DateIntervalTypeEnum.Day:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(c.RecurringInterval);
-									break;
-								case DateIntervalTypeEnum.Week:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(7 * c.RecurringInterval);
-									break;
-								case DateIntervalTypeEnum.Month:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddMonths(c.RecurringInterval);
-									break;
-								case DateIntervalTypeEnum.Year:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddYears(c.RecurringInterval);
-									break;
-								case DateIntervalTypeEnum.NumberOfDays:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(c.RecurringInterval);
-									break;
-								case DateIntervalTypeEnum.Weekly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(7);
-									break;
-								case DateIntervalTypeEnum.BiWeekly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(14);
-									break;
-								case DateIntervalTypeEnum.EveryFourWeeks:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(28);
-									break;
-								case DateIntervalTypeEnum.Monthly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddMonths(1);
-									break;
-								case DateIntervalTypeEnum.Quarterly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddMonths(3);
-									break;
-								case DateIntervalTypeEnum.SemiYearly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddMonths(6);
-									break;
-								case DateIntervalTypeEnum.Yearly:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddYears(1);
-									break;
-								default:
-									NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddMonths(c.RecurringInterval);
-									break;
-							}
-							DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=RecurringIndex+1, NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where originalrecurringordernumber=" + cart.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
+                            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
+                            NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(IntervalDetail.days);
+                            DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=RecurringIndex+1, NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where originalrecurringordernumber=" + cart.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
 						}
 					}
 				}

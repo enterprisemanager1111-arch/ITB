@@ -166,9 +166,9 @@ a.DarkCellText {
 	width: 70px;
 }
 
-.text-xs, .form-control.text-xs {
+/*.text-xs, .form-control.text-xs {
 	width: 100px;
-}
+}*/
 
 .text-sm, .form-control.text-sm {
 	width: 180px;
@@ -3133,4 +3133,8 @@ a.header-link{
 
 .off {
 	display: none;
+}
+
+.form-inline .row{
+    margin-bottom:30px;
 }
