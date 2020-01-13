@@ -85,14 +85,15 @@ namespace AspDotNetStorefront.Controllers
 
                             if (sFaxResponse != null)
                             {
-                                if (p.StopFaxes == false)
+                                if (p.StopFaxes == false) 
                                 {
                                     AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
                                 }
+                         
                                 response.FaxNumbersSent.Add(p.VeterinaryFax);
                                 PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
                                 PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                    sFaxResponse.Message, fax, p.Prescription);
+                                sFaxResponse.Message, fax, p.Prescription);
                             }
                         }
                     }
