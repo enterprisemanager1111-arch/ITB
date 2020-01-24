@@ -189,7 +189,12 @@ namespace AspDotNetStorefrontCore
 
         public static List<PrescriptionToFax> GetPrescriptionsToFax()
         {
-            string query = "SELECT * from PrescriptionToFax where StopFax = 0";
+         
+            string query = @"select o.TransactionState,* from PrescriptionToFax p 
+                            left join Orders o on o.OrderNumber = p.OrderNumber 
+                            where p.StopFax = 0 
+                            and o.TransactionState not in('CAPTURED','VOIDED','FORCE VOIDED')";
+
             DataTable dataTable = new DataTable();
             using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
             {
