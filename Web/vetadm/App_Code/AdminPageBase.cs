@@ -29,40 +29,46 @@ namespace AspDotNetStorefront.Admin
 
 		public AdminPageBase()
 		{
-			ThisCustomer = HttpContext.Current.GetCustomer();
+            ThisCustomer = HttpContext.Current.GetCustomer();
 			LocaleSetting = Localization.GetDefaultLocale();
 		}
 
 		protected override void OnPreInit(EventArgs e)
 		{
-			// Redirect to HTTPS if needed
-			if(AppLogic.IsAdminSite
-				&& AppLogic.OnLiveServer()
-				&& AppLogic.UseSSL()
-				&& !CommonLogic.IsSecureConnection())
-			{
-				var secureUrl = new UriBuilder(Request.Url)
-				{
-					Scheme = Uri.UriSchemeHttps,
-					Port = -1,
-				};
+           
+            // Redirect to HTTPS if needed
+            if (AppLogic.IsAdminSite
+                    && AppLogic.OnLiveServer()
+                    && AppLogic.UseSSL()
+                    && !CommonLogic.IsSecureConnection())
+                {
+              
+                var secureUrl = new UriBuilder(Request.Url)
+                    {
+                        Scheme = Uri.UriSchemeHttps,
+                        Port = -1,
+                    };
 
-				Response.Redirect(secureUrl.ToString());
-			}
 
-			// Set content security policy headers
-			new ContentSecurityPolicy()
-				.Enforce(new HttpResponseWrapper(HttpContext.Current.Response));
+                Response.Redirect(secureUrl.ToString());
+                }
 
-			// Disable caching
-			Response.Cache.SetCacheability(HttpCacheability.NoCache);
+         
+            // Set content security policy headers
+            new ContentSecurityPolicy()
+                    .Enforce(new HttpResponseWrapper(HttpContext.Current.Response));
 
-			// Configure the page
-			var pageName = CommonLogic.GetThisPageName(false).Replace(".aspx", "");
-			Page.Title = AppLogic.GetString(string.Format("admin.title.{0}", pageName));
-			Page.Theme = "Admin_Default";
+                // Disable caching
+                Response.Cache.SetCacheability(HttpCacheability.NoCache);
 
-			base.OnPreInit(e);
+           
+            // Configure the page
+            var pageName = CommonLogic.GetThisPageName(false).Replace(".aspx", "");
+                Page.Title = AppLogic.GetString(string.Format("admin.title.{0}", pageName));
+                Page.Theme = "Admin_Default";
+          
+            base.OnPreInit(e);
+           
 		}
 
 		protected string CreateLinkText(object value)

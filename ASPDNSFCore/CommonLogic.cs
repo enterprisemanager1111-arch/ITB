@@ -414,6 +414,7 @@ namespace AspDotNetStorefrontCore
         static public String GetThisPageName(bool includePath)
         {
             String s = CommonLogic.ServerVariables("SCRIPT_NAME");
+          
             if (!includePath)
             {
                 int ix = s.LastIndexOf("/");

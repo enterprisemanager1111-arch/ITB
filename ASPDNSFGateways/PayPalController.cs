@@ -433,13 +433,13 @@ namespace AspDotNetStorefrontGateways.Processors
 			int ecRecurringIntervalType = cartRecur.CartItems[0].RecurringIntervalType;    //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
 			int ecRecurringInterval = cartRecur.CartItems[0].RecurringInterval;
             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(cartRecur.CartItems[0].VariantID, cartRecur.CartItems[0].RecurringIntervalType);
-            
+            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
 
             BasicAmountType ecRecurringAmount = new BasicAmountType();
 			ecRecurringAmount.currencyID = (CurrencyCodeType)Enum.Parse(typeof(CurrencyCodeType), AppLogic.AppConfig("Localization.StoreCurrency"), true);
 			ecRecurringAmount.Value = RecurringAmount.ToString();
 
-			BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(IntervalDetail.days, ecRecurringInterval);
+			BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(intervaldays, ecRecurringInterval);
 			varECSchedulePaymentDetails.Amount = ecRecurringAmount;
 			varECSchedulePaymentDetails.TotalBillingCyclesSpecified = false;
 

@@ -233,6 +233,7 @@ namespace AspDotNetStorefront.Models
 		public readonly bool IsSimpleProduct;
 		public readonly CartTypeEnum CartType;
         public readonly IEnumerable<SelectListItem> LstInterval;
+        public readonly int RecurringIntervalType;
 
         public AddToCartViewModel(
 			bool showQuantity,
@@ -255,7 +256,7 @@ namespace AspDotNetStorefront.Models
 			string buySafeKickerType,
 			bool colorSelectorChangesImage,
 			bool isSimpleProduct,
-			CartTypeEnum cartType)
+			CartTypeEnum cartType,int recurringIntervalType)
 		{
 			ShowQuantity = showQuantity;
 			RestrictedQuantities = restrictedQuantities;
@@ -278,6 +279,7 @@ namespace AspDotNetStorefront.Models
 			ColorSelectorChangesImage = colorSelectorChangesImage;
 			IsSimpleProduct = isSimpleProduct;
 			CartType = cartType;
+            RecurringIntervalType = recurringIntervalType;
 		}
 	}
 

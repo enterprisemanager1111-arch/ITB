@@ -2112,8 +2112,27 @@ h-box:focus + .input-search-btn > .search-btn {
     display: inline-block;
 }
 
-@media screen and (max-width:1024px) {
-    #calBorder {
+.select-box-wrapper {
+    display: inline-block;
+    width: 100%;
+    position: relative;
+}
+.select-box-wrapper span {
+    position: absolute;
+    top: 0;
+    padding-top: 13px;
+    padding-left: 6px;
+    font-size: 12px;
+    color: #93282a;
+}
+.single-number.select-box-wrapper span {
+    padding-left: 9px;
+}
+.select-box-wrapper img {
+    margin-bottom: 10px;
+}
+    @media screen and (max-width:1024px) {
+        #calBorder {
         left: auto !important;
         right: 30px;
     }

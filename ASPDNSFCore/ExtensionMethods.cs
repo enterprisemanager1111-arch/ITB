@@ -426,37 +426,40 @@ namespace AspDotNetStorefrontCore
 
 		public static Customer GetCustomer(this HttpContextBase httpContext)
 		{
-			if(httpContext == null)
-				throw new ArgumentNullException("httpContext");
+           
+                if (httpContext == null)
+                    throw new ArgumentNullException("httpContext");
 
-			Guid? customerGuid;
-			if(httpContext.User != null)
-			{
-				if(!(httpContext.User is System.Security.Claims.ClaimsPrincipal))
-					throw new InvalidOperationException("Principal must be a ClaimsPrincipal");
+                Guid? customerGuid;
+                if (httpContext.User != null)
+                {
+                    if (!(httpContext.User is System.Security.Claims.ClaimsPrincipal))
+                        throw new InvalidOperationException("Principal must be a ClaimsPrincipal");
 
-				var claimsPrincipal = (System.Security.Claims.ClaimsPrincipal)httpContext.User;
-				customerGuid = claimsPrincipal.GetCustomerGuid();
-			}
-			else
-				customerGuid = null;
-			
-			var customerItemKey = string.Format(CustomerItemKeyFormat, customerGuid);
-			if(httpContext.Items.Keys.OfType<string>().Contains(customerItemKey))
-			{
-				var cachedCustomer = (Customer)httpContext.Items[customerItemKey];
-				if(cachedCustomer != null)
-					return cachedCustomer;
-			}
+                    var claimsPrincipal = (System.Security.Claims.ClaimsPrincipal)httpContext.User;
+                    customerGuid = claimsPrincipal.GetCustomerGuid();
+                }
+                else
+                    customerGuid = null;
 
-			var isAdminSite = AppLogic.IsAdminSite;
-			var newCustomer = customerGuid == null
-				? new Customer(isAdminSite)
-				: new Customer(customerGuid.Value, isAdminSite);
+                var customerItemKey = string.Format(CustomerItemKeyFormat, customerGuid);
+                if (httpContext.Items.Keys.OfType<string>().Contains(customerItemKey))
+                {
+                    var cachedCustomer = (Customer)httpContext.Items[customerItemKey];
+                    if (cachedCustomer != null)
+                        return cachedCustomer;
+                }
 
-			httpContext.Items[customerItemKey] = newCustomer;
-			
-			return newCustomer;
+                var isAdminSite = AppLogic.IsAdminSite;
+                var newCustomer = customerGuid == null
+                    ? new Customer(isAdminSite)
+                    : new Customer(customerGuid.Value, isAdminSite);
+
+                httpContext.Items[customerItemKey] = newCustomer;
+
+                return newCustomer;
+           
+          
 		}
 	}
 

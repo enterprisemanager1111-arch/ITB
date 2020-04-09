@@ -415,7 +415,6 @@ namespace AspDotNetStorefront.Controllers
                     .FirstOrDefault();
 
                 VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-
                 decimal intervalCalculation = 0;
                 DateTime nextShipment = DateTime.Now;
                 string intervalDetails = string.Empty;

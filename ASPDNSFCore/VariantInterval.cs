@@ -92,7 +92,7 @@ namespace AspDotNetStorefrontCore
             var lstInterval = new List<VariantInterval>();
 
             var sql = @"select I.IntervalID,I.[Name],I.DisplayOrder,IV.DiscountPercent,I.Days,IV.ProductVariantID from Intervals I
-                join Interval_Variant IV on I.IntervalID = IV.IntervalID where IV.ProductVariantID = " + ProductVariantID.ToString()+ " and IV.IntervalID = "+IntervalID;
+                join Interval_Variant IV on I.IntervalID = IV.IntervalID where I.IntervalID!=1 and IV.ProductVariantID = " + ProductVariantID.ToString()+ " and IV.IntervalID = "+IntervalID;
 
             using (var conn = new SqlConnection(DB.GetDBConn()))
             {
