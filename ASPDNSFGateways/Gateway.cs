@@ -1522,7 +1522,8 @@ namespace AspDotNetStorefrontGateways
                             if (c.IsRecurring)
 							{
                                 var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
-                                NextRecurringShipDate = System.DateTime.Now.AddDays(IntervalDetail.days);
+                                int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                                NextRecurringShipDate = System.DateTime.Now.AddDays(intervaldays);
 
                                 if (AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
 								{
@@ -1651,14 +1652,14 @@ namespace AspDotNetStorefrontGateways
 								if(GW == Gateway.ro_GWPAYPAL && PM == AppLogic.ro_PMCreditCard)
 									XID = CardExtraCode;
                                 var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstcartrecurringitem.VariantID, firstcartrecurringitem.RecurringIntervalType);
-
+                                int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
                                 RecurringSubscriptionSetupStatus = processor.RecurringBillingCreateSubscription(firstcartrecurringitem.ProductName,
 													customer,
 													UseBillingAddress,
 													UseShippingAddress,
 													RecurringAmount,
 													NextRecurringShipDate,
-                                                    IntervalDetail.days,
+                                                    intervaldays,
 													firstcartrecurringitem.RecurringIntervalType,
 													OrderNumber,
 													XID,
@@ -1731,7 +1732,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 						foreach(CartItem c in cart.CartItems)
 						{
                             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
-                            NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(IntervalDetail.days);
+                            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                            NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(intervaldays);
                             DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=RecurringIndex+1, NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where originalrecurringordernumber=" + cart.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
 						}
 					}

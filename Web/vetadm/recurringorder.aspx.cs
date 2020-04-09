@@ -43,11 +43,11 @@ namespace AspDotNetStorefrontAdmin
 
 			OrderCustomer = new Customer(GetRecurringCartCustomerId());
 
-            if (OrderCustomer.IsAdminUser && !ThisCustomer.IsAdminSuperUser)
-            {
-                divContent.Visible = false;
-                AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.SecurityException", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
-            }
+            //if (OrderCustomer.IsAdminUser && !ThisCustomer.IsAdminSuperUser)
+            //{
+            //    divContent.Visible = false;
+            //    AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.SecurityException", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
+            //}
 
             if (!Page.IsPostBack)
 			{
@@ -193,7 +193,8 @@ namespace AspDotNetStorefrontAdmin
 				AlertMessage.PushAlertMessage(message, (message == AppLogic.ro_OK)
 					? AspDotNetStorefrontControls.AlertMessage.AlertType.Success
 					: AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
-			}
+                Response.Redirect("recurringorder.aspx?originalorderid=" + OriginalRecurringOrderNumber);
+            }
 		}
 
 		protected void btnUpdate_Click(Object sender, EventArgs e)
@@ -229,12 +230,35 @@ namespace AspDotNetStorefrontAdmin
 						newIntervalType, OriginalRecurringOrderNumber));
 				}
 
-				AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.ItemUpdated", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Success);
+                string body = AppLogic.GetHtmlTemplate("RecurringOrder");
+                body=body.Replace("%MESSAGE%", "admin.recurringorder.OrderUpdateSuccess".StringResource())
+                    .Replace("%NAME%", string.Format("{0} {1}",ThisCustomer.FirstName,ThisCustomer.LastName))
+                    .Replace("%NEXTSHIPMENTDATE%", newShipDate.ToShortDateString())
+                    .Replace("%INTERVAL%", ddIntervalType.SelectedItem.Text);
+
+                /*Update email for recurring orders.*/
+
+                AppLogic.SendMail(
+                    subject: "admin.recurringorder.OrderUpdateSuccess".StringResource(),
+                    body: AppLogic.GetHtmlTemplate("RecurringOrder"),
+                    useHtml: true,
+                    fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                    fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                    toAddress: ThisCustomer.EMail,
+                    toName: ThisCustomer.Name,
+                    bccAddresses: string.Empty,
+                    server: AppLogic.MailServer());
+
+                AlertMessage.PushAlertMessage(AppLogic.GetString("admin.common.ItemUpdated", ThisCustomer.LocaleSetting), AspDotNetStorefrontControls.AlertMessage.AlertType.Success);
 			}
 			catch(Exception ex)
 			{
 				AlertMessage.PushAlertMessage(ex.Message, AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
 			}
 		}
+
+
+
+
 	}
 }

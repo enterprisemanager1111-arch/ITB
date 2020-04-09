@@ -46,14 +46,17 @@ namespace AspDotNetStorefrontAdmin
 
 		public ProductEditor()
 		{
-			XmlPackageManager = new XmlPackageManager();
-			SearchEngineNameProvider = DependencyResolver.Current.GetService<ISearchEngineNameProvider>();
-			SkinProvider = new SkinProvider();
+           
+            XmlPackageManager = new XmlPackageManager();
+                SearchEngineNameProvider = DependencyResolver.Current.GetService<ISearchEngineNameProvider>();
+                SkinProvider = new SkinProvider();
+           
 		}
 
 		protected override void OnPreRender(EventArgs e)
 		{
-			if(QuickAddManufacturer.EntityName != null)
+           
+            if (QuickAddManufacturer.EntityName != null)
 				LoadManufacturers(QuickAddManufacturer.EntityId);
 
 			if(QuickAddDistributor.EntityName != null)
@@ -72,66 +75,68 @@ namespace AspDotNetStorefrontAdmin
 
 		protected void Page_Load(object sender, EventArgs e)
 		{
-			Response.CacheControl = "private";
-			Response.Expires = 0;
-			Response.AddHeader("pragma", "no-cache");
+                Response.CacheControl = "private";
+                Response.Expires = 0;
+                Response.AddHeader("pragma", "no-cache");
 
-			if(AppLogic.MaxProductsExceeded())
-			{
-				ctrlAlertMessage.PushAlertMessage("WARNING: Maximum number of allowed products exceeded. To add additional products, please delete some products or upgrade AspDotNetStoreFront", AlertMessage.AlertType.Danger);
-			}
+                if (AppLogic.MaxProductsExceeded())
+                {
+                    ctrlAlertMessage.PushAlertMessage("WARNING: Maximum number of allowed products exceeded. To add additional products, please delete some products or upgrade AspDotNetStoreFront", AlertMessage.AlertType.Danger);
+                }
 
-			if(!IsPostBack)
-			{
-				ViewState.Add("ProductEditID", 0);
-			}
+                if (!IsPostBack)
+                {
+                    ViewState.Add("ProductEditID", 0);
+                }
 
-			// Determine HTML editor configuration
-			UseHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
-			radSummary.Visible = radDescription.Visible = UseHtmlEditor;
-			txtSummaryNoHtmlEditor.Visible = txtDescriptionNoHtmlEditor.Visible =  !UseHtmlEditor;
+            // Determine HTML editor configuration
+            UseHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
+                radSummary.Visible = radDescription.Visible = UseHtmlEditor;
+                txtSummaryNoHtmlEditor.Visible = txtDescriptionNoHtmlEditor.Visible = !UseHtmlEditor;
 
-			ProductId = CommonLogic.QueryStringNativeInt("productid");
-			if((int?)ViewState["ProductEditID"] > 0)
-				ProductId = (int)ViewState["ProductEditID"];
+                ProductId = CommonLogic.QueryStringNativeInt("productid");
+                if ((int?)ViewState["ProductEditID"] > 0)
+                    ProductId = (int)ViewState["ProductEditID"];
 
-			EntityId = CommonLogic.QueryStringNativeInt("EntityFilterID") == 0
-				? CommonLogic.QueryStringNativeInt("EntityID")
-				: CommonLogic.QueryStringNativeInt("EntityFilterID");
+                EntityId = CommonLogic.QueryStringNativeInt("EntityFilterID") == 0
+                    ? CommonLogic.QueryStringNativeInt("EntityID")
+                    : CommonLogic.QueryStringNativeInt("EntityFilterID");
 
-			EntityName = CommonLogic.QueryStringCanBeDangerousContent("EntityName").ToUpperInvariant();
-			switch(EntityName)
-			{
-				case "SECTION":
-					Entity = AppLogic.SectionStoreEntityHelper[0];
-					break;
-				case "MANUFACTURER":
-					Entity = AppLogic.ManufacturerStoreEntityHelper[0];
-					break;
-				case "DISTRIBUTOR":
-					Entity = AppLogic.DistributorStoreEntityHelper[0];
-					break;
-				case "LIBRARY":
-					Entity = AppLogic.LibraryStoreEntityHelper[0];
-					break;
-				default:
-					Entity = AppLogic.CategoryStoreEntityHelper[0];
-					EntityName = "Category";
-					break;
-			}
-			EntitySpecs = EntityDefinitions.LookupSpecs(EntityName);
+                EntityName = CommonLogic.QueryStringCanBeDangerousContent("EntityName").ToUpperInvariant();
 
-			etsMapper.ObjectID = ProductId;
-			if(!IsPostBack)
-			{
-				liStoreMappingTab.Visible = etsMapper.StoreCount > 1;
-				btnDeleteAll.Attributes.Add("onclick", "return confirm('Confirm Delete');");
-				LoadContent();
-			}
+            switch (EntityName)
+                {
+                    case "SECTION":
+                        Entity = AppLogic.SectionStoreEntityHelper[0];
+                        break;
+                    case "MANUFACTURER":
+                        Entity = AppLogic.ManufacturerStoreEntityHelper[0];
+                        break;
+                    case "DISTRIBUTOR":
+                        Entity = AppLogic.DistributorStoreEntityHelper[0];
+                        break;
+                    case "LIBRARY":
+                        Entity = AppLogic.LibraryStoreEntityHelper[0];
+                        break;
+                    default:
+                        Entity = AppLogic.CategoryStoreEntityHelper[0];
+                        EntityName = "Category";
+                        break;
+                }
+                EntitySpecs = EntityDefinitions.LookupSpecs(EntityName);
 
-			//Hide the kit option if the product had recurring variants, so they can't make a recurring kit product
-			List<ProductVariant> variantsToCheck = new List<ProductVariant>(ProductVariant.GetVariants(ProductId, false));
-			trKit.Visible = variantsToCheck.Count(pv => pv.IsRecurring == true) < 1;
+                etsMapper.ObjectID = ProductId;
+                if (!IsPostBack)
+                {
+                    liStoreMappingTab.Visible = etsMapper.StoreCount > 1;
+                    btnDeleteAll.Attributes.Add("onclick", "return confirm('Confirm Delete');");
+                    LoadContent();
+                }
+
+            //Hide the kit option if the product had recurring variants, so they can't make a recurring kit product
+            List<ProductVariant> variantsToCheck = new List<ProductVariant>(ProductVariant.GetVariants(ProductId, false));
+                trKit.Visible = variantsToCheck.Count(pv => pv.IsRecurring == true) < 1;
+           
 		}
 
 		protected void LoadContent()

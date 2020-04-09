@@ -10,7 +10,7 @@ using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefrontAdmin
 {
-	[LoggedAuthorize(Roles = "SuperAdmin", LogFailed = true)]
+	[LoggedAuthorize(Roles = "Admin", LogFailed = true)]
 	public partial class runsql : AspDotNetStorefront.Admin.AdminPageBase
 	{
 		protected void Page_Load(object sender, System.EventArgs e)

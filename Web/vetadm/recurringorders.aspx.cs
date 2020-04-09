@@ -29,7 +29,7 @@ namespace AspDotNetStorefrontAdmin
 				FROM ShoppingCart WITH (NOLOCK) 
 				LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId 
 				LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID 
-				WHERE CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
+				WHERE RecurringIntervalType!=1 AND CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
 				@" AND {1} 
 				GROUP BY ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID, 

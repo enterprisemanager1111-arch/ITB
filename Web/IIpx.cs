@@ -4,6 +4,8 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
+using AspDotNetStorefront.Models;
+using System.Collections.Generic;
 using System.ServiceModel;
 
 namespace AspDotNetStorefront
@@ -22,5 +24,16 @@ namespace AspDotNetStorefront
 			Action = "http://www.aspdotnetstorefront.com/DoIt",
 			ReplyAction = "http://www.aspdotnetstorefront.com/DoIt")]
 		string DoIt(string AuthenticationEMail, string AuthenticationPassword, string XmlInputRequestString);
-	}
+
+        [OperationContract(
+            Action = "http://localhost:1234/GetRemainderEmailList",
+            ReplyAction = "http://localhost:1234/GetRemainderEmailList")]
+        List<ReminderEmail> GetRemainderEmailList();
+
+
+        [OperationContract(
+            Action = "http://localhost:1234/GetValue",
+            ReplyAction = "http://localhost:1234/GetValue")]
+        string GetValue();
+    }
 }

@@ -111,7 +111,7 @@
 
                                 <tr>
                                     <td>
-                                        <span class="text-danger">*</span>Vaccine Shipping:
+                                        <span class="text-danger">*</span>Express Shipping:
                                     </td>
                                     <td>
                                         <asp:RadioButtonList ID="rblVaccine" runat="server" RepeatColumns="2" RepeatDirection="horizontal">
