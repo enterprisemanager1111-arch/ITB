@@ -206,6 +206,13 @@
 											: AspDotNetStorefrontCore.AppLogic.GetString("admin.common.no") %>' />
 								</ItemTemplate>
 							</asp:TemplateField>
+							<asp:TemplateField
+								HeaderText="Recurring?">
+								<ItemTemplate>
+									<%# IsRecurring((int)Eval("OrderNumber")) %>
+								</ItemTemplate>
+							</asp:TemplateField>
+
 							
 							
 							

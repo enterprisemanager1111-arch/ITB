@@ -67,7 +67,7 @@ namespace AspDotNetStorefrontControls.Listing
 							(@{0} is null and @{1} is null) or
 							(@{0} is not null and @{1} is null and {2} >= @{0}) or
 							(@{0} is null and @{1} is not null and {2} <= dateadd(s, -1, dateadd(d,1,@{1}))) or
-							({2} >= @{0} and {2} <= dateadd(d,1,@{1}))
+							({2} >= @{0} and {2} <= dateadd(d,0,@{1}))
 						)",
 						startValueParameterName,
 						endValueParameterName,

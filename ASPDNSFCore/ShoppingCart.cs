@@ -243,8 +243,8 @@ namespace AspDotNetStorefrontCore
 			CartType = cartType;
 			OriginalRecurringOrderNumber = originalRecurringOrderNumber;
 			OnlyLoadRecurringItemsThatAreDue = onlyLoadRecurringItemsThatAreDue;
-
-			if(AppLogic.GetCurrentPageType() != PageTypes.Checkout)
+          
+            if (AppLogic.GetCurrentPageType() != PageTypes.Checkout)
 			{
 				// if NOT on the cart page itself, remove any quantity 0 items from the cart:
 				// the cart page itself MAY NEED 0 quantity items with an existing ShoppingCartRecID, which is why we are not cleaning those on the cart page itself
@@ -531,10 +531,10 @@ namespace AspDotNetStorefrontCore
 				command.Parameters.AddWithValue("storeId", storeId);
 
 				connection.Open();
-				using(var reader = command.ExecuteReader())
+                using (var reader = command.ExecuteReader())
 					while(reader.Read())
 					{
-						var newItem = new CartItem(this, ThisCustomer);
+                        var newItem = new CartItem(this, ThisCustomer);
 						newItem.CreatedOn = DB.RSFieldDateTime(reader, "CreatedOn");
 						newItem.NextRecurringShipDate = DB.RSFieldDateTime(reader, "NextRecurringShipDate");
 						newItem.RecurringIndex = DB.RSFieldInt(reader, "RecurringIndex");
@@ -667,8 +667,8 @@ namespace AspDotNetStorefrontCore
 						newItem.IsGift = DB.RSFieldBool(reader, "IsGift");
 
 						CartItems.Add(newItem);
-
-						if(firstIteration)
+                       
+                        if (firstIteration)
 						{
 							firstIteration = false;
 

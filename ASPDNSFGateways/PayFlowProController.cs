@@ -634,7 +634,8 @@ namespace AspDotNetStorefrontGateways.Processors
 
             DateTime NextRecurringShipDate = DateTime.MinValue;
             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstcartrecurringitem.VariantID, firstcartrecurringitem.RecurringIntervalType);
-            NextRecurringShipDate = System.DateTime.Now.AddDays(IntervalDetail.days);
+            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+            NextRecurringShipDate = System.DateTime.Now.AddDays(intervaldays);
 
             String sNewStart = NextRecurringShipDate.Month.ToString("00")
                                 + NextRecurringShipDate.Day.ToString("00")

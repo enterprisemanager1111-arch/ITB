@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AspDotNetStorefrontAdmin {
-    
-    
-    public partial class orderdetail {
-        
+namespace AspDotNetStorefrontAdmin
+{
+
+
+    public partial class orderdetail
+    {
+
         /// <summary>
         /// ReturnUrlTracker control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.ReturnUrlTracker ReturnUrlTracker;
-        
+
         /// <summary>
         /// litHeader control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHeader;
-        
+
         /// <summary>
         /// ctrlAlertMessage control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.AlertMessage ctrlAlertMessage;
-        
+
         /// <summary>
         /// divMessage control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMessage;
-        
+
         /// <summary>
         /// lblMessage control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMessage;
-        
+
         /// <summary>
         /// pnlOrderDetails control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlOrderDetails;
-        
+
         /// <summary>
         /// divFaxes control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divFaxes;
-        
+
         /// <summary>
         /// lstFaxes control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListView lstFaxes;
-        
+
         /// <summary>
         /// btnCloseTop control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink btnCloseTop;
-        
+
         /// <summary>
         /// btnViewReceipt control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnViewReceipt;
-        
+
         /// <summary>
         /// divOrderContents control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divOrderContents;
-        
+
         /// <summary>
         /// lblOrderNumber control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOrderNumber;
-        
+
         /// <summary>
         /// litOrderDate control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litOrderDate;
-        
+
         /// <summary>
         /// divStore control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divStore;
-        
+
         /// <summary>
         /// litStoreName control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litStoreName;
-        
+
         /// <summary>
         /// litStoreId control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litStoreId;
-        
+
         /// <summary>
         /// litOrderTotal control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litOrderTotal;
-        
+
         /// <summary>
         /// divLocale control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divLocale;
-        
+
         /// <summary>
         /// litCustomerLocale control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCustomerLocale;
-        
+
         /// <summary>
         /// radOrderNew control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButton radOrderNew;
-        
+
         /// <summary>
         /// radOrderNotNew control.
         /// </summary>
@@ -200,7 +202,16 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButton radOrderNotNew;
-        
+
+        /// <summary>
+        /// lblRecurringOrder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblRecurringOrder;
+
         /// <summary>
         /// litCustomerID control.
         /// </summary>
@@ -209,7 +220,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCustomerID;
-        
+
         /// <summary>
         /// lnkOrderHistory control.
         /// </summary>
@@ -218,7 +229,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkOrderHistory;
-        
+
         /// <summary>
         /// lnkCustomerName control.
         /// </summary>
@@ -227,7 +238,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkCustomerName;
-        
+
         /// <summary>
         /// litCustomerPhone control.
         /// </summary>
@@ -236,7 +247,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCustomerPhone;
-        
+
         /// <summary>
         /// txtCustomerEmail control.
         /// </summary>
@@ -245,7 +256,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCustomerEmail;
-        
+
         /// <summary>
         /// valCustomerEmail control.
         /// </summary>
@@ -254,7 +265,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.EmailValidator valCustomerEmail;
-        
+
         /// <summary>
         /// btnChangeEmail control.
         /// </summary>
@@ -263,7 +274,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnChangeEmail;
-        
+
         /// <summary>
         /// litCustomerRegisterDate control.
         /// </summary>
@@ -272,7 +283,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCustomerRegisterDate;
-        
+
         /// <summary>
         /// litAffiliateID control.
         /// </summary>
@@ -281,7 +292,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAffiliateID;
-        
+
         /// <summary>
         /// litReferrer control.
         /// </summary>
@@ -290,7 +301,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litReferrer;
-        
+
         /// <summary>
         /// divLeftColumn control.
         /// </summary>
@@ -299,7 +310,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divLeftColumn;
-        
+
         /// <summary>
         /// litBillingAddress control.
         /// </summary>
@@ -308,7 +319,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litBillingAddress;
-        
+
         /// <summary>
         /// litShippingAddress control.
         /// </summary>
@@ -317,7 +328,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litShippingAddress;
-        
+
         /// <summary>
         /// divShippingDeliveryInfo control.
         /// </summary>
@@ -326,7 +337,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divShippingDeliveryInfo;
-        
+
         /// <summary>
         /// txtOrderWeight control.
         /// </summary>
@@ -335,7 +346,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtOrderWeight;
-        
+
         /// <summary>
         /// valOrderWeight control.
         /// </summary>
@@ -344,7 +355,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CompareValidator valOrderWeight;
-        
+
         /// <summary>
         /// btnAdjustOrderWeight control.
         /// </summary>
@@ -353,7 +364,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAdjustOrderWeight;
-        
+
         /// <summary>
         /// litShippingMethod control.
         /// </summary>
@@ -362,7 +373,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litShippingMethod;
-        
+
         /// <summary>
         /// litShippingPricePaid control.
         /// </summary>
@@ -371,7 +382,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litShippingPricePaid;
-        
+
         /// <summary>
         /// dpShippedOn control.
         /// </summary>
@@ -380,7 +391,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadDatePicker dpShippedOn;
-        
+
         /// <summary>
         /// btnMarkAsShipped control.
         /// </summary>
@@ -389,7 +400,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnMarkAsShipped;
-        
+
         /// <summary>
         /// rfvDpShippedOn control.
         /// </summary>
@@ -398,7 +409,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDpShippedOn;
-        
+
         /// <summary>
         /// txtShippedVia control.
         /// </summary>
@@ -407,7 +418,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtShippedVia;
-        
+
         /// <summary>
         /// txtTrackingNumber control.
         /// </summary>
@@ -416,7 +427,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTrackingNumber;
-        
+
         /// <summary>
         /// divMultiShip control.
         /// </summary>
@@ -425,7 +436,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMultiShip;
-        
+
         /// <summary>
         /// litMultipleShippingAddresses control.
         /// </summary>
@@ -434,7 +445,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litMultipleShippingAddresses;
-        
+
         /// <summary>
         /// btnSendToShipManager control.
         /// </summary>
@@ -443,7 +454,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSendToShipManager;
-        
+
         /// <summary>
         /// divDownloadDeliveryInfo control.
         /// </summary>
@@ -452,7 +463,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDownloadDeliveryInfo;
-        
+
         /// <summary>
         /// litHasDownloadItems control.
         /// </summary>
@@ -461,7 +472,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHasDownloadItems;
-        
+
         /// <summary>
         /// litAllDownloaditems control.
         /// </summary>
@@ -470,7 +481,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAllDownloaditems;
-        
+
         /// <summary>
         /// grdDownloadItems control.
         /// </summary>
@@ -479,7 +490,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView grdDownloadItems;
-        
+
         /// <summary>
         /// divDelayedDownloadWarning control.
         /// </summary>
@@ -488,7 +499,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDelayedDownloadWarning;
-        
+
         /// <summary>
         /// litDelayedDownloadWarning control.
         /// </summary>
@@ -497,7 +508,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litDelayedDownloadWarning;
-        
+
         /// <summary>
         /// divDistributorDeliveryInfo control.
         /// </summary>
@@ -506,7 +517,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDistributorDeliveryInfo;
-        
+
         /// <summary>
         /// litHasDistributorItems control.
         /// </summary>
@@ -515,7 +526,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHasDistributorItems;
-        
+
         /// <summary>
         /// litDistributorEmailSentOn control.
         /// </summary>
@@ -524,7 +535,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litDistributorEmailSentOn;
-        
+
         /// <summary>
         /// btnSendDistributorEmail control.
         /// </summary>
@@ -533,7 +544,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSendDistributorEmail;
-        
+
         /// <summary>
         /// litDistributorNotifications control.
         /// </summary>
@@ -542,7 +553,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litDistributorNotifications;
-        
+
         /// <summary>
         /// txtOrderNotes control.
         /// </summary>
@@ -551,7 +562,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtOrderNotes;
-        
+
         /// <summary>
         /// txtAdminNotes control.
         /// </summary>
@@ -560,7 +571,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtAdminNotes;
-        
+
         /// <summary>
         /// litCustomerServiceVisible control.
         /// </summary>
@@ -569,7 +580,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCustomerServiceVisible;
-        
+
         /// <summary>
         /// txtCustomerServiceNotes control.
         /// </summary>
@@ -578,7 +589,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCustomerServiceNotes;
-        
+
         /// <summary>
         /// txtFinalizationData control.
         /// </summary>
@@ -587,7 +598,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFinalizationData;
-        
+
         /// <summary>
         /// btnUpdateNotes control.
         /// </summary>
@@ -596,7 +607,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUpdateNotes;
-        
+
         /// <summary>
         /// divFaxInfo control.
         /// </summary>
@@ -605,7 +616,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divFaxInfo;
-        
+
         /// <summary>
         /// div1 control.
         /// </summary>
@@ -614,7 +625,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl div1;
-        
+
         /// <summary>
         /// faxesGrid control.
         /// </summary>
@@ -623,7 +634,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView faxesGrid;
-        
+
         /// <summary>
         /// divPrescriptionsToFax control.
         /// </summary>
@@ -632,7 +643,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPrescriptionsToFax;
-        
+
         /// <summary>
         /// div3 control.
         /// </summary>
@@ -641,7 +652,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl div3;
-        
+
         /// <summary>
         /// lstPrescriptions control.
         /// </summary>
@@ -650,7 +661,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListView lstPrescriptions;
-        
+
         /// <summary>
         /// divRightColumn control.
         /// </summary>
@@ -659,7 +670,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRightColumn;
-        
+
         /// <summary>
         /// grdProducts control.
         /// </summary>
@@ -668,7 +679,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView grdProducts;
-        
+
         /// <summary>
         /// ddlCancelActions control.
         /// </summary>
@@ -677,7 +688,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlCancelActions;
-        
+
         /// <summary>
         /// btnCancel control.
         /// </summary>
@@ -686,7 +697,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
-        
+
         /// <summary>
         /// divMaxMind control.
         /// </summary>
@@ -695,7 +706,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMaxMind;
-        
+
         /// <summary>
         /// litMaxMindScore control.
         /// </summary>
@@ -704,7 +715,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litMaxMindScore;
-        
+
         /// <summary>
         /// lnkMaxMindDetails control.
         /// </summary>
@@ -713,7 +724,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkMaxMindDetails;
-        
+
         /// <summary>
         /// btnGetMaxMind control.
         /// </summary>
@@ -722,7 +733,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGetMaxMind;
-        
+
         /// <summary>
         /// divParentOrder control.
         /// </summary>
@@ -731,7 +742,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divParentOrder;
-        
+
         /// <summary>
         /// lnkParentOrder control.
         /// </summary>
@@ -740,7 +751,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkParentOrder;
-        
+
         /// <summary>
         /// divRelatedOrder control.
         /// </summary>
@@ -749,7 +760,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRelatedOrder;
-        
+
         /// <summary>
         /// lnkRelatedOrder control.
         /// </summary>
@@ -758,7 +769,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkRelatedOrder;
-        
+
         /// <summary>
         /// divChildOrders control.
         /// </summary>
@@ -767,7 +778,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divChildOrders;
-        
+
         /// <summary>
         /// rptChildOrders control.
         /// </summary>
@@ -776,7 +787,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptChildOrders;
-        
+
         /// <summary>
         /// litPaymentMethod control.
         /// </summary>
@@ -785,7 +796,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litPaymentMethod;
-        
+
         /// <summary>
         /// litPaymentGateway control.
         /// </summary>
@@ -794,7 +805,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litPaymentGateway;
-        
+
         /// <summary>
         /// litAVSResult control.
         /// </summary>
@@ -803,7 +814,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAVSResult;
-        
+
         /// <summary>
         /// litTransactionState control.
         /// </summary>
@@ -812,7 +823,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litTransactionState;
-        
+
         /// <summary>
         /// btnCapture control.
         /// </summary>
@@ -821,7 +832,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCapture;
-        
+
         /// <summary>
         /// litAuthorizedOn control.
         /// </summary>
@@ -830,7 +841,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAuthorizedOn;
-        
+
         /// <summary>
         /// litReceiptSentOn control.
         /// </summary>
@@ -839,7 +850,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litReceiptSentOn;
-        
+
         /// <summary>
         /// btnReceiptEmail control.
         /// </summary>
@@ -848,7 +859,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnReceiptEmail;
-        
+
         /// <summary>
         /// btnRegenerateReceipt control.
         /// </summary>
@@ -857,7 +868,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnRegenerateReceipt;
-        
+
         /// <summary>
         /// litCapturedOn control.
         /// </summary>
@@ -866,7 +877,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCapturedOn;
-        
+
         /// <summary>
         /// litRefundedOn control.
         /// </summary>
@@ -875,7 +886,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litRefundedOn;
-        
+
         /// <summary>
         /// litVoidedOn control.
         /// </summary>
@@ -884,7 +895,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litVoidedOn;
-        
+
         /// <summary>
         /// litFraudedOn control.
         /// </summary>
@@ -893,7 +904,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litFraudedOn;
-        
+
         /// <summary>
         /// divCCInfo control.
         /// </summary>
@@ -902,7 +913,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCCInfo;
-        
+
         /// <summary>
         /// litCCType control.
         /// </summary>
@@ -911,7 +922,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCType;
-        
+
         /// <summary>
         /// litCCNumber control.
         /// </summary>
@@ -920,7 +931,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCNumber;
-        
+
         /// <summary>
         /// litCCLastFour control.
         /// </summary>
@@ -929,7 +940,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCLastFour;
-        
+
         /// <summary>
         /// litCCExpirationDate control.
         /// </summary>
@@ -938,7 +949,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCExpirationDate;
-        
+
         /// <summary>
         /// divCCIssueInfo control.
         /// </summary>
@@ -947,7 +958,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCCIssueInfo;
-        
+
         /// <summary>
         /// litCCIssueNumber control.
         /// </summary>
@@ -956,7 +967,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCIssueNumber;
-        
+
         /// <summary>
         /// litCCStartDate control.
         /// </summary>
@@ -965,7 +976,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litCCStartDate;
-        
+
         /// <summary>
         /// divPayPalInfo control.
         /// </summary>
@@ -974,7 +985,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPayPalInfo;
-        
+
         /// <summary>
         /// btnPayPalReauth control.
         /// </summary>
@@ -983,7 +994,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPayPalReauth;
-        
+
         /// <summary>
         /// grdPromotions control.
         /// </summary>
@@ -992,7 +1003,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView grdPromotions;
-        
+
         /// <summary>
         /// divTransactionInfoWrap control.
         /// </summary>
@@ -1001,7 +1012,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTransactionInfoWrap;
-        
+
         /// <summary>
         /// divTransactionCommand control.
         /// </summary>
@@ -1010,7 +1021,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTransactionCommand;
-        
+
         /// <summary>
         /// txtTransactionCommand control.
         /// </summary>
@@ -1019,7 +1030,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTransactionCommand;
-        
+
         /// <summary>
         /// divAuthorizationResult control.
         /// </summary>
@@ -1028,7 +1039,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAuthorizationResult;
-        
+
         /// <summary>
         /// txtAuthorizationResult control.
         /// </summary>
@@ -1037,7 +1048,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtAuthorizationResult;
-        
+
         /// <summary>
         /// divAuthorizationCode control.
         /// </summary>
@@ -1046,7 +1057,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAuthorizationCode;
-        
+
         /// <summary>
         /// txtAuthorizationCode control.
         /// </summary>
@@ -1055,7 +1066,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtAuthorizationCode;
-        
+
         /// <summary>
         /// divCaptureCommand control.
         /// </summary>
@@ -1064,7 +1075,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCaptureCommand;
-        
+
         /// <summary>
         /// txtCaptureCommand control.
         /// </summary>
@@ -1073,7 +1084,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCaptureCommand;
-        
+
         /// <summary>
         /// divCaptureResult control.
         /// </summary>
@@ -1082,7 +1093,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCaptureResult;
-        
+
         /// <summary>
         /// txtCaptureResult control.
         /// </summary>
@@ -1091,7 +1102,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCaptureResult;
-        
+
         /// <summary>
         /// divVoidCommand control.
         /// </summary>
@@ -1100,7 +1111,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divVoidCommand;
-        
+
         /// <summary>
         /// txtVoidCommand control.
         /// </summary>
@@ -1109,7 +1120,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtVoidCommand;
-        
+
         /// <summary>
         /// divVoidResult control.
         /// </summary>
@@ -1118,7 +1129,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divVoidResult;
-        
+
         /// <summary>
         /// txtVoidResult control.
         /// </summary>
@@ -1127,7 +1138,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtVoidResult;
-        
+
         /// <summary>
         /// divRefundCommand control.
         /// </summary>
@@ -1136,7 +1147,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRefundCommand;
-        
+
         /// <summary>
         /// txtRefundCommand control.
         /// </summary>
@@ -1145,7 +1156,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRefundCommand;
-        
+
         /// <summary>
         /// divRefundResult control.
         /// </summary>
@@ -1154,7 +1165,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRefundResult;
-        
+
         /// <summary>
         /// txtRefundResult control.
         /// </summary>
@@ -1163,7 +1174,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRefundResult;
-        
+
         /// <summary>
         /// divCardinalLookup control.
         /// </summary>
@@ -1172,7 +1183,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCardinalLookup;
-        
+
         /// <summary>
         /// txtCardinalLookup control.
         /// </summary>
@@ -1181,7 +1192,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCardinalLookup;
-        
+
         /// <summary>
         /// divCardinalAuthenticate control.
         /// </summary>
@@ -1190,7 +1201,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCardinalAuthenticate;
-        
+
         /// <summary>
         /// txtCardinalAuthenticate control.
         /// </summary>
@@ -1199,7 +1210,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCardinalAuthenticate;
-        
+
         /// <summary>
         /// div3dSecure control.
         /// </summary>
@@ -1208,7 +1219,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl div3dSecure;
-        
+
         /// <summary>
         /// txtThreedSecure control.
         /// </summary>
@@ -1217,7 +1228,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtThreedSecure;
-        
+
         /// <summary>
         /// divXmlInfoWrap control.
         /// </summary>
@@ -1226,7 +1237,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divXmlInfoWrap;
-        
+
         /// <summary>
         /// litOrderXml control.
         /// </summary>
@@ -1235,7 +1246,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox litOrderXml;
-        
+
         /// <summary>
         /// divShippingInfoWrap control.
         /// </summary>
@@ -1244,7 +1255,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divShippingInfoWrap;
-        
+
         /// <summary>
         /// txtRTShippingRequest control.
         /// </summary>
@@ -1253,7 +1264,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRTShippingRequest;
-        
+
         /// <summary>
         /// txtRTShippingResponse control.
         /// </summary>
@@ -1262,7 +1273,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRTShippingResponse;
-        
+
         /// <summary>
         /// divRecurringInfoWrap control.
         /// </summary>
@@ -1271,7 +1282,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRecurringInfoWrap;
-        
+
         /// <summary>
         /// litRecurringSubscriptionId control.
         /// </summary>
@@ -1280,7 +1291,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litRecurringSubscriptionId;
-        
+
         /// <summary>
         /// lnkRecurringStatus control.
         /// </summary>
@@ -1289,7 +1300,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkRecurringStatus;
-        
+
         /// <summary>
         /// txtRecurringCommand control.
         /// </summary>
@@ -1298,7 +1309,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRecurringCommand;
-        
+
         /// <summary>
         /// txtRecurringResult control.
         /// </summary>
@@ -1307,7 +1318,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRecurringResult;
-        
+
         /// <summary>
         /// btnClose control.
         /// </summary>
@@ -1316,7 +1327,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink btnClose;
-        
+
         /// <summary>
         /// btnViewReceiptBottom control.
         /// </summary>

@@ -1057,6 +1057,87 @@ namespace AspDotNetStorefrontCore
             result = p.ReplaceTokens(result);
             return result;
         }
+        #region recurring order receipt changes added nextshipemment date
+        public virtual string GetRecurenceDiscount(int OrderNumber)
+        {
+            Order _order = new Order(OrderNumber);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber, false, null);
+            decimal discount = 0;
+            foreach (var item in _shoppingCart.CartItems)
+            {
+                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
+                if (intervalDetail != null && intervalDetail.discountpercent > 0)
+                {
+                    discount = discount + ((item.Price * intervalDetail.discountpercent) / 100);
+                    if (discount < 0)
+                        discount = 0;
+                }
+            }
+
+
+            return FormatCurrency(discount.ToString());
+        }
+        public bool isRecurring(int OrderNumber, decimal totalLineItemDiscount)
+        {
+            var _order = new Order(OrderNumber);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, OrderNumber, false, null);
+            bool Result = false;
+            if (totalLineItemDiscount == 0 && _shoppingCart.CartItems.Count() > 0)
+            {
+                Result = true;
+            }
+            return Result;
+        }
+        public virtual string getRecuring(int OrderNumber)
+        {
+            try
+            {
+                int OriginalRecurringOrderNumber = 0;
+                OriginalRecurringOrderNumber = CommonLogic.QueryStringUSInt("originalorderid");
+                var recurringOrder = new Order(OriginalRecurringOrderNumber);
+                string msg = "";
+                Order _order = new Order(OrderNumber);
+                int ProcessCustomerID = Order.GetOrderCustomerID(OrderNumber);
+                Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+              
+                ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber==0?_order.OrderNumber:_order.ParentOrderNumber, false, null);
+
+                if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x=>x.RecurringIntervalType==1).Count()==0)
+                {
+					var data = _shoppingCart.CartItems.Where(x => x.RecurringIntervalType > 1);
+					string Name = "";
+					if(data.Count()!=0)
+					{
+						Name = string.Format("Product : {0} and variant : {1}", data.FirstOrDefault().ProductName, data.FirstOrDefault().VariantName); 
+					}
+                    msg = "<strong><span style='color: #a52a2a;'>This is recurring Order "+Name+".<br/> Your next shipment date is:- " + getNextShipmentDate(_order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber) + "</span><br />";
+                }
+                return msg;
+            }
+            catch(Exception ex)
+            {
+                return ex.ToString();
+            }
+        }
+        public string getNextShipmentDate(int id)
+        {
+            string date = "";
+            using (var connection = new SqlConnection(DB.GetDBConn()))
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"SELECT ShoppingCart.NextRecurringShipDate FROM ShoppingCart LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID WHERE CartType =" + (int)CartTypeEnum.RecurringCart + @" and OriginalRecurringOrderNumber =" + id + " GROUP BY ShoppingCart.OriginalRecurringOrderNumber,ShoppingCart.CustomerID, ShoppingCart.NextRecurringShipDate, Store.Name,Customer.Email,ShoppingCart.StoreID,ShoppingCart.CustomerID";
+                connection.Open();
+
+                using (var reader = command.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        var NextRecurringShipDate = DB.RSFieldDateTime(reader, "NextRecurringShipDate");
+                        date = NextRecurringShipDate.ToString("dd/MM/yyyy");
+                    }
+            }
+            return date;
+        }
+        #endregion
 
         public virtual string ReceiptTopic(String sTopicName, int OrderNumber)
         {

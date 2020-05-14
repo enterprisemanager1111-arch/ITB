@@ -603,7 +603,10 @@ namespace AspDotNetStorefrontGateways.Processors
 
                 var IntervalDetail = VariantInterval.GetVariantIntervalDetail(recurringCart.CartItems[0].VariantID, recurringCart.CartItems[0].RecurringIntervalType);
 
-                BillingPeriodDetailsType billingPeriodDetails = PayPalController.GetECRecurringPeriodDetails(IntervalDetail.days, recurringInterval);
+
+                int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+
+                BillingPeriodDetailsType billingPeriodDetails = PayPalController.GetECRecurringPeriodDetails(intervaldays, recurringInterval);
                 billingPeriodDetails.Amount = recurringAmount;
                 billingPeriodDetails.TotalBillingCyclesSpecified = false;
 

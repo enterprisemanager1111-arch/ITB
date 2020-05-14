@@ -29,7 +29,7 @@ namespace AspDotNetStorefrontAdmin
 				FROM ShoppingCart WITH (NOLOCK) 
 				LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId 
 				LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID 
-				WHERE CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
+				WHERE RecurringIntervalType!=1 AND NextRecurringShipDate > DATEADD(d, -1, GETDATE()) AND CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
 				@" AND {1} 
 				GROUP BY ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID, 
@@ -50,7 +50,7 @@ namespace AspDotNetStorefrontAdmin
 		protected bool OrdersArePendingToday()
 		{
 			var ordersPendingToday = DB.GetSqlN(
-				"SELECT COUNT(*) AS N FROM ShoppingCart WITH (NOLOCK) WHERE CartType = @CartType AND NextRecurringShipDate < DATEADD(d, 1, GETDATE())",
+				"SELECT COUNT(*) AS N FROM ShoppingCart WITH (NOLOCK) WHERE CartType = @CartType AND NextRecurringShipDate > DATEADD(d, -1, GETDATE())",
 				new SqlParameter("@CartType", (int)CartTypeEnum.RecurringCart));
 
 			return ordersPendingToday > 0;

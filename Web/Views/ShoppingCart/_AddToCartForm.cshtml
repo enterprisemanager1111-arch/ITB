@@ -23,7 +23,7 @@
             @Html.HiddenFor(m => m.UpsellProducts, new { id = string.Format("upsell-prodcut-ids-{0}", Model.VariantId) })
             @Html.HiddenFor(m => m.ReturnUrl, new { id = string.Format("return-url-{0}", Model.VariantId) })
             @Html.HiddenFor(m => m.IsWishlist, new { id = string.Format("is-wishlist-{0}", Model.VariantId), @class = "js-is-wishlist" })
-            <input type="hidden" id="Interval" name="Interval" value="1"/>
+            <input type="hidden" id="@string.Format("Interval-{0}",Model.VariantId)" name="Interval" value="@Model.RecurringIntervalType"/>
 
         <div class="js-add-to-cart-errors">
             @* Javascript will display errors here *@
