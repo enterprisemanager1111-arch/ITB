@@ -143,6 +143,7 @@
     <Compile Include="RatingViewModels.cs" />
     <Compile Include="RecurringOrderViewModels.cs" />
     <Compile Include="RegisterViewModel.cs" />
+    <Compile Include="ReminderEmail.cs" />
     <Compile Include="SearchViewModel.cs" />
     <Compile Include="SelectShippingMethodViewModel.cs" />
     <Compile Include="SessionTimeoutViewModels.cs" />

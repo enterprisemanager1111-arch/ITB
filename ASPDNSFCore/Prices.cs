@@ -461,7 +461,7 @@ namespace AspDotNetStorefrontCore
 		{
 			var vatEnabled = AppLogic.AppConfigBool("VAT.Enabled");
 			var price = cartItem.Price;
-
+            bool isDiscountApplied = false;
             // JK 8/11/19
             if (customer.IsRegistered && cartItem.MemberPrice > 0)
                 price = cartItem.MemberPrice;
@@ -484,10 +484,23 @@ namespace AspDotNetStorefrontCore
 							price += ((discountedItem.Quantity != 0) ? discountedItem.DiscountAmount / discountedItem.Quantity : 0);
 							if(price < 0)
 								price = 0;
+                            isDiscountApplied = true;
 						}
 					}
 				}
-			}
+                if (isDiscountApplied == false)
+                {
+                    VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
+                    if (intervalDetail!=null &&  intervalDetail.discountpercent > 0)
+                    {
+                        price = price - ((price * intervalDetail.discountpercent) / 100);
+                        if (price < 0)
+                            price = 0;
+                    }
+                }
+            }
+
+           
 
 			// If the item is taxable and we're either not excluding the tax, or vat is enabled and the tax is inclusive.
 			if(cartItem.IsTaxable && (includeTax || (vatEnabled && customer.VATSettingReconciled == VATSettingEnum.ShowPricesInclusiveOfVAT)))

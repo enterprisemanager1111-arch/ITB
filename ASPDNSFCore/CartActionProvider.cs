@@ -373,7 +373,7 @@ namespace AspDotNetStorefrontCore
                                 DB.CreateSQLParameter("@NewShoppingCartRecID", SqlDbType.Int, 4, null, ParameterDirection.Output),
                                 DB.CreateSQLParameter("@StoreID", SqlDbType.Int, 4, AppLogic.StoreID(), ParameterDirection.Input),
                                 DB.CreateSQLParameter("@IsAGift", SqlDbType.Bit, 1, isAGift, ParameterDirection.Input),
-                                DB.CreateSQLParameter("@IntervalID", SqlDbType.Int, 4, int.Parse(IntervalID), ParameterDirection.Input)
+                                DB.CreateSQLParameter("@IntervalID", SqlDbType.Int, 4, int.Parse(IntervalID==null?"1":IntervalID), ParameterDirection.Input)
                                 });
 
                             if (AppLogic.IsAKit(productId))

@@ -123,7 +123,7 @@ namespace AspDotNetStorefrontAdmin
             litVoidedOn.Text = FormatDateTime(CurrentOrder.VoidedOn);
             litFraudedOn.Text = FormatDateTime(CurrentOrder.FraudedOn);
             litReceiptSentOn.Text = FormatDateTime(CurrentOrder.ReceiptEMailSentOn);
-
+            lblRecurringOrder.Text = IsRecurring(OrderNumber);
             //Localization
             if (AppLogic.NumLocaleSettingsInstalled() > 1)
             {
@@ -1217,5 +1217,24 @@ namespace AspDotNetStorefrontAdmin
             PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
             SetupFaxDisplay();
         }
+        protected string IsRecurring(int orderNumber)
+        {
+            Order _order = new Order(orderNumber);
+            int ProcessCustomerID = Order.GetOrderCustomerID(orderNumber);
+            Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, null);
+
+            if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType == 1).Count() == 0)
+            {
+                return "Yes";
+            }
+            else
+            {
+                return "No";
+            }
+        }
     }
+
+    /*Check it is recurring order*/
+  
 }

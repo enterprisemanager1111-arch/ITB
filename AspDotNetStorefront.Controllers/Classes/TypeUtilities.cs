@@ -419,7 +419,7 @@ namespace AspDotNetStorefront.Classes.Checkout
 					&& !variant.CustomerEntersPrice,
 				cartType: cartItem != null
 					? cartItem.CartType
-					: CartTypeEnum.ShoppingCart) // if no current cart item, this won't be used, so it doesn't matter what it's set to
+					: CartTypeEnum.ShoppingCart, recurringIntervalType: variant.RecurringIntervalType) // if no current cart item, this won't be used, so it doesn't matter what it's set to
 			{
 				ProductId = variant.ProductID,
 				VariantId = variant.VariantID,

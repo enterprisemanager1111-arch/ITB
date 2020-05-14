@@ -90,6 +90,14 @@
                                 <asp:RadioButton runat="server" ID="radOrderNotNew" GroupName="IsNew" AutoPostBack="true" Text="<%$Tokens:StringResource, admin.common.No %>" OnCheckedChanged="radOrderNew_CheckedChanged" />
                             </div>
                         </div>
+                         <div class="row">
+                            <div class="col-md-4">
+                                Is Recurring Order: 
+                            </div>
+                            <div class="col-md-8">
+                                <asp:Label runat="server" ID="lblRecurringOrder" />
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <div class="white-box-heading">

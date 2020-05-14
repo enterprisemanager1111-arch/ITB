@@ -31,6 +31,7 @@ using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Dapper;
 using Newtonsoft.Json;
+using System.Reflection;
 
 namespace AspDotNetStorefrontCore
 {
@@ -5269,7 +5270,7 @@ namespace AspDotNetStorefrontCore
         {
             return false;
         }
-
+       
         /// <summary>
         /// ML/Express feature that limits the number of products
         /// </summary>
@@ -5649,6 +5650,13 @@ namespace AspDotNetStorefrontCore
             }
         }
         /*end by citytech*/
+
+
+        public static string GetHtmlTemplate(string name)
+        {
+            var outPutDirectory = HttpContext.Current.Server.MapPath("~/Email Template");
+            return File.ReadAllText(string.Format("{0}\\{1}.html",outPutDirectory, name));
+        }
     }
 
 

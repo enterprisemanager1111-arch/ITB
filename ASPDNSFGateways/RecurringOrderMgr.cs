@@ -120,7 +120,8 @@ namespace AspDotNetStorefrontGateways.Processors
                 nextRecurringDate = System.DateTime.Now;
             }
             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstRecurringCartItem.VariantID, firstRecurringCartItem.RecurringIntervalType);
-            nextRecurringDate = nextRecurringDate.AddDays(IntervalDetail.days);
+            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+            nextRecurringDate = nextRecurringDate.AddDays(intervaldays);
            
 
             String cartUpdateSql = "UPDATE ShoppingCart SET NextRecurringShipDate = @NextRecurringShipDate WHERE OriginalRecurringOrderNumber = @OriginalRecurringOrderNumber AND CartType = @CartType";

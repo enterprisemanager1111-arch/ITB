@@ -70,16 +70,20 @@ namespace AspDotNetStorefront.Controllers
             }
             if (vaccineItemsCount > 0)
             {
+                shippingMethodModels = shippingMethodModels.Where(x => x.Id == 15 || x.Id == 9);
+            }
+            else
+            {
                 selectedShippingMethodModel = shippingMethodModels
-                //.Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
-                .Where(shippingMethod => shippingMethod.Id == 15)
-                .FirstOrDefault();
+                   //.Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                   .Where(shippingMethod => shippingMethod.Id == 13)
+                   .FirstOrDefault();
                 selectedShippingMethod = shippingMethods
-                .Where(shippingMethod => shippingMethod.Id == 15)
+                .Where(shippingMethod => shippingMethod.Id == 13)
                 .FirstOrDefault();
             }
-            //Make sure that the SelectedShippingMethodId is respected when the user changes it
-            else if (checkoutContext.SelectedShippingMethodId.HasValue)
+                //Make sure that the SelectedShippingMethodId is respected when the user changes it
+                if (checkoutContext.SelectedShippingMethodId.HasValue)
             {
                 selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
@@ -90,13 +94,26 @@ namespace AspDotNetStorefront.Controllers
             }
             else
             {
-                selectedShippingMethodModel = shippingMethodModels
-                //.Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
-                .Where(shippingMethod => shippingMethod.Id == 13)
-                .FirstOrDefault();
-                selectedShippingMethod = shippingMethods
-                .Where(shippingMethod => shippingMethod.Id == 13)
-                .FirstOrDefault();
+                if (vaccineItemsCount > 0)
+                {
+                    selectedShippingMethodModel = shippingMethodModels
+                    //.Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                    .Where(shippingMethod => shippingMethod.Id == 15)
+                    .FirstOrDefault();
+                    selectedShippingMethod = shippingMethods
+                    .Where(shippingMethod => shippingMethod.Id == 15)
+                    .FirstOrDefault();
+                }
+                else
+                {
+                    selectedShippingMethodModel = shippingMethodModels
+                    //.Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                    .Where(shippingMethod => shippingMethod.Id == 13)
+                    .FirstOrDefault();
+                    selectedShippingMethod = shippingMethods
+                    .Where(shippingMethod => shippingMethod.Id == 13)
+                    .FirstOrDefault();
+                }
             }
 
             var model = new SelectShippingMethodViewModel
