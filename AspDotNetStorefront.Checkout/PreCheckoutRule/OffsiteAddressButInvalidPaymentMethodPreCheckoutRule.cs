@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System.Linq;
 using AspDotNetStorefrontCore;
@@ -38,7 +38,7 @@ namespace AspDotNetStorefront.Checkout.PreCheckoutRule
 
 			return new CartContext(
 				cartContext: preCheckoutRuleContext.CartContext,
-				cart: new ShoppingCart(customer.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false));
+				cart: new ShoppingCart(customer.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false,0));
 		}
 	}
 }

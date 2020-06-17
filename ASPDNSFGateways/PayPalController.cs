@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -97,7 +97,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var APISigniture = AppLogic.AppConfig("PayPal.API.Signature");
 			var APIAcceleratedBoardingEmail = AppLogic.AppConfig("PayPal.API.AcceleratedBoardingEmailAddress");
 
-			// Even if the active gateway is PAYFLOWPRO, if the PayPal.API 
+			// Even if the active gateway is PAYFLOWPRO, if the PayPal.API
 			// credentials are filled in we want to use the PayPal API.
 			if(APIAcceleratedBoardingEmail.Length != 0)
 				return ExpressAPIType.PayPalAcceleratedBording;
@@ -152,8 +152,8 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			requestDetails.ReturnURL = string.Format("{0}{1}",
 				AppLogic.GetStoreHTTPLocation(
-					useSsl: true, 
-					includeScriptLocation: true, 
+					useSsl: true,
+					includeScriptLocation: true,
 					noVirtualNoSlash: true),
 				urlHelper.Action(
 					actionName: ActionNames.PayPalExpressReturn,
@@ -163,8 +163,8 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			requestDetails.CancelURL = string.Format("{0}{1}",
 				AppLogic.GetStoreHTTPLocation(
-					useSsl: true, 
-					includeScriptLocation: true, 
+					useSsl: true,
+					includeScriptLocation: true,
 					noVirtualNoSlash: true),
 				urlHelper.Action(
 					actionName: ActionNames.Index,
@@ -248,9 +248,9 @@ namespace AspDotNetStorefrontGateways.Processors
 
 				// Set active payment method to PayPalExpress
 				DB.ExecuteSQL(string.Format("UPDATE Address SET PaymentMethodLastUsed={0} WHERE AddressID={1}",
-					DB.SQuote(AppLogic.ro_PMPayPalExpress), 
+					DB.SQuote(AppLogic.ro_PMPayPalExpress),
 					cart.ThisCustomer.PrimaryBillingAddressID));
-				
+
 				SetECFaultRedirect(cart.ThisCustomer, redirectUrl.ToString());
 			}
 			else
@@ -272,7 +272,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var requestType = new GetExpressCheckoutDetailsRequestType();
 			var response = new GetExpressCheckoutDetailsResponseType();
 			var responseType = new GetExpressCheckoutDetailsResponseDetailsType();
-			
+
 			GetPaypalRequirements(out payPalRefund, out payPalBinding);
 
 			request.GetExpressCheckoutDetailsRequest = requestType;
@@ -294,7 +294,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var requireConfirmedAddress = AppLogic.AppConfigBool("PayPal.Express.AVSRequireConfirmedAddress");
 			if(requireConfirmedAddress && !addressStatus.Equals("Confirmed", StringComparison.OrdinalIgnoreCase))
 				return "AVSFAILED";
-			
+
 			var customer = new Customer(customerId, true);
 			customer.UpdateCustomer(
 				email: customer.IsRegistered
@@ -325,7 +325,7 @@ namespace AspDotNetStorefrontGateways.Processors
 					: null,
 				residenceType: ResidenceTypes.Unknown
 				);
-				
+
 			customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Billing);
 			customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Shipping);
 
@@ -397,7 +397,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				{
 					if(ECResponse.Errors.Any(e => e.ErrorCode == ECFaultRedirectErrorCode.ToString()))
 					{
-						// Express Checkout failed funding recovery feature returns a 10486 which signifies that 
+						// Express Checkout failed funding recovery feature returns a 10486 which signifies that
 						//  the user should be redirected back to paypal.
 						result =
 							AuthorizationResult = AppLogic.ro_PMPayPalExpressRedirect;
@@ -426,7 +426,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			CreateRecurringPaymentsProfileResponseType ECRecurringResponse = new CreateRecurringPaymentsProfileResponseType();
 
 			//Re-Use the Internal Gateway Recurring Billing logic for calculating how much of the order is recurring
-			ShoppingCart cartRecur = new ShoppingCart(cart.ThisCustomer.SkinID, cart.ThisCustomer, CartTypeEnum.RecurringCart, orderNumber, false);
+			ShoppingCart cartRecur = new ShoppingCart(cart.ThisCustomer.SkinID, cart.ThisCustomer, CartTypeEnum.RecurringCart, orderNumber, false,0);
 			Decimal CartTotalRecur = Decimal.Round(cartRecur.Total(true), 2, MidpointRounding.AwayFromZero);
 			Decimal RecurringAmount = CartTotalRecur - CommonLogic.IIF(cartRecur.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotalRecur < cartRecur.Coupon.DiscountAmount, CartTotalRecur, cartRecur.Coupon.DiscountAmount), 0);
 
@@ -605,7 +605,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				PayPalUser.Password = AppLogic.AppConfig("PayPal.API.Password");
 				PayPalUser.Signature = AppLogic.AppConfig("PayPal.API.Signature");
 
-				//Subject should be the Sellers e-mail address (if you are using 3-part API calls) with the correct account permissions. You also have 
+				//Subject should be the Sellers e-mail address (if you are using 3-part API calls) with the correct account permissions. You also have
 				//set up permissions for this e-mail address for the "type" of transaction you want to allow.
 				//This access changes are made in the Sandbox.
 				//The name of the entity on behalf of which this profile is issuing calls

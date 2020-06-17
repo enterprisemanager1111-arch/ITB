@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -1222,7 +1222,7 @@ namespace AspDotNetStorefrontAdmin
             Order _order = new Order(orderNumber);
             int ProcessCustomerID = Order.GetOrderCustomerID(orderNumber);
             Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, null);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false,0, null);
 
             if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType == 1).Count() == 0)
             {
@@ -1236,5 +1236,5 @@ namespace AspDotNetStorefrontAdmin
     }
 
     /*Check it is recurring order*/
-  
+
 }

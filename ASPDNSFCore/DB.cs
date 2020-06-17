@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections;
@@ -198,7 +198,7 @@ namespace AspDotNetStorefrontCore
 			if(transaction == null)
 			{
 				// we can't use the other overloads for this
-				// since one is obsolete and the other one requires an 
+				// since one is obsolete and the other one requires an
 				// SqlConnection object, creating one here, there's no way to tell
 				// when we can/should dispose it.
 				throw new ArgumentNullException("Transaction cannot be null!!");
@@ -584,7 +584,7 @@ namespace AspDotNetStorefrontCore
 
 		// NOTE FOR DB ACCESSOR FUNCTIONS: AdminSite try/catch block is needed until
 		// we convert to the new admin page styles. Our "old" db accessors handled empty
-		// recordset conditions, so we need to preserve that for the admin site to add 
+		// recordset conditions, so we need to preserve that for the admin site to add
 		// new products/categories/etc...
 		//
 		// We do not use try/catch on the store site for speed
@@ -1734,7 +1734,7 @@ namespace AspDotNetStorefrontCore
 		static public string GetENLocaleXml(SqlDataReader reader, string rootElement, string rowElement)
 		{
 			var xml = new StringBuilder(1024);
-			
+
 			xml.AppendFormat("<{0}>", rootElement);
 
 			while(reader.Read())
@@ -1759,7 +1759,7 @@ namespace AspDotNetStorefrontCore
 						{
 							var fieldValue = string.Empty;
 							var fieldDataType = reader.GetDataTypeName(i);
-							if((fieldDataType.Equals("decimal", StringComparison.InvariantCultureIgnoreCase) 
+							if((fieldDataType.Equals("decimal", StringComparison.InvariantCultureIgnoreCase)
 									|| fieldDataType.Equals("money", StringComparison.InvariantCultureIgnoreCase))
 									&& CommonLogic.Application("DBSQLServerLocaleSetting") != "en-US")
 							{

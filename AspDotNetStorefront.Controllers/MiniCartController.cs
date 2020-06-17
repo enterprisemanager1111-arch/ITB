@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -37,7 +37,7 @@ namespace AspDotNetStorefront.Controllers
 			// Do not show this minicart if it is disabled
 			var enabled = cartType == CartTypeEnum.WishCart
 				? AppLogic.AppConfigBool("ShowWishButtons")
-				: AppLogic.AppConfigBool("Minicart.Enabled") 
+				: AppLogic.AppConfigBool("Minicart.Enabled")
 					&& AppLogic.GetCurrentPageType() != PageTypes.Checkout;
 			if(!enabled)
 				return Content(string.Empty);
@@ -100,7 +100,7 @@ namespace AspDotNetStorefront.Controllers
 				default:
 					break;
 			}
-			
+
 			// Handle non-ajax calls
 			if(!Request.IsAjaxRequest())
 			{
@@ -143,7 +143,7 @@ namespace AspDotNetStorefront.Controllers
 				default:
 					break;
 			}
-			
+
 			// Handle non-ajax calls
 			if(!Request.IsAjaxRequest())
 			{
@@ -244,7 +244,7 @@ namespace AspDotNetStorefront.Controllers
 				default:
 					break;
 			}
-			
+
 			// Handle non-ajax calls
 			if(!Request.IsAjaxRequest())
 			{
@@ -399,7 +399,7 @@ namespace AspDotNetStorefront.Controllers
                     // intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
                      nextShipment = DateTime.Now.AddDays(intervalDetail.days);
                     //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
-                    intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToShortDateString());
+                    intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToString("MM/dd/yyyy"));
                 }
 
 
@@ -507,7 +507,7 @@ namespace AspDotNetStorefront.Controllers
 		{
 			if(cartViewModel.CartItems == null)
 				return null;
-			
+
 			var messages = new List<CartActionMessage>();
 			CartActionResponse response = null;
 
@@ -520,7 +520,7 @@ namespace AspDotNetStorefront.Controllers
 					response = CartActionProvider.ReplaceRecurringIntervalVariantInCart(
 						customer: customer,
 						cartType: cartType,
-						shoppingCartRecId: cartItem.Id, 
+						shoppingCartRecId: cartItem.Id,
 						oldVariantId: cartItem.VariantId,
 						newVariantId: cartItem.RecurringVariantId);
 				else // Perform regular Qty Update
@@ -634,11 +634,11 @@ namespace AspDotNetStorefront.Controllers
 			public readonly IEnumerable<AjaxNotice> Messages;
 
 			public MinicartAjaxData(
-				int cartCount, 
+				int cartCount,
 				string subTotal,
-				string discount, 
+				string discount,
 				string total,
-				string minicartContentsHtml, 
+				string minicartContentsHtml,
 				IEnumerable<AjaxNotice> messages = null)
 			{
 				CartCount = cartCount;

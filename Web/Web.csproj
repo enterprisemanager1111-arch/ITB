@@ -1048,13 +1048,6 @@
     <Compile Include="vetadm\globalconfigs.aspx.designer.cs">
       <DependentUpon>globalconfigs.aspx</DependentUpon>
     </Compile>
-    <Compile Include="vetadm\ImportOTCList.aspx.cs">
-      <DependentUpon>ImportOTCList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="vetadm\ImportOTCList.aspx.designer.cs">
-      <DependentUpon>ImportOTCList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="vetadm\importproductpricing.aspx.cs">
       <DependentUpon>importproductpricing.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1978,7 +1971,6 @@
     <Content Include="vetadm\Images\PayPal_PayFlow.jpg" />
     <Content Include="vetadm\Images\PayPal_PaymentsAccepted.gif" />
     <Content Include="vetadm\Images\skipjack.jpg" />
-    <Content Include="vetadm\ImportOTCList.aspx" />
     <Content Include="vetadm\importproductpricing.aspx" />
     <Content Include="vetadm\importproductsfromexcel.aspx" />
     <Content Include="vetadm\importproductsfromxml.aspx" />

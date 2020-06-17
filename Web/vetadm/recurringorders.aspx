@@ -60,8 +60,8 @@
 					<Columns>
 						<asp:HyperLinkField
 							HeaderText="Order Number"
-							DataNavigateUrlFields="OriginalRecurringOrderNumber"
-							DataNavigateUrlFormatString="recurringorder.aspx?originalorderid={0}"
+							DataNavigateUrlFields="OriginalRecurringOrderNumber,ShoppingCartRecID"
+							DataNavigateUrlFormatString="recurringorder.aspx?originalorderid={0}&shoppingrecid={1}"
 							DataTextField="OriginalRecurringOrderNumber"
 							SortExpression="OriginalRecurringOrderNumber" />
 
@@ -83,6 +83,10 @@
 						<asp:BoundField
 							HeaderText="Store"
 							DataField="Name" />
+                        <asp:BoundField
+							HeaderText="StoreRec"
+                            visible="true"
+							DataField="ShoppingCartRecID" />
 					</Columns>
 					<EmptyDataTemplate>
 						<div class="alert alert-info">

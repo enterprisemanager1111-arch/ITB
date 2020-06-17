@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System.Collections.Generic;
 using AspDotNetStorefront.Caching.ObjectCaching.Dependency;
@@ -32,7 +32,7 @@ namespace AspDotNetStorefront.Caching.ObjectCaching.ObjectProvider
 	}
 
 	/// <summary>
-	/// The context needed to generate a <see cref="ShoppingCart"/> when its dependencies are 
+	/// The context needed to generate a <see cref="ShoppingCart"/> when its dependencies are
 	/// invalidated.
 	/// </summary>
 	public class ShoppingCartCacheContext
@@ -75,7 +75,7 @@ namespace AspDotNetStorefront.Caching.ObjectCaching.ObjectProvider
 
 		ShoppingCart ObjectBuilder(ShoppingCartCacheContext objectContext)
 		{
-			return new ShoppingCart(objectContext.Customer.SkinID, objectContext.Customer, objectContext.CartType, 0, false);
+			return new ShoppingCart(objectContext.Customer.SkinID, objectContext.Customer, objectContext.CartType, 0, false,0);
 		}
 
 		IEnumerable<DependencyStateContext> DependencyStateBuilder(ShoppingCartCacheContext objectContext)
