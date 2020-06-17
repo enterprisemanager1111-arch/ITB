@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -20,13 +20,13 @@ using AspDotNetStorefront.Routing;
 
 namespace AspDotNetStorefrontGateways.Processors
 {
-	/// <summary>
-	/// Summary description for PayFlowPro.
-	/// </summary>
-	public static class PayFlowProController
+    /// <summary>
+    /// Summary description for PayFlowPro.
+    /// </summary>
+    public static class PayFlowProController
     {
         public const String BN = "AspDotNetStoreFr_Cart_PRO2"; // Do not change this line or your paypal website calls may not work!
-		
+
         public static PayPalEmbeddedCheckoutSecureTokenResponse GetFramedHostedCheckout(ShoppingCart cart, Address ShippingAddress, String returnUrl, String errorUrl, String cancelUrl, String notifyUrl, String silentPostUrl)
         {
             StringBuilder transactionCommand = new StringBuilder(4096);
@@ -138,23 +138,23 @@ namespace AspDotNetStorefrontGateways.Processors
 
         }
 
-		public static string StartEC(ShoppingCart cart, bool boolBypassOrderReview, IDictionary<string, string> checkoutOptions)
+        public static string StartEC(ShoppingCart cart, bool boolBypassOrderReview, IDictionary<string, string> checkoutOptions)
         {
             var redirectUrl = string.Empty;
             var transactionCommand = new StringBuilder(4096);
-			var requestId = Guid.NewGuid().ToString("N");
-			var encoding = new ASCIIEncoding();
-			var data = encoding.GetBytes(transactionCommand.ToString());
-			var rawResponseString = string.Empty;
-			var result = string.Empty;
-			var maxTries = AppLogic.AppConfigUSInt("GatewayRetries") + 1;
-			var currentTry = 0;
-			var callSucceeded = false;
-			var urlHelper = DependencyResolver.Current.GetService<UrlHelper>();
+            var requestId = Guid.NewGuid().ToString("N");
+            var encoding = new ASCIIEncoding();
+            var data = encoding.GetBytes(transactionCommand.ToString());
+            var rawResponseString = string.Empty;
+            var result = string.Empty;
+            var maxTries = AppLogic.AppConfigUSInt("GatewayRetries") + 1;
+            var currentTry = 0;
+            var callSucceeded = false;
+            var urlHelper = DependencyResolver.Current.GetService<UrlHelper>();
 
-			var transactionType = (AppLogic.TransactionModeIsAuthCapture() || AppLogic.AppConfigBool("PayPal.ForceCapture"))
-				? "S"
-				: "A";
+            var transactionType = (AppLogic.TransactionModeIsAuthCapture() || AppLogic.AppConfigBool("PayPal.ForceCapture"))
+                ? "S"
+                : "A";
 
             transactionCommand.Append("TRXTYPE=" + transactionType);
             transactionCommand.Append("&PWD=" + AppLogic.AppConfig("PayFlowPro.PWD"));
@@ -164,9 +164,9 @@ namespace AspDotNetStorefrontGateways.Processors
             transactionCommand.Append("&ACTION=S"); // S = set express checkout request
             transactionCommand.Append("&TENDER=P");
 
-            if(cart.ContainsRecurring())
+            if (cart.ContainsRecurring())
                 transactionCommand.Append("&BILLINGTYPE=MerchantInitiatedBilling");
-			
+
             transactionCommand.Append("&CURRENCY=" + AppLogic.AppConfig("Localization.StoreCurrency"));
             transactionCommand.Append("&AMT=" + Localization.CurrencyStringForGatewayWithoutExchangeRate(cart.Total(true)));
 
@@ -176,25 +176,25 @@ namespace AspDotNetStorefrontGateways.Processors
                 transactionCommand.Append("&REQCONFIRMSHIPPING=0");
 
             transactionCommand.Append(string.Format("&RETURNURL={0}{1}",
-				AppLogic.GetStoreHTTPLocation(
-					useSsl: true,
-					includeScriptLocation: true,
-					noVirtualNoSlash: true),
-				urlHelper.Action(
-					actionName: ActionNames.PayPalExpressReturn,
-					controllerName: ControllerNames.PayPalExpress)));
+                AppLogic.GetStoreHTTPLocation(
+                    useSsl: true,
+                    includeScriptLocation: true,
+                    noVirtualNoSlash: true),
+                urlHelper.Action(
+                    actionName: ActionNames.PayPalExpressReturn,
+                    controllerName: ControllerNames.PayPalExpress)));
 
-			if (boolBypassOrderReview)
+            if (boolBypassOrderReview)
                 transactionCommand.Append("?BypassOrderReview=true");
 
             transactionCommand.Append(string.Format("&CANCELURL={0}{1}",
-				AppLogic.GetStoreHTTPLocation(
-					useSsl: true,
-					includeScriptLocation: true,
-					noVirtualNoSlash: true),
-				urlHelper.Action(
-					actionName: ActionNames.Index,
-					controllerName: ControllerNames.Checkout)));
+                AppLogic.GetStoreHTTPLocation(
+                    useSsl: true,
+                    includeScriptLocation: true,
+                    noVirtualNoSlash: true),
+                urlHelper.Action(
+                    actionName: ActionNames.Index,
+                    controllerName: ControllerNames.Checkout)));
             transactionCommand.Append("&LOCALECODE=" + AppLogic.AppConfig("PayPal.DefaultLocaleCode"));
 
             if (!string.IsNullOrWhiteSpace(AppLogic.AppConfig("PayPal.Express.PageStyle")))
@@ -212,20 +212,20 @@ namespace AspDotNetStorefrontGateways.Processors
             if (!string.IsNullOrWhiteSpace(AppLogic.AppConfig("PayPal.Express.PayFlowColor")))
                 transactionCommand.Append("&PAYFLOWCOLOUR=" + AppLogic.AppConfig("PayPal.Express.PayFlowColor").Trim());
 
-			if (checkoutOptions != null && checkoutOptions.ContainsKey("UserSelectedFundingSource"))
-			{
-				transactionCommand.Append("&USERSELECTEDFUNDINGSOURCE=BML");
-				transactionCommand.Append("&SOLUTIONTYPE=SOLE");
-				transactionCommand.Append("&VERSION=98");
-			}
+            if (checkoutOptions != null && checkoutOptions.ContainsKey("UserSelectedFundingSource"))
+            {
+                transactionCommand.Append("&USERSELECTEDFUNDINGSOURCE=BML");
+                transactionCommand.Append("&SOLUTIONTYPE=SOLE");
+                transactionCommand.Append("&VERSION=98");
+            }
 
             var timeout = AppLogic.AppConfigUSInt("PayFlowPro.Timeout");
             if (timeout == 0)
                 timeout = 45;
 
             var authServer = AppLogic.AppConfigBool("UseLiveTransactions")
-				? AppLogic.AppConfig("PayFlowPro.LiveURL")
-				: AppLogic.AppConfig("PayFlowPro.TestURL");
+                ? AppLogic.AppConfig("PayFlowPro.LiveURL")
+                : AppLogic.AppConfig("PayFlowPro.TestURL");
 
             do
             {
@@ -239,22 +239,22 @@ namespace AspDotNetStorefrontGateways.Processors
                 myRequest.ContentLength = data.Length;
                 try
                 {
-					using(var newStream = myRequest.GetRequestStream())
-					{
-						// Send the data.
-						newStream.Write(data, 0, data.Length);
-						newStream.Close();
-						// get the response
-						var myResponse = myRequest.GetResponse();
-						using (var sr = new StreamReader(myResponse.GetResponseStream()))
-						{
-							rawResponseString = sr.ReadToEnd();
-							sr.Close();
-						}
-						myResponse.Close();
-						callSucceeded = true;
-					}
-				}
+                    using (var newStream = myRequest.GetRequestStream())
+                    {
+                        // Send the data.
+                        newStream.Write(data, 0, data.Length);
+                        newStream.Close();
+                        // get the response
+                        var myResponse = myRequest.GetResponse();
+                        using (var sr = new StreamReader(myResponse.GetResponseStream()))
+                        {
+                            rawResponseString = sr.ReadToEnd();
+                            sr.Close();
+                        }
+                        myResponse.Close();
+                        callSucceeded = true;
+                    }
+                }
                 catch
                 {
                     callSucceeded = false;
@@ -311,13 +311,13 @@ namespace AspDotNetStorefrontGateways.Processors
 
                 // Set active payment method to PayPalExpress
                 DB.ExecuteSQL(string.Format("UPDATE Address SET PaymentMethodLastUsed={0} WHERE AddressID={1}",
-                    DB.SQuote(AppLogic.ro_PMPayPalExpress), 
-					cart.ThisCustomer.PrimaryBillingAddressID));
+                    DB.SQuote(AppLogic.ro_PMPayPalExpress),
+                    cart.ThisCustomer.PrimaryBillingAddressID));
             }
             else
             {
-				var error = new ErrorMessage(HttpUtility.HtmlEncode(result));
-				redirectUrl = urlHelper.BuildCheckoutLink(error.MessageId);
+                var error = new ErrorMessage(HttpUtility.HtmlEncode(result));
+                redirectUrl = urlHelper.BuildCheckoutLink(error.MessageId);
             }
             return redirectUrl;
         }
@@ -326,18 +326,18 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             var returnValue = string.Empty;
             var transactionCommand = new StringBuilder(4096);
-			var requestid = Guid.NewGuid().ToString("N");
-			var encoding = new ASCIIEncoding();
-			var data = encoding.GetBytes(transactionCommand.ToString());
-			var rawResponseString = string.Empty;
-			var maxTries = AppLogic.AppConfigUSInt("GatewayRetries") + 1;
-			var currentTry = 0;
-			var callSucceeded = false;
+            var requestid = Guid.NewGuid().ToString("N");
+            var encoding = new ASCIIEncoding();
+            var data = encoding.GetBytes(transactionCommand.ToString());
+            var rawResponseString = string.Empty;
+            var maxTries = AppLogic.AppConfigUSInt("GatewayRetries") + 1;
+            var currentTry = 0;
+            var callSucceeded = false;
 
-			transactionCommand.Append("TRXTYPE=" + 
-				(AppLogic.TransactionModeIsAuthOnly()
-					? "A"
-					: "S"));
+            transactionCommand.Append("TRXTYPE=" +
+                (AppLogic.TransactionModeIsAuthOnly()
+                    ? "A"
+                    : "S"));
 
             transactionCommand.Append("&PWD=" + AppLogic.AppConfig("PayFlowPro.PWD"));
             transactionCommand.Append("&USER=" + AppLogic.AppConfig("PayFlowPro.USER"));
@@ -347,14 +347,14 @@ namespace AspDotNetStorefrontGateways.Processors
             transactionCommand.Append("&TENDER=P");
             transactionCommand.Append("&TOKEN=" + payPalToken);
 
-			var timeout = AppLogic.AppConfigUSInt("PayFlowPro.Timeout");
-			if(timeout == 0)
-				timeout = 45;
+            var timeout = AppLogic.AppConfigUSInt("PayFlowPro.Timeout");
+            if (timeout == 0)
+                timeout = 45;
 
-			var authServer = AppLogic.AppConfigBool("UseLiveTransactions")
-				? AppLogic.AppConfig("PayFlowPro.LiveURL")
-				: AppLogic.AppConfig("PayFlowPro.TestURL");
-			
+            var authServer = AppLogic.AppConfigBool("UseLiveTransactions")
+                ? AppLogic.AppConfig("PayFlowPro.LiveURL")
+                : AppLogic.AppConfig("PayFlowPro.TestURL");
+
             do
             {
                 currentTry++;
@@ -406,49 +406,49 @@ namespace AspDotNetStorefrontGateways.Processors
                 }
             }
 
-			if(replyCode == "0")
-			{
-				returnValue = CommonLogic.ExtractToken(curString, "PAYERID=", "&");
-				if(string.IsNullOrEmpty(returnValue))  // If we don't have a PayerID the transaction must be aborted.
-					return string.Empty;
+            if (replyCode == "0")
+            {
+                returnValue = CommonLogic.ExtractToken(curString, "PAYERID=", "&");
+                if (string.IsNullOrEmpty(returnValue))  // If we don't have a PayerID the transaction must be aborted.
+                    return string.Empty;
 
-				var country = CommonLogic.ExtractToken(curString, "SHIPTOCOUNTRY=", "&");
-				if(country.Length == 2)
-					country = AppLogic.GetCountryNameFromTwoLetterISOCode(country);
+                var country = CommonLogic.ExtractToken(curString, "SHIPTOCOUNTRY=", "&");
+                if (country.Length == 2)
+                    country = AppLogic.GetCountryNameFromTwoLetterISOCode(country);
 
-				var customer = new Customer(customerId, true);
-				customer.UpdateCustomer(
-					email: customer.IsRegistered
-						? null
-						: CommonLogic.ExtractToken(curString, "EMAIL=", "&"),
-					firstName: CommonLogic.ExtractToken(curString, "FIRSTNAME=", "&"),
-					lastName: CommonLogic.ExtractToken(curString, "LASTNAME=", "&"),
-					phone: !string.IsNullOrEmpty(CommonLogic.ExtractToken(curString, "PHONENUM=", "&"))
-						? CommonLogic.ExtractToken(curString, "PHONENUM=", "&")
-						: string.Empty,
-					okToEmail: false
-					);
+                var customer = new Customer(customerId, true);
+                customer.UpdateCustomer(
+                    email: customer.IsRegistered
+                        ? null
+                        : CommonLogic.ExtractToken(curString, "EMAIL=", "&"),
+                    firstName: CommonLogic.ExtractToken(curString, "FIRSTNAME=", "&"),
+                    lastName: CommonLogic.ExtractToken(curString, "LASTNAME=", "&"),
+                    phone: !string.IsNullOrEmpty(CommonLogic.ExtractToken(curString, "PHONENUM=", "&"))
+                        ? CommonLogic.ExtractToken(curString, "PHONENUM=", "&")
+                        : string.Empty,
+                    okToEmail: false
+                    );
 
-				//Use the address from PayPal
-				var payPalAddress = Address.FindOrCreateOffSiteAddress(
-					customerId: customerId,
-					city: CommonLogic.ExtractToken(curString, "SHIPTOCITY=", "&"),
-					stateAbbreviation: CommonLogic.ExtractToken(curString, "SHIPTOSTATE=", "&"),
-					postalCode: CommonLogic.ExtractToken(curString, "SHIPTOZIP=", "&"),
-					countryName: country,
-					offSiteSource: AppLogic.ro_PMPayPalExpress,
-					firstName: CommonLogic.ExtractToken(curString, "FIRSTNAME=", "&"),
-					lastName: CommonLogic.ExtractToken(curString, "LASTNAME=", "&"),
-					address1: CommonLogic.ExtractToken(curString, "SHIPTOSTREET=", "&"),
-					address2: CommonLogic.ExtractToken(curString, "SHIPTOSTREET2=", "&"),
-					phone: !string.IsNullOrEmpty(CommonLogic.ExtractToken(curString, "PHONENUM=", "&"))
-						? CommonLogic.ExtractToken(curString, "PHONENUM=", "&")
-						: null,
-					residenceType: ResidenceTypes.Unknown);
+                //Use the address from PayPal
+                var payPalAddress = Address.FindOrCreateOffSiteAddress(
+                    customerId: customerId,
+                    city: CommonLogic.ExtractToken(curString, "SHIPTOCITY=", "&"),
+                    stateAbbreviation: CommonLogic.ExtractToken(curString, "SHIPTOSTATE=", "&"),
+                    postalCode: CommonLogic.ExtractToken(curString, "SHIPTOZIP=", "&"),
+                    countryName: country,
+                    offSiteSource: AppLogic.ro_PMPayPalExpress,
+                    firstName: CommonLogic.ExtractToken(curString, "FIRSTNAME=", "&"),
+                    lastName: CommonLogic.ExtractToken(curString, "LASTNAME=", "&"),
+                    address1: CommonLogic.ExtractToken(curString, "SHIPTOSTREET=", "&"),
+                    address2: CommonLogic.ExtractToken(curString, "SHIPTOSTREET2=", "&"),
+                    phone: !string.IsNullOrEmpty(CommonLogic.ExtractToken(curString, "PHONENUM=", "&"))
+                        ? CommonLogic.ExtractToken(curString, "PHONENUM=", "&")
+                        : null,
+                    residenceType: ResidenceTypes.Unknown);
 
-				customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Billing);
-				customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Shipping);
-			}
+                customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Billing);
+                customer.SetPrimaryAddress(payPalAddress.AddressID, AddressTypes.Shipping);
+            }
 
             return returnValue;
         }
@@ -615,7 +615,7 @@ namespace AspDotNetStorefrontGateways.Processors
             Customer cust = new Customer(ord.CustomerID, true);
 
             ShoppingCart cartRecur = new ShoppingCart(cust.SkinID, cust, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber,
-                    false); // false will load recurring items that are not due yet, which we need to do here
+                    false, 0); // false will load recurring items that are not due yet, which we need to do here
 
             if (cartRecur.CartItems.Count == 0)
             {
@@ -1335,19 +1335,19 @@ namespace AspDotNetStorefrontGateways.Processors
 
         #region Public Methods
 
-		public string GetRedirectUrl()
-		{
-			var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
-			var authority = liveMode
-				? "https://payflowlink.paypal.com"
-				: "https://pilot-payflowlink.paypal.com";
+        public string GetRedirectUrl()
+        {
+            var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
+            var authority = liveMode
+                ? "https://payflowlink.paypal.com"
+                : "https://pilot-payflowlink.paypal.com";
 
-			return string.Format(
-				"{0}/?SECURETOKEN={1}&SECURETOKENID={2}&TEMPLATE=TEMPLATEA",
-				authority,
-				HttpContext.Current.Server.UrlEncode(SecureToken),
-				HttpContext.Current.Server.UrlEncode(SecureTokenID));
-		}
+            return string.Format(
+                "{0}/?SECURETOKEN={1}&SECURETOKENID={2}&TEMPLATE=TEMPLATEA",
+                authority,
+                HttpContext.Current.Server.UrlEncode(SecureToken),
+                HttpContext.Current.Server.UrlEncode(SecureTokenID));
+        }
 
         #endregion
         #region Private Methods
@@ -1374,7 +1374,7 @@ namespace AspDotNetStorefrontGateways.Processors
         #region Private Instance Variables
         private Customer ThisCustomer;
         private Dictionary<string, string> ReturnedParams;
-		private readonly UrlHelper Url;
+        private readonly UrlHelper Url;
 
         private int Result
         {
@@ -1514,149 +1514,149 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             this.ReturnedParams = returnedParameters;
             this.ThisCustomer = thiscustomer;
-			Url = DependencyResolver.Current.GetService<UrlHelper>();
-		}
+            Url = DependencyResolver.Current.GetService<UrlHelper>();
+        }
         #endregion
 
         #region Public Methods
-		public string ProcessCallBack()
-		{
-			var paymentMethod = AppLogic.CleanPaymentMethod(AppLogic.ro_PMPayPalEmbeddedCheckout);
-			AppLogic.ValidatePM(paymentMethod); // this WILL throw a hard security exception on any problem!
-			
-			var cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false);
-			
-			// Recalculate total for verification.
-			var cartTotal = cart.Total(true);
-			var discount = cart.Coupon.CouponType == CouponTypeEnum.GiftCard
-				? cartTotal < cart.Coupon.DiscountAmount
-					? cartTotal
-					: cart.Coupon.DiscountAmount
-				: 0;
-			var netTotal = cartTotal - discount;
-			var gatewayNetTotal = Localization.ParseNativeDecimal(Localization.CurrencyStringForGatewayWithoutExchangeRate(netTotal));
+        public string ProcessCallBack()
+        {
+            var paymentMethod = AppLogic.CleanPaymentMethod(AppLogic.ro_PMPayPalEmbeddedCheckout);
+            AppLogic.ValidatePM(paymentMethod); // this WILL throw a hard security exception on any problem!
 
-			if(!ThisCustomer.HasCustomerRecord)
-				throw new System.Security.SecurityException("Customer not signed in to complete paypal transaction.");
+            var cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false, 0);
 
-			if(Result != 0)
-				return ReturnPaypalError();
+            // Recalculate total for verification.
+            var cartTotal = cart.Total(true);
+            var discount = cart.Coupon.CouponType == CouponTypeEnum.GiftCard
+                ? cartTotal < cart.Coupon.DiscountAmount
+                    ? cartTotal
+                    : cart.Coupon.DiscountAmount
+                : 0;
+            var netTotal = cartTotal - discount;
+            var gatewayNetTotal = Localization.ParseNativeDecimal(Localization.CurrencyStringForGatewayWithoutExchangeRate(netTotal));
 
-			ConfirmTransaction(gatewayNetTotal); // this WILL throw a hard security exception on any problem!
+            if (!ThisCustomer.HasCustomerRecord)
+                throw new System.Security.SecurityException("Customer not signed in to complete paypal transaction.");
 
-			if(AppLogic.AppConfigBool("PayPal.RequireConfirmedAddress") || !ReturnedAddressMatches(ThisCustomer.PrimaryShippingAddress))
-				cart = ApplyAddressToCart(cart);
+            if (Result != 0)
+                return ReturnPaypalError();
 
-			if(cart.IsEmpty())
-			{
-				var error = new ErrorMessage("Could not complete the transaction because the shopping cart was empty.");
-				return Url.BuildCheckoutLink(error.MessageId);
-			}
+            ConfirmTransaction(gatewayNetTotal); // this WILL throw a hard security exception on any problem!
 
-			// Callback validated. Create the order.
-			var orderNumber = AppLogic.GetNextOrderNumber();
-			try
-			{
-				ThisCustomer.PrimaryBillingAddress.PaymentMethodLastUsed = AppLogic.ro_PMPayPalEmbeddedCheckout;
-				ThisCustomer.PrimaryBillingAddress.UpdateDB();
+            if (AppLogic.AppConfigBool("PayPal.RequireConfirmedAddress") || !ReturnedAddressMatches(ThisCustomer.PrimaryShippingAddress))
+                cart = ApplyAddressToCart(cart);
 
-				var transactionContext = new Dictionary<string, string>
-				{ { "TENDER", Tender } };
+            if (cart.IsEmpty())
+            {
+                var error = new ErrorMessage("Could not complete the transaction because the shopping cart was empty.");
+                return Url.BuildCheckoutLink(error.MessageId);
+            }
 
-				var XID = !string.IsNullOrEmpty(BAID)
-					? BAID
-					: PNREF;
+            // Callback validated. Create the order.
+            var orderNumber = AppLogic.GetNextOrderNumber();
+            try
+            {
+                ThisCustomer.PrimaryBillingAddress.PaymentMethodLastUsed = AppLogic.ro_PMPayPalEmbeddedCheckout;
+                ThisCustomer.PrimaryBillingAddress.UpdateDB();
 
-				// Process as AuthOnly first
-				var status = Gateway.MakeOrder(
-					PaymentGatewayToUse: AppLogic.ro_PMPayPalEmbeddedCheckout, 
-					TransactionMode: AppLogic.ro_TXModeAuthOnly, 
-					cart: cart, 
-					OrderNumber: orderNumber, 
-					CAVV: string.Empty, 
-					ECI: string.Empty, 
-					XID: XID,
-					RecurringSubscriptionID: string.Empty, 
-					TransactionContext: transactionContext);
+                var transactionContext = new Dictionary<string, string>
+                { { "TENDER", Tender } };
 
-				if(status == AppLogic.ro_OK)
-				{
-					// Now, if paid for, process as Captured
-					if(ADNSFTransactionState == AppLogic.ro_TXStateAuthorized)
-						DB.ExecuteSQL(
-							"update orders set AuthorizationPNREF = @pnref where OrderNumber = @orderNumber",
-							new SqlParameter("pnref", PNREF),
-							new SqlParameter("orderNumber", orderNumber));
+                var XID = !string.IsNullOrEmpty(BAID)
+                    ? BAID
+                    : PNREF;
 
-					if(ADNSFTransactionState == AppLogic.ro_TXStateCaptured)
-					{
-						Gateway.ProcessOrderAsCaptured(orderNumber);
-						DB.ExecuteSQL(
-							"update orders set AuthorizationPNREF = @pnref where OrderNumber = @orderNumber",
-							new SqlParameter("pnref", PNREF + "|CAPTURE=" + PNREF),
-							new SqlParameter("orderNumber", orderNumber));
-					}
-					else if(ADNSFTransactionState == AppLogic.ro_TXStatePending)
-					{
-						DB.ExecuteSQL(
-							"update orders set TransactionState = @pending where OrderNumber = @orderNumber",
-							new SqlParameter("pending", AppLogic.ro_TXStatePending),
-							new SqlParameter("orderNumber", orderNumber));
-					}
+                // Process as AuthOnly first
+                var status = Gateway.MakeOrder(
+                    PaymentGatewayToUse: AppLogic.ro_PMPayPalEmbeddedCheckout,
+                    TransactionMode: AppLogic.ro_TXModeAuthOnly,
+                    cart: cart,
+                    OrderNumber: orderNumber,
+                    CAVV: string.Empty,
+                    ECI: string.Empty,
+                    XID: XID,
+                    RecurringSubscriptionID: string.Empty,
+                    TransactionContext: transactionContext);
 
-					if(!string.IsNullOrEmpty(PPREF))
-					{
-						var  transactions = new OrderTransactionCollection(orderNumber);
-						transactions.AddTransaction(
-							transactionType: ADNSFTransactionState, 
-							transactionCommand: null, 
-							transactionResult: null, 
-							pnref: null, 
-							code: PPREF, 
-							paymentMethod: AppLogic.ro_PMPayPalEmbeddedCheckout, 
-							paymentGateway: Gateway.ro_GWPAYFLOWPRO, 
-							amount: 0);
-					}
-				}
+                if (status == AppLogic.ro_OK)
+                {
+                    // Now, if paid for, process as Captured
+                    if (ADNSFTransactionState == AppLogic.ro_TXStateAuthorized)
+                        DB.ExecuteSQL(
+                            "update orders set AuthorizationPNREF = @pnref where OrderNumber = @orderNumber",
+                            new SqlParameter("pnref", PNREF),
+                            new SqlParameter("orderNumber", orderNumber));
 
-				if(Math.Abs(gatewayNetTotal - Amount) > 0.05M) // allow 0.05 descrepency to allow minor rounding errors
-				{
-					Order.MarkOrderAsFraud(orderNumber, true);
-					DB.ExecuteSQL(
-						"update orders set FraudedOn = getdate(), IsNew = 1 where OrderNumber = @orderNumber",
-						new SqlParameter("orderNumber", orderNumber));
-				}
-			}
-			catch // if we failed, did the IPN come back at the same time?
-			{
-				cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false);
-				if(cart.IsEmpty())
-					orderNumber = DB.GetSqlN(
-						"select MAX(OrderNumber) N from dbo.orders where CustomerID = @customerId",
-						new SqlParameter("customerId", ThisCustomer.CustomerID));
-			}
+                    if (ADNSFTransactionState == AppLogic.ro_TXStateCaptured)
+                    {
+                        Gateway.ProcessOrderAsCaptured(orderNumber);
+                        DB.ExecuteSQL(
+                            "update orders set AuthorizationPNREF = @pnref where OrderNumber = @orderNumber",
+                            new SqlParameter("pnref", PNREF + "|CAPTURE=" + PNREF),
+                            new SqlParameter("orderNumber", orderNumber));
+                    }
+                    else if (ADNSFTransactionState == AppLogic.ro_TXStatePending)
+                    {
+                        DB.ExecuteSQL(
+                            "update orders set TransactionState = @pending where OrderNumber = @orderNumber",
+                            new SqlParameter("pending", AppLogic.ro_TXStatePending),
+                            new SqlParameter("orderNumber", orderNumber));
+                    }
+
+                    if (!string.IsNullOrEmpty(PPREF))
+                    {
+                        var transactions = new OrderTransactionCollection(orderNumber);
+                        transactions.AddTransaction(
+                            transactionType: ADNSFTransactionState,
+                            transactionCommand: null,
+                            transactionResult: null,
+                            pnref: null,
+                            code: PPREF,
+                            paymentMethod: AppLogic.ro_PMPayPalEmbeddedCheckout,
+                            paymentGateway: Gateway.ro_GWPAYFLOWPRO,
+                            amount: 0);
+                    }
+                }
+
+                if (Math.Abs(gatewayNetTotal - Amount) > 0.05M) // allow 0.05 descrepency to allow minor rounding errors
+                {
+                    Order.MarkOrderAsFraud(orderNumber, true);
+                    DB.ExecuteSQL(
+                        "update orders set FraudedOn = getdate(), IsNew = 1 where OrderNumber = @orderNumber",
+                        new SqlParameter("orderNumber", orderNumber));
+                }
+            }
+            catch // if we failed, did the IPN come back at the same time?
+            {
+                cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false, 0);
+                if (cart.IsEmpty())
+                    orderNumber = DB.GetSqlN(
+                        "select MAX(OrderNumber) N from dbo.orders where CustomerID = @customerId",
+                        new SqlParameter("customerId", ThisCustomer.CustomerID));
+            }
 
 
-			return Url.Action(ActionNames.Confirmation, ControllerNames.CheckoutConfirmation, new { @orderNumber = orderNumber });
-		}
+            return Url.Action(ActionNames.Confirmation, ControllerNames.CheckoutConfirmation, new { @orderNumber = orderNumber });
+        }
 
         private ShoppingCart ApplyAddressToCart(ShoppingCart cart)
         {
             ApplyAddressFromResponse(ThisCustomer);
             // Reload customer and cart so that we have the addresses right
             ThisCustomer = new Customer(ThisCustomer.CustomerID, true);
-            cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false);
+            cart = new ShoppingCart(1, ThisCustomer, CartTypeEnum.ShoppingCart, 0, false, 0);
             return cart;
         }
 
-		string ReturnPaypalError()
-		{
-			var error = new ErrorMessage(string.IsNullOrEmpty(ResponseMessage)
-				? "There was an error processing your payment."
-				: ResponseMessage);
-			
-			return Url.BuildCheckoutLink(error.MessageId);
-		}
+        string ReturnPaypalError()
+        {
+            var error = new ErrorMessage(string.IsNullOrEmpty(ResponseMessage)
+                ? "There was an error processing your payment."
+                : ResponseMessage);
+
+            return Url.BuildCheckoutLink(error.MessageId);
+        }
 
         private void ConfirmTransaction(decimal netTotal)
         {

@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections;
@@ -689,7 +689,7 @@ namespace AspDotNetStorefrontCore
         /// <param name="country">The full country name as specified in the Country table</param>
         /// <param name="regId">Customer VAT registration ID</param>
         /// <returns></returns>
-        /// 
+        ///
         public static bool VATRegistrationIDIsValid(string country, string regId)
         {
             var vatService = new VATCheck.checkVatService();
@@ -1269,9 +1269,9 @@ namespace AspDotNetStorefrontCore
             returnValue.Append("<!-- COUNTRY SELECT LIST -->\n");
 
             returnValue.Append(@"<select size='1' 
-				onChange='self.location=document.getElementById(""CountrySelectList"").value' 
-				id='CountrySelectList' 
-				name='CountrySelectList' 
+				onChange='self.location=document.getElementById(""CountrySelectList"").value'
+				id='CountrySelectList'
+				name='CountrySelectList'
 				class='CountrySelectList form-control form-control-inline'>");
 
             using (var con = new SqlConnection(DB.GetDBConn()))
@@ -1341,9 +1341,9 @@ namespace AspDotNetStorefrontCore
             var selectName = "VATSelectList";
             var returnValue = new StringBuilder(4096);
             returnValue.AppendFormat(@"<select size='1' 
-				onChange='self.location=document.getElementById(""VATSelectList"").value' 
-				id='{0}' 
-				name='{0}' 
+				onChange='self.location=document.getElementById(""VATSelectList"").value'
+				id='{0}'
+				name='{0}'
 				class='{0} form-control form-control-inline'>", selectName);
 
             var vatInclusiveLink = Url.Action(
@@ -1483,7 +1483,7 @@ namespace AspDotNetStorefrontCore
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="ImageName">Image filename with or without the extension</param>
         /// <param name="ImageType">e.g. Category, Section, Product</param>
@@ -2177,7 +2177,7 @@ namespace AspDotNetStorefrontCore
                     new SqlParameter("authenticatedCustomerId", authenticatedCustomer.CustomerID));
             }
 
-            var authenticatedCustomerShoppingCart = new ShoppingCart(authenticatedCustomer.SkinID, authenticatedCustomer, CartTypeEnum.ShoppingCart, 0, false);
+            var authenticatedCustomerShoppingCart = new ShoppingCart(authenticatedCustomer.SkinID, authenticatedCustomer, CartTypeEnum.ShoppingCart, 0, false, 0);
             authenticatedCustomerShoppingCart.ApplyShippingRules();
 
             if (anonymousCustomer != null)
@@ -2237,23 +2237,23 @@ namespace AspDotNetStorefrontCore
             }
             return tmp.Trim();
         }
-         public static void sendAutoEmailForFax(string customerID,string customerName,string orderNumber)
+        public static void sendAutoEmailForFax(string customerID, string customerName, string orderNumber)
         {
             var MailServer = AppLogic.MailServer();
             if (MailServer.Length != 0 &&
                 false == MailServer.Equals(ro_TBD, StringComparison.InvariantCultureIgnoreCase))
             {
-                
+
                 var SubjectReceipt = AppConfig("StoreName") + " - Update Notification, for Order # " + orderNumber;
-                var hyperLinkSubject = " <a href='mailto:info@heartlandvetsupply.com?subject=faxed prescription request for Order # " + orderNumber +  "' > info@heartlandvetsupply.com </a> ";
+                var hyperLinkSubject = " <a href='mailto:info@heartlandvetsupply.com?subject=faxed prescription request for Order # " + orderNumber + "' > info@heartlandvetsupply.com </a> ";
                 var body = "Hello <br />"
                      + "     We regret to inform you that we have not yet received a response from your veterinarian to our previously faxed prescription request. <br />"
                      + "  We are faxing another one to them in hopes that they will respond to this one quickly. <br />"
-                     + "  If you have any questions or comments regarding this please feel free to email us at "+ hyperLinkSubject + " or to call us at 1 (800) 934-9398. <br />"
+                     + "  If you have any questions or comments regarding this please feel free to email us at " + hyperLinkSubject + " or to call us at 1 (800) 934-9398. <br />"
                      + "  Thank you for your patience in this matter. <br />"
-                     + AppConfig("StoreName"); 
+                     + AppConfig("StoreName");
 
-                     var sql = "select Email from Customer with (NOLOCK) where CustomerID = " + customerID;
+                var sql = "select Email from Customer with (NOLOCK) where CustomerID = " + customerID;
                 using (var con = new SqlConnection(DB.GetDBConn()))
                 {
                     con.Open();
@@ -2266,10 +2266,10 @@ namespace AspDotNetStorefrontCore
                                 var toEmailAddress = DB.RSField(rs, "Email").Trim();
                                 try
                                 {
-                                    SendMail(subject: SubjectReceipt, body: body  + AppConfig("MailFooter"), useHtml: true, fromAddress: "info@heartlandvetsupply.com", fromName: "Customer Service", toAddress: toEmailAddress, toName: customerName, bccAddresses:  String.Empty, replyToAddress: "info@heartlandvetsupply.com");
+                                    SendMail(subject: SubjectReceipt, body: body + AppConfig("MailFooter"), useHtml: true, fromAddress: "info@heartlandvetsupply.com", fromName: "Customer Service", toAddress: toEmailAddress, toName: customerName, bccAddresses: String.Empty, replyToAddress: "info@heartlandvetsupply.com");
 
                                 }
-                                catch(Exception e)
+                                catch (Exception e)
                                 {
                                     var SQL = "insert into ErrorLog(errorDt,source,errormsg,UpdatedOn,CreatedOn)"
                                    + "values(NEWID(), GETDATE(), 'AppLogic.CS -> sendAutoEmailForFax()'," + e.Message + ", GETDATE(), GETDATE())";
@@ -2494,7 +2494,7 @@ namespace AspDotNetStorefrontCore
 
         public static String GetRecurringCart(Parser UseParser, Customer ThisCustomer, int OriginalRecurringOrderNumber, int SkinID, bool OnlyLoadRecurringItemsThatAreDue, bool ShowCancelButton, bool ShowRetryButton, bool ShowRestartButton, String GatewayStatus)
         {
-            ShoppingCart cart = new ShoppingCart(SkinID, ThisCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, OnlyLoadRecurringItemsThatAreDue);
+            ShoppingCart cart = new ShoppingCart(SkinID, ThisCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, OnlyLoadRecurringItemsThatAreDue, 0);
             StringBuilder tmpS = new StringBuilder(10000);
 
             tmpS.Append(cart.DisplayRecurring(OriginalRecurringOrderNumber, SkinID, ShowCancelButton, ShowRetryButton, ShowRestartButton, GatewayStatus, ThisCustomer.LocaleSetting, UseParser));
@@ -3064,7 +3064,7 @@ namespace AspDotNetStorefrontCore
                                     tmpS.Append("<span class='stock-hint-value'>");
                                     if (ShowActualValues)// Actual value eg. 100
                                         tmpS.Append(iVal.ToString());
-                                    else // value eg. Yes or No 
+                                    else // value eg. Yes or No
                                         tmpS.Append(CommonLogic.IIF(iVal > 0, GetString("common.cs.28", SkinID, Thread.CurrentThread.CurrentUICulture.Name), GetString("common.cs.29", SkinID, Thread.CurrentThread.CurrentUICulture.Name)));
                                     tmpS.Append("</span></span>");
                                 }
@@ -4440,7 +4440,7 @@ namespace AspDotNetStorefrontCore
 
             try
             {
-                // using exception block because not all "entities or objects" support this feature, 
+                // using exception block because not all "entities or objects" support this feature,
                 // and this is easiest way to code it so it works for all of them:
 
                 var TableName = EntityOrObjectName.Replace("]", "");
@@ -5270,7 +5270,7 @@ namespace AspDotNetStorefrontCore
         {
             return false;
         }
-       
+
         /// <summary>
         /// ML/Express feature that limits the number of products
         /// </summary>
@@ -5655,7 +5655,7 @@ namespace AspDotNetStorefrontCore
         public static string GetHtmlTemplate(string name)
         {
             var outPutDirectory = HttpContext.Current.Server.MapPath("~/Email Template");
-            return File.ReadAllText(string.Format("{0}\\{1}.html",outPutDirectory, name));
+            return File.ReadAllText(string.Format("{0}\\{1}.html", outPutDirectory, name));
         }
     }
 
@@ -5715,7 +5715,7 @@ namespace AspDotNetStorefrontCore
     {
         public int ProductVariantID { get; set; }
         public string ProductVariantName { get; set; }
-        public string ProductVariantManufacturerPartNumber  { get; set; }
+        public string ProductVariantManufacturerPartNumber { get; set; }
         public string ProductVariantPrice { get; set; }
         public string ProductVariantSalePrice { get; set; }
         public string ProductVariantFroogleDescription { get; set; }

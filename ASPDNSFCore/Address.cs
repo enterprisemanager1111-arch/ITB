@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections;
@@ -71,6 +71,7 @@ namespace AspDotNetStorefrontCore
         private String m_CardExpirationYear = String.Empty;
         private String m_CardStartDate = String.Empty; // used in UK/EU
         private String m_CardIssueNumber = String.Empty; // used in UK/EU
+        private String m_ExtensionData = String.Empty;
 
         private String m_PONumber = String.Empty;
 
@@ -517,6 +518,22 @@ namespace AspDotNetStorefrontCore
         }
 
         /// <summary>
+        /// Gets or sets the extension data.
+        /// </summary>
+        /// <value>The extension data.</value>
+        public String ExtensionData
+        {
+            get
+            {
+                return Security.UnmungeString(m_ExtensionData, this.GetSaltKey());
+            }
+            set
+            {
+                m_ExtensionData = Security.MungeString(value.Trim(), this.GetSaltKey());
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the card expiration month.
         /// </summary>
         /// <value>The card expiration month.</value>
@@ -623,6 +640,7 @@ namespace AspDotNetStorefrontCore
             CardName = "111111111111111111111";
             CardStartDate = "1111111";
             CardIssueNumber = "11111111";
+            ExtensionData = "111";
 
             CardNumber = String.Empty;
             CardType = String.Empty;
@@ -631,6 +649,7 @@ namespace AspDotNetStorefrontCore
             CardName = String.Empty;
             CardStartDate = String.Empty;
             CardIssueNumber = String.Empty;
+            ExtensionData = string.Empty;
         }
 
         /// <summary>
@@ -863,11 +882,15 @@ namespace AspDotNetStorefrontCore
 					new SqlParameter("phone", m_Phone),
 					new SqlParameter("paymentMethodLastUsed", PaymentMethodLastUsed),
 					new SqlParameter("cardType", CardType),
-					new SqlParameter("cardNumber", !string.IsNullOrEmpty(CardNumber) 
+					new SqlParameter("cardNumber", !string.IsNullOrEmpty(CardNumber)
 						&& CardNumber != AppLogic.ro_CCNotStoredString
 						? Security.MungeString(CardNumber, GetSaltKey())
 						: string.Empty),
-					new SqlParameter("cardName", CardName),
+                    new SqlParameter("extensionData", !string.IsNullOrEmpty(ExtensionData)
+                        && ExtensionData != AppLogic.ro_CCNotStoredString
+                        ? Security.MungeString(ExtensionData, GetSaltKey())
+                        : string.Empty),
+                    new SqlParameter("cardName", CardName),
 					new SqlParameter("cardExpirationMonth", CardExpirationMonth),
 					new SqlParameter("cardExpirationYear", CardExpirationYear),
 					new SqlParameter("cardStartDate", CardStartDate),
@@ -904,6 +927,7 @@ namespace AspDotNetStorefrontCore
 				m_PaymentMethodLastUsed =
 				m_CardType =
 				m_CardNumber =
+                m_ExtensionData =
 				m_CardName =
 				m_CardExpirationMonth =
 				m_CardExpirationYear =
@@ -969,6 +993,7 @@ namespace AspDotNetStorefrontCore
 					PaymentMethodLastUsed = @paymentMethodLastUsed,
 					CardType = @cardType,
 					CardNumber = @cardNumber,
+                    ExtensionData = @extensionData,
 					CardName = @cardName,
 					CardExpirationMonth = @cardExpirationMonth,
 					CardExpirationYear = @cardExpirationYear,
@@ -1176,7 +1201,15 @@ namespace AspDotNetStorefrontCore
 								CardNumber = DB.RSField(reader, "CardNumber");
 						}
 
-						CardName = DB.RSField(reader, "CardName");
+                        ExtensionData = DB.RSField(reader, "ExtensionData");
+                        if (ExtensionData.Length != 0 && ExtensionData != AppLogic.ro_CCNotStoredString)
+                        {
+                            ExtensionData = Security.UnmungeString(ExtensionData, this.GetSaltKey());
+                            if (ExtensionData.StartsWith(Security.ro_DecryptFailedPrefix, StringComparison.InvariantCultureIgnoreCase))
+                                ExtensionData = DB.RSField(reader, "ExtensionData");
+                        }
+
+                        CardName = DB.RSField(reader, "CardName");
 						CardExpirationMonth = DB.RSField(reader, "CardExpirationMonth");
 						CardExpirationYear = DB.RSField(reader, "CardExpirationYear");
 						CardStartDate = DB.RSField(reader, "CardStartDate");
@@ -1280,11 +1313,11 @@ namespace AspDotNetStorefrontCore
             return tmpS.ToString();
         }
 
-		public static Address FindOrCreateOffSiteAddress(int customerId, 
-			string city, 
-			string stateAbbreviation, 
-			string postalCode, 
-			string countryName, 
+		public static Address FindOrCreateOffSiteAddress(int customerId,
+			string city,
+			string stateAbbreviation,
+			string postalCode,
+			string countryName,
 			string offSiteSource,
 			ResidenceTypes residenceType,
 			string firstName = null,
@@ -1321,7 +1354,7 @@ namespace AspDotNetStorefrontCore
 						address.Address2 =
 						address.Phone =
 						address.NickName = string.Empty;
-				} 
+				}
 				if (residenceType != ResidenceTypes.Unknown)
 					address.ResidenceType = residenceType;
 
@@ -1456,6 +1489,11 @@ namespace AspDotNetStorefrontCore
             if (CardNumber == "")
             {
                 CardNumber = CommonLogic.ParamsCanBeDangerousContent("CardNumber");
+            }
+
+            if (ExtensionData == "")
+            {
+                ExtensionData = CommonLogic.ParamsCanBeDangerousContent("ExtensionData");
             }
 
             if (CardExpirationMonth == "")

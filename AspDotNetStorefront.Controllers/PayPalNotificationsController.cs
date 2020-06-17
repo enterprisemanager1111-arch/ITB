@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Data.SqlClient;
@@ -72,7 +72,7 @@ namespace AspDotNetStorefront.Controllers
 				else if(!string.IsNullOrEmpty(transactionId))
 					existingOrderNumber = OrderTransaction.LookupOrderNumber(null, null, null, null, transactionId, null, null);
 			}
-			
+
 			if(existingOrderNumber == 0)
 				return Content(string.Empty);
 
@@ -217,7 +217,7 @@ namespace AspDotNetStorefront.Controllers
 		{
 			var orderToCheck = new Order(originalOrderNumber);
 			var customerToCheck = new Customer(orderToCheck.CustomerID);
-			var cartToCheck = new ShoppingCart(customerToCheck.SkinID, customerToCheck, CartTypeEnum.RecurringCart, originalOrderNumber, false);
+			var cartToCheck = new ShoppingCart(customerToCheck.SkinID, customerToCheck, CartTypeEnum.RecurringCart, originalOrderNumber, false,0);
 
 			return cartToCheck.CartItems.Any();
 		}

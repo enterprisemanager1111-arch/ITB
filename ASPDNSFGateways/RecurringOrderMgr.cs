@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using AspDotNetStorefrontCore;
 using System;
@@ -18,23 +18,22 @@ namespace AspDotNetStorefrontGateways.Processors
     /// </summary>
     public class RecurringOrderMgr
     {
-        public String ProcessRecurringOrder(int OriginalRecurringOrderNumber)
+        public String ProcessRecurringOrder(int OriginalRecurringOrderNumber, int ShoppingCartRecID = 0)
         {
             int NewOrderNumber = 0;
-            return ProcessRecurringOrder(OriginalRecurringOrderNumber, String.Empty, DateTime.MinValue, out NewOrderNumber);
+            return ProcessRecurringOrder(OriginalRecurringOrderNumber, String.Empty, DateTime.MinValue, out NewOrderNumber, ShoppingCartRecID);
         }
 
         // main routine to process any active recurring order (can be subscription autobill or in-cart):
-        public String ProcessRecurringOrder(int OriginalRecurringOrderNumber, string XID, DateTime PaymentTime, out int NewOrderNumber)
+        public String ProcessRecurringOrder(int OriginalRecurringOrderNumber, string XID, DateTime PaymentTime, out int NewOrderNumber, int ShoppingCartRecID = 0)
         {
             NewOrderNumber = 0;
             String status = AppLogic.ro_OK;
             String RecurringSubscriptionID = String.Empty;
             int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
             Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true);
+            ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
             Order originalOrder = new Order(OriginalRecurringOrderNumber);
-
             if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress)
             {
                 int OrderNumber = AppLogic.GetNextOrderNumber();
@@ -46,7 +45,7 @@ namespace AspDotNetStorefrontGateways.Processors
                 useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
                 useBillingAddress.UpdateDB();
 
-                status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID);
+                status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
 
                 if (status == AppLogic.ro_OK)
                 {
@@ -92,7 +91,7 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             Order originalOrder = new Order(OriginalOrderNumber);
             Customer recurringCustomer = new Customer(originalOrder.CustomerID);
-            ShoppingCart recurringCart = new ShoppingCart(recurringCustomer.SkinID, recurringCustomer, CartTypeEnum.RecurringCart, OriginalOrderNumber, false);
+            ShoppingCart recurringCart = new ShoppingCart(recurringCustomer.SkinID, recurringCustomer, CartTypeEnum.RecurringCart, OriginalOrderNumber, false, 0);
 
             Address billingAddress = new Address();
             billingAddress.LoadByCustomer(recurringCustomer.CustomerID, recurringCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
@@ -122,7 +121,7 @@ namespace AspDotNetStorefrontGateways.Processors
             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstRecurringCartItem.VariantID, firstRecurringCartItem.RecurringIntervalType);
             int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
             nextRecurringDate = nextRecurringDate.AddDays(intervaldays);
-           
+
 
             String cartUpdateSql = "UPDATE ShoppingCart SET NextRecurringShipDate = @NextRecurringShipDate WHERE OriginalRecurringOrderNumber = @OriginalRecurringOrderNumber AND CartType = @CartType";
 
@@ -192,14 +191,14 @@ namespace AspDotNetStorefrontGateways.Processors
                         string emailSubject = String.Format(AppLogic.GetString("recurringorder.canceled.subject", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), AppLogic.AppConfig("StoreName"));
                         string emailBody = String.Format(AppLogic.GetString("recurringorder.canceled.body", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), OriginalRecurringOrderNumber.ToString());
                         AppLogic.SendMail(subject: emailSubject,
-							body: emailBody + AppLogic.AppConfig("MailFooter"),
-							useHtml: true,
-							fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
-							fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
-							toAddress: ProcessCustomer.EMail,
-							toName: ProcessCustomer.EMail,
-							bccAddresses: String.Empty,
-							server: AppLogic.MailServer());
+                            body: emailBody + AppLogic.AppConfig("MailFooter"),
+                            useHtml: true,
+                            fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
+                            fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
+                            toAddress: ProcessCustomer.EMail,
+                            toName: ProcessCustomer.EMail,
+                            bccAddresses: String.Empty,
+                            server: AppLogic.MailServer());
 
 
                         // send email notification to admin
@@ -211,27 +210,27 @@ namespace AspDotNetStorefrontGateways.Processors
                                 foreach (String s in SendToList.Split(';'))
                                 {
                                     AppLogic.SendMail(subject: emailSubject,
-										body: emailBody + AppLogic.AppConfig("MailFooter"),
-										useHtml: true,
-										fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-										fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-										toAddress: s.Trim(),
-										toName: s.Trim(),
-										bccAddresses: String.Empty,
-										server: AppLogic.MailServer());
+                                        body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                        useHtml: true,
+                                        fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                        fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                        toAddress: s.Trim(),
+                                        toName: s.Trim(),
+                                        bccAddresses: String.Empty,
+                                        server: AppLogic.MailServer());
                                 }
                             }
                             else
                             {
                                 AppLogic.SendMail(subject: emailSubject,
-									body: emailBody + AppLogic.AppConfig("MailFooter"),
-									useHtml: true,
-									fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-									fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-									toAddress: SendToList,
-									toName: SendToList,
-									bccAddresses: String.Empty,
-									server: AppLogic.MailServer());
+                                    body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                    useHtml: true,
+                                    fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                    fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                    toAddress: SendToList,
+                                    toName: SendToList,
+                                    bccAddresses: String.Empty,
+                                    server: AppLogic.MailServer());
                             }
                         }
                     }
@@ -271,14 +270,14 @@ namespace AspDotNetStorefrontGateways.Processors
                     string emailSubject = String.Format(AppLogic.GetString("recurringorder.canceled.subject", customerToNotify.SkinID, customerToNotify.LocaleSetting), AppLogic.AppConfig("StoreName"));
                     string emailBody = String.Format(AppLogic.GetString("recurringorder.canceled.body", customerToNotify.SkinID, customerToNotify.LocaleSetting), OriginalOrderNumber.ToString());
                     AppLogic.SendMail(subject: emailSubject,
-						body: emailBody + AppLogic.AppConfig("MailFooter"),
-						useHtml: true,
-						fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
-						fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
-						toAddress: customerToNotify.EMail,
-						toName: customerToNotify.EMail,
-						bccAddresses: String.Empty,
-						server: AppLogic.MailServer());
+                        body: emailBody + AppLogic.AppConfig("MailFooter"),
+                        useHtml: true,
+                        fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
+                        fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
+                        toAddress: customerToNotify.EMail,
+                        toName: customerToNotify.EMail,
+                        bccAddresses: String.Empty,
+                        server: AppLogic.MailServer());
 
 
                     // send email notification to admin
@@ -290,27 +289,27 @@ namespace AspDotNetStorefrontGateways.Processors
                             foreach (String s in SendToList.Split(';'))
                             {
                                 AppLogic.SendMail(subject: emailSubject,
-									body: emailBody + AppLogic.AppConfig("MailFooter"),
-									useHtml: true,
-									fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-									fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-									toAddress: s.Trim(),
-									toName: s.Trim(),
-									bccAddresses: String.Empty,
-									server: AppLogic.MailServer());
+                                    body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                    useHtml: true,
+                                    fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                    fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                    toAddress: s.Trim(),
+                                    toName: s.Trim(),
+                                    bccAddresses: String.Empty,
+                                    server: AppLogic.MailServer());
                             }
                         }
                         else
                         {
                             AppLogic.SendMail(subject: emailSubject,
-								body: emailBody + AppLogic.AppConfig("MailFooter"),
-								useHtml: true,
-								fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-								fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-								toAddress: SendToList,
-								toName: SendToList,
-								bccAddresses: String.Empty,
-								server: AppLogic.MailServer());
+                                body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                useHtml: true,
+                                fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                toAddress: SendToList,
+                                toName: SendToList,
+                                bccAddresses: String.Empty,
+                                server: AppLogic.MailServer());
                         }
                     }
                 }
@@ -362,14 +361,14 @@ namespace AspDotNetStorefrontGateways.Processors
                 string emailSubject = String.Format(AppLogic.GetString("recurringorder.declined.subject", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), AppLogic.AppConfig("StoreName"));
                 string emailBody = String.Format(AppLogic.GetString("recurringorder.declined.body", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), OriginalRecurringOrderNumber.ToString(), RecurringSubscriptionID);
                 AppLogic.SendMail(subject: emailSubject,
-					body: emailBody + AppLogic.AppConfig("MailFooter"),
-					useHtml: true,
-					fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
-					fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
-					toAddress: ProcessCustomer.EMail,
-					toName: ProcessCustomer.EMail,
-					bccAddresses: String.Empty,
-					server: AppLogic.MailServer());
+                    body: emailBody + AppLogic.AppConfig("MailFooter"),
+                    useHtml: true,
+                    fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
+                    fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
+                    toAddress: ProcessCustomer.EMail,
+                    toName: ProcessCustomer.EMail,
+                    bccAddresses: String.Empty,
+                    server: AppLogic.MailServer());
 
                 // send email notification to admin
                 if (AppLogic.AppConfig("GotOrderEMailTo").Length != 0 && !AppLogic.AppConfigBool("TurnOffStoreAdminEMailNotifications"))
@@ -380,27 +379,27 @@ namespace AspDotNetStorefrontGateways.Processors
                         foreach (String s in SendToList.Split(';'))
                         {
                             AppLogic.SendMail(subject: emailSubject,
-								body: emailBody + AppLogic.AppConfig("MailFooter"),
-								useHtml: true,
-								fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-								fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-								toAddress: s.Trim(),
-								toName: s.Trim(),
-								bccAddresses: String.Empty,
-								server: AppLogic.MailServer());
+                                body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                useHtml: true,
+                                fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                toAddress: s.Trim(),
+                                toName: s.Trim(),
+                                bccAddresses: String.Empty,
+                                server: AppLogic.MailServer());
                         }
                     }
                     else
                     {
                         AppLogic.SendMail(subject: emailSubject,
-							body: emailBody + AppLogic.AppConfig("MailFooter"),
-							useHtml: true,
-							fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-							fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-							toAddress: SendToList,
-							toName: SendToList,
-							bccAddresses: String.Empty,
-							server: AppLogic.MailServer());
+                            body: emailBody + AppLogic.AppConfig("MailFooter"),
+                            useHtml: true,
+                            fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                            fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                            toAddress: SendToList,
+                            toName: SendToList,
+                            bccAddresses: String.Empty,
+                            server: AppLogic.MailServer());
                     }
                 }
             }
@@ -422,7 +421,7 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             String result = AppLogic.ro_OK;
 
-            // These are the default values that will be returned for gateways 
+            // These are the default values that will be returned for gateways
             // that don't support getting realtime status.
             ShowCancelButton = true;
             ShowRetryButton = false;

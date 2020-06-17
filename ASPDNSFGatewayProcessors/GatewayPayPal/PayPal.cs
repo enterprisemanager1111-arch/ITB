@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -90,7 +90,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     //if (LogToErrorTable)
                     //{
                     //    PayPalController.Log(XmlCommon.SerializeObject(CaptureReq, CaptureReq.GetType()), "DoCapture Request");
-                    //    PayPalController.Log(XmlCommon.SerializeObject(CaptureResponse, CaptureResponse.GetType()), "DoCapture Response"); 
+                    //    PayPalController.Log(XmlCommon.SerializeObject(CaptureResponse, CaptureResponse.GetType()), "DoCapture Response");
                     //}
 
                     o.CaptureTXResult = XmlCommon.SerializeObject(CaptureResponse, CaptureResponse.GetType());
@@ -140,7 +140,7 @@ namespace AspDotNetStorefrontGateways.Processors
                 {
                     if (rs.Read())
                     {
-                        // If you are voiding a transaction that has been reauthorized, 
+                        // If you are voiding a transaction that has been reauthorized,
                         // use the ID from the original authorization, and not the reauthorization.
                         TransID = Regex.Match(DB.RSField(rs, "AuthorizationPNREF"), "(?<=AUTH=)[0-9A-Z]+", RegexOptions.Compiled).ToString();
                     }
@@ -171,7 +171,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     //if (LogToErrorTable)
                     //{
                     //    PayPalController.Log(XmlCommon.SerializeObject(VoidReq, VoidReq.GetType()), "DoVoid Request");
-                    //    PayPalController.Log(XmlCommon.SerializeObject(VoidResponse, VoidResponse.GetType()), "DoVoid Response"); 
+                    //    PayPalController.Log(XmlCommon.SerializeObject(VoidResponse, VoidResponse.GetType()), "DoVoid Response");
                     //}
 
                     DB.ExecuteSQL("update orders set VoidTXCommand=" + DB.SQuote(XmlCommon.SerializeObject(VoidReq, VoidReq.GetType()))
@@ -276,7 +276,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     //if (LogToErrorTable)
                     //{
                     //    PayPalController.Log(XmlCommon.SerializeObject(RefundReq, RefundReq.GetType()), "RefundTransaction Request");
-                    //    PayPalController.Log(XmlCommon.SerializeObject(RefundResponse, RefundResponse.GetType()), "RefundTransaction Response"); 
+                    //    PayPalController.Log(XmlCommon.SerializeObject(RefundResponse, RefundResponse.GetType()), "RefundTransaction Response");
                     //}
 
                     DB.ExecuteSQL("update orders set RefundTXCommand=" + DB.SQuote(XmlCommon.SerializeObject(RefundReq, RefundReq.GetType()))
@@ -332,7 +332,7 @@ namespace AspDotNetStorefrontGateways.Processors
             TransactionResponse = String.Empty;
             try
             {
-                // the request details object contains all payment details 
+                // the request details object contains all payment details
                 DoDirectPaymentRequestDetailsType RequestDetails = new DoDirectPaymentRequestDetailsType();
 
                 // define the payment action to 'Sale'
@@ -367,7 +367,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				else
 				{
 					creditCard.CreditCardType = (CreditCardTypeType)Enum.Parse(typeof(CreditCardTypeType), UseBillingAddress.CardType, true);
-				}                
+				}
                 creditCard.CreditCardTypeSpecified = true;
 
                 PayerInfoType cardHolder = new PayerInfoType();
@@ -423,7 +423,7 @@ namespace AspDotNetStorefrontGateways.Processors
                 //if (LogToErrorTable)
                 //{
                 //    PayPalController.Log(XmlCommon.SerializeObject(DDPReq, DDPReq.GetType()), "DoDirectPayment Request");
-                //    PayPalController.Log(XmlCommon.SerializeObject(responseDetails, responseDetails.GetType()), "DoDirectPayment Response"); 
+                //    PayPalController.Log(XmlCommon.SerializeObject(responseDetails, responseDetails.GetType()), "DoDirectPayment Response");
                 //}
 
                 if (responseDetails != null && responseDetails.Ack.ToString().StartsWith("success", StringComparison.InvariantCultureIgnoreCase))
@@ -515,7 +515,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     //if (LogToErrorTable)
                     //{
                     //    PayPalController.Log(XmlCommon.SerializeObject(ReauthReq, ReauthReq.GetType()), "DoReauthorization Request");
-                    //    PayPalController.Log(XmlCommon.SerializeObject(ReauthResponse, ReauthResponse.GetType()), "DoReauthorization Response"); 
+                    //    PayPalController.Log(XmlCommon.SerializeObject(ReauthResponse, ReauthResponse.GetType()), "DoReauthorization Response");
                     //}
 
                     if (ReauthResponse != null && ReauthResponse.Ack.ToString().StartsWith("success", StringComparison.InvariantCultureIgnoreCase))
@@ -566,7 +566,7 @@ namespace AspDotNetStorefrontGateways.Processors
             try
             {
                 //Re-Use the Internal Gateway Recurring Billing logic for calculating how much of the order is recurring
-                ShoppingCart recurringCart = new ShoppingCart(ThisCustomer.SkinID, ThisCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false);
+                ShoppingCart recurringCart = new ShoppingCart(ThisCustomer.SkinID, ThisCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, 0);
 
                 CreditCardDetailsType creditCard = new CreditCardDetailsType();
 

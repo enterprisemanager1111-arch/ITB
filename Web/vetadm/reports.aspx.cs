@@ -983,7 +983,7 @@ namespace AspDotNetStorefrontAdmin
                         + "LEFT JOIN ProductVariant pv ON sc.VariantID = pv.VariantID "
                         + "LEFT JOIN Product p ON sc.ProductID = p.ProductID "
                         + "LEFT JOIN Customer c ON sc.CustomerID = c.CustomerID "
-                    + "WHERE CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate=DATEADD(DAY, -1, GETDATE())"
+                    + "WHERE CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE())"
                     + "ORDER BY sc.NextRecurringShipDate";
 
             BuildReportFromSql(sql);

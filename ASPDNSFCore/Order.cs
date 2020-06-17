@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -326,7 +326,7 @@ namespace AspDotNetStorefrontCore
                             m_CardExpirationMonth = DB.RSField(rs, "CardExpirationMonth");
                             m_CardExpirationYear = DB.RSField(rs, "CardExpirationYear");
 							m_Last4 = DB.RSField(rs, "Last4");
-                            m_ParentOrderNumber = DB.RSFieldInt(rs, "ParentOrderNumber");
+                            m_ParentOrderNumber= DB.RSFieldInt(rs, "ParentOrderNumber");
                             m_RelatedOrderNumber = DB.RSFieldInt(rs, "RelatedOrderNumber");
                             m_AffiliateID = DB.RSFieldInt(rs, "AffiliateID");
                             m_CustomerID = DB.RSFieldInt(rs, "CustomerID");
@@ -500,7 +500,7 @@ namespace AspDotNetStorefrontCore
 
                         i = i + 1;
                     }
-                  
+
                     if (m_ViewInLocaleSetting == null || m_ViewInLocaleSetting.Length == 0)
                     {
                         m_ViewInLocaleSetting = m_LocaleSetting;
@@ -581,8 +581,8 @@ namespace AspDotNetStorefrontCore
         }
 
         public String DistributorNotification(int ForDistributorID)
-        {            
-            String PackageName = GetDistributorNotificationPackageToUse(ForDistributorID);                
+        {
+            String PackageName = GetDistributorNotificationPackageToUse(ForDistributorID);
             return AppLogic.RunXmlPackage(PackageName, null, null, AppLogic.GetStoreSkinID(GetOrderStoreID(OrderNumber)), string.Empty, "ordernumber=" + OrderNumber.ToString() + "&distributorid=" + ForDistributorID.ToString(), false, false);
         }
 
@@ -689,7 +689,7 @@ namespace AspDotNetStorefrontCore
         {
             return m_CartItems.HasMultipleShippingAddresses;
         }
-		
+
         private void SaveReceipt(String receiptText)
         {
             DB.ExecuteSQL("update Orders set ReceiptHtml=" + DB.SQuote(receiptText) + " where OrderNumber=" + m_OrderNumber.ToString());
@@ -728,7 +728,7 @@ namespace AspDotNetStorefrontCore
         {
             return ViewingCustomer.CustomerID == this.CustomerID || ViewingCustomer.IsAdminUser;
         }
-		
+
         public int CustomerID
         {
             get
@@ -1008,7 +1008,7 @@ namespace AspDotNetStorefrontCore
                 return m_OrderDate;
             }
         }
-		
+
         static public void MarkOrderAsShipped(int orderNumber, string shippedVia, string shippingTrackingNumber, DateTime shippedOn, bool isRecurring, bool disableEmail)
         {
             DB.ExecuteSQL("UPDATE Orders SET IsNew = 0, ReadyToShip = 1, ShippedVIA = @shippedVia, ShippingTrackingNumber = @trackingNumber, ShippedOn = @shippedOn WHERE OrderNumber = @orderNumber",
@@ -1045,17 +1045,17 @@ namespace AspDotNetStorefrontCore
                             subjectLine += AppLogic.GetString("common.cs.10", order.SkinID, order.LocaleSetting);
 
                         var body = order.ShippedNotification();
-                        if (mailserver.Length != 0 && 
+                        if (mailserver.Length != 0 &&
                             mailserver.Equals(AppLogic.ro_TBD, StringComparison.InvariantCultureIgnoreCase) == false)
                         {
-                            AppLogic.SendMail(subject: subjectLine, 
-								body: body + AppLogic.AppConfig("MailFooter", orderStoreId, true), 
-								useHtml: true, 
-								fromAddress: AppLogic.AppConfig("ReceiptEMailFrom", orderStoreId, true), 
-								fromName: AppLogic.AppConfig("ReceiptEMailFromName", orderStoreId, true), 
-								toAddress: order.EMail, 
-								toName: order.EMail, 
-								bccAddresses: string.Empty, 
+                            AppLogic.SendMail(subject: subjectLine,
+								body: body + AppLogic.AppConfig("MailFooter", orderStoreId, true),
+								useHtml: true,
+								fromAddress: AppLogic.AppConfig("ReceiptEMailFrom", orderStoreId, true),
+								fromName: AppLogic.AppConfig("ReceiptEMailFromName", orderStoreId, true),
+								toAddress: order.EMail,
+								toName: order.EMail,
+								bccAddresses: string.Empty,
 								replyToAddress: AppLogic.AppConfig("ReceiptEMailFrom", orderStoreId, true));
                         }
                     }
@@ -1139,7 +1139,7 @@ namespace AspDotNetStorefrontCore
 
             }
         }
-        
+
         public string AuthorizationPNREF
         {
             get { return m_AuthorizationPNREF; }
@@ -1246,7 +1246,7 @@ namespace AspDotNetStorefrontCore
         {
             get { return m_TransactionType; }
         }
-        
+
         public string Last4
         {
             get { return m_Last4; }
@@ -1263,7 +1263,7 @@ namespace AspDotNetStorefrontCore
 
             }
         }
-		
+
         public String RecurringSubscriptionID
         {
             get
@@ -1288,7 +1288,7 @@ namespace AspDotNetStorefrontCore
                 return m_AlreadyConfirmed;
             }
         }
-        
+
         public int AffiliateID
         {
             get
@@ -1363,7 +1363,7 @@ namespace AspDotNetStorefrontCore
 
             // force this customer to be logged out:
             DB.ExecuteSQL("update Customer set CustomerGUID=newid() where CustomerID=" + CustomerID.ToString());
-            
+
             // make sure inventory was restored. safe to call repeatedly. proc protects against deducting twice
             DB.ExecuteSQL("aspdnsf_AdjustInventory " + OrderNumber.ToString() + "," + CommonLogic.IIF(SetFraudStateOn,"1","-1"));
             DB.ExecuteSQL("aspdnsf_MarkOrderAsFraud " + OrderNumber.ToString() + "," + CommonLogic.IIF(SetFraudStateOn, "1", "0"));
@@ -1394,7 +1394,7 @@ namespace AspDotNetStorefrontCore
             }
             else
             {
-                //Restore GiftCard 
+                //Restore GiftCard
                 GiftCards GCs = new GiftCards(OrderNumber, GiftCardCollectionFilterType.OrderNumber);
                 foreach (GiftCard gc in GCs)
                 {
@@ -1460,8 +1460,8 @@ namespace AspDotNetStorefrontCore
 				status = AppLogic.GetString("reorder.aspx.5", customer.SkinID, customer.LocaleSetting);
 				return false;
 			}
-			
-			var reorderCart = new ShoppingCart(order.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false);
+
+			var reorderCart = new ShoppingCart(order.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false, 0);
 			if(AppLogic.AppConfigBool("Reorder.ClearCartBeforeAddingReorderItems"))
 				reorderCart.ClearContents();
 

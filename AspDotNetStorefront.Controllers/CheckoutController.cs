@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -293,7 +293,7 @@ namespace AspDotNetStorefront.Controllers
                 case CheckoutState.SubtotalDoesNotMeetMinimumAmount:
                 case CheckoutState.CartItemsLessThanMinimumItemCount:
                 case CheckoutState.CartItemsGreaterThanMaximumItemCount:
-                case CheckoutState.RecurringScheduleMismatchOnItems:
+                //case CheckoutState.RecurringScheduleMismatchOnItems:
                 case CheckoutState.ShippingAddressDoesNotMatchBillingAddress:
                 case CheckoutState.MicroPayBalanceIsInsufficient:
                 case CheckoutState.CustomerIsNotOver13:
@@ -302,7 +302,8 @@ namespace AspDotNetStorefront.Controllers
 
                 case CheckoutState.ShoppingCartIsEmpty:
                     return CheckoutAction.Empty;
-
+                case CheckoutState.RecurringScheduleMismatchOnItems:
+                    return CheckoutAction.Complete;
                 case CheckoutState.Valid:
                     return CheckoutAction.Complete;
 
@@ -796,6 +797,7 @@ namespace AspDotNetStorefront.Controllers
                 billingAddress.CardName = context.CreditCard.Name;
                 billingAddress.CardType = context.CreditCard.CardType;
                 billingAddress.CardNumber = context.CreditCard.Number;
+                billingAddress.ExtensionData = context.CreditCard.Cvv;
                 billingAddress.CardExpirationMonth = context.CreditCard.ExpirationDate.Value.Month.ToString();
                 billingAddress.CardExpirationYear = context.CreditCard.ExpirationDate.Value.Year.ToString();
 

@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -42,8 +42,8 @@ namespace AspDotNetStorefront.Controllers
 		public RecurringOrderController(
 			AddressHeaderProvider addressHeaderProvider,
 			AddressSelectListBuilder addressSelectListBuilder,
-			CreditCardSelectListBuilder creditCardSelectListBuilder, 
-			NoticeProvider noticeProvider, 
+			CreditCardSelectListBuilder creditCardSelectListBuilder,
+			NoticeProvider noticeProvider,
 			IPostalCodeLookupProvider postalCodeLookupProvider,
 			AddressViewModelConverter addressViewModelConverter)
 		{
@@ -308,7 +308,7 @@ namespace AspDotNetStorefront.Controllers
 					linkToProduct: AppLogic.AppConfigBool("LinkToProductPageInCart"),
 					recurringOrders: BuildRecurringOrderViewModels(customer));
 			}
-	
+
 			IEnumerable<RecurringOrderViewModel> BuildRecurringOrderViewModels(Customer customer)
 			{
 				var parameters = new[]
@@ -339,12 +339,12 @@ namespace AspDotNetStorefront.Controllers
 
 			RecurringOrderViewModel BuildRecurringOrderViewModel(int recurringOrderId, Customer customer)
 			{
-				var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false);
+				var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false,0);
 				var cartItem = (CartItem)shoppingCart.CartItems[0];
 				var recurringOrder = new Order(recurringOrderId);
 
 				var isPPECorder = recurringOrder.PaymentMethod == AppLogic.ro_PMPayPalExpress;
-				
+
 				var allowUpdate = !isPPECorder
 					&& recurringOrder.PaymentGateway != Gateway.ro_GWPAYPAL
 					&& !AppLogic.IsAdminSite;

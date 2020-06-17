@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System.Linq;
 using System.Web.Mvc;
@@ -70,7 +70,7 @@ namespace AspDotNetStorefront.Controllers
 		public ActionResult AlternativePaymentMethods(bool? paymentMethodComplete)
 		{
 			var customer = HttpContext.GetCustomer();
-			var cart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false);
+			var cart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false,0);
 
 			var alternatePaymentOptions = PaymentOptionProvider.GetPaymentOptions(customer, cart)
 				.Where(po => po.Available)
