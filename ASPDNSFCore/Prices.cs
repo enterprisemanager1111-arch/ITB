@@ -605,16 +605,20 @@ namespace AspDotNetStorefrontCore
 			if(cartItems == null || !cartItems.Any())
 				return 0;
 
-			var persistedCheckoutContextProvider = (IPersistedCheckoutContextProvider)System.Web.Mvc.DependencyResolver.Current.GetService(typeof(IPersistedCheckoutContextProvider));
-			var persistedCheckoutContext = persistedCheckoutContextProvider.LoadCheckoutContext(customer);
-			if(persistedCheckoutContext.SelectedShippingMethodId == null)
-				return 0;
+			//var persistedCheckoutContextProvider = (IPersistedCheckoutContextProvider)System.Web.Mvc.DependencyResolver.Current.GetService(typeof(IPersistedCheckoutContextProvider));
+			//var persistedCheckoutContext = persistedCheckoutContextProvider.LoadCheckoutContext(customer);
+			//if(persistedCheckoutContext.SelectedShippingMethodId == null)
+			//	return 0;
 
 			var cachedShippingMethodsProvider = (ICachedShippingMethodCollectionProvider)System.Web.Mvc.DependencyResolver.Current.GetService(typeof(ICachedShippingMethodCollectionProvider));
 			var shippingMethods = cachedShippingMethodsProvider.Get(customer, address, cartItems, AppLogic.StoreID());
+
+			int shippingId = cartItems[0].ShippingMethodID;
+			if (shippingId == 0)
+				return 0;
 			
 			var shippingCost = shippingMethods
-				.Where(shippingMethod => shippingMethod.Id == persistedCheckoutContext.SelectedShippingMethodId.Value)
+				.Where(shippingMethod => shippingMethod.Id == shippingId)
 				.Select(shippingMethod => shippingMethod.Freight)
 				.FirstOrDefault();
 
