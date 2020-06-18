@@ -1080,7 +1080,7 @@ namespace AspDotNetStorefrontCore
         public bool isRecurring(int OrderNumber, decimal totalLineItemDiscount)
         {
             var _order = new Order(OrderNumber);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, OrderNumber, false, 0, null);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber==0?OrderNumber:_order.ParentOrderNumber, false, 0, null);
             bool Result = false;
             if (totalLineItemDiscount == 0 && _shoppingCart.CartItems.Count() > 0)
             {
@@ -1100,9 +1100,9 @@ namespace AspDotNetStorefrontCore
                 int ProcessCustomerID = Order.GetOrderCustomerID(OrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
 
-                //ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
+                ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
 
-                ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.OrderNumber, false, 0, null);
+                //ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.OrderNumber, false, 0, null);
 
                 if (_shoppingCart.CartItems.Count() > 0)
                 {
