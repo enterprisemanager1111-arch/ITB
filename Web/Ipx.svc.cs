@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -11,6 +11,7 @@ using System.ServiceModel;
 using System.Xml;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontGateways.Processors;
 using AspDotNetStorefrontWSI;
 
 namespace AspDotNetStorefront
@@ -55,7 +56,7 @@ namespace AspDotNetStorefront
             List<ReminderEmail> str = new List<ReminderEmail>();
             try
             {
-                
+
 
 
                 using (var con = new SqlConnection(DB.GetDBConn()))
@@ -108,8 +109,12 @@ namespace AspDotNetStorefront
             return str;
         }
 
+        public string ProcessAllRecurringOrder()
+        {
+            var recurringOrderMgr = new RecurringOrderMgr();
+            return recurringOrderMgr.ProcessRecurringOrderAll().ToString();
+        }
 
 
-      
     }
 }

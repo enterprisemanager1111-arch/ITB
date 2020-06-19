@@ -1068,7 +1068,7 @@ namespace AspDotNetStorefrontCore
                 VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
                 if (intervalDetail != null && intervalDetail.discountpercent > 0)
                 {
-                    discount = discount + ((item.Price * intervalDetail.discountpercent) / 100);
+                    discount = discount + (((item.Price * intervalDetail.discountpercent) / 100)*item.Quantity);
                     if (discount < 0)
                         discount = 0;
                 }
@@ -1082,7 +1082,7 @@ namespace AspDotNetStorefrontCore
             var _order = new Order(OrderNumber);
             ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber==0?OrderNumber:_order.ParentOrderNumber, false, 0, null);
             bool Result = false;
-            if (totalLineItemDiscount == 0 && _shoppingCart.CartItems.Count() > 0)
+            if (totalLineItemDiscount == 0 || _shoppingCart.CartItems.Count() > 0)
             {
                 Result = true;
             }
