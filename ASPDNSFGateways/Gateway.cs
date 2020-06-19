@@ -365,6 +365,9 @@ namespace AspDotNetStorefrontGateways
 
 
                     Decimal CartTotal = cart.Total(true);
+
+
+
                     Decimal dShippingTotal = cart.ShippingTotal(true, true);
                     Decimal dSubTotal = cart.SubTotal(true, false, true, true);
                     Decimal dTaxTotal = cart.TaxTotal();

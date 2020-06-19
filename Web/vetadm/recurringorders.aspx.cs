@@ -60,24 +60,25 @@ namespace AspDotNetStorefrontAdmin
             var output = new StringBuilder();
             var recurringOrderMgr = new RecurringOrderMgr();
 
-            using (var connection = new SqlConnection(DB.GetDBConn()))
-            using (var command = connection.CreateCommand())
-            {
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
+            //using (var connection = new SqlConnection(DB.GetDBConn()))
+            //using (var command = connection.CreateCommand())
+            //{
+            //    command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
+            //    command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
-                connection.Open();
-                using (var reader = command.ExecuteReader())
-                    while (reader.Read())
-                    {
-                        output.AppendFormat(
-                            AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
-                            reader.FieldInt("OriginalRecurringOrderNumber"));
-                        output.Append(recurringOrderMgr.ProcessRecurringOrder(reader.FieldInt("OriginalRecurringOrderNumber")));
-                        output.Append("...<br/>");
-                    }
-            }
+            //    connection.Open();
+            //    using (var reader = command.ExecuteReader())
+            //        while (reader.Read())
+            //        {
+            //            output.AppendFormat(
+            //                AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
+            //                reader.FieldInt("OriginalRecurringOrderNumber"));
+            //            output.Append(recurringOrderMgr.ProcessRecurringOrder(reader.FieldInt("OriginalRecurringOrderNumber")));
+            //            output.Append("...<br/>");
+            //        }
+            //}
 
+            output = recurringOrderMgr.ProcessRecurringOrderAll();
             AlertMessage.PushAlertMessage(
                 output.ToString(),
                 AspDotNetStorefrontControls.AlertMessage.AlertType.Info);

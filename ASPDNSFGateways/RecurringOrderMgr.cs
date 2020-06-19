@@ -24,6 +24,31 @@ namespace AspDotNetStorefrontGateways.Processors
             return ProcessRecurringOrder(OriginalRecurringOrderNumber, String.Empty, DateTime.MinValue, out NewOrderNumber, ShoppingCartRecID);
         }
 
+        public StringBuilder ProcessRecurringOrderAll()
+        {
+            var output = new StringBuilder();
+            var recurringOrderMgr = new RecurringOrderMgr();
+
+            using (var connection = new SqlConnection(DB.GetDBConn()))
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
+                command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
+
+                connection.Open();
+                using (var reader = command.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        output.AppendFormat(
+                            AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
+                            reader.FieldInt("OriginalRecurringOrderNumber"));
+                        output.Append(recurringOrderMgr.ProcessRecurringOrder(reader.FieldInt("OriginalRecurringOrderNumber")));
+                        output.Append("...<br/>");
+                    }
+            }
+            return output;
+        }
+
         // main routine to process any active recurring order (can be subscription autobill or in-cart):
         public String ProcessRecurringOrder(int OriginalRecurringOrderNumber, string XID, DateTime PaymentTime, out int NewOrderNumber, int ShoppingCartRecID = 0)
         {
