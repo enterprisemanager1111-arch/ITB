@@ -1177,6 +1177,7 @@ namespace AspDotNetStorefrontCore
                 {
                     pn += ".xml.config";
                 }
+
                 var package = new XmlPackage(
                     packageName: XmlPackageName,
                     customer: ThisCustomer,

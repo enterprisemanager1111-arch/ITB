@@ -112,6 +112,7 @@ namespace AspDotNetStorefront
         public string ProcessAllRecurringOrder()
         {
             var recurringOrderMgr = new RecurringOrderMgr();
+            //return "Sucessfully process.";
             return recurringOrderMgr.ProcessRecurringOrderAll().ToString();
         }
 

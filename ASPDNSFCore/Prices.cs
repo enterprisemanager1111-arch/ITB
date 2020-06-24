@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,8 @@ using System.Text;
 using System.Web;
 using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefront.Checkout;
+using AspDotNetStorefront.Promotions;
+using static AspDotNetStorefront.Promotions.PromotionDiscountBase;
 
 namespace AspDotNetStorefrontCore
 {
@@ -367,7 +369,7 @@ namespace AspDotNetStorefrontCore
 		}
 
 		/// <summary>
-		/// 
+		///
 		/// </summary>
 		/// <param name="shipCost"></param>
 		/// <param name="addressID"></param>
@@ -381,7 +383,7 @@ namespace AspDotNetStorefrontCore
 		}
 
 		/// <summary>
-		/// 
+		///
 		/// </summary>
 		/// <returns></returns>
 		public static decimal ShippingTax(Decimal shipCost, Address shipAddr, Customer thisCustomer)
@@ -473,34 +475,38 @@ namespace AspDotNetStorefrontCore
 				if(cartItem.QuantityDiscountID > 0)
 					price = GetQuantityDiscount(cartItem, customer);
 
-				// Promotions: If there are any promotions assigned to the cart, we need to look at each discount and see if there are any line item level
-				//  discounts and decrement the price by the amount.
-				if(cartItem.ThisShoppingCart.DiscountResults != null)
-				{
-					foreach(var discountResult in cartItem.ThisShoppingCart.DiscountResults)
-					{
-						foreach(var discountedItem in discountResult.DiscountedItems.Where(di => di.ShoppingCartRecordId == cartItem.ShoppingCartRecordID))
-						{
-							price += ((discountedItem.Quantity != 0) ? discountedItem.DiscountAmount / discountedItem.Quantity : 0);
-							if(price < 0)
-								price = 0;
+                // Promotions: If there are any promotions assigned to the cart, we need to look at each discount and see if there are any line item level
+                //  discounts and decrement the price by the amount.
+                if (cartItem.ThisShoppingCart.DiscountResults != null)
+                {
+                    foreach (var discountResult in cartItem.ThisShoppingCart.DiscountResults)
+                    {
+                        foreach (var discountedItem in discountResult.DiscountedItems.Where(di => di.ShoppingCartRecordId == cartItem.ShoppingCartRecordID))
+                        {
+                            price += ((discountedItem.Quantity != 0) ? discountedItem.DiscountAmount / discountedItem.Quantity : 0);
+                            if (price < 0)
+                                price = 0;
                             isDiscountApplied = true;
-						}
-					}
-				}
-                if (isDiscountApplied == false)
+                        }
+                    }
+                }
+
+                //if (isDiscountApplied == false)
+                //{
+                if (cartItem.RecurringIntervalType > 1)
                 {
                     VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-                    if (intervalDetail!=null &&  intervalDetail.discountpercent > 0)
+                    if (intervalDetail != null && intervalDetail.discountpercent > 0)
                     {
                         price = price - ((price * intervalDetail.discountpercent) / 100);
                         if (price < 0)
                             price = 0;
                     }
                 }
+                   // }
             }
 
-           
+
 
 			// If the item is taxable and we're either not excluding the tax, or vat is enabled and the tax is inclusive.
 			if(cartItem.IsTaxable && (includeTax || (vatEnabled && customer.VATSettingReconciled == VATSettingEnum.ShowPricesInclusiveOfVAT)))
@@ -616,7 +622,7 @@ namespace AspDotNetStorefrontCore
 			int shippingId = cartItems[0].ShippingMethodID;
 			if (shippingId == 0)
 				return 0;
-			
+
 			var shippingCost = shippingMethods
 				.Where(shippingMethod => shippingMethod.Id == shippingId)
 				.Select(shippingMethod => shippingMethod.Freight)
@@ -659,9 +665,17 @@ namespace AspDotNetStorefrontCore
 			var orderDiscount = 0.00M;
 			if(includeDiscount && cic.HasDiscountResults)
 			{
-				orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
+                int? sequencenumber = cic.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts?.FirstOrDefault().SequenceNumber;
 
-				if (roundBeforeTotaling)
+                if (sequencenumber != null && sequencenumber == 2)
+                {
+                    decimal cictotal = cic.Where(x => x.RecurringIntervalType <= 1 || x.IsRecurring==false).Select(x => x.Price).Sum();
+
+                    //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
+                    OrderPromotionDiscount orderPromotionDiscount = (OrderPromotionDiscount)cic.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts.FirstOrDefault();
+                    orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                }
+                if (roundBeforeTotaling)
 					orderDiscount = Math.Round(orderDiscount, 2, MidpointRounding.AwayFromZero);
 			}
 
@@ -714,7 +728,7 @@ namespace AspDotNetStorefrontCore
 		#region GetQuantityDiscount
 
 		/// <summary>
-		/// 
+		///
 		/// </summary>
 		/// <param name="productId"></param>
 		/// <param name="quantity"></param>
@@ -1087,7 +1101,7 @@ namespace AspDotNetStorefrontCore
             return pr;
         }
         // JK 8/19/2019
-       
+
 
 
 
@@ -1217,7 +1231,7 @@ namespace AspDotNetStorefrontCore
 			return pr;
 		}
 
-       
+
         /// <summary>
         /// Used for backwards compatibility with XSLTExtensionBase.GetUpsellVariantPrice
         /// </summary>
@@ -1267,9 +1281,9 @@ namespace AspDotNetStorefrontCore
 
 			var productId = 0;
 			var variantId = 0;
-			if(int.TryParse(sProductId, out productId) 
-				&& int.TryParse(sVariantID, out variantId) 
-				&& productId > 0 
+			if(int.TryParse(sProductId, out productId)
+				&& int.TryParse(sVariantID, out variantId)
+				&& productId > 0
 				&& variantId > 0)
 			{
 				string stockStatusText = xsltExtensionBase.GetStockStatusText(sProductId, sVariantID, "Product");
@@ -1304,7 +1318,7 @@ namespace AspDotNetStorefrontCore
 			}
 
 			decimal variantPrice;
-			
+
 			if(customer.CustomerLevelID == 0 || (customer.LevelDiscountPct == 0.0M && extendedPrice == 0.0M))
 			{
 				// show consumer pricing (e.g. level 0):
@@ -1314,14 +1328,14 @@ namespace AspDotNetStorefrontCore
 			}
 			else
 			{
-				variantPrice = extendedPrice == 0.0M 
-					? price 
+				variantPrice = extendedPrice == 0.0M
+					? price
 					: extendedPrice;
 
 				if(customer.LevelDiscountPct != 0.0M && (extendedPrice == 0.0M || (extendedPrice > 0.0M && customer.DiscountExtendedPrices)))
 					variantPrice = variantPrice * (1.00M - (customer.LevelDiscountPct / 100.0M)) * (vatEnabled ? taxMultiplier : 1.0M);
 			}
-			
+
 			return upsellDiscountPercent * variantPrice;
 		}
 

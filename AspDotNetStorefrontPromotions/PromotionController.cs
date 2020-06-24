@@ -85,6 +85,7 @@ namespace AspDotNetStorefront.Promotions
             List<DiscountedItem> discountedItems = new List<DiscountedItem>();
 			foreach (IPromotionDiscount promotionDiscount in promotionUsage.Promotion.PromotionDiscounts)
 			{
+
                 IDiscountResult result = promotionDiscount.ApplyPromotion(promotionUsage, ruleContext, discountContext, resultFactory);
                 if(result.DiscountedItems != null)
                     discountedItems.AddRange(result.DiscountedItems);
@@ -95,7 +96,6 @@ namespace AspDotNetStorefront.Promotions
                 retVal.GiftProductTotal += result.GiftProductTotal;
 			}
             retVal.DiscountedItems = discountedItems;
-
 			return retVal;
 		}
 

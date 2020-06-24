@@ -14,6 +14,7 @@ using System.Web.Mvc;
 using System.Xml.Serialization;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Promotions;
+using static AspDotNetStorefront.Promotions.PromotionDiscountBase;
 using PromotionsData = AspDotNetStorefront.Promotions.Data;
 
 namespace AspDotNetStorefrontCore
@@ -357,6 +358,7 @@ namespace AspDotNetStorefrontCore
                 var promotionDiscountContext = CreateDiscountContext(discountContext, discountableItems);
                 var discountResult = promotionController
                     .ApplyPromotion(discountPair.Key, promotionRuleContext, promotionDiscountContext, () => new SimpleDiscountResult(), CreatePromotionController());
+                discountResult.SequenceType = (PromotionSequence)discountPair.Value.SequenceNumber;
 
                 if (discountResult != null)
                     discountResults.Add(discountResult);
@@ -684,7 +686,6 @@ namespace AspDotNetStorefrontCore
                 ZipCode = cart.ThisCustomer.PrimaryShippingAddress.Zip,
                 CountryCode = cart.ThisCustomer.PrimaryShippingAddress.Country,
                 ShippingTotal = cart.ShippingTotal(true, true),
-                SubTotal = cart.SubTotal(includeDiscounts, false, true, true),
                 ExcludeStates = excludeConfig.Length > 0 ? excludeConfig.Split(',') : null,
                 FilterByStore = filterByStore,
                 AddItemToCart = (int productId, int variantId, int quantity) =>
@@ -692,6 +693,7 @@ namespace AspDotNetStorefrontCore
                     var cartActionProvider = DependencyResolver.Current.GetService<CartActionProvider>();
                     return cartActionProvider.PromotionAdd(cart.ThisCustomer, cart.CartType, productId, variantId, quantity);
                 },
+                SubTotal = cart.SubTotal(includeDiscounts, false, true, true),
                 CartType = (int?)cart.CartType
             };
 
