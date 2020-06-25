@@ -737,7 +737,7 @@ namespace AspDotNetStorefrontCore
                 promotionUsage.DateApplied = DateTime.Now;
                 promotionUsage.LineItemDiscountAmount = result.LineItemTotal;
                 promotionUsage.ShippingDiscountAmount = result.ShippingTotal;
-                promotionUsage.OrderDiscountAmount = result.OrderTotal;
+                promotionUsage.OrderDiscountAmount = Math.Round(result.OrderTotal, 2, MidpointRounding.AwayFromZero);
                 promotionUsage.DiscountAmount = result.TotalDiscount;
                 promotionUsage.Complete = true;
 

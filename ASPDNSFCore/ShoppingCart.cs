@@ -370,6 +370,23 @@ namespace AspDotNetStorefrontCore
                 new SqlParameter("storeId", AppLogic.StoreID()));
         }
 
+        public static int NumOfCartItems(int OrderNumber)
+        {
+           
+            var query =
+                @"select count(sc.Quantity) N
+				from Orders_ShoppingCart sc with(nolock)
+				
+				where 
+					sc.ordernumber = @ordernumber
+					";
+
+            return DB.GetSqlN(
+                query,
+                new SqlParameter("ordernumber", OrderNumber));
+        }
+
+
         [Obsolete("This method is Deprecated, and has been replaced with the new AspDotNetStorefrontCore.CartItemManagementProvider class. Please update any calling code accordingly.")]
         public bool CheckInventory(int customerId, out InventoryTrimmedReason reason)
         {
@@ -1481,9 +1498,17 @@ namespace AspDotNetStorefrontCore
                 var ruleContext = PromotionManager.CreateRuleContext(this);
                 if (AppLogic.CustomerLevelAllowsCoupons(ruleContext.CustomerLevel))
                 {
+                    var cartItem = CartItems.Where(x => x.IsRecurring == false);
+                    ruleContext.SubTotal = 0.0M;
+                    foreach (var item in cartItem)
+                    {
+                        ruleContext.SubTotal += item.Price;
+                        
+                    }
                     PromotionManager.AutoAssignPromotions(ThisCustomer.CustomerID, ruleContext);
                     PromotionManager.PrioritizePromotions(ruleContext);
                     DiscountResults = PromotionManager.GetDiscountResultList(ruleContext);
+                    ruleContext = PromotionManager.CreateRuleContext(this);
                 }
             }
             else if (CartType != CartTypeEnum.WishCart) // We only want to clear promos if this cart type is not a wishlist
@@ -1495,6 +1520,25 @@ namespace AspDotNetStorefrontCore
                 // Reset auto assigned anytime the cart is emptied out so that users won't have auto assigned only happen once per session.
                 PromotionManager.ResetAutoAssignedPromotions(ThisCustomer.CustomerID);
             }
+        }
+
+        public decimal GetpromoDiscount(int ordernumber,Customer customer)
+        {
+            decimal discount = 0.0M;
+            IList<IDiscountResult> DiscountResults = new List<IDiscountResult>();
+            var ruleContext = PromotionManager.CreateRuleContext(this);
+            if (AppLogic.CustomerLevelAllowsCoupons(ruleContext.CustomerLevel))
+            {
+                PromotionManager.AutoAssignPromotions(customer.CustomerID, ruleContext);
+                PromotionManager.PrioritizePromotions(ruleContext);
+                DiscountResults = PromotionManager.GetDiscountResultList(ruleContext);
+
+                decimal cictotal = this.CartItems.Where(x => x.RecurringIntervalType <= 1 || x.IsRecurring == false).Select(x => x.Price).Sum();
+                OrderPromotionDiscount orderPromotionDiscount = (OrderPromotionDiscount)this.CartItems.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts.FirstOrDefault();
+                discount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                return discount;
+            }
+          return discount;
         }
 
         public string GetInventoryTrimmedUserMessage(InventoryTrimmedReason reason)

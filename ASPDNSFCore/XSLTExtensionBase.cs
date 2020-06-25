@@ -18,6 +18,8 @@ using System.Web.Mvc.Html;
 using System.Web.Routing;
 using System.Xml;
 using System.Xml.XPath;
+using AspDotNetStorefront.Caching.ObjectCaching;
+using AspDotNetStorefront.Promotions;
 using AspDotNetStorefront.Routing;
 
 namespace AspDotNetStorefrontCore
@@ -25,7 +27,7 @@ namespace AspDotNetStorefrontCore
     public class InputValidator
     {
         private String m_RoutineName = String.Empty;
-
+        //readonly ICachedShoppingCartProvider CachedShoppingCartProvider;
         public InputValidator(String RoutineName)
         {
             m_RoutineName = RoutineName;
@@ -1061,14 +1063,14 @@ namespace AspDotNetStorefrontCore
         public virtual string GetRecurenceDiscount(int OrderNumber)
         {
             Order _order = new Order(OrderNumber);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber==0?_order.OrderNumber:_order.ParentOrderNumber, false, 0, null);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
             decimal discount = 0;
             foreach (var item in _shoppingCart.CartItems)
             {
                 VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
                 if (intervalDetail != null && intervalDetail.discountpercent > 0)
                 {
-                    discount = discount + (((item.Price * intervalDetail.discountpercent) / 100)*item.Quantity);
+                    discount = discount + (((item.Price * intervalDetail.discountpercent) / 100) * item.Quantity);
                     if (discount < 0)
                         discount = 0;
                 }
@@ -1080,14 +1082,57 @@ namespace AspDotNetStorefrontCore
         public bool isRecurring(int OrderNumber, decimal totalLineItemDiscount)
         {
             var _order = new Order(OrderNumber);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber==0?OrderNumber:_order.ParentOrderNumber, false, 0, null);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? OrderNumber : _order.ParentOrderNumber, false, 0, null);
+
             bool Result = false;
+            int TotalcartItem = ShoppingCart.NumOfCartItems(OrderNumber);
             if (totalLineItemDiscount == 0 || _shoppingCart.CartItems.Count() > 0)
             {
                 Result = true;
             }
             return Result;
         }
+        public bool isAllItemRecurring(int OrderNumber)
+        {
+            var _order = new Order(OrderNumber);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? OrderNumber : _order.ParentOrderNumber, false, 0, null);
+
+            bool Result = true;
+            int TotalcartItem = ShoppingCart.NumOfCartItems(OrderNumber);
+            if (_shoppingCart.CartItems.Count() == TotalcartItem)
+            {
+                Result = false;
+            }
+            return Result;
+        }
+
+        public string GetOrderDiscount(int OrderNumber)
+        {
+            Order _order = new Order(OrderNumber);
+            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
+            decimal discount = 0;
+            foreach (var item in _shoppingCart.CartItems)
+            {
+                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
+                if (intervalDetail != null && intervalDetail.discountpercent > 0)
+                {
+                    discount = discount + (((item.Price * intervalDetail.discountpercent) / 100) * item.Quantity);
+                    if (discount < 0)
+                        discount = 0;
+                }
+            }
+            discount = discount  * -1;
+            decimal PromoDisc = DB.GetSqlNDecimal(@"
+                        SELECT OrderDiscountAmount as N
+                        FROM PromotionUsage
+                        WHERE OrderId = @OrderId",
+                              new SqlParameter("OrderId", OrderNumber));
+            discount = discount + PromoDisc;
+            discount= Math.Round(discount, 2, MidpointRounding.AwayFromZero);
+            return FormatCurrency(discount.ToString());
+        }
+
+
         public virtual string getRecuring(int OrderNumber)
         {
             try
