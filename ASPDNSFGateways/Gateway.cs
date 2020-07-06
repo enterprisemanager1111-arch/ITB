@@ -370,6 +370,7 @@ namespace AspDotNetStorefrontGateways
 
                     Decimal dShippingTotal = cart.ShippingTotal(true, true);
                     Decimal dSubTotal = cart.SubTotal(true, false, true, true);
+                    Decimal RecurringDiscount = cart.RecurringDiscount();
                     Decimal dTaxTotal = cart.TaxTotal();
                     Decimal NetTotal = CartTotal - CommonLogic.IIF(cart.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotal < cart.Coupon.DiscountAmount, CartTotal, cart.Coupon.DiscountAmount), 0);
 
@@ -386,7 +387,8 @@ namespace AspDotNetStorefrontGateways
                         UseBillingAddress.UpdateDB();
                     }
 
-                    sql.Append("insert into Orders(OrderNumber,OrderGUID,VATRegistrationID,TransactionType,CartType,LocaleSetting,OrderWeight,TransactionState,PONumber,StoreVersion,CustomerID,Referrer,OrderNotes,FinalizationData,CustomerServiceNotes,OrderOptions,PaymentMethod,LastIPAddress,CustomerGUID,SkinID,LastName,FirstName,EMail,Phone,Notes,RegisterDate,AffiliateID,CouponCode,CouponType,CouponDescription,CouponDiscountAmount,CouponDiscountPercent,CouponIncludesFreeShipping,OKToEMail,Deleted,BillingEqualsShipping,BillingLastName,BillingFirstName,BillingCompany,BillingAddress1,BillingAddress2,BillingSuite,BillingCity,BillingState,BillingZip,BillingCountry,BillingPhone,ShippingLastName,ShippingFirstName,ShippingCompany,ShippingResidenceType,ShippingAddress1,ShippingAddress2,ShippingSuite,ShippingCity,ShippingState,ShippingZip,ShippingCountry,ShippingPhone,ShippingMethodID,ShippingMethod,ShippingCalculationID,RTShipRequest,RTShipResponse,CardType,CardName,Last4,CardExpirationMonth,CardExpirationYear,CardStartDate,CardIssueNumber,OrderSubtotal,OrderTax,OrderShippingCosts,OrderTotal,AuthorizationResult,AuthorizationCode,AuthorizationPNREF,TransactionCommand, StoreID) values (");
+                    sql.Append("insert into Orders(RecurringDiscount,OrderNumber,OrderGUID,VATRegistrationID,TransactionType,CartType,LocaleSetting,OrderWeight,TransactionState,PONumber,StoreVersion,CustomerID,Referrer,OrderNotes,FinalizationData,CustomerServiceNotes,OrderOptions,PaymentMethod,LastIPAddress,CustomerGUID,SkinID,LastName,FirstName,EMail,Phone,Notes,RegisterDate,AffiliateID,CouponCode,CouponType,CouponDescription,CouponDiscountAmount,CouponDiscountPercent,CouponIncludesFreeShipping,OKToEMail,Deleted,BillingEqualsShipping,BillingLastName,BillingFirstName,BillingCompany,BillingAddress1,BillingAddress2,BillingSuite,BillingCity,BillingState,BillingZip,BillingCountry,BillingPhone,ShippingLastName,ShippingFirstName,ShippingCompany,ShippingResidenceType,ShippingAddress1,ShippingAddress2,ShippingSuite,ShippingCity,ShippingState,ShippingZip,ShippingCountry,ShippingPhone,ShippingMethodID,ShippingMethod,ShippingCalculationID,RTShipRequest,RTShipResponse,CardType,CardName,Last4,CardExpirationMonth,CardExpirationYear,CardStartDate,CardIssueNumber,OrderSubtotal,OrderTax,OrderShippingCosts,OrderTotal,AuthorizationResult,AuthorizationCode,AuthorizationPNREF,TransactionCommand, StoreID) values (");
+                    sql.Append(Localization.CurrencyStringForDBWithoutExchangeRate(RecurringDiscount) + ",");
                     sql.Append(OrderNumber.ToString() + ",");
                     sql.Append(DB.SQuote(orderGUID) + ",");
                     sql.Append(DB.SQuote(cart.ThisCustomer.VATRegistrationID) + ",");
@@ -1376,7 +1378,7 @@ namespace AspDotNetStorefrontGateways
                        + string.Format("inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a left join ProductStore b on a.ProductID = b.ProductID where ({0} = 0 or b.StoreID = a.StoreID)) productstore "
                        + "on sc.ProductID = productstore.ProductID and sc.StoreID = productstore.StoreID ", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0))
                        + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0) and sc.ShoppingCartRecID={4} and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
-                       +(int)cart.CartType, customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID(), ShoppingCartRecID)
+                       +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID(), ShoppingCartRecID)
                        + RecurringOrderSql;
                 }
                 DB.ExecuteSQL(sql4);

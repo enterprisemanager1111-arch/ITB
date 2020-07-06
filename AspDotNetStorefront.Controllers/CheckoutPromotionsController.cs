@@ -29,7 +29,7 @@ namespace AspDotNetStorefront.Controllers
         {
             var customer = HttpContext.GetCustomer();
             var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
-            var recurringcart = cart.CartItems.Where(x => x.IsRecurring == true);
+            var recurringcart = cart.CartItems.Where(x => x.IsRecurring == true && x.RecurringIntervalType>1);
 
             var promotions = !cart.PromotionsEnabled
                 ? Enumerable.Empty<PromotionViewModel>()

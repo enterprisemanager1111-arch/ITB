@@ -372,7 +372,7 @@ namespace AspDotNetStorefrontCore
 
         public static int NumOfCartItems(int OrderNumber)
         {
-           
+
             var query =
                 @"select count(sc.Quantity) N
 				from Orders_ShoppingCart sc with(nolock)
@@ -1458,6 +1458,11 @@ namespace AspDotNetStorefrontCore
             return Prices.SubTotal(includeDiscount, onlyIncludeTaxableItems, includeDownloadItems, includeFreeShippingItems, includeSystemItems, useCustomerCurrencySetting, forShippingAddressId, excludeTax, CartItems, ThisCustomer, OrderOptions, OriginalRecurringOrderNumber, OnlyLoadRecurringItemsThatAreDue, includeShippingNotRequiredItems);
         }
 
+        public decimal RecurringDiscount()
+        {
+            return Prices.RecurringDiscount(CartItems);
+        }
+
         public void ApplyShippingRules()
         {
             if (AppLogic.AppConfigBool("SurpressCartShippingRulesCode"))
@@ -1498,12 +1503,12 @@ namespace AspDotNetStorefrontCore
                 var ruleContext = PromotionManager.CreateRuleContext(this);
                 if (AppLogic.CustomerLevelAllowsCoupons(ruleContext.CustomerLevel))
                 {
-                    var cartItem = CartItems.Where(x => x.IsRecurring == false);
+                    var cartItem = CartItems.Where(x => x.IsRecurring == false || (x.IsRecurring == true && x.RecurringIntervalType <= 1));
                     ruleContext.SubTotal = 0.0M;
                     foreach (var item in cartItem)
                     {
                         ruleContext.SubTotal += item.Price;
-                        
+
                     }
                     PromotionManager.AutoAssignPromotions(ThisCustomer.CustomerID, ruleContext);
                     PromotionManager.PrioritizePromotions(ruleContext);
@@ -1522,7 +1527,7 @@ namespace AspDotNetStorefrontCore
             }
         }
 
-        public decimal GetpromoDiscount(int ordernumber,Customer customer)
+        public decimal GetpromoDiscount(int ordernumber, Customer customer)
         {
             decimal discount = 0.0M;
             IList<IDiscountResult> DiscountResults = new List<IDiscountResult>();
@@ -1538,7 +1543,7 @@ namespace AspDotNetStorefrontCore
                 discount = -(cictotal * orderPromotionDiscount.DiscountAmount);
                 return discount;
             }
-          return discount;
+            return discount;
         }
 
         public string GetInventoryTrimmedUserMessage(InventoryTrimmedReason reason)
