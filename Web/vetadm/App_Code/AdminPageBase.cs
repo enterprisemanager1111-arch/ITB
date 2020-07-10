@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Web;
@@ -29,46 +29,56 @@ namespace AspDotNetStorefront.Admin
 
 		public AdminPageBase()
 		{
-            ThisCustomer = HttpContext.Current.GetCustomer();
-			LocaleSetting = Localization.GetDefaultLocale();
+            try
+            {
+                ThisCustomer = HttpContext.Current.GetCustomer();
+                LocaleSetting = Localization.GetDefaultLocale();
+            }
+            catch(Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.Informational,MessageSeverityEnum.Error);
+            }
 		}
 
 		protected override void OnPreInit(EventArgs e)
 		{
-           
             // Redirect to HTTPS if needed
             if (AppLogic.IsAdminSite
                     && AppLogic.OnLiveServer()
                     && AppLogic.UseSSL()
                     && !CommonLogic.IsSecureConnection())
                 {
-              
+
                 var secureUrl = new UriBuilder(Request.Url)
                     {
                         Scheme = Uri.UriSchemeHttps,
                         Port = -1,
                     };
 
-
                 Response.Redirect(secureUrl.ToString());
                 }
 
-         
-            // Set content security policy headers
-            new ContentSecurityPolicy()
-                    .Enforce(new HttpResponseWrapper(HttpContext.Current.Response));
+            try
+            {
+                // Set content security policy headers
+                new ContentSecurityPolicy()
+                        .Enforce(new HttpResponseWrapper(HttpContext.Current.Response));
 
                 // Disable caching
                 Response.Cache.SetCacheability(HttpCacheability.NoCache);
 
-           
-            // Configure the page
-            var pageName = CommonLogic.GetThisPageName(false).Replace(".aspx", "");
+                // Configure the page
+                var pageName = CommonLogic.GetThisPageName(false).Replace(".aspx", "");
                 Page.Title = AppLogic.GetString(string.Format("admin.title.{0}", pageName));
                 Page.Theme = "Admin_Default";
-          
-            base.OnPreInit(e);
-           
+                base.OnPreInit(e);
+            }
+            catch(Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.Informational, MessageSeverityEnum.Error);
+
+            }
+
 		}
 
 		protected string CreateLinkText(object value)
