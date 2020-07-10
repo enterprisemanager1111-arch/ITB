@@ -1075,7 +1075,7 @@ namespace AspDotNetStorefrontCore
             //        if (discount < 0)
             //            discount = 0;
             //    }
-            //} 
+            //}
             #endregion
 
             decimal RecurringDiscount = DB.GetSqlNDecimal(@"
@@ -1087,20 +1087,20 @@ namespace AspDotNetStorefrontCore
         }
         public bool isRecurring(int OrderNumber, decimal totalLineItemDiscount)
         {
-            var _order = new Order(OrderNumber);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? OrderNumber : _order.ParentOrderNumber, false, 0, null);
+            //var _order = new Order(OrderNumber);
+            //ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, m_ThisCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? OrderNumber : _order.ParentOrderNumber, false, 0, null);
 
-            bool Result = false;
+            bool Result = true;
             decimal RecurringDiscount = DB.GetSqlNDecimal(@"
                         SELECT RecurringDiscount as N
                         FROM orders
                         WHERE OrderNumber = @OrderNumber",
                             new SqlParameter("OrderNumber", OrderNumber));
-            int TotalcartItem = ShoppingCart.NumOfCartItems(OrderNumber);
-            if (totalLineItemDiscount == 0 || _shoppingCart.CartItems.Count() > 0)
-            {
-                Result = true;
-            }
+            //int TotalcartItem = ShoppingCart.NumOfCartItems(OrderNumber);
+            //if (totalLineItemDiscount == 0 || _shoppingCart.CartItems.Count() > 0)
+            //{
+            //    Result = true;
+            //}
             if (RecurringDiscount == 0)
             {
                 Result = false;
@@ -1136,7 +1136,7 @@ namespace AspDotNetStorefrontCore
             //            discount = 0;
             //    }
             //}
-            //discount = discount * -1; 
+            //discount = discount * -1;
             #endregion
             decimal Discount = DB.GetSqlNDecimal(@"
                         SELECT RecurringDiscount as N
@@ -1181,8 +1181,9 @@ namespace AspDotNetStorefrontCore
                             Name += "Your next shipment date is:- " + item.NextRecurringShipDate.ToString("MM/dd/yyyy") + "<br/>";
                         }
                         Name = Name.Substring(0, Name.Length - 5);
+                        msg = "<strong><span style='color: #a52a2a;'>This is recurring Order <br/>" + Name + "</span><br />";
                     }
-                    msg = "<strong><span style='color: #a52a2a;'>This is recurring Order <br/>" + Name + "</span><br />";
+
                 }
                 //else if (_order.CartItems.Count() > 0 && _order.CartItems.Where(x => x.RecurringIntervalType > 1).Count() > 0)
                 //{
