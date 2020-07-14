@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Drawing;
@@ -79,9 +79,9 @@ namespace AspDotNetStorefrontCore
         /// <returns>Returns True if contains Invalid Character </returns>
         static public Boolean HasInvalidChar(String s)
         {
-                              
+
             return !Regex.IsMatch(s,@"^[^<>`~!/@\#}$%:;)(_^{&*=|'+]+$");
-                     
+
         }
 
         static public System.Drawing.Image LoadImage(String url)
@@ -104,7 +104,7 @@ namespace AspDotNetStorefrontCore
 
             bmPhoto.SetResolution(imgPhoto.HorizontalResolution, imgPhoto.VerticalResolution);
 
-            //load the Bitmap into a Graphics object 
+            //load the Bitmap into a Graphics object
             Graphics grPhoto = Graphics.FromImage(bmPhoto);
             grPhoto.InterpolationMode = InterpolationMode.HighQualityBicubic;
             grPhoto.SmoothingMode = SmoothingMode.HighQuality;
@@ -113,9 +113,9 @@ namespace AspDotNetStorefrontCore
             //create a image object containing the watermark
             Image imgWatermark = null;
             int wmWidth = 0;
-            int wmHeight = 0;		
+            int wmHeight = 0;
             string imageUrl = SafeMapPath(CopyrightImageUrl).ToLower();
-                
+
 			if(FileExists(imageUrl))
 			{
 				if(imageUrl.IndexOf("controls") != -1)
@@ -124,7 +124,7 @@ namespace AspDotNetStorefrontCore
 				}
 				imgWatermark = new Bitmap(imageUrl);
 				wmWidth = imgWatermark.Width;
-				wmHeight = imgWatermark.Height;             
+				wmHeight = imgWatermark.Height;
 			}
 
             //------------------------------------------------------------
@@ -138,15 +138,15 @@ namespace AspDotNetStorefrontCore
             grPhoto.DrawImage(
                 imgPhoto,                               // Photo Image object
                 new Rectangle(0, 0, phWidth, phHeight), // Rectangle structure
-                0,                                      // x-coordinate of the portion of the source image to draw. 
-                0,                                      // y-coordinate of the portion of the source image to draw. 
-                phWidth,                                // Width of the portion of the source image to draw. 
-                phHeight,                               // Height of the portion of the source image to draw. 
-                GraphicsUnit.Pixel);                    // Units of measure 
+                0,                                      // x-coordinate of the portion of the source image to draw.
+                0,                                      // y-coordinate of the portion of the source image to draw.
+                phWidth,                                // Width of the portion of the source image to draw.
+                phHeight,                               // Height of the portion of the source image to draw.
+                GraphicsUnit.Pixel);                    // Units of measure
 
             //-------------------------------------------------------
-            //to maximize the size of the Copyright message we will 
-            //test multiple Font sizes to determine the largest posible 
+            //to maximize the size of the Copyright message we will
+            //test multiple Font sizes to determine the largest posible
             //font we can use for the width of the Photograph
             //define an array of point sizes you would like to consider as possiblities
             //-------------------------------------------------------
@@ -168,7 +168,7 @@ namespace AspDotNetStorefrontCore
                     break;
             }
 
-            //Since all photographs will have varying heights, determine a 
+            //Since all photographs will have varying heights, determine a
             //position 5% from the bottom of the image
             int OffsetPercentage = AppLogic.AppConfigUSInt("Watermark.OffsetFromBottomPercentage");
             if (OffsetPercentage == 0)
@@ -177,7 +177,7 @@ namespace AspDotNetStorefrontCore
             }
             int yPixlesFromBottom = (int)(phHeight * (OffsetPercentage / 100.0));
 
-            //Now that we have a point size use the Copyrights string height 
+            //Now that we have a point size use the Copyrights string height
             //to determine a y-coordinate to draw the string of the photograph
             float yPosFromBottom = ((phHeight - yPixlesFromBottom) - (crSize.Height / 2.0F));
 
@@ -221,12 +221,12 @@ namespace AspDotNetStorefrontCore
                 //Load this Bitmap into a new Graphic Object
                 Graphics grWatermark = Graphics.FromImage(bmWatermark);
 
-                //To achieve a transulcent watermark we will apply (2) color 
-                //manipulations by defineing a ImageAttributes object and 
+                //To achieve a transulcent watermark we will apply (2) color
+                //manipulations by defineing a ImageAttributes object and
                 //seting (2) of its properties.
                 ImageAttributes imageAttributes = new ImageAttributes();
 
-                //The first step in manipulating the watermark image is to replace 
+                //The first step in manipulating the watermark image is to replace
                 //the background color with one that is trasparent (Alpha=0, R=0, G=0, B=0)
                 //to do this we will use a Colormap and use this to define a RemapTable
                 ColorMap colorMap = new ColorMap();
@@ -240,16 +240,16 @@ namespace AspDotNetStorefrontCore
 
                 imageAttributes.SetRemapTable(remapTable, ColorAdjustType.Bitmap);
 
-                //The second color manipulation is used to change the opacity of the 
-                //watermark.  This is done by applying a 5x5 matrix that contains the 
-                //coordinates for the RGBA space.  By setting the 3rd row and 3rd column 
+                //The second color manipulation is used to change the opacity of the
+                //watermark.  This is done by applying a 5x5 matrix that contains the
+                //coordinates for the RGBA space.  By setting the 3rd row and 3rd column
                 //to 0.1f we achive a level of opacity
-                float[][] colorMatrixElements = {   new float[] {1.0f,  0.0f,  0.0f,  0.0f, 0.0f},       
-													new float[] {0.0f,  1.0f,  0.0f,  0.0f, 0.0f},        
-													new float[] {0.0f,  0.0f,  1.0f,  0.0f, 0.0f},        
-													new float[] {0.0f,  0.0f,  0.0f,  0.1f, 0.0f},        
+                float[][] colorMatrixElements = {   new float[] {1.0f,  0.0f,  0.0f,  0.0f, 0.0f},
+													new float[] {0.0f,  1.0f,  0.0f,  0.0f, 0.0f},
+													new float[] {0.0f,  0.0f,  1.0f,  0.0f, 0.0f},
+													new float[] {0.0f,  0.0f,  0.0f,  0.1f, 0.0f},
 													new float[] {0.0f,  0.0f,  0.0f,  0.0f, 1.0f}};
-                
+
                 if (WatermarkOpacity != 0.0F)
                 {
                     colorMatrixElements[3][3] = WatermarkOpacity;
@@ -266,8 +266,8 @@ namespace AspDotNetStorefrontCore
 
                 grWatermark.DrawImage(imgWatermark,
                     new Rectangle(xPosOfWm, yPosOfWm, wmWidth, wmHeight),  //Set the detination Position
-                    0,                  // x-coordinate of the portion of the source image to draw. 
-                    0,                  // y-coordinate of the portion of the source image to draw. 
+                    0,                  // x-coordinate of the portion of the source image to draw.
+                    0,                  // y-coordinate of the portion of the source image to draw.
                     wmWidth,            // Watermark Width
                     wmHeight,		    // Watermark Height
                     GraphicsUnit.Pixel, // Unit of measurment
@@ -414,7 +414,6 @@ namespace AspDotNetStorefrontCore
         static public String GetThisPageName(bool includePath)
         {
             String s = CommonLogic.ServerVariables("SCRIPT_NAME");
-          
             if (!includePath)
             {
                 int ix = s.LastIndexOf("/");

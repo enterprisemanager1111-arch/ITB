@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -142,7 +142,7 @@ namespace AspDotNetStorefrontCore
                 return AppLogic.AppConfigUSInt("ZoneIDForNoMatch"); // something bad as input zip
             }
             int ZoneID = 0;
-            
+
             using (var dbconn = DB.dbConn())
             {
                 dbconn.Open();
@@ -625,7 +625,7 @@ namespace AspDotNetStorefrontCore
         }
 
         static public string GetFormattedRealTimeShippingMethodForDatabase(string name, string freight, string vat)
-        {      
+        {
             return string.Format("{0}|{1}|{2}", name, freight, vat);
         }
 
@@ -685,8 +685,8 @@ namespace AspDotNetStorefrontCore
 		{
 			get
 			{
-				if(_OriginStateProvince == "-" 
-					|| _OriginStateProvince == "--" 
+				if(_OriginStateProvince == "-"
+					|| _OriginStateProvince == "--"
 					|| _OriginStateProvince == "ZZ")
 					return string.Empty;
 
@@ -716,8 +716,8 @@ namespace AspDotNetStorefrontCore
 		{
 			get
 			{
-				if(_DestinationStateProvince == "-" 
-					|| _DestinationStateProvince == "--" 
+				if(_DestinationStateProvince == "-"
+					|| _DestinationStateProvince == "--"
 					|| _DestinationStateProvince == "ZZ")
 					return string.Empty;
 
