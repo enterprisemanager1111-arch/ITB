@@ -241,6 +241,13 @@
       <DependentUpon>SidecarFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Skins\ActiveCampaign.aspx.cs">
+      <DependentUpon>ActiveCampaign.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Skins\ActiveCampaign.aspx.designer.cs">
+      <DependentUpon>ActiveCampaign.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\301Redirects.aspx.cs">
       <DependentUpon>301Redirects.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1797,6 +1804,7 @@
     <Content Include="rxPopup_files\VetVipps.png" />
     <Content Include="rxPopup_files\w_close.png" />
     <Content Include="Scripts\imask.js" />
+    <Content Include="Skins\ActiveCampaign.aspx" />
     <Content Include="vdAPI567\vdWS.asmx" />
     <Content Include="vetadm\301Redirects.aspx" />
     <Content Include="vetadm\about.aspx" />

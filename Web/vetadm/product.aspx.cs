@@ -2,7 +2,7 @@
 // Copyright AspDotNetStorefront.com. All Rights Reserved.
 // http://www.aspdotnetstorefront.com
 // For details on this license please visit the product homepage at the URL above.
-// THE ABOVE NOTICE MUST REMAIN INTACT. 
+// THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections;
@@ -46,16 +46,15 @@ namespace AspDotNetStorefrontAdmin
 
 		public ProductEditor()
 		{
-           
-            XmlPackageManager = new XmlPackageManager();
+                XmlPackageManager = new XmlPackageManager();
                 SearchEngineNameProvider = DependencyResolver.Current.GetService<ISearchEngineNameProvider>();
+
                 SkinProvider = new SkinProvider();
-           
-		}
+        }
 
 		protected override void OnPreRender(EventArgs e)
 		{
-           
+
             if (QuickAddManufacturer.EntityName != null)
 				LoadManufacturers(QuickAddManufacturer.EntityId);
 
@@ -75,6 +74,8 @@ namespace AspDotNetStorefrontAdmin
 
 		protected void Page_Load(object sender, EventArgs e)
 		{
+            try
+            {
                 Response.CacheControl = "private";
                 Response.Expires = 0;
                 Response.AddHeader("pragma", "no-cache");
@@ -89,8 +90,8 @@ namespace AspDotNetStorefrontAdmin
                     ViewState.Add("ProductEditID", 0);
                 }
 
-            // Determine HTML editor configuration
-            UseHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
+                // Determine HTML editor configuration
+                UseHtmlEditor = !AppLogic.AppConfigBool("TurnOffHtmlEditorInAdminSite");
                 radSummary.Visible = radDescription.Visible = UseHtmlEditor;
                 txtSummaryNoHtmlEditor.Visible = txtDescriptionNoHtmlEditor.Visible = !UseHtmlEditor;
 
@@ -104,7 +105,7 @@ namespace AspDotNetStorefrontAdmin
 
                 EntityName = CommonLogic.QueryStringCanBeDangerousContent("EntityName").ToUpperInvariant();
 
-            switch (EntityName)
+                switch (EntityName)
                 {
                     case "SECTION":
                         Entity = AppLogic.SectionStoreEntityHelper[0];
@@ -133,10 +134,16 @@ namespace AspDotNetStorefrontAdmin
                     LoadContent();
                 }
 
-            //Hide the kit option if the product had recurring variants, so they can't make a recurring kit product
-            List<ProductVariant> variantsToCheck = new List<ProductVariant>(ProductVariant.GetVariants(ProductId, false));
+                //Hide the kit option if the product had recurring variants, so they can't make a recurring kit product
+                List<ProductVariant> variantsToCheck = new List<ProductVariant>(ProductVariant.GetVariants(ProductId, false));
                 trKit.Visible = variantsToCheck.Count(pv => pv.IsRecurring == true) < 1;
-           
+            }
+
+            catch(Exception Ex)
+            {
+                SysLog.LogException(Ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+
 		}
 
 		protected void LoadContent()
@@ -552,7 +559,7 @@ namespace AspDotNetStorefrontAdmin
 						txtSEDescription.Text = XmlCommon.GetLocaleEntry(DB.RSField(rs, "SEDescription"), Locale, false);
 						txtSEAlt.Text = XmlCommon.GetLocaleEntry(DB.RSField(rs, "SEAltText"), Locale, false);
 
-						// BEGIN IMAGES 
+						// BEGIN IMAGES
 						txtImageOverride.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ImageFilenameOverride"), "");
 						bool disableupload = (Editing && DB.RSField(rs, "ImageFilenameOverride") != "");
 
@@ -636,7 +643,7 @@ namespace AspDotNetStorefrontAdmin
 								}
 							}
 						}
-						// END IMAGES   
+						// END IMAGES
 
 						//VARIANTS
 					}
@@ -988,39 +995,39 @@ namespace AspDotNetStorefrontAdmin
 			var productParameters = new[]
 				{
 					new SqlParameter(
-						"Name", 
+						"Name",
 						AppLogic.FormLocaleXml("Name", txtName.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SEName", 
+						"SEName",
 						SearchEngineNameProvider.GenerateSeName(AppLogic.GetFormsDefaultLocale("Name", txtName.Text, Locale, "Product", ProductId))),
 
 					new SqlParameter("ImageFilenameOverride", txtImageOverride.Text),
 
 					new SqlParameter(
-						"ProductTypeID", 
+						"ProductTypeID",
 						Localization.ParseNativeInt(ddType.SelectedValue)),
 
 					new SqlParameter(
-						"Summary", 
+						"Summary",
 						AppLogic.FormLocaleXml(
-							"Summary", 
-							UseHtmlEditor 
-								? radSummary.Content 
-								: txtSummaryNoHtmlEditor.Text.Trim(), 
-							Locale, 
-							"Product", 
+							"Summary",
+							UseHtmlEditor
+								? radSummary.Content
+								: txtSummaryNoHtmlEditor.Text.Trim(),
+							Locale,
+							"Product",
 							ProductId)),
 
 					new SqlParameter(
-						"Description", 
+						"Description",
 						AppLogic.FormLocaleXml(
-							"Description", 
-							UseHtmlEditor 
-								? radDescription.Content 
-								: txtDescriptionNoHtmlEditor.Text.Trim(), 
-							Locale, 
-							"Product", 
+							"Description",
+							UseHtmlEditor
+								? radDescription.Content
+								: txtDescriptionNoHtmlEditor.Text.Trim(),
+							Locale,
+							"Product",
 							ProductId)),
 
 					new SqlParameter("ExtensionData", txtExtensionData1.Text),
@@ -1030,95 +1037,95 @@ namespace AspDotNetStorefrontAdmin
 					new SqlParameter("ExtensionData5", txtExtensionData5.Text),
 
 					new SqlParameter(
-						"ColorOptionPrompt", 
+						"ColorOptionPrompt",
 						AppLogic.FormLocaleXml("ColorOptionPrompt", txtColorOption.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SizeOptionPrompt", 
+						"SizeOptionPrompt",
 						AppLogic.FormLocaleXml("SizeOptionPrompt", txtSizeOption.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter("RequiresTextOption", rblRequiresTextField.SelectedValue == "1"),
 
 					new SqlParameter(
-						"TextOptionPrompt", 
+						"TextOptionPrompt",
 						AppLogic.FormLocaleXml("TextOptionPrompt", txtTextFieldPrompt.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"TextOptionMaxLength", 
-						String.IsNullOrWhiteSpace(txtTextOptionMax.Text) 
-							? DBNull.Value : 
+						"TextOptionMaxLength",
+						String.IsNullOrWhiteSpace(txtTextOptionMax.Text)
+							? DBNull.Value :
 							(object)Localization.ParseNativeInt(txtTextOptionMax.Text)),
 
 					new SqlParameter(
-						"FroogleDescription", 
+						"FroogleDescription",
 						AppLogic.FormLocaleXml("FroogleDescription", txtFroogle.Text, Locale, "Product", ProductId)),
-					
+
 					new SqlParameter(
-						"RelatedProducts", 
-						String.IsNullOrWhiteSpace(txtRelatedProducts.Text) 
-						? DBNull.Value 
+						"RelatedProducts",
+						String.IsNullOrWhiteSpace(txtRelatedProducts.Text)
+						? DBNull.Value
 						: (object)txtRelatedProducts.Text.Trim().Replace(" ", "")),
 
 					new SqlParameter(
-						"UpsellProducts", 
-						String.IsNullOrWhiteSpace(txtUpsellProducts.Text) 
-						? DBNull.Value 
+						"UpsellProducts",
+						String.IsNullOrWhiteSpace(txtUpsellProducts.Text)
+						? DBNull.Value
 						: (object)txtUpsellProducts.Text.Trim().Replace(" ", "")),
 
 					new SqlParameter(
-						"UpsellProductDiscountPercentage", 
+						"UpsellProductDiscountPercentage",
 						Localization.DecimalStringForDB(Localization.ParseNativeDecimal(txtUpsellProductsDiscount.Text))),
 
 					new SqlParameter(
-						"RequiresProducts", 
+						"RequiresProducts",
 						String.IsNullOrWhiteSpace(txtRequiresProducts.Text)
 							? DBNull.Value
 							: (object)txtRequiresProducts.Text.Trim().Replace(" ", "")),
 
 					new SqlParameter(
-						"SEKeywords", 
+						"SEKeywords",
 						String.IsNullOrWhiteSpace(txtSEKeywords.Text)
 							? DBNull.Value
 							: (object)AppLogic.FormLocaleXml("SEKeywords", txtSEKeywords.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SEDescription", 
+						"SEDescription",
 						String.IsNullOrWhiteSpace(txtSEDescription.Text)
-							? DBNull.Value 
+							? DBNull.Value
 							: (object)AppLogic.FormLocaleXml("SEDescription", txtSEDescription.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SETitle", 
+						"SETitle",
 						String.IsNullOrWhiteSpace(txtSETitle.Text)
-							? DBNull.Value 
+							? DBNull.Value
 							: (object)AppLogic.FormLocaleXml("SETitle", txtSETitle.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SEAltText", 
+						"SEAltText",
 						String.IsNullOrWhiteSpace(txtSEAlt.Text)
-							? DBNull.Value 
+							? DBNull.Value
 							: (object)AppLogic.FormLocaleXml("SEAltText", txtSEAlt.Text, Locale, "Product", ProductId)),
 
 					new SqlParameter(
-						"SKU", 
+						"SKU",
 						String.IsNullOrWhiteSpace(txtSKU.Text)
-							? DBNull.Value 
+							? DBNull.Value
 							: (object)txtSKU.Text),
-					
+
 					new SqlParameter(
-						"ColWidth", 
-						String.IsNullOrWhiteSpace(txtColumn.Text) 
-							? AppLogic.AppConfigNativeInt("Default_ProductColWidth") 
+						"ColWidth",
+						String.IsNullOrWhiteSpace(txtColumn.Text)
+							? AppLogic.AppConfigNativeInt("Default_ProductColWidth")
 							: (object)Localization.ParseNativeInt(txtColumn.Text)),
-					
+
 					new SqlParameter(
-						"XmlPackage", 
+						"XmlPackage",
 						String.IsNullOrWhiteSpace(ddXmlPackage.SelectedValue)
 							? rblIsKit.SelectedValue == "1"
 								? AppLogic.ro_DefaultProductKitXmlPackage	// force a default!
 								: AppLogic.ro_DefaultProductXmlPackage		// force a default!
 							: ddXmlPackage.SelectedValue.ToLowerInvariant()),
-					
+
 					new SqlParameter("ManufacturerPartNumber", txtManufacturerPartNumber.Text),
 					new SqlParameter("SalesPromptID", Localization.ParseNativeInt(ddOnSalePrompt.SelectedValue)),
 					new SqlParameter("Published", rblPublished.SelectedValue == "1"),
@@ -1128,25 +1135,25 @@ namespace AspDotNetStorefrontAdmin
 					new SqlParameter("HidePriceUntilCart", rblHidePriceUntilCart.SelectedValue == "1"),
 					new SqlParameter("ExcludeFromPriceFeeds", rblExcludeFroogle.SelectedValue == "1"),
 					new SqlParameter("IsAKit", rblIsKit.SelectedValue == "1"),
-					
+
 					new SqlParameter(
 						"TrackInventoryBySizeAndColor",						// We will use this one value to set TrackInventoryBySizeAndColor, TrackInventoryBySize, and TrackInventoryByColor
 						rblIsKit.SelectedValue == "1"
 							? false											// Cannot track inventory by size and color on kits
 							: rblTrackSizeColor.SelectedValue == "1"),
-					
+
 					new SqlParameter("RequiresRegistration", rblRequiresRegistrationToView.SelectedValue == "1"),
-					
+
 					new SqlParameter(
-						"MiscText", 
+						"MiscText",
 						String.IsNullOrWhiteSpace(txtMiscText.Text)
 							? DBNull.Value
 							: (object) txtMiscText.Text),
-					
+
 					new SqlParameter(
-						"QuantityDiscountID", 
+						"QuantityDiscountID",
 						(object)Localization.ParseNativeInt(ddDiscountTable.SelectedValue)),
-					
+
 					new SqlParameter(
 						"TaxClassID",
 						ddTaxClass.SelectedValue == "0"
@@ -1318,7 +1325,7 @@ namespace AspDotNetStorefrontAdmin
 						new SqlParameter("@ColorSkuModifiers", txtColorSKUModifiers.Text),
 						new SqlParameter("@Sizes", txtSizes.Text),
 						new SqlParameter("@SizesSKUModifiers", txtSizeSKUModifiers.Text),
-						
+
 						new SqlParameter(
 							"@Price",
 							String.IsNullOrWhiteSpace(txtPrice.Text)
