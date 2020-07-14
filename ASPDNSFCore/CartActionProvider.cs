@@ -201,7 +201,7 @@ namespace AspDotNetStorefrontCore
 						textOption: textOption,
 						isRequired: false,
 						customerEnteredPrice: customerEnteredPrice,
-						preferredComposition: context.Composition,false,context.IntervalID);
+						preferredComposition: context.Composition,isAGift:false,IntervalID:context.IntervalID);
 
 				// Add Required products
 				AddRequiredProductsToCart(cart, product.RequiresProducts, quantity);

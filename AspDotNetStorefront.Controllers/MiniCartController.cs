@@ -380,7 +380,7 @@ namespace AspDotNetStorefront.Controllers
 			{
 				var recurringVariants = ProductVariant.GetVariants(cartItem.ProductID, false).Where(pc => pc.IsRecurring == true);
 				var recurringIntervalOptions = new SelectList(recurringVariants, "VariantID", "LocaleName", cartItem.VariantID.ToString());
-                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
+                
 				var promotionText = cartItem.ThisShoppingCart.DiscountResults
 					.Where(dr => dr.DiscountedItems
 						.Where(di => di.ShoppingCartRecordId == cartItem.ShoppingCartRecordID)
@@ -393,15 +393,19 @@ namespace AspDotNetStorefront.Controllers
                 DateTime nextShipment = DateTime.Now;
                 string intervalDetails = string.Empty;
 
-
-                if(intervalDetail!=null)
+                if (cartItem.IsRecurring)
                 {
-                    // intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
-                     nextShipment = DateTime.Now.AddDays(intervalDetail.days);
-                    //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
-                    intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToString("MM/dd/yyyy"));
-                }
 
+                    VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
+
+                    if (intervalDetail != null)
+                    {
+                        // intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
+                        nextShipment = DateTime.Now.AddDays(intervalDetail.days);
+                        //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
+                        intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToString("MM/dd/yyyy"));
+                    }
+                }
 
                 viewCartItems.Add(new MinicartItemViewModel
                 {
