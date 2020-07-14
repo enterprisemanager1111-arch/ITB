@@ -600,12 +600,17 @@ namespace AspDotNetStorefrontCore
 
                     if (cartItem.VariantId != 0)
                     {
-                        var IsRecurring = DB.GetSqlN(@"
+                        var RecurringIntervalType = DB.GetSqlN(@"
                         SELECT RecurringIntervalType as N
                         FROM ShoppingCart
                         WHERE ShoppingCartRecID = @ShoppingCartRecID",
                               new SqlParameter("ShoppingCartRecID", cartItem.ShoppingCartRecordId));
-                        if (IsRecurring > 1)
+                        var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+                             new SqlParameter("VariantId", cartItem.VariantId));
+                        if (RecurringCount != 0 && RecurringIntervalType > 1)
                         {
                             qualifies = false;
                         }
