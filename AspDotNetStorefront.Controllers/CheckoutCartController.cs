@@ -414,18 +414,23 @@ namespace AspDotNetStorefront.Controllers
                     .Select(dr => dr.Promotion.UsageText)
                     .FirstOrDefault();
 
-                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-                decimal intervalCalculation = 0;
-                DateTime nextShipment = DateTime.Now;
                 string intervalDetails = string.Empty;
 
-
-                if (intervalDetail != null)
+                if (cartItem.IsRecurring)
                 {
-                    //intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
-                    nextShipment = DateTime.Now.AddDays(intervalDetail.days);
-                    //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
-                    intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToShortDateString());
+                    VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
+                    decimal intervalCalculation = 0;
+                    DateTime nextShipment = DateTime.Now;
+
+
+
+                    if (intervalDetail != null)
+                    {
+                        //intervalCalculation = cartItem.RegularPrice - ((cartItem.RegularPrice * intervalDetail.discountpercent) / 100);
+                        nextShipment = DateTime.Now.AddDays(intervalDetail.days);
+                        //intervalDetails = string.Format("Price : {0} Next Shipment Date : {1}", @String.Format("{0:0.00}", intervalCalculation), nextShipment.ToShortDateString());
+                        intervalDetails = string.Format("Next Shipment Date : {0}", nextShipment.ToShortDateString());
+                    }
                 }
 
                 viewCartItems.Add(new ShoppingCartItemViewModel
