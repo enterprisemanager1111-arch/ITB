@@ -1171,7 +1171,7 @@ namespace AspDotNetStorefrontCore
 
                 if (_shoppingCart.CartItems.Count() > 0)
                 {
-                    var data = _shoppingCart.CartItems.Where(x => x.RecurringIntervalType > 1);
+                    var data = _shoppingCart.CartItems.Where(x => x.RecurringIntervalType > 1 && x.IsRecurring == true);
                     string Name = "";
                     if (data.Count() != 0)
                     {
@@ -1181,8 +1181,8 @@ namespace AspDotNetStorefrontCore
                             Name += "Your next shipment date is:- " + item.NextRecurringShipDate.ToString("MM/dd/yyyy") + "<br/>";
                         }
                         Name = Name.Substring(0, Name.Length - 5);
+                        msg = "<strong><span style='color: #a52a2a;'>This is recurring Order <br/>" + Name + "</span><br />";
                     }
-                    msg = "<strong><span style='color: #a52a2a;'>This is recurring Order <br/>" + Name + "</span><br />";
                 }
                 //else if (_order.CartItems.Count() > 0 && _order.CartItems.Where(x => x.RecurringIntervalType > 1).Count() > 0)
                 //{
