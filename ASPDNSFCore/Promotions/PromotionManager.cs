@@ -592,7 +592,7 @@ namespace AspDotNetStorefrontCore
 
                     if (manufacturerIdRule.ManufacturerIds != null && manufacturerIdRule.ManufacturerIds.Count() > 0 && cartItem.ManufacturerIds != null && cartItem.ManufacturerIds.Intersect(manufacturerIdRule.ManufacturerIds).Count() == 0)
                         qualifies = false;
-                    if (productIdRule.ProductIds != null && productIdRule.ProductIds.Contains(cartItem.ProductId))
+                    if (productIdRule.ProductIds != null && !productIdRule.ProductIds.Contains(cartItem.ProductId))
                         qualifies = false;
 
                     if (nonDiscountableIds.Contains(cartItem.ShoppingCartRecordId))
