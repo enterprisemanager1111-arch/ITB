@@ -32,7 +32,7 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var connection = new SqlConnection(DB.GetDBConn()))
             using (var command = connection.CreateCommand())
             {
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate = CONVERT(date, getdate())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
