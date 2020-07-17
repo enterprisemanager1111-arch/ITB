@@ -678,7 +678,7 @@ namespace AspDotNetStorefrontCore
                         orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
                     }else
                     {
-                        orderDiscount = orderPromotionDiscount.DiscountAmount;
+                        orderDiscount = -(orderPromotionDiscount.DiscountAmount);
                     }
                 }
                 if (roundBeforeTotaling)
