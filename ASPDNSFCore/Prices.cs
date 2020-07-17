@@ -670,10 +670,16 @@ namespace AspDotNetStorefrontCore
                 if (sequencenumber != null && sequencenumber == 2)
                 {
                     decimal cictotal = cic.Where(x => x.RecurringIntervalType <= 1 || x.IsRecurring == false).Select(x => (x.Price * x.Quantity)).Sum();
-
-                    //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
                     OrderPromotionDiscount orderPromotionDiscount = (OrderPromotionDiscount)cic.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts.FirstOrDefault();
-                    orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                    if (DiscountType.Percentage == cic.DiscountResults?.FirstOrDefault().DiscountType)
+                    {
+                        //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
+
+                        orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                    }else
+                    {
+                        orderDiscount = orderPromotionDiscount.DiscountAmount;
+                    }
                 }
                 if (roundBeforeTotaling)
                     orderDiscount = Math.Round(orderDiscount, 2, MidpointRounding.AwayFromZero);
