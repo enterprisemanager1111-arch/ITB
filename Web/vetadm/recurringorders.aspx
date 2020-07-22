@@ -76,6 +76,11 @@
 							SortExpression="Email" />
 
 						<asp:BoundField
+							HeaderText="Order Date"
+							DataField="OrderDate"
+							SortExpression="OrderDate" />
+
+						<asp:BoundField
 							HeaderText="Next Shipping Date"
 							DataField="NextRecurringShipDate"
 							SortExpression="NextRecurringShipDate" />
