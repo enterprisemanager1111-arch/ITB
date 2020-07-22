@@ -579,31 +579,6 @@ namespace AspDotNetStorefrontCore
 
         #endregion
 
-        #region Recurring Discount
-        public static Decimal RecurringDiscount(CartItemCollection cic)
-        {
-            Decimal subTotal = Decimal.Zero;
-            IEnumerable<CartItem> tmpList = cic;
-            foreach (CartItem ci in tmpList)
-                subTotal += LineItemRecurringDiscount(ci);
-            return Math.Round(subTotal, 2, MidpointRounding.AwayFromZero); ;
-        }
-
-        public static Decimal LineItemRecurringDiscount(CartItem cartItem)
-        {
-            Decimal discount = Decimal.Zero;
-            if (cartItem.RecurringIntervalType > 1)
-            {
-                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-                if (intervalDetail != null && intervalDetail.discountpercent > 0)
-                {
-                    discount = (discount + ((cartItem.Price * intervalDetail.discountpercent) / 100)) * -1; ;
-                }
-            }
-            return discount;
-        }
-        #endregion
-
         #region Shipping
 
         /// <summary>
@@ -695,10 +670,16 @@ namespace AspDotNetStorefrontCore
                 if (sequencenumber != null && sequencenumber == 2)
                 {
                     decimal cictotal = cic.Where(x => x.RecurringIntervalType <= 1 || x.IsRecurring == false).Select(x => (x.Price * x.Quantity)).Sum();
-
-                    //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
                     OrderPromotionDiscount orderPromotionDiscount = (OrderPromotionDiscount)cic.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts.FirstOrDefault();
-                    orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                    if (DiscountType.Percentage == cic.DiscountResults?.FirstOrDefault().DiscountType)
+                    {
+                        //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
+
+                        orderDiscount = -(cictotal * orderPromotionDiscount.DiscountAmount);
+                    }else
+                    {
+                        orderDiscount = -(orderPromotionDiscount.DiscountAmount);
+                    }
                 }
                 if (roundBeforeTotaling)
                     orderDiscount = Math.Round(orderDiscount, 2, MidpointRounding.AwayFromZero);
