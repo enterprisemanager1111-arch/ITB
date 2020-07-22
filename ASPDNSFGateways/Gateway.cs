@@ -1158,8 +1158,985 @@ namespace AspDotNetStorefrontGateways
                 }
                 else
                 {
+                   
                     //PM has somehow ended up as something invalid.  Don't process the order.
+                   
+                    status = AppLogic.GetString("admin.common.PaymentMethodErrorPrompt", customer.LocaleSetting); 
+                   
+                }
+                #endregion
+            }
+            if (OrderTotal == System.Decimal.Zero || RecurringSubscriptionID.Length != 0)
+            {
+                SetToCapturedState = true; // zero dollar orders always get set to captured state right away!
+            }
+            #region If Status OK - Create Order
+            if (status == AppLogic.ro_OK)
+            {
+                CreateOrderRecord(cart, OrderNumber, UseBillingAddress);
+
+                //Address cleanup for offsite payment methods where we lock down the address until after the order is placed
+                if (AppLogic.ro_OffsitePayMentMethods.Contains(PM))
+                {
+                    //This should have the full address details from the offsite vendor now.  Allow it to be used/edited in the future.
+                    Address.ReleaseOffsiteAddress(customer, customer.PrimaryShippingAddress);
+
+                    Address.CleanupAbandonAddresses(customer, PM);
+                }
+
+                if (UseBillingAddress.CardNumber == null)
+                {
+                    UseBillingAddress.CardNumber = string.Empty;
+                }
+                if (CardExtraCode == null)
+                {
+                    CardExtraCode = string.Empty;
+                }
+                if (TransactionCommand == null)
+                {
+                    TransactionCommand = string.Empty;
+                }
+                if (AuthorizationResult == null)
+                {
+                    AuthorizationResult = string.Empty;
+                }
+                if (FraudDetails == null)
+                {
+                    FraudDetails = string.Empty;
+                }
+                if (AVSResult == null)
+                {
+                    AVSResult = string.Empty;
+                }
+                if (AuthorizationCode == null)
+                {
+                    AuthorizationCode = string.Empty;
+                }
+                if (AuthorizationTransID == null)
+                {
+                    AuthorizationTransID = string.Empty;
+                }
+                if (RecurringSubscriptionID == null)
+                {
+                    RecurringSubscriptionID = string.Empty;
+                }
+
+                string TransCMD = TransactionCommand;
+                if (TransCMD.Length != 0 && UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length != 0)
+                {
+                    string tmp1 = AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, String.Empty, 0);
+                    TransCMD = TransCMD.Replace(UseBillingAddress.CardNumber, tmp1);
+                }
+                if (TransCMD.Length != 0 && CardExtraCode != null && CardExtraCode.Length != 0)
+                {
+                    string tmp2 = AppLogic.SafeDisplayCardExtraCode(CardExtraCode);
+                    TransCMD = TransCMD.Replace(CardExtraCode, tmp2);
+                }
+                // we dont' need it anymore. NUKE IT!
+                TransactionCommand = "1".PadLeft(TransactionCommand.Length);
+                TransactionCommand = string.Empty;
+
+                string TransRES = AuthorizationResult;
+                if (TransRES.Length != 0 && UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length != 0)
+                {
+                    String tmp3 = AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, String.Empty, 0);
+                    TransRES = TransRES.Replace(UseBillingAddress.CardNumber, tmp3);
+                }
+                if (TransRES.Length != 0 && CardExtraCode != null && CardExtraCode.Length != 0)
+                {
+                    String tmp4 = AppLogic.SafeDisplayCardExtraCode(CardExtraCode);
+                    TransRES = TransRES.Replace(CardExtraCode, tmp4);
+                }
+                // we dont' need it anymore. NUKE IT!
+                AuthorizationResult = "1".PadLeft(AuthorizationResult.Length);
+                AuthorizationResult = String.Empty;
+
+                String FraudRES = FraudDetails;
+                if (FraudRES.Length != 0 && UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length != 0)
+                {
+                    String tmp5 = AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, String.Empty, 0);
+                    FraudRES = FraudRES.Replace(UseBillingAddress.CardNumber, tmp5);
+                }
+                if (FraudRES.Length != 0 && CardExtraCode != null && CardExtraCode.Length != 0)
+                {
+                    String tmp6 = AppLogic.SafeDisplayCardExtraCode(CardExtraCode);
+                    FraudRES = FraudRES.Replace(CardExtraCode, tmp6);
+                }
+                // we dont' need it anymore. NUKE IT!
+                FraudDetails = "1".PadLeft(FraudDetails.Length);
+                FraudDetails = String.Empty;
+
+                // DO NOT set a captured state here, it will be set by ProcessOrderAsCaptured later in this routine, if appropriate:
+                // we just handle the auth  here!
+                string transState = AppLogic.isPendingPM(PM)
+                    ? AppLogic.ro_TXStatePending
+                    : AppLogic.ro_TXStateAuthorized;
+
+                string sql2 = string.Empty;
+                if (PM == AppLogic.ro_PMAmazonPayments)
+                {
+                    sql2 =
+                        string.Format("UPDATE Orders SET PaymentGateway={0}, TransactionCommand={1}, AuthorizationPNREF={2}, AuthorizationResult={3}, AuthorizationCode={4}, VoidTXCommand={5}, VoidTXResult={6}, CaptureTXCommand={7}, CaptureTXResult={8}, RefundTXCommand={9}, RefundTXResult={10}, TransactionState={11}, AuthorizedOn=GETDATE() WHERE OrderNumber={12}",
+                        DB.SQuote(GW), DB.SQuote(serializedAmazonOrderTrackingDetail), DB.SQuote(orderTrackingDetail.Authorization.Id), DB.SQuote(orderTrackingDetail.Authorization.State), DB.SQuote(orderTrackingDetail.Authorization.ReasonCode), DB.SQuote(orderTrackingDetail.Cancel.Id), DB.SQuote(orderTrackingDetail.Cancel.State), DB.SQuote(orderTrackingDetail.Capture.Id), DB.SQuote(orderTrackingDetail.Capture.State), DB.SQuote(orderTrackingDetail.Refund.Id), DB.SQuote(orderTrackingDetail.Refund.State), DB.SQuote(transState), OrderNumber.ToString());
+                }
+                else
+                {
+                    sql2 =
+                        string.Format("update Orders set PaymentGateway={0}, AVSResult={1}, AuthorizationResult={2}, AuthorizationCode={3}, AuthorizationPNREF={4}, MaxMindFraudScore={5}, MaxMindDetails={6}, TransactionState={7}, AuthorizedOn=getdate(), TransactionCommand={8}, RecurringSubscriptionID={9} where OrderNumber={10}",
+                        DB.SQuote(GW), DB.SQuote(AVSResult), DB.SQuote(TransRES), DB.SQuote(AuthorizationCode), DB.SQuote(AuthorizationTransID),
+                            Localization.DecimalStringForDB(FraudScore), DB.SQuote(FraudRES), DB.SQuote(transState),
+                        DB.SQuote(TransCMD), DB.SQuote(RecurringSubscriptionID), OrderNumber.ToString());
+                }
+                DB.ExecuteSQL(sql2);
+
+                if (RecurringSubscriptionID.Length != 0)
+                {
+                    // remember to set special TransactionType for a gateway recurring autobill:
+                    sql2 = String.Format("update Orders set ParentOrderNumber={0}, TransactionType={1} where OrderNumber={2}", cart.OriginalRecurringOrderNumber.ToString(), ((int)AppLogic.TransactionTypeEnum.RECURRING_AUTO).ToString(), OrderNumber.ToString());
+                    DB.ExecuteSQL(sql2);
+                }
+
+                // order was ok, clean up shopping cart and move cart to order cart:
+                if (cart.HasCoupon())
+                {
+                    Order o = new Order(OrderNumber, customer.LocaleSetting);
+                    GiftCard gc = new GiftCard(cart.Coupon.CouponCode);
+                    decimal TransAmt = CommonLogic.IIF(o.Total() > gc.Balance, gc.Balance, o.Total());
+                    gc.AddTransaction(TransAmt, customer.CustomerID, OrderNumber);
+                }
+
+                //When processing Recurring order need to limit to the current _originalRecurringOrderNumber
+                String RecurringOrderSql = String.Empty;
+                if (cart.OriginalRecurringOrderNumber != 0)
+                {
+                    RecurringOrderSql = String.Format(" and OriginalRecurringOrderNumber={0}", cart.OriginalRecurringOrderNumber);
+                }
+
+                int VatCountryID = AppLogic.AppConfigNativeInt("VAT.CountryID");
+
+                //move the shopping cart records to orders_shoppingcart records.
+                //check whether the product has manufacturerpartnumber as well as the variant, if either of them has it then get the manufacturerpartnumber
+                //of the product not the variant
+                String sql4 = "";
+                if (ShoppingCartRecID == 0)
+                {
+                    sql4 = "INSERT INTO orders_ShoppingCart(OrderNumber,DistributorID,CartType,ShippingMethodID,ShippingMethod,"
+                     + " Notes,ShippingAddressID,ExtensionData,ShoppingCartRecID,CustomerID,ProductID,"
+                     + " VariantID,Quantity,ChosenColor,ChosenColorSKUModifier,ChosenSize,"
+                     + " ChosenSizeSKUModifier,TextOption,ColorOptionPrompt,SizeOptionPrompt,TextOptionPrompt,CustomerEntersPricePrompt,"
+                     + " OrderedProductName,OrderedProductVariantName,OrderedProductSKU,OrderedProductManufacturerPartNumber,OrderedProductWeight,"
+                     + " OrderedProductPrice,CustomerEntersPrice,IsTaxable,IsShipSeparately,IsDownload,FreeShipping, IsAKit,"
+                     + " IsSystem, TaxClassID, TaxRate, IsGift,GTIN)"
+                     + String.Format(" SELECT {0},D.DistributorID,sc.CartType,sc.ShippingMethodID,sc.ShippingMethod,sc.Notes,"
+                     + " sc.ShippingAddressID,sc.ExtensionData,ShoppingCartRecID,sc.CustomerID,sc.ProductID,"
+                     + " sc.VariantID,sc.Quantity,ChosenColor,ChosenColorSKUModifier,ChosenSize,ChosenSizeSKUModifier,TextOption,Product.ColorOptionPrompt,"
+                     + " Product.SizeOptionPrompt,Product.TextOptionPrompt,ProductVariant.CustomerEntersPricePrompt,Product.Name,ProductVariant.Name,ProductSKU,"
+                     + " ISNULL(Product.ManufacturerPartNumber, '') + ISNULL(pv.ManufacturerPartNumber, '')"
+                     + ",sc.ProductWeight,sc.ProductPrice,sc.CustomerEntersPrice,sc.IsTaxable,sc.IsShipSeparately,"
+                     + " sc.IsDownload,sc.FreeShipping, sc.IsAKit, sc.IsSystem, sc.TaxClassID,"
+                     + "(isnull(cr.taxrate, 0)+isnull(sr.taxrate, 0)+isnull(zr.taxrate, 0)), IsGift, sc.GTIN", OrderNumber)
+                     + " from ((ShoppingCart sc  with (NOLOCK)  left outer join product  with (NOLOCK)  on sc.productid=product.productid)"
+                     + " left outer join productvariant  with (NOLOCK)  on sc.variantid=productvariant.variantid)"
+                     + " left outer join ProductDistributor D  with (NOLOCK)  on product.ProductID=D.ProductID"
+                     + " left join ProductVariant pv on sc.VariantID = pv.VariantID "
+                     + " left join address a on sc.ShippingAddressID = addressid "
+                     + " left join country c on c.name = a.country "
+                     + " left join state s on s.abbreviation = a.state and s.countryid = c.countryid"
+                     + " left join countrytaxrate cr on cr.countryid = isnull(c.countryid, " + VatCountryID + ") and cr.TaxClassID = sc.TaxCLassID "
+                     + " left join statetaxrate sr on sr.stateid = s.StateID and sr.TaxClassID = sc.TaxCLassID "
+                     + " left join ZipTaxRate zr on zr.ZipCode = a.Zip and zr.TaxClassID = sc.TaxCLassID "
+                     + string.Format("inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a left join ProductStore b on a.ProductID = b.ProductID where ({0} = 0 or b.StoreID = a.StoreID)) productstore "
+                     + "on sc.ProductID = productstore.ProductID and sc.StoreID = productstore.StoreID ", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0))
+                     + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0)and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
+                     +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID())
+                     + RecurringOrderSql;
+                }
+                else
+                {
+                    sql4 = "INSERT INTO orders_ShoppingCart(OrderNumber,DistributorID,CartType,ShippingMethodID,ShippingMethod,"
+                       + " Notes,ShippingAddressID,ExtensionData,ShoppingCartRecID,CustomerID,ProductID,"
+                       + " VariantID,Quantity,ChosenColor,ChosenColorSKUModifier,ChosenSize,"
+                       + " ChosenSizeSKUModifier,TextOption,ColorOptionPrompt,SizeOptionPrompt,TextOptionPrompt,CustomerEntersPricePrompt,"
+                       + " OrderedProductName,OrderedProductVariantName,OrderedProductSKU,OrderedProductManufacturerPartNumber,OrderedProductWeight,"
+                       + " OrderedProductPrice,CustomerEntersPrice,IsTaxable,IsShipSeparately,IsDownload,FreeShipping, IsAKit,"
+                       + " IsSystem, TaxClassID, TaxRate, IsGift,GTIN)"
+                       + String.Format(" SELECT {0},D.DistributorID,sc.CartType,sc.ShippingMethodID,sc.ShippingMethod,sc.Notes,"
+                       + " sc.ShippingAddressID,sc.ExtensionData,ShoppingCartRecID,sc.CustomerID,sc.ProductID,"
+                       + " sc.VariantID,sc.Quantity,ChosenColor,ChosenColorSKUModifier,ChosenSize,ChosenSizeSKUModifier,TextOption,Product.ColorOptionPrompt,"
+                       + " Product.SizeOptionPrompt,Product.TextOptionPrompt,ProductVariant.CustomerEntersPricePrompt,Product.Name,ProductVariant.Name,ProductSKU,"
+                       + " ISNULL(Product.ManufacturerPartNumber, '') + ISNULL(pv.ManufacturerPartNumber, '')"
+                       + ",sc.ProductWeight,sc.ProductPrice,sc.CustomerEntersPrice,sc.IsTaxable,sc.IsShipSeparately,"
+                       + " sc.IsDownload,sc.FreeShipping, sc.IsAKit, sc.IsSystem, sc.TaxClassID,"
+                       + "(isnull(cr.taxrate, 0)+isnull(sr.taxrate, 0)+isnull(zr.taxrate, 0)), IsGift, sc.GTIN", OrderNumber)
+                       + " from ((ShoppingCart sc  with (NOLOCK)  left outer join product  with (NOLOCK)  on sc.productid=product.productid)"
+                       + " left outer join productvariant  with (NOLOCK)  on sc.variantid=productvariant.variantid)"
+                       + " left outer join ProductDistributor D  with (NOLOCK)  on product.ProductID=D.ProductID"
+                       + " left join ProductVariant pv on sc.VariantID = pv.VariantID "
+                       + " left join address a on sc.ShippingAddressID = addressid "
+                       + " left join country c on c.name = a.country "
+                       + " left join state s on s.abbreviation = a.state and s.countryid = c.countryid"
+                       + " left join countrytaxrate cr on cr.countryid = isnull(c.countryid, " + VatCountryID + ") and cr.TaxClassID = sc.TaxCLassID "
+                       + " left join statetaxrate sr on sr.stateid = s.StateID and sr.TaxClassID = sc.TaxCLassID "
+                       + " left join ZipTaxRate zr on zr.ZipCode = a.Zip and zr.TaxClassID = sc.TaxCLassID "
+                       + string.Format("inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a left join ProductStore b on a.ProductID = b.ProductID where ({0} = 0 or b.StoreID = a.StoreID)) productstore "
+                       + "on sc.ProductID = productstore.ProductID and sc.StoreID = productstore.StoreID ", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0))
+                       + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0) and sc.ShoppingCartRecID={4} and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
+                       +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID(), ShoppingCartRecID)
+                       + RecurringOrderSql;
+                }
+                DB.ExecuteSQL(sql4);
+                if (cart.HasGiftCards())
+                {
+                    GiftCard.SyncOrderNumber(OrderNumber);
+                }
+                //For multi shipping address orders fix up the ShippingDetail if different from the primary Shipping address.
+                sql4 = "select ShoppingCartRecID, ShippingAddressID from ShoppingCart "
+                    + String.Format(" where CartType={0} and CustomerID={1} ", (int)cart.CartType, customer.CustomerID)
+                    + RecurringOrderSql;
+
+                using (SqlConnection con = new SqlConnection(DB.GetDBConn()))
+                {
+                    con.Open();
+                    using (IDataReader rso = DB.GetRS(sql4, con))
+                    {
+                        while (rso.Read())
+                        {
+                            int addressID = DB.RSFieldInt(rso, "ShippingAddressID");
+                            int cartID = DB.RSFieldInt(rso, "ShoppingCartRecID");
+                            if (addressID == 0)
+                            {
+                                addressID = customer.PrimaryShippingAddressID;
+                            }
+                            Address shipAddress = new Address();
+                            shipAddress.LoadFromDB(addressID);
+                            string sql = "update orders_shoppingcart set ShippingAddressID=" + addressID.ToString() + ", ShippingDetail=" + DB.SQuote(shipAddress.AsXml) + " where ShoppingCartRecID=" + cartID.ToString();
+                            DB.ExecuteSQL(sql);
+                        }
+                    }
+                }
+
+                String sql5 = "insert into orders_kitcart(OrderNumber,CartType,KitCartRecID,CustomerID,ShoppingCartRecID,ProductID,VariantID,ProductName,productVariantName,KitGroupID,KitGroupTypeID,InventoryVariantID,InventoryVariantColor,InventoryVariantSize,KitGroupName,KitGroupIsRequired,KitItemID,KitItemName,KitItemPriceDelta,KitItemWeightDelta,TextOption,Quantity)"
+                    + String.Format(" select {0},CartType,KitCartRecID,CustomerID,ShoppingCartRecID,KitCart.ProductID,KitCart.VariantID,Product.Name,ProductVariant.Name,KitCart.KitGroupID,KitCart.KitGroupTypeID,KitItem.InventoryVariantID,KitItem.InventoryVariantColor,KitItem.InventoryVariantSize,KitGroup.Name,KitGroup.IsRequired,KitCart.KitItemID,KitItem.Name,KitItem.PriceDelta,KitItem.WeightDelta,KitCart.TextOption,Quantity", OrderNumber)
+                    + " FROM ((((KitCart   with (NOLOCK)  INNER JOIN KitGroup   with (NOLOCK)  ON KitCart.KitGroupID = KitGroup.KitGroupID)"
+                    + " INNER JOIN KitItem  with (NOLOCK)  ON KitCart.KitItemID = KitItem.KitItemID)"
+                    + " INNER JOIN Product   with (NOLOCK)  ON KitCart.ProductID = Product.ProductID)"
+                    + " INNER JOIN ProductVariant   with (NOLOCK)  ON KitCart.VariantID = ProductVariant.VariantID)"
+                    + String.Format(" WHERE CartType={0} and customerid={1} and ShoppingCartRecID <> 0", (int)cart.CartType, customer.CustomerID)
+                    + RecurringOrderSql;
+                DB.ExecuteSQL(sql5);
+
+                // download products
+                if (cart.HasDownloadComponents())
+                {
+                    bool autoRelease = AppLogic.AppConfig("Download.ReleaseOnAction").EqualsIgnoreCase("auto");
+
+                    DownloadItem downloadItem = new DownloadItem();
+                    foreach (CartItem c in cart.CartItems.Where(w => w.IsDownload))
+                    {
+                        downloadItem.Create(OrderNumber, c);
+                        if (autoRelease)
+                        {
+                            downloadItem.Load(c.ShoppingCartRecordID);
+                            downloadItem.SendDownloadEmailNotification(false);
+                            downloadItem.Release(false);
+                        }
+                    }
+                }
+
+                bool m_CustomerLevelAllowsQuantityDiscounts = QuantityDiscount.CustomerLevelAllowsQuantityDiscounts(customer.CustomerLevelID);
+                // now set extended pricing info in the order cart to take into account all levels, quantities, etc...so the order object doesn't have to recompute cart stuff
+                foreach (CartItem c in cart.CartItems)
+                {
+                    if (!c.CustomerEntersPrice && !AppLogic.IsAKit(c.ProductID) && !c.IsUpsell)
+                    {
+                        int Q = c.Quantity;
+                        bool IsOnSale = false;
+                        decimal pr = 0.0M;
+                        if (cart.CartType == CartTypeEnum.RecurringCart || c.ProductID == 0)
+                        {
+                            pr = c.Price; // price is grandfathered
+                        }
+                        else
+                        {
+                            pr = AppLogic.DetermineLevelPrice(c.VariantID, customer.CustomerLevelID, out IsOnSale);
+                        }
+                        pr = pr * Q;
+                        Decimal DIDPercent = 0.0M;
+                        QuantityDiscount.QuantityDiscountType fixedPriceDID = QuantityDiscount.QuantityDiscountType.Percentage;
+                        if (m_CustomerLevelAllowsQuantityDiscounts)
+                        {
+                            DIDPercent = QuantityDiscount.GetQuantityDiscountTablePercentageForLineItem(c, out fixedPriceDID);
+                            if (DIDPercent != 0.0M)
+                            {
+                                if (fixedPriceDID.Equals(QuantityDiscount.QuantityDiscountType.FixedAmount))
+                                {
+                                    pr = (c.Price - DIDPercent) * (Decimal)Q;
+                                }
+                                else
+                                {
+                                    pr = (1.0M - (DIDPercent / 100.0M)) * pr;
+                                }
+                            }
+                        }
+                        decimal regular_pr = System.Decimal.Zero;
+                        decimal sale_pr = System.Decimal.Zero;
+                        decimal extended_pr = System.Decimal.Zero;
+                        if (cart.CartType != CartTypeEnum.RecurringCart)
+                        {
+                            regular_pr = AppLogic.GetVariantPrice(c.VariantID);
+                            sale_pr = AppLogic.GetVariantSalePrice(c.VariantID);
+                            extended_pr = AppLogic.GetVariantExtendedPrice(c.VariantID, customer.CustomerLevelID);
+
+                            // Adjust for color and size price modifiers
+                            Decimal PrMod = AppLogic.GetColorAndSizePriceDelta(c.ChosenColor, c.ChosenSize, c.TaxClassID, customer, true, true);
+
+                            if (PrMod != System.Decimal.Zero)
+                            {
+                                pr += Decimal.Round(PrMod * (1.0M - (DIDPercent / 100.0M)), 2, MidpointRounding.AwayFromZero) * Q;
+                            }
+                            if (pr < System.Decimal.Zero)
+                            {
+                                pr = System.Decimal.Zero;
+                            }
+                        }
+                        else
+                        {
+                            regular_pr = c.Price;
+                            sale_pr = System.Decimal.Zero;
+                            extended_pr = System.Decimal.Zero;
+                        }
+
+                        DB.ExecuteSQL("update orders_ShoppingCart set OrderedProductPrice=" + Localization.DecimalStringForDB(pr) + ", OrderedProductRegularPrice=" + Localization.CurrencyStringForDBWithoutExchangeRate(regular_pr) + ", OrderedProductSalePrice=" + Localization.CurrencyStringForDBWithoutExchangeRate(sale_pr) + ", OrderedProductExtendedPrice=" + Localization.CurrencyStringForDBWithoutExchangeRate(extended_pr) + " where OrderNumber=" + OrderNumber.ToString() + " and ShoppingCartRecID=" + c.ShoppingCartRecordID.ToString());
+                    }
+                    else if (!c.CustomerEntersPrice && !AppLogic.IsAKit(c.ProductID) && c.IsUpsell)
+                    {
+                        int Q = c.Quantity;
+                        decimal pr = c.Price * Q;
+                        DB.ExecuteSQL("update orders_ShoppingCart set OrderedProductPrice=" + Localization.DecimalStringForDB(pr) + ", OrderedProductRegularPrice=" + Localization.CurrencyStringForDBWithoutExchangeRate(c.Price) + " where OrderNumber=" + OrderNumber.ToString() + " and ShoppingCartRecID=" + c.ShoppingCartRecordID.ToString());
+                    }
+                    else
+                    {
+                        int Q = c.Quantity;
+                        decimal pr = c.Price * Q;
+                        DB.ExecuteSQL("update orders_ShoppingCart set OrderedProductPrice=" + Localization.DecimalStringForDB(pr) + " where OrderNumber=" + OrderNumber.ToString() + " and ShoppingCartRecID=" + c.ShoppingCartRecordID.ToString());
+                    }
+                }
+
+                // make sure inventory was deducted. safe to call repeatedly. proc protects against deducting twice
+                DB.ExecuteSQL("aspdnsf_AdjustInventory " + OrderNumber.ToString() + ",-1");
+
+                // TFS 821: Create an order shipment record for each shipment
+                List<int> shippingAddressIds = Shipping.GetDistinctShippingAddressIDs(cart.CartItems);
+                foreach (var shippingAddressId in shippingAddressIds)
+                {
+                    var shippingAddress = new Address();
+                    shippingAddress.LoadFromDB(shippingAddressId);
+
+                    decimal shippingTotal = Prices.ShippingTotalForAddress(cart.CartItems, customer, shippingAddress, includeTax: true);
+                    DB.ExecuteSQL("insert into OrderShipment (OrderNumber, AddressID, ShippingTotal) select distinct OrderNumber, ShippingAddressID, @shippingTotal from Orders_ShoppingCart where OrderNumber = @orderNumber and ShippingAddressID = @shippingAddressID",
+                        new[] {
+                        new SqlParameter("@orderNumber", OrderNumber),
+                        new SqlParameter("@shippingAddressID", shippingAddressId),
+                        new SqlParameter("@shippingTotal", shippingTotal),
+                    });
+                }
+
+                // clear cart
+                String RecurringVariantsList = AppLogic.GetRecurringVariantsList();
+
+                if (cart.CartType == CartTypeEnum.ShoppingCart)
+                {
+                    // clear "normal" items out of cart, but leave any recurring items or wishlist items still in there:
+                    //DB.ExecuteSQL("delete from kitcart where CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + CommonLogic.IIF(RecurringVariantsList.Length != 0, " and VariantID not in (" + RecurringVariantsList + ")", "") + " and customerid=" + customer.CustomerID.ToString());
+                    //string query = string.Format("delete from ShoppingCart where ShoppingCartRecID in(select a.ShoppingCartRecID from ShoppingCart a with (nolock) inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a with (nolock) left join ProductStore b with (nolock) on a.ProductID = b.ProductID " +
+                    //"where ({0} = 0 or b.StoreID = a.StoreID)) b on a.ProductID = b.ProductID and a.StoreID = b.StoreID where CartType={1} and CustomerID={2} and ({3} = 0 or a.StoreID = {4}))", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0), ((int)CartTypeEnum.ShoppingCart).ToString() +
+                    //CommonLogic.IIF(RecurringVariantsList.Length != 0, " and VariantID not in (" + RecurringVariantsList + ")", ""), customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID());
+
+                    //DB.ExecuteSQL(query);
+
+
+                    DB.ExecuteSQL("delete from kitcart where CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + CommonLogic.IIF(RecurringVariantsList.Length != 0, " and VariantID not in (select VariantID from ProductVariant with(nolock) where IsRecurring = 1 and Deleted = 0)", "") + " and customerid=" + customer.CustomerID.ToString());
+                    string query = string.Format("delete from ShoppingCart where ShoppingCartRecID in(select a.ShoppingCartRecID from ShoppingCart a with (nolock) inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a with (nolock) left join ProductStore b with (nolock) on a.ProductID = b.ProductID " +
+                    "where ({0} = 0 or b.StoreID = a.StoreID)) b on a.ProductID = b.ProductID and a.StoreID = b.StoreID where CartType={1} and CustomerID={2} and ({3} = 0 or a.StoreID = {4}))", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0), ((int)CartTypeEnum.ShoppingCart).ToString() +
+                    CommonLogic.IIF(RecurringVariantsList.Length != 0, " and VariantID not in (select VariantID from ProductVariant with(nolock) where IsRecurring = 1 and Deleted = 0)", ""), customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID());
+                    DB.ExecuteSQL(query);
+                }
+
+                if (RecurringVariantsList.Length != 0 && cart.ContainsRecurringAutoShip)
+                {
+                    // WE HAVE RECURRING ITEMS! They should be left in the cart, so the next recurring process will still find them.
+
+                    DateTime NextRecurringShipDate = System.DateTime.Now.AddMonths(1); // default just for safety, should never be used
+
+                    // this is a completely NEW recurring order, so set the recurring master parameters:
+                    String ThisOrderDate = Localization.ToNativeDateTimeString(System.DateTime.Now);
+                    foreach (CartItem c in cart.CartItems)
+                    {
+
+                        if (c.IsRecurring)
+                        {
+                            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
+                            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                            NextRecurringShipDate = System.DateTime.Now.AddDays(intervaldays);
+
+                            if (AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
+                            {
+                                int MigrateDays = RecurringOrderMgr.ProcessAutoBillMigrateExisting(customer.CustomerID);
+                                if (MigrateDays != 0)
+                                {
+                                    NextRecurringShipDate = NextRecurringShipDate.AddDays((double)MigrateDays);
+                                }
+                            }
+                            if (cart.OriginalRecurringOrderNumber == 0)
+                            {
+                                DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=1, CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + ", CreatedOn=" + DB.DateQuote(Localization.ToDBShortDateString(DateTime.Parse(ThisOrderDate))) + ", NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + ", OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
+                            }
+                            else
+                            {
+                                DB.ExecuteSQL("update ShoppingCart set  NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where OriginalRecurringOrderNumber =" + c.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString());
+                            }
+                        }
+                    }
+                    if (cart.OriginalRecurringOrderNumber == 0)
+                    {
+                        DB.ExecuteSQL("update kitcart set CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + ", CreatedOn=" + DB.DateQuote(Localization.ToDBShortDateString(DateTime.Parse(ThisOrderDate))) + ", OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and VariantID in (" + RecurringVariantsList + ") and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
+
+                        //Recurring PayPal Express logic
+                        ExpressAPIType expressApiType = PayPalController.GetAppropriateExpressType();
+
+                        if ((PM == AppLogic.ro_PMPayPalExpress && expressApiType == ExpressAPIType.PayPalExpress))
+                        {
+                            String ecRecurringProfileStatus = String.Empty;
+
+                            if (PM == AppLogic.ro_PMPayPalExpress)
+                                ecRecurringProfileStatus = MakeExpressCheckoutRecurringProfile(cart, OrderNumber, CAVV, ECI, NextRecurringShipDate);
+
+                            if (ecRecurringProfileStatus != AppLogic.ro_OK)
+                            {
+                                try
+                                {
+                                    // send email notification to admin
+                                    string emailSubject = String.Format(AppLogic.GetString("recurringorder.ppecfailed.subject", customer.SkinID, customer.LocaleSetting), AppLogic.AppConfig("StoreName"));
+                                    string emailBody = String.Format(AppLogic.GetString("recurringorder.ppecfailed.body", customer.SkinID, customer.LocaleSetting), OrderNumber.ToString());
+
+                                    if (!AppLogic.AppConfigBool("TurnOffStoreAdminEMailNotifications"))
+                                    {
+                                        String SendToList = AppLogic.AppConfig("GotOrderEMailTo").Replace(",", ";");
+                                        if (SendToList.IndexOf(';') != -1)
+                                        {
+                                            foreach (String s in SendToList.Split(';'))
+                                            {
+                                                AppLogic.SendMail(subject: emailSubject,
+                                                    body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                                    useHtml: true,
+                                                    fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                                    fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                                    toAddress: s.Trim(),
+                                                    toName: s.Trim(),
+                                                    bccAddresses: String.Empty,
+                                                    server: AppLogic.MailServer());
+                                            }
+                                        }
+                                        else
+                                        {
+                                            AppLogic.SendMail(subject: emailSubject,
+                                                body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                                useHtml: true,
+                                                fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                                fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                                toAddress: SendToList.Trim(),
+                                                toName: SendToList.Trim(),
+                                                bccAddresses: String.Empty,
+                                                server: AppLogic.MailServer());
+                                        }
+                                    }
+                                }
+                                catch
+                                {
+                                    SysLog.LogMessage(String.Format(AppLogic.GetStringForDefaultLocale("recurringorder.ppecfailed.body"),
+                                        OrderNumber.ToString()),
+                                        ecRecurringProfileStatus,
+                                        MessageTypeEnum.Informational,
+                                        MessageSeverityEnum.Message);
+                                }
+                            }
+                        }
+
+                        if (AppLogic.AppConfigBool("Recurring.UseGatewayInternalBilling") && RecurringSubscriptionID.Length == 0
+                            && (GW == "USAEPAY" || GW == "AUTHORIZENET" || GW == Gateway.ro_GWPAYFLOWPRO || GW == Gateway.ro_GWPAYPALEMBEDDEDCHECKOUT || GW == Gateway.ro_GWPAYPAL)
+                            && PM == AppLogic.ro_PMCreditCard)
+                        {
+                            // Call gateway recurring subscription setup here to get SubscriptionID, etc
+                            // NOTES:
+                            //
+                            // 1) We have already charged the customer's card for this initial (starting) occurrence as part of creating this order prior to this point
+                            //
+                            // 2) ALL Cart items must have exact same recurring interval at this point!! If a single cart contained multiple
+                            //    products with different recurring intervals, they need to have been split out into different carts & orders
+                            //    before this point
+                            //
+                            // 3) TBD it is UNCLEAR at this point what to do if the create subscription call fails, as we've already created the
+                            //    order and charged the customer
+                            //
+                            CartItem firstcartrecurringitem = ((CartItem)cart.CartItems[0]);
+                            foreach (CartItem c in cart.CartItems)
+                            {
+                                if (c.IsRecurring)
+                                {
+                                    firstcartrecurringitem = c;
+                                    break;
+                                }
+                            }
+
+                            // This works if the cart has a single recurring item, or multiple items with same schedule.
+                            // TBD handling carts with multiple recurring items with differing schedules.
+                            ShoppingCart cartRecur = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, OrderNumber,
+                                    false, ShoppingCartRecID); // false will load recurring items that are not due yet, which we need to do here
+
+                            Decimal CartTotalRecur = Decimal.Round(cartRecur.Total(true), 2, MidpointRounding.AwayFromZero);
+                            Decimal RecurringAmount = CartTotalRecur - CommonLogic.IIF(cartRecur.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotalRecur < cartRecur.Coupon.DiscountAmount, CartTotalRecur, cartRecur.Coupon.DiscountAmount), 0);
+
+                            String RecurringSubscriptionSetupStatus = String.Empty;
+                            String RecurringSubscriptionCommand = String.Empty;
+                            String RecurringSubscriptionResult = String.Empty;
+
+                            // dynamically load the gateway processor class via the name
+
+                            GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
+
+                            if (processor != null)
+                            {
+                                if (PM == AppLogic.ro_PMPayPalExpress)
+                                    XID = AuthorizationTransID;
+
+                                if (GW == Gateway.ro_GWPAYPAL && PM == AppLogic.ro_PMCreditCard)
+                                    XID = CardExtraCode;
+                                var IntervalDetail = VariantInterval.GetVariantIntervalDetail(firstcartrecurringitem.VariantID, firstcartrecurringitem.RecurringIntervalType);
+                                int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                                RecurringSubscriptionSetupStatus = processor.RecurringBillingCreateSubscription(firstcartrecurringitem.ProductName,
+                                                    customer,
+                                                    UseBillingAddress,
+                                                    UseShippingAddress,
+                                                    RecurringAmount,
+                                                    NextRecurringShipDate,
+                                                    intervaldays,
+                                                    firstcartrecurringitem.RecurringIntervalType,
+                                                    OrderNumber,
+                                                    XID,
+                                                    TransactionContext,
+                                                    out RecurringSubscriptionID,
+                                                    out RecurringSubscriptionCommand,
+                                                    out RecurringSubscriptionResult);
+                            }
+
+                            // wipe card #, if not done by the gateway, just to be safe
+                            if (RecurringSubscriptionCommand.Length != 0 && UseBillingAddress != null && UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length > 0)
+                            {
+                                RecurringSubscriptionCommand = RecurringSubscriptionCommand.Replace(UseBillingAddress.CardNumber, AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, "Orders", 0));
+                            }
+                            if (RecurringSubscriptionResult.Length != 0 && UseBillingAddress != null && UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length > 0)
+                            {
+                                RecurringSubscriptionResult = RecurringSubscriptionResult.Replace(UseBillingAddress.CardNumber, AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, "Orders", 0));
+                            }
+                            if (RecurringSubscriptionSetupStatus == AppLogic.ro_OK)
+                            {
+                                DB.ExecuteSQL("update ShoppingCart set RecurringSubscriptionID=" + DB.SQuote(RecurringSubscriptionID) + " where OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString());
+                                String sqlsub = String.Format("update Orders set RecurringSubscriptionID={0}, RecurringSubscriptionCommand={1}, RecurringSubscriptionResult={2} where OrderNumber={3}", DB.SQuote(RecurringSubscriptionID), DB.SQuote(RecurringSubscriptionCommand), DB.SQuote(RecurringSubscriptionResult), OrderNumber.ToString());
+                                DB.ExecuteSQL(sqlsub);
+                            }
+                            else
+                            {
+                                // Card has been processed, Recurring subscription has failed. Admin needs to be notified.
+                                SysLog.LogMessage(
+                                    String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFailed", customer.LocaleSetting), OrderNumber.ToString()),
+                                    RecurringSubscriptionSetupStatus,
+                                    MessageTypeEnum.Informational,
+                                    MessageSeverityEnum.Error);
+
+                                //Send admin email, recurring sub needs to be set up manually
+                                AppLogic.SendMail(
+subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFailed", customer.LocaleSetting), OrderNumber.ToString()),
+                                    body: AppLogic.GetString("Order.RecurringOrderSubscriptionNeedsManualCreation", customer.LocaleSetting) + " - " + RecurringSubscriptionSetupStatus,
+                                    useHtml: false);
+                                RecurringSubscriptionResult = "FAILED\r\n" + RecurringSubscriptionSetupStatus;
+                                String sqlsub = String.Format("update Orders set RecurringSubscriptionCommand={0}, RecurringSubscriptionResult={1} where OrderNumber={2}", DB.SQuote(RecurringSubscriptionCommand), DB.SQuote(RecurringSubscriptionResult), OrderNumber.ToString());
+                                DB.ExecuteSQL(sqlsub);
+                            }
+                        }
+
+                    }
+                    else
+                    {
+
+                        if (RecurringSubscriptionID.Length != 0 && XID.Length != 0)
+                        {
+                            DB.ExecuteSQL("update Orders set AuthorizationPNREF=" + DB.SQuote(XID) + ", ParentOrderNumber=" + cart.OriginalRecurringOrderNumber.ToString() + " where OrderNumber=" + OrderNumber.ToString());
+                        }
+                        else
+                        {
+                            DB.ExecuteSQL("update Orders set ParentOrderNumber=" + cart.OriginalRecurringOrderNumber.ToString() + " where OrderNumber=" + OrderNumber.ToString());
+                        }
+
+                        // this is a REPEAT recurring order process:
+                        NextRecurringShipDate = System.DateTime.Now.AddMonths(1); // default just for safety, should never be used, as it should be reset below!
+
+                        // don't reset their ship dates to today plus interval, use what "would" have been the proper order date
+                        // for this order, and then add the interval (in case the store administrator is processing this order early!)
+                        DateTime ProperNextRecurringShipDateStartsOn = ((CartItem)cart.CartItems[0]).NextRecurringShipDate;
+                        if (ProperNextRecurringShipDateStartsOn.Equals(System.DateTime.MinValue))
+                        {
+                            // safety check:
+                            ProperNextRecurringShipDateStartsOn = System.DateTime.Now;
+                        }
+
+                        foreach (CartItem c in cart.CartItems)
+                        {
+                            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
+                            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                            NextRecurringShipDate = ProperNextRecurringShipDateStartsOn.AddDays(intervaldays);
+                            DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=RecurringIndex+1, NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where originalrecurringordernumber=" + cart.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
+                        }
+                    }
+                }
+
+                // clear CouponCode
+                if (AppLogic.AppConfigBool("ClearCouponAfterOrdering"))
+                {
+                    DB.ExecuteSQL("update customer set CouponCode=NULL where customerid=" + customer.CustomerID.ToString());
+                }
+
+                PromotionManager.RemoveUnusedPromotionsForOrder(OrderNumber);
+
+                //  now we have to update their quantity discount fields in their "order cart", so we have them available for later
+                // receipts (e.g. you may delete that quantity discount table tomorrow, but the customer wants to get their receipt again
+                // next month, and we would have to reproduce the exact order conditions that they had on order, and we couldn't do that
+                // if the discount table has been deleted, unless we store the discount info along with the order)
+                if (QuantityDiscount.CustomerLevelAllowsQuantityDiscounts(customer.CustomerLevelID))
+                {
+                    DB.ExecuteStoredProcInt("aspdnsf_updOrderitemQuantityDiscount", new SqlParameter[] { DB.CreateSQLParameter("@OrderNumber", SqlDbType.Int, 4, OrderNumber, ParameterDirection.Input) });
+                }
+
+                // now update their CustomerLevel info in the order record, if necessary:
+                if (customer.CustomerID != 0)
+                {
+                    using (SqlConnection con = new SqlConnection(DB.GetDBConn()))
+                    {
+                        con.Open();
+                        using (IDataReader rs_l = DB.GetRS("select * from CustomerLevel   with (NOLOCK)  where CustomerLevelID=" + customer.CustomerLevelID.ToString(), con))
+                        {
+                            if (rs_l.Read())
+                            {
+                                StringBuilder sql_l = new StringBuilder(4096);
+                                sql_l.Append("update orders set ");
+                                sql_l.Append("LevelID=" + customer.CustomerLevelID.ToString() + ",");
+                                sql_l.Append("LevelName=" + DB.SQuote(customer.CustomerLevelName) + ",");
+                                sql_l.Append("LevelDiscountPercent=" + Localization.DecimalStringForDB(DB.RSFieldDecimal(rs_l, "LevelDiscountPercent")) + ",");
+                                sql_l.Append("LevelDiscountAmount=" + Localization.CurrencyStringForDBWithoutExchangeRate(DB.RSFieldDecimal(rs_l, "LevelDiscountAmount")) + ",");
+                                sql_l.Append("LevelHasFreeShipping=" + CommonLogic.IIF(DB.RSFieldBool(rs_l, "LevelHasFreeShipping"), 1, 0).ToString() + ",");
+                                sql_l.Append("LevelAllowsQuantityDiscounts=" + CommonLogic.IIF(DB.RSFieldBool(rs_l, "LevelAllowsQuantityDiscounts"), 1, 0).ToString() + ",");
+                                sql_l.Append("LevelHasNoTax=" + CommonLogic.IIF(DB.RSFieldBool(rs_l, "LevelHasNoTax"), 1, 0).ToString() + ",");
+                                sql_l.Append("LevelAllowsCoupons=" + CommonLogic.IIF(DB.RSFieldBool(rs_l, "LevelAllowsCoupons"), 1, 0).ToString() + ",");
+                                sql_l.Append("LevelDiscountsApplyToExtendedPrices=" + CommonLogic.IIF(DB.RSFieldBool(rs_l, "LevelDiscountsApplyToExtendedPrices"), 1, 0).ToString() + " ");
+                                sql_l.Append("where OrderNumber=" + OrderNumber.ToString());
+                                DB.ExecuteSQL(sql_l.ToString());
+                            }
+                        }
+                    }
+                }
+
+                // call-out order packing add-ins
+                if (AppLogic.AppConfigBool("AvalaraTax.Enabled"))
+                {
+                    //create tax transaction for the order
+                    Order order = new Order(OrderNumber);
+
+                    //Add Shipping to Order Collection
+                    foreach (int ShipToId in cart.CartItems.Select(ci => ci.ShippingAddressID).Distinct())
+                    {
+                        CartItemCollection ciSingleShipmentCollection = new CartItemCollection();
+                        ciSingleShipmentCollection.AddRange(cart.CartItems.Where(ci => ci.ShippingAddressID == ShipToId).ToList());
+
+                        Address shipToAddress = new Address();
+                        shipToAddress.LoadFromDB(ShipToId);
+
+                        MultiShipOrder_Shipment shipment = new MultiShipOrder_Shipment();
+                        shipment.DestinationAddress = shipToAddress.AsXml;
+                        shipment.OrderNumber = OrderNumber;
+                        shipment.ShippingAmount = Prices.ShippingTotal(true, true, ciSingleShipmentCollection, customer, cart.OrderOptions);
+                        shipment.ShippingMethodId = ciSingleShipmentCollection[0].ShippingMethodID;
+                        shipment.ShippingAddressId = ciSingleShipmentCollection[0].ShippingAddressID;
+                        shipment.BillingAddressId = ciSingleShipmentCollection[0].BillingAddressID;
+
+                        shipment.Save();
+                    }
+
+                    try
+                    {
+                        // Added try/catch because it blew up the cart if jurisdiction could not be determined but did not prevent the order
+                        AvaTax avaTax = new AvaTax();
+                        avaTax.OrderPlaced(order);
+                    }
+                    catch (Exception Ex)
+                    {
+                        SysLog.LogException(Ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                    }
+                }
+
+                if (SetToCapturedState)
+                {
+                    ProcessOrderAsCaptured(OrderNumber);
+                }
+
+                AppLogic.eventHandler("NewOrder").CallEvent("&NewOrder=true&OrderNumber=" + OrderNumber.ToString());
+            }
+            #endregion
+            return status;
+        }
+
+        #region For Exe
+        public static String MakeRecurringOrderforExe(ShoppingCart cart, int OrderNumber, String RecurringSubscriptionID, String XID, int ShoppingCartRecID = 0)
+        {
+            String Status = MakeOrderforExe(String.Empty, AppLogic.TransactionMode(), cart, OrderNumber, String.Empty, String.Empty, XID, RecurringSubscriptionID, ShoppingCartRecID);
+            return Status;
+        }
+
+        public static String MakeOrderforExe(String PaymentGatewayToUse, String TransactionMode, ShoppingCart cart, int OrderNumber, String CAVV, String ECI, String XID, String RecurringSubscriptionID, int ShoppingCartRecID = 0)
+        {
+            return MakeOrderforExe(PaymentGatewayToUse, TransactionMode, cart, OrderNumber, CAVV, ECI, XID, RecurringSubscriptionID, new Dictionary<string, string>(), ShoppingCartRecID);
+        }
+
+        public static String MakeOrderforExe(String PaymentGatewayToUse, String TransactionMode, ShoppingCart cart, int OrderNumber, String CAVV, String ECI, String XID, String RecurringSubscriptionID, IDictionary<string, string> TransactionContext, int ShoppingCartRecID = 0)
+        {
+            if (OrderNumber == 0)
+            {
+                OrderNumber = AppLogic.GetNextOrderNumber();
+            }
+
+            string AVSResult = string.Empty;
+            string AuthorizationResult = string.Empty;
+            string AuthorizationCode = string.Empty;
+            string AuthorizationTransID = string.Empty;
+            string TransactionCommand = string.Empty;
+            string TransactionResponse = string.Empty;
+            string serializedAmazonOrderTrackingDetail = string.Empty;
+            var orderTrackingDetail = new Processors.AmazonPaymentsOrderTrackingDetail();
+            var customer = HttpContext.Current.GetCustomer();
+            Order originalOrder = new Order(cart.OriginalRecurringOrderNumber);
+            Address UseBillingAddress = new Address();
+            UseBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+            UseBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
+            Address UseShippingAddress = null;
+            if (!cart.HasMultipleShippingAddresses())
+            {
+                // if only one address, let's get it so the gateway can display it:
+                UseShippingAddress = new Address();
+                UseShippingAddress.LoadByCustomer(customer.CustomerID, cart.FirstItemShippingAddressID(), AddressTypes.Shipping);
+            }
+
+            string GW = DetermineGatwayToUse(PaymentGatewayToUse);
+
+            string status = AppLogic.ro_OK;
+            string maxmindstatus = AppLogic.ro_OK;
+            string PM = AppLogic.CleanPaymentMethod(UseBillingAddress.PaymentMethodLastUsed);
+            if (RecurringSubscriptionID.Length != 0)
+            {
+                PM = AppLogic.ro_PMBypassGateway;
+            }
+
+            Decimal CartTotal = cart.Total(true);
+            Decimal OrderTotal = CartTotal - CommonLogic.IIF(cart.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotal < cart.Coupon.DiscountAmount, CartTotal, cart.Coupon.DiscountAmount), 0);
+            bool SetToCapturedState = false;
+
+            Decimal FraudScore = -1.0M;
+            String FraudDetails = String.Empty;
+            String CardExtraCode = AppLogic.GetCardExtraCodeFromSession(customer);
+
+            if (string.IsNullOrEmpty(CardExtraCode))
+                CardExtraCode = UseBillingAddress.ExtensionData;
+
+            #region Avalara - Prevent Order if Tax Can't be Calculated
+            //Avalara - Fail order if tax can't be calculated
+            if (AppLogic.AppConfigBool("AvalaraTax.Enabled") && AppLogic.AppConfigBool("AvalaraTax.PreventOrderIfAddressValidationFails"))
+            {
+                AvaTax avaTax = new AvaTax();
+                try
+                {
+                    //Address Validation isn't enough to be sure tax can't be calculated
+                    //So we have to check this again to ensure all is well.  Yet another call to GetTaxRate :(
+                    //Exception means something is very wrong, anything else is ok
+                    avaTax.GetTaxRate(customer, cart.CartItems, cart.OrderOptions);
+                }
+                catch (Exception ex)
+                {
+                    status = String.Format(AppLogic.GetString("Avalara.AddressValidate.FixAddressBeforeCheckout", customer.LocaleSetting), avaTax.ValidateAddress(customer));
+                    SysLog.LogMessage(
+                        status,
+                        ex.Message,
+                        MessageTypeEnum.GeneralException,
+                        MessageSeverityEnum.Error);
+                    //log as failed transaction
+                    DB.ExecuteSQL(@"insert into FailedTransaction(CustomerID,OrderNumber,IPAddress,OrderDate,PaymentGateway,PaymentMethod,TransactionCommand,TransactionResult)
+                            values(@CustomerID,@OrderNumber,@IPAddress,@OrderDate,@PaymentGateway,@PaymentMethod,@TransactionCommand,@TransactionResult)", new SqlParameter[] {
+                                new SqlParameter("@CustomerID", customer.CustomerID.ToString()),
+                                new SqlParameter("@OrderNumber", OrderNumber.ToString()),
+                                new SqlParameter("@IPAddress", customer.LastIPAddress),
+                                new SqlParameter("@OrderDate", DateTime.Now),
+                                new SqlParameter("@PaymentGateway", GW),
+                                new SqlParameter("@PaymentMethod", PM),
+                                new SqlParameter("@TransactionCommand", "AppConfig AvalaraTax.PreventOrderIfAddressValidationFails Stopped Order Processing"),
+                                new SqlParameter("@TransactionResult",ex.Message)});
+                    //bail immediately
+                    return status;
+                }
+            }
+            #endregion
+
+            if (OrderTotal == System.Decimal.Zero)
+            {
+                AuthorizationTransID = "ZeroCostOrder";
+                status = AppLogic.ro_OK; // nothing to charge!
+            }
+            else
+            {
+                #region MaxMind Fraud Calculation
+                // is maxmind prefraud score checking enabled:
+                if (AppLogic.AppConfigBool("MaxMind.Enabled"))
+                {
+                    Address UseShippingAddressX = new Address();
+                    UseShippingAddressX.LoadByCustomer(customer.CustomerID, cart.FirstItemShippingAddressID(), AddressTypes.Shipping);
+                    FraudScore = MaxMindFraudCheck(OrderNumber
+                        , customer
+                        , UseBillingAddress
+                        , UseShippingAddressX
+                        , OrderTotal
+                        , customer.CurrencySetting
+                        , PM
+                        , out FraudDetails);
+                }
+                #endregion
+
+                #region Select Payment Method
+                if (PM == AppLogic.ro_PMCreditCard)
+                {
+                    if (FraudScore >= System.Decimal.Zero)
+                    {
+                        // ok, call worked, now let's determine what to do with it:
+                        if (FraudScore >= AppLogic.AppConfigUSDecimal("MaxMind.FailScoreThreshold"))
+                        {
+                            // score was higher than failure threshold set by the store admin, so fail this order!
+                            DB.ExecuteSQL("insert into FailedTransaction(CustomerID,OrderNumber,IPAddress,MaxMindFraudScore,MaxMindDetails,OrderDate,PaymentGateway,PaymentMethod,TransactionCommand,TransactionResult) values(" +
+                                customer.CustomerID.ToString() + "," +
+                                OrderNumber.ToString() + "," +
+                                DB.SQuote(customer.LastIPAddress) + "," +
+                                Localization.DecimalStringForDB(FraudScore) + "," +
+                                DB.SQuote(FraudDetails) + "," +
+                                "getdate()," +
+                                DB.SQuote("MAXMIND") + "," +
+                                DB.SQuote(PM) + "," +
+                                DB.SQuote("MAXMIND FRAUD SCORE=" + Localization.DecimalStringForDB(FraudScore)) + "," +
+                                DB.SQuote(AppLogic.ro_NotApplicable) + ")");
+                            maxmindstatus = "MAXMIND FRAUD CHECK FAILED";
+                        }
+                    }
+
+                    if (maxmindstatus == AppLogic.ro_OK)
+                    {
+                        // pre-fraud check was ok, so let's try the real card processing now:
+                        status = ProcessCard(cart, PaymentGatewayToUse, customer.CustomerID, OrderNumber, UseBillingAddress, CardExtraCode, UseShippingAddress, OrderTotal, AppLogic.AppConfigBool("UseLiveTransactions"), CAVV, ECI, XID, out AVSResult, out AuthorizationResult, out AuthorizationCode, out AuthorizationTransID, out TransactionCommand, out TransactionResponse, out GW);
+                        if (status != AppLogic.ro_OK && status != AppLogic.ro_3DSecure)
+                        {
+                            // store maxmind results in failed transaction table results:
+                            DB.ExecuteSQL("update FailedTransaction set MaxMindFraudScore=" + Localization.DecimalStringForDB(FraudScore) + ", MaxMindDetails=" + DB.SQuote(FraudDetails) + " where CustomerID=" + customer.CustomerID.ToString() + " and OrderNumber=" + OrderNumber.ToString());
+                        }
+                        SetToCapturedState = AppLogic.TransactionModeIsAuthCapture();
+                    }
+                    else
+                    {
+                        // store maxmind results in failed transaction table results:
+                        DB.ExecuteSQL("update FailedTransaction set MaxMindFraudScore=" + Localization.DecimalStringForDB(FraudScore) + ", MaxMindDetails=" + DB.SQuote(FraudDetails) + " where CustomerID=" + customer.CustomerID.ToString() + " and OrderNumber=" + OrderNumber.ToString());
+                        status = maxmindstatus;
+                    }
+                }
+                else if (PM == AppLogic.ro_PMAmazonPayments)
+                {
+                    SetToCapturedState = TransactionMode != AppLogic.ro_TXModeAuthOnly;
+
+                    orderTrackingDetail.OrderReference.Id = UseBillingAddress.CardNumber;
+
+                    status = new AmazonPaymentsGateway()
+                        .AuthorizeOrder(
+                            orderTrackingDetail: ref orderTrackingDetail,
+                            orderNumber: OrderNumber,
+                            customerId: customer.CustomerID,
+                            orderTotal: OrderTotal,
+                            useLiveTransactions: AppLogic.AppConfigBool("UseLiveTransactions"),
+                            authAndCapture: SetToCapturedState);
+
+                    if (status != AppLogic.ro_OK)
+                    {
+                        UseBillingAddress.CardNumber = string.Empty;
+                        UseBillingAddress.UpdateDB();
+                    }
+
+                    var serializer = new Processors.AmazonPaymentsOrderTrackingDetailSerializer();
+                    serializedAmazonOrderTrackingDetail = serializer.SerializeAmazonOrderTrackingDetail(orderTrackingDetail);
+                }
+                else if (PM == AppLogic.ro_PMPayPalExpress || PM == AppLogic.ro_PMPayPalExpressMark)
+                {
+                    String PayPalToken = CAVV;  //hack: needed place to pass token and payerID.
+                    String PayerID = ECI;
+                    // Note that we are reseting GW here for this order. (output parameter)
+                    // This is so that refund/void etc. will go through the proper gateway.
+                    status = ProcessExpressCheckout(cart, OrderTotal, OrderNumber, PayPalToken, PayerID, TransactionMode, out AuthorizationResult, out AuthorizationTransID, out GW);
+                    SetToCapturedState = false;
+                    if (TransactionMode != AppLogic.ro_TXModeAuthOnly
+                        || AppLogic.AppConfigBool("PayPal.ForceCapture"))
+                    {
+                        SetToCapturedState = true;
+                    }
+                }
+                else if (PM == AppLogic.ro_PMMicropay)
+                {
+                    status = MicropayController.ProcessTransaction(OrderNumber, customer.CustomerID, OrderTotal, AppLogic.AppConfigBool("UseLiveTransactions"), AppLogic.TransactionMode(), UseBillingAddress, String.Empty, UseShippingAddress, CAVV, ECI, XID, out AVSResult, out AuthorizationResult, out AuthorizationCode, out AuthorizationTransID, out TransactionCommand, out TransactionResponse);
+                    SetToCapturedState = AppLogic.TransactionModeIsAuthCapture();
+                }
+                else if (PM == AppLogic.ro_PMPurchaseOrder)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = false;
+                }
+                else if (PM == AppLogic.ro_PMCheckByMail)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = false;
+                }
+                else if (PM == AppLogic.ro_PMCOD)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = false;
+                }
+                else if (PM == AppLogic.ro_PMRequestQuote)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = false;
+                }
+                else if (PM == AppLogic.ro_PMBypassGateway)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = true;
+                }
+                else if (PM == AppLogic.ro_PMPayPalEmbeddedCheckout)
+                {
+                    status = AppLogic.ro_OK;
+                    SetToCapturedState = false;
+                }
+                else
+                {
+
+                    //PM has somehow ended up as something invalid.  Don't process the order.
+
                     status = AppLogic.GetString("admin.common.PaymentMethodErrorPrompt", customer.LocaleSetting);
+
                 }
                 #endregion
             }
@@ -1529,7 +2506,7 @@ namespace AspDotNetStorefrontGateways
                     var shippingAddress = new Address();
                     shippingAddress.LoadFromDB(shippingAddressId);
 
-                    decimal shippingTotal = Prices.ShippingTotalForAddress(cart.CartItems, customer, shippingAddress, includeTax: true);
+                    decimal shippingTotal = Prices.ShippingTotalForAddress(cart.CartItems, cart.ThisCustomer, shippingAddress, includeTax: true);
                     DB.ExecuteSQL("insert into OrderShipment (OrderNumber, AddressID, ShippingTotal) select distinct OrderNumber, ShippingAddressID, @shippingTotal from Orders_ShoppingCart where OrderNumber = @orderNumber and ShippingAddressID = @shippingAddressID",
                         new[] {
                         new SqlParameter("@orderNumber", OrderNumber),
@@ -1564,34 +2541,39 @@ namespace AspDotNetStorefrontGateways
                     // WE HAVE RECURRING ITEMS! They should be left in the cart, so the next recurring process will still find them.
 
                     DateTime NextRecurringShipDate = System.DateTime.Now.AddMonths(1); // default just for safety, should never be used
-                    if (cart.OriginalRecurringOrderNumber == 0)
+
+                    // this is a completely NEW recurring order, so set the recurring master parameters:
+                    String ThisOrderDate = Localization.ToNativeDateTimeString(System.DateTime.Now);
+                    foreach (CartItem c in cart.CartItems)
                     {
-                        // this is a completely NEW recurring order, so set the recurring master parameters:
-                        String ThisOrderDate = Localization.ToNativeDateTimeString(System.DateTime.Now);
-                        foreach (CartItem c in cart.CartItems)
+
+                        if (c.IsRecurring)
                         {
+                            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
+                            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
+                            NextRecurringShipDate = System.DateTime.Now.AddDays(intervaldays);
 
-                            if (c.IsRecurring)
+                            if (AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
                             {
-                                var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
-                                int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
-                                NextRecurringShipDate = System.DateTime.Now.AddDays(intervaldays);
-
-                                if (AppLogic.AppConfigBool("Recurring.LimitCustomerToOneOrder"))
+                                int MigrateDays = RecurringOrderMgr.ProcessAutoBillMigrateExisting(customer.CustomerID);
+                                if (MigrateDays != 0)
                                 {
-                                    int MigrateDays = RecurringOrderMgr.ProcessAutoBillMigrateExisting(customer.CustomerID);
-                                    if (MigrateDays != 0)
-                                    {
-                                        NextRecurringShipDate = NextRecurringShipDate.AddDays((double)MigrateDays);
-                                    }
+                                    NextRecurringShipDate = NextRecurringShipDate.AddDays((double)MigrateDays);
                                 }
-
+                            }
+                            if (cart.OriginalRecurringOrderNumber == 0)
+                            {
                                 DB.ExecuteSQL("update ShoppingCart set BillingAddressID=" + UseBillingAddress.AddressID.ToString() + ",RecurringIndex=1, CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + ", CreatedOn=" + DB.DateQuote(Localization.ToDBShortDateString(DateTime.Parse(ThisOrderDate))) + ", NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + ", OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
                             }
+                            else
+                            {
+                                DB.ExecuteSQL("update ShoppingCart set  NextRecurringShipDate=" + DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)) + " where OriginalRecurringOrderNumber =" + c.OriginalRecurringOrderNumber.ToString() + " and VariantID=" + c.VariantID.ToString() + " and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString());
+                            }
                         }
+                    }
+                    if (cart.OriginalRecurringOrderNumber == 0)
+                    {
                         DB.ExecuteSQL("update kitcart set CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + ", CreatedOn=" + DB.DateQuote(Localization.ToDBShortDateString(DateTime.Parse(ThisOrderDate))) + ", OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and VariantID in (" + RecurringVariantsList + ") and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
-
-
 
                         //Recurring PayPal Express logic
                         ExpressAPIType expressApiType = PayPalController.GetAppropriateExpressType();
@@ -1884,6 +2866,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             #endregion
             return status;
         }
+        #endregion
 
         // cart could be null, so be careful
         private static String ProcessCard(ShoppingCart cart, String GateWay, int CustomerID, int OrderNumber, Address UseBillingAddress, String CardExtraCode, Address UseShippingAddress, Decimal OrderTotal, bool useLiveTransactions, String CAVV, String ECI, String XID, out String AVSResult, out String AuthorizationResult, out String AuthorizationCode, out String AuthorizationTransID, out String TransactionCommand, out String TransactionResponse, out String GatewayUsed)
