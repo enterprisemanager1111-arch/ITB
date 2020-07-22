@@ -23,17 +23,20 @@ namespace AspDotNetStorefrontAdmin
 				SELECT {0}
 				ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID,
+                Orders.OrderDate,
 				ShoppingCart.NextRecurringShipDate, 
 				Store.Name,
 				Customer.Email,ShoppingCart.ShoppingCartRecID
 				FROM ShoppingCart WITH (NOLOCK) 
 				LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId 
 				LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID 
-				WHERE RecurringIntervalType!=1 AND CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
+                LEFT JOIN Orders  on Orders.OrderNumber=ShoppingCart.OriginalRecurringOrderNumber
+				WHERE RecurringIntervalType!=1 AND NextRecurringShipDate > DATEADD(d, -1, GETDATE()) AND ShoppingCart.CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
                 @" AND {1} 
 				GROUP BY ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID, 
 				ShoppingCart.NextRecurringShipDate, 
+                Orders.OrderDate,
 				Store.Name, 
 				Customer.Email, 
 				ShoppingCart.StoreID, ShoppingCart.ShoppingCartRecID,ShoppingCart.CustomerID";
