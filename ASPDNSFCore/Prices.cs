@@ -724,7 +724,7 @@ namespace AspDotNetStorefrontCore
                 VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
                 if (intervalDetail != null && intervalDetail.discountpercent > 0)
                 {
-                    discount = (discount + ((cartItem.Price * intervalDetail.discountpercent) / 100)) * -1; ;
+                    discount = (discount + ((cartItem.Price * intervalDetail.discountpercent) / 100))*cartItem.Quantity * -1;
                 }
             }
             return discount;
