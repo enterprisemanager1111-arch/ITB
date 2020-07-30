@@ -159,17 +159,20 @@ namespace AspDotNetStorefrontAdmin
 								intervalRowinsParams.Add(new SqlParameter("@DiscountPercent", disocuntRS));
 								DB.ExecuteSQL(inssql, intervalRowinsParams.ToArray());
 							}
-						}
-						try
-						{
-							sql = String.Format("update productvariant set IsRecurring=1,RecurringIntervalType=1 where VariantID={0}", variantId);
-							DB.ExecuteSQL(sql.ToString());
-						}
-						catch(Exception ex)
-						{
-
-						}
+						}						
 					}
+                    else
+                    {
+                        try
+                        {
+                            sql = String.Format("update productvariant set IsRecurring=1,RecurringIntervalType=1 where VariantID={0}", variantId);
+                            DB.ExecuteSQL(sql.ToString());
+                        }
+                        catch (Exception ex)
+                        {
+
+                        }
+                    }
 				}
 				catch (Exception ex)
 				{
@@ -183,5 +186,113 @@ namespace AspDotNetStorefrontAdmin
 				}
 			}
 		}
-	}
+
+
+        protected void AddAllIntervalData()
+        {
+           // int variantId = 0;
+            bool hasRow = false;
+            List<int> lstvariants = new List<int>();
+            using (SqlConnection dbconn = new SqlConnection(DB.GetDBConn()))
+            {
+                try
+                {
+                    string sqls = String.Format("SELECT VariantID from ProductVariant");
+
+                    dbconn.Open();
+
+                    using (IDataReader rsproduct = DB.GetRS(sqls, dbconn))
+                    {
+                       
+
+                        using (DataTable dtproduct = new DataTable())
+                        {
+                            while (rsproduct.Read())
+                            {
+                                lstvariants.Add(DB.RSFieldInt(rsproduct, "VariantID"));
+
+
+                            }
+                        }
+                    }
+
+                    foreach (int variantId in lstvariants)
+                    {
+                        string sql = String.Format("SELECT I.IntervalID, I.Name, IV.DiscountPercent from [Intervals] I left join Interval_Variant IV on IV.IntervalID=I.IntervalID Where IV.ProductVariantID={0}", variantId);
+
+                        //dbconn.Open();
+                        using (IDataReader rs = DB.GetRS(sql, dbconn))
+                        {
+
+                            using (DataTable dt = new DataTable())
+                            {
+                                if (rs.Read())
+                                {
+                                    hasRow = true;
+                                }
+                            }
+                        }
+                        if (!hasRow)
+                        {
+                            sql = String.Format("SELECT * from [Intervals]");
+                            List<SqlParameter> intervalRowinsParams = new List<SqlParameter>();
+                            decimal disocuntRS = 5;
+                            using (IDataReader rs = DB.GetRS(sql, dbconn))
+                            {
+                                while (rs.Read())
+                                {
+
+                                    int IntervalId = DB.RSFieldInt(rs, "IntervalID");
+                                    intervalRowinsParams.Clear();
+                                    string inssql = "INSERT INTO Interval_Variant (IntervalID, ProductVariantID, DiscountPercent, UpdatedOn) VALUES (@IntervalID, @ProductVariantID, @DiscountPercent, getDate())";
+                                    intervalRowinsParams.Add(new SqlParameter("@IntervalID", IntervalId));
+                                    intervalRowinsParams.Add(new SqlParameter("@ProductVariantID", variantId));
+                                    intervalRowinsParams.Add(new SqlParameter("@DiscountPercent", disocuntRS));
+                                    DB.ExecuteSQL(inssql, intervalRowinsParams.ToArray());
+                                }
+                            }
+                            try
+                            {
+                                sql = String.Format("update productvariant set IsRecurring=1,RecurringIntervalType=1 where VariantID={0}", variantId);
+                                DB.ExecuteSQL(sql.ToString());
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                        }
+                        else
+                        {
+                            try
+                            {
+                                sql = String.Format("update productvariant set IsRecurring=1,RecurringIntervalType=1 where VariantID={0}", variantId);
+                                DB.ExecuteSQL(sql.ToString());
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                        }
+
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                   // notaddedvalue.Add(string.Format("Variant id : {0}", variantId));
+
+                    //AlertMessage.PushAlertMessage("Variant id : " + variantId.ToString(), AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
+                    SysLog.LogException(
+                   ex,
+                   MessageTypeEnum.GeneralException,
+                   MessageSeverityEnum.Error);
+                }
+            }
+        }
+
+        protected void btnAll_Click(object sender, EventArgs e)
+        {
+            AddAllIntervalData();
+        }
+    }
 }

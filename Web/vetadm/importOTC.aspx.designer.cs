@@ -7,13 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AspDotNetStorefrontAdmin
-{
-
-
-    public partial class importOTC
-    {
-
+namespace AspDotNetStorefrontAdmin {
+    
+    
+    public partial class importOTC {
+        
         /// <summary>
         /// AlertMessage control.
         /// </summary>
@@ -22,7 +20,7 @@ namespace AspDotNetStorefrontAdmin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.AlertMessage AlertMessage;
-
+        
         /// <summary>
         /// divMain control.
         /// </summary>
@@ -31,7 +29,7 @@ namespace AspDotNetStorefrontAdmin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMain;
-
+        
         /// <summary>
         /// fuFile control.
         /// </summary>
@@ -40,7 +38,7 @@ namespace AspDotNetStorefrontAdmin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuFile;
-
+        
         /// <summary>
         /// btnUpload control.
         /// </summary>
@@ -49,5 +47,14 @@ namespace AspDotNetStorefrontAdmin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUpload;
+        
+        /// <summary>
+        /// btnAll control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAll;
     }
 }

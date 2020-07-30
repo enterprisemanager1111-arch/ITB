@@ -372,9 +372,9 @@ namespace AspDotNetStorefrontGateways.Processors
             String result = AppLogic.ro_OK;
             Order originalOrder = new Order(OriginalOrderNumber);
             Customer customerToNotify = new Customer(originalOrder.CustomerID, true);
-
+            bool UseGatewayInternalBilling = AppLogic.AppConfigBool("Recurring.UseGatewayInternalBilling");
             //Cancel the recurring profile on PayPal's end
-            if (TriggeredByPayPal == false)
+            if (TriggeredByPayPal == false && UseGatewayInternalBilling == true)
                 result = PayPalController.CancelECRecurringProfile(OriginalOrderNumber);
 
             if (result == AppLogic.ro_OK)
