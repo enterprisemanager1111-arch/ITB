@@ -18,6 +18,7 @@
 		</div>
 		<div class="item-action-bar">
 			<asp:Button ID="btnUpload" runat="server" Text="Import Vets" OnClick="btnUpload_Click" CssClass="btn btn-primary" />
+            <asp:Button ID="btnAll" runat="server" OnClick="btnAll_Click" Text="All OTC" CssClass="btn btn-primary" />
 		</div>
 	</asp:Panel>
 
