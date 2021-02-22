@@ -207,12 +207,17 @@
 								</ItemTemplate>
 							</asp:TemplateField>
 							<asp:TemplateField
-								HeaderText="Recurring?">
+								HeaderText="REC">
 								<ItemTemplate>
 									<%# IsRecurring((int)Eval("OrderNumber")) %>
 								</ItemTemplate>
 							</asp:TemplateField>
-
+							<asp:TemplateField
+								HeaderText="Interval">
+								<ItemTemplate>
+									<%# RecurringIntervalIndex((int)Eval("OrderNumber")) %>
+								</ItemTemplate>
+							</asp:TemplateField>
 							
 							
 							

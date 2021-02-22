@@ -34,3 +34,15 @@ G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStor
 G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
 G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
 G:\FuckedUp_HVS_Source\ITB\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
+C:\Inetpub\HVRX\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefrontPromotions\bin\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Debug\AspDotNetStorefrontPromotions.csprojAssemblyReference.cache

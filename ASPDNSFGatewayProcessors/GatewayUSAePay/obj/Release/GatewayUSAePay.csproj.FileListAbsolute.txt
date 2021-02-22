@@ -193,3 +193,44 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspD
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\GatewayUSAePay.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\GatewayUSAePay.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayUSAePay\obj\Release\GatewayUSAePay.pdb

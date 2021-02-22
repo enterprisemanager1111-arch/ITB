@@ -15,11 +15,12 @@ using System.Web.Script.Services;
 using System.Web.Hosting;
 using System.Text;
 using System.Xml.Serialization;
+using AspDotNetStorefrontCore;
 
 public partial class AddTaxiFeed : System.Web.UI.Page
 {
     public string ROOT_PATH = AppDomain.CurrentDomain.BaseDirectory.ToString() + "/images";
-    public const string HL_CONN = "Data Source = 10.160.147.249; Initial Catalog = heartlandvetsupply; User Id = heartlandvetsupply; Password=xafRefu8;Persist Security Info=True;Packet Size = 4096";
+    public string HL_CONN = DB.GetDBConn();
 
     protected void Page_Load(object sender, EventArgs e)
     {

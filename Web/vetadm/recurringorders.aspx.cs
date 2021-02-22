@@ -19,6 +19,8 @@ namespace AspDotNetStorefrontAdmin
 
         protected override void OnInit(EventArgs e)
         {
+
+
             FilteredListing.SqlQuery = @"
 				SELECT {0}
 				ShoppingCart.OriginalRecurringOrderNumber, 
@@ -31,7 +33,7 @@ namespace AspDotNetStorefrontAdmin
 				LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId 
 				LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID 
                 LEFT JOIN Orders  on Orders.OrderNumber=ShoppingCart.OriginalRecurringOrderNumber
-				WHERE RecurringIntervalType!=1 AND NextRecurringShipDate > DATEADD(d, -1, GETDATE()) AND ShoppingCart.CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
+				WHERE IsDelete is NULL AND RecurringIntervalType!=1 AND NextRecurringShipDate > CONVERT(datetime, '2020-09-20') AND ShoppingCart.CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
                 @" AND {1} 
 				GROUP BY ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID, 
@@ -82,6 +84,7 @@ namespace AspDotNetStorefrontAdmin
             //}
 
             output = recurringOrderMgr.ProcessRecurringOrderAll();
+            
             AlertMessage.PushAlertMessage(
                 output.ToString(),
                 AspDotNetStorefrontControls.AlertMessage.AlertType.Info);

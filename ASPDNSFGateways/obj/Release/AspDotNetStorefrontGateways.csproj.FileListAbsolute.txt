@@ -154,3 +154,33 @@ C:\Heartland Vet Supply\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.xm
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.dll
 C:\Heartland Vet Supply\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGateways\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Helpers.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGateways\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGateways\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Helpers.xml
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGateways\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGateways\obj\Release\AspDotNetStorefrontGateways.XmlSerializers.dll

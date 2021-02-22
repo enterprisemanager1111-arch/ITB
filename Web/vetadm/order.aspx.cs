@@ -373,12 +373,45 @@ namespace AspDotNetStorefrontAdmin
                         faxesGrid.DataBind();
                     }
                 }
+                #region Code Commented For #1506
+                //else if (CurrentOrder.ParentOrderNumber > 0)
+                //{
+                //    FaxedPrescriptions = PrescriptionToFax.GetPrescriptionsToFax(CurrentOrder.ParentOrderNumber.ToString());
+                //    PrescriptionFaxes = PrescriptionToFaxHistory.GetPrescriptionToFaxHistory(CurrentOrder.ParentOrderNumber.ToString());
+                //    if (FaxedPrescriptions != null && FaxedPrescriptions.Any())
+                //    {
+                //        divFaxInfo.Visible = true;
+                //        divPrescriptionsToFax.Visible = true;
+                //        //lblCountFaxesSent.Text = FaxedPrescriptions.CountFaxesSent.ToString();
+                //        //lblLastDateFaxSent.Text = FaxedPrescriptions.LastDateFaxSent.ToString("MM/dd/yyyy");
+                //        //btnStopFaxes.Visible = !FaxedPrescriptions.StopFaxes;
+                //        //lblFaxesStopped.Visible = FaxedPrescriptions.StopFaxes;
+                //        lstPrescriptions.DataSource = FaxedPrescriptions;
+                //        lstPrescriptions.DataBind();
+
+                //        var faxedRecordsAvailable = PrescriptionFaxes != null && PrescriptionFaxes.Any();
+                //        faxesGrid.Visible = faxedRecordsAvailable;
+                //        if (faxedRecordsAvailable)
+                //        {
+                //            faxesGrid.DataSource = PrescriptionFaxes;
+                //            faxesGrid.DataBind();
+                //        }
+                //    }
+                //} 
+                #endregion
             }
         }
 
         void SetButtonState()
         {
             var transactionState = CurrentOrder.TransactionState;
+            //if (!(AppLogic.OrderHasShippableComponents(OrderNumber)
+            //  && CurrentOrder.ShippedOn == DateTime.MinValue) && txtTrackingNumber.Text.Length > 0 && transactionState != AppLogic.ro_TXStateCaptured)
+            //{
+            //    string status = Gateway.OrderManagement_DoCapture(CurrentOrder);
+            //}
+            //CurrentOrder = new Order(OrderNumber);
+            //transactionState = CurrentOrder.TransactionState;
 
             btnAdjustOrderWeight.Enabled = !CurrentOrder.HasMultipleShippingAddresses();
 
@@ -394,6 +427,8 @@ namespace AspDotNetStorefrontAdmin
                     || transactionState == AppLogic.ro_TXStatePending)
                 && CurrentOrder.ShippedOn != DateTime.MinValue
                 && CurrentOrder.TransactionType == AppLogic.TransactionTypeEnum.CHARGE;
+
+
 
             btnSendToShipManager.Text = CurrentOrder.ShippedOn == DateTime.MinValue
                 ? AppLogic.GetString("admin.orderframe.SendToFedExShipManager", ThisCustomer.LocaleSetting)
@@ -655,6 +690,7 @@ namespace AspDotNetStorefrontAdmin
         public void btnSendToShipManager_Click(object sender, EventArgs e)
         {
             string status = Gateway.OrderManagement_SendToFedexShippingMgr(CurrentOrder, ThisCustomer.LocaleSetting);
+
             ShowMessage(status, status != AppLogic.ro_OK);
 
             SetupOrderDisplay();
@@ -1235,7 +1271,7 @@ namespace AspDotNetStorefrontAdmin
                     return "No";
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
                 SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);

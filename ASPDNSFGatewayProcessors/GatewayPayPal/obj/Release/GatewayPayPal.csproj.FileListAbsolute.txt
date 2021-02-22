@@ -195,3 +195,44 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDo
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\GatewayPayPal.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\GatewayPayPal.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayPayPal\obj\Release\GatewayPayPal.pdb

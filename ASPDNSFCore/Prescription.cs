@@ -235,6 +235,30 @@ namespace AspDotNetStorefrontCore
             {
                 return prescriptions;
             }
+            else
+            {
+                Order order = new Order(Convert.ToInt32(orderNumber));
+                if(order != null && order.ParentOrderNumber != 0)
+                {
+                    query = "SELECT * from PrescriptionToFax where OrderNumber = " + order.ParentOrderNumber;
+                    dataTable = new DataTable();
+                    using (SqlConnection conn = new SqlConnection(DB.GetDBConn()))
+                    {
+                        conn.Open();
+                        dataTable.Load(DB.GetRS(query, conn));
+                        conn.Close();
+                    }
+
+                    foreach (DataRow dr in dataTable.Rows)
+                    {
+                        var pres = ConvertObject(dr);
+                        pres.OrderNumber = orderNumber;
+                        pres.LastDateFaxSent = order.OrderDate;
+                        prescriptions.Add(pres);
+                    }
+                    return prescriptions;
+                }
+            }
 
             return Enumerable.Empty<PrescriptionToFax>().ToList();
         }

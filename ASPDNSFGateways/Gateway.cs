@@ -11,10 +11,13 @@ using System.Data.SqlClient;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
 using System.Xml.Serialization;
+using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 
@@ -947,8 +950,8 @@ namespace AspDotNetStorefrontGateways
             string TransactionResponse = string.Empty;
             string serializedAmazonOrderTrackingDetail = string.Empty;
             var orderTrackingDetail = new Processors.AmazonPaymentsOrderTrackingDetail();
-            var customer = HttpContext.Current.GetCustomer();
-
+            //var customer = HttpContext.Current.GetCustomer();
+            var customer = cart.ThisCustomer;
             Address UseBillingAddress = new Address();
             UseBillingAddress.LoadByCustomer(customer.CustomerID, customer.PrimaryBillingAddressID, AddressTypes.Billing);
             Address UseShippingAddress = null;
@@ -1158,11 +1161,11 @@ namespace AspDotNetStorefrontGateways
                 }
                 else
                 {
-                   
+
                     //PM has somehow ended up as something invalid.  Don't process the order.
-                   
-                    status = AppLogic.GetString("admin.common.PaymentMethodErrorPrompt", customer.LocaleSetting); 
-                   
+
+                    status = AppLogic.GetString("admin.common.PaymentMethodErrorPrompt", customer.LocaleSetting);
+
                 }
                 #endregion
             }
@@ -1385,6 +1388,131 @@ namespace AspDotNetStorefrontGateways
                        + RecurringOrderSql;
                 }
                 DB.ExecuteSQL(sql4);
+
+                #region Code for prescription Fax
+                try
+                {
+                    List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(OrderNumber.ToString());
+
+                    Order order = new Order(OrderNumber);
+
+                    if (prescriptionToFaxList.Count() == 0)
+                    {
+                        using (var db = new EntityDataContext())
+                        {
+                            foreach (var item in order.CartItems)
+                            {
+                                if (Prescription.PrescriptionRequired(item.VariantID))
+                                {
+                                    //ItemPetVet ipv = db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID).First();
+                                    foreach (ItemPetVet ipv in db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID))
+                                    {
+                                        if (ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == "I have refills on file")
+                                        {
+                                            Pet pet = db.Pets.Where(x => x.Id == ipv.PetID).First();
+                                            Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
+                                            string Name = item.ProductName + " - " + item.VariantName;
+                                            string ShippingAddress = order.ShippingAddress.m_Address1 + " " + order.ShippingAddress.m_City + " " + order.ShippingAddress.m_State + " " + order.ShippingAddress.m_Zip;
+
+                                            try
+                                            {
+
+                                                try
+                                                {
+                                                    string confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                }
+                                                catch (Exception ex)
+                                                {
+
+                                                }
+
+                                                PrescriptionToFax.Insert(OrderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
+                                                if (ipv.ContactType == "I have refills on file")
+                                                {
+                                                    DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + OrderNumber);
+                                                }
+                                                //PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
+                                            }
+                                            catch (Exception firstEx)
+                                            {
+                                                //Trying to log random prescription to fax errors
+                                                try
+                                                {
+                                                    new ErrorMessage($"OrderNumber: {OrderNumber.ToString()} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
+                                                }
+                                                catch
+                                                {
+
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        //uncomment the code becuase after placing order fax is not sending
+                        //Order newOriginalOrder = new Order(OrderNumber);
+
+                        //if (newOriginalOrder.OrderNumber > 0)
+                        //{
+                        //    prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(newOriginalOrder.OrderNumber.ToString());
+
+                        //    PrescriptionToFax objPrescription = prescriptionToFaxList.FirstOrDefault();
+                        //    string contactType = string.Empty;
+                        //    using (var dbconn = DB.dbConn())
+                        //    {
+                        //        dbconn.Open();
+                        //        using (var rs = DB.GetRS(String.Format("select top 1 ContactType FROM dbo.ItemPetVet WHERE ShoppingCartID = " + ShoppingCartRecID), dbconn))
+                        //        {
+                        //            if (rs.Read())
+                        //            {
+                        //                contactType = DB.RSField(rs, "ContactType");
+                        //            }
+                        //        }
+                        //    }
+                        //    string ShippingAddress = newOriginalOrder.ShippingAddress.m_Address1 + " " + newOriginalOrder.ShippingAddress.m_City + " " + newOriginalOrder.ShippingAddress.m_State + " " + newOriginalOrder.ShippingAddress.m_Zip;
+
+                        //    try
+                        //    {
+                        //        string confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.Prescription, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                        //    }
+                        //    catch (Exception ex)
+                        //    {
+
+                        //    }
+                        //    try
+                        //    {
+                        //        PrescriptionToFax.Insert(OrderNumber.ToString(), Convert.ToInt32(objPrescription.VeterinaryID), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, Convert.ToInt32(objPrescription.CustomerID), objPrescription.CustomerName, objPrescription.Prescription, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetID, objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString());
+                        //        if (contactType == "I have refills on file")
+                        //        {
+                        //            DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + OrderNumber);
+                        //        }
+                        //        //PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
+                        //    }
+                        //    catch (Exception firstEx)
+                        //    {
+                        //        //Trying to log random prescription to fax errors
+                        //        try
+                        //        {
+                        //            new ErrorMessage($"OrderNumber: {OrderNumber} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
+                        //        }
+                        //        catch
+                        //        {
+
+                        //        }
+                        //    }
+                        //}
+                    }
+                }
+                catch (Exception ex)
+                {
+
+                }
+                #endregion
+
+
                 if (cart.HasGiftCards())
                 {
                     GiftCard.SyncOrderNumber(OrderNumber);
@@ -1559,6 +1687,7 @@ namespace AspDotNetStorefrontGateways
                     string query = string.Format("delete from ShoppingCart where ShoppingCartRecID in(select a.ShoppingCartRecID from ShoppingCart a with (nolock) inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a with (nolock) left join ProductStore b with (nolock) on a.ProductID = b.ProductID " +
                     "where ({0} = 0 or b.StoreID = a.StoreID)) b on a.ProductID = b.ProductID and a.StoreID = b.StoreID where CartType={1} and CustomerID={2} and ({3} = 0 or a.StoreID = {4}))", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0), ((int)CartTypeEnum.ShoppingCart).ToString() +
                     CommonLogic.IIF(RecurringVariantsList.Length != 0, " and VariantID not in (select VariantID from ProductVariant with(nolock) where IsRecurring = 1 and Deleted = 0)", ""), customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID());
+                    //CommonLogic.IIF(false, " and VariantID not in (select VariantID from ProductVariant with(nolock) where IsRecurring = 1 and Deleted = 0)", ""), customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID());
                     DB.ExecuteSQL(query);
                 }
 
@@ -1573,7 +1702,7 @@ namespace AspDotNetStorefrontGateways
                     foreach (CartItem c in cart.CartItems)
                     {
 
-                        if (c.IsRecurring)
+                        if (c.IsRecurring && c.RecurringIntervalType != 1)
                         {
                             var IntervalDetail = VariantInterval.GetVariantIntervalDetail(c.VariantID, c.RecurringIntervalType);
                             int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
@@ -1599,6 +1728,8 @@ namespace AspDotNetStorefrontGateways
                     }
                     if (cart.OriginalRecurringOrderNumber == 0)
                     {
+                        DB.ExecuteSQL("delete from ShoppingCart where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
+
                         DB.ExecuteSQL("update kitcart set CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + ", CreatedOn=" + DB.DateQuote(Localization.ToDBShortDateString(DateTime.Parse(ThisOrderDate))) + ", OriginalRecurringOrderNumber=" + OrderNumber.ToString() + " where (OriginalRecurringOrderNumber is null or OriginalRecurringOrderNumber=0) and VariantID in (" + RecurringVariantsList + ") and CartType=" + ((int)CartTypeEnum.ShoppingCart).ToString() + " and customerid=" + customer.CustomerID.ToString());
 
                         //Recurring PayPal Express logic
@@ -2016,6 +2147,10 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 #endregion
 
                 #region Select Payment Method
+
+                //status = AppLogic.ro_OK;
+                //SetToCapturedState = false;
+                #region Select Payment Method
                 if (PM == AppLogic.ro_PMCreditCard)
                 {
                     if (FraudScore >= System.Decimal.Zero)
@@ -2138,6 +2273,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     status = AppLogic.GetString("admin.common.PaymentMethodErrorPrompt", customer.LocaleSetting);
 
                 }
+                #endregion
+
                 #endregion
             }
             if (OrderTotal == System.Decimal.Zero || RecurringSubscriptionID.Length != 0)
@@ -2322,7 +2459,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                      + string.Format("inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a left join ProductStore b on a.ProductID = b.ProductID where ({0} = 0 or b.StoreID = a.StoreID)) productstore "
                      + "on sc.ProductID = productstore.ProductID and sc.StoreID = productstore.StoreID ", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0))
                      + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0)and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
-                     +(int)cart.CartType, customer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID())
+                     +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID())
                      + RecurringOrderSql;
                 }
                 else
@@ -2359,6 +2496,62 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                        + RecurringOrderSql;
                 }
                 DB.ExecuteSQL(sql4);
+                string confirmationId = "0";
+                #region Code for prescription Fax
+                try
+                {
+                    List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(cart.OriginalRecurringOrderNumber.ToString());
+
+                    if (prescriptionToFaxList.Count() != 0)
+                    {
+                        Order newOriginalOrder = new Order(OrderNumber);
+                        PrescriptionToFax objPrescription = prescriptionToFaxList.FirstOrDefault();
+                        string contactType = string.Empty;
+                        using (var dbconn = DB.dbConn())
+                        {
+                            dbconn.Open();
+                            using (var rs = DB.GetRS(String.Format("select top 1 ContactType FROM dbo.ItemPetVet WHERE ShoppingCartID = " + ShoppingCartRecID), dbconn))
+                            {
+                                if (rs.Read())
+                                {
+                                    contactType = DB.RSField(rs, "ContactType");
+                                }
+                            }
+                        }
+                        string ShippingAddress = originalOrder.ShippingAddress.m_Address1 + " " + originalOrder.ShippingAddress.m_City + " " + originalOrder.ShippingAddress.m_State + " " + originalOrder.ShippingAddress.m_Zip;
+                        confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+
+                        try
+                        {
+
+                            PrescriptionToFax.Insert(OrderNumber.ToString(), Convert.ToInt32(objPrescription.VeterinaryID), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, Convert.ToInt32(objPrescription.CustomerID), objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetID, objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString());
+                            if (contactType == "I have refills on file")
+                            {
+                                DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + OrderNumber);
+                            }
+                            //PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
+                        }
+                        catch (Exception firstEx)
+                        {
+                            //Trying to log random prescription to fax errors
+                            try
+                            {
+                                new ErrorMessage($"OrderNumber: {OrderNumber} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
+                            }
+                            catch
+                            {
+
+                            }
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+
+                }
+                #endregion
+
                 if (cart.HasGiftCards())
                 {
                     GiftCard.SyncOrderNumber(OrderNumber);
@@ -2383,7 +2576,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                             }
                             Address shipAddress = new Address();
                             shipAddress.LoadFromDB(addressID);
-                            string sql = "update orders_shoppingcart set ShippingAddressID=" + addressID.ToString() + ", ShippingDetail=" + DB.SQuote(shipAddress.AsXml) + " where ShoppingCartRecID=" + cartID.ToString();
+                            string sql = "update orders_shoppingcart set IsGift = " + confirmationId + ", ShippingAddressID =" + addressID.ToString() + ", ShippingDetail=" + DB.SQuote(shipAddress.AsXml) + " where ShoppingCartRecID=" + cartID.ToString();
                             DB.ExecuteSQL(sql);
                         }
                     }
@@ -2866,6 +3059,24 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             #endregion
             return status;
         }
+
+
+        private static string sendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)
+        {
+            MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
+
+            if (requestForm != null && fxType != "I have refills on file")
+            {
+                faxNumber = Regex.Replace(faxNumber, "[^0-9]", "");
+                if (!faxNumber.StartsWith("1"))
+                {
+                    faxNumber = "1" + faxNumber;
+                }
+                return AppLogic.SendSecureFax(vetName, faxNumber, requestForm);
+            }
+
+            return "";
+        }
         #endregion
 
         // cart could be null, so be careful
@@ -2953,7 +3164,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 }
                 catch
                 {
-                    throw new Exception(AppLogic.GetString("gateway.ConfigurationIssue", cart.ThisCustomer.LocaleSetting));
+                    //throw new Exception(AppLogic.GetString("gateway.ConfigurationIssue", cart.ThisCustomer.LocaleSetting));
                 }
             }
             return Status;
@@ -4126,6 +4337,17 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             else
             {
                 DB.ExecuteSQL("Update orders set ShippedVIA=" + DB.SQuote(ShippedVIA) + ", ShippingTrackingNumber=" + DB.SQuote(TrackingNumber) + " where OrderNumber=" + ord.OrderNumber.ToString());
+
+                //try
+                //{
+                //    //Do payment capture when shipping tracking number is added by the api.
+                //    OrderManagement_DoCapture(ord);
+                //}
+                //catch (Exception ex)
+                //{
+                //    SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                //    SysLog.LogMessage("Error while autocapture", ex.Message.ToString(), MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                //}
             }
             return Status;
         }

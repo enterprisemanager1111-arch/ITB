@@ -206,13 +206,18 @@ namespace AspDotNetStorefront.Controllers
 
             XmlSerializer serializer = new XmlSerializer(typeof(Sliders));
             Sliders homeSliders;
-            using (TextReader reader = new StringReader(homeSlidersXML.ContentsRAW))
+            if (homeSlidersXML.ContentsRAW != string.Empty)
             {
-                homeSliders = (Sliders)serializer.Deserialize(reader);
+                using (TextReader reader = new StringReader(homeSlidersXML.ContentsRAW))
+                {
+                    homeSliders = (Sliders)serializer.Deserialize(reader);
+                }
+                var homeSlidersJson = JsonConvert.SerializeObject(homeSliders);
+                return Content(homeSlidersJson, contentType: "application/json");
             }
 
-            var homeSlidersJson = JsonConvert.SerializeObject(homeSliders);
-            return Content(homeSlidersJson, contentType: "application/json");
+            
+            return Content(null, contentType: "application/json");
         }
     }
 

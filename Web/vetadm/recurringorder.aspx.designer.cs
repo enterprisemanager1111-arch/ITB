@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AspDotNetStorefrontAdmin {
-    
-    
-    public partial class recurringorder {
-        
+namespace AspDotNetStorefrontAdmin
+{
+
+
+    public partial class recurringorder
+    {
+
         /// <summary>
         /// ReturnUrlTracker control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.ReturnUrlTracker ReturnUrlTracker;
-        
+
         /// <summary>
         /// AlertMessage control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AspDotNetStorefrontControls.AlertMessage AlertMessage;
-        
+
         /// <summary>
         /// litHeader control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litHeader;
-        
+
         /// <summary>
         /// divContent control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divContent;
-        
+
         /// <summary>
         /// btnCloseTop control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink btnCloseTop;
-        
+
         /// <summary>
         /// lnkRetry control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkRetry;
-        
+
         /// <summary>
         /// lnkRestart control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkRestart;
-        
+
         /// <summary>
         /// btnStopBilling control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnStopBilling;
-        
+
         /// <summary>
         /// btnProcess control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnProcess;
-        
+
         /// <summary>
         /// litOrderNumber control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litOrderNumber;
-        
+
         /// <summary>
         /// litRecurringIndex control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litRecurringIndex;
-        
+
         /// <summary>
         /// litOriginalDate control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litOriginalDate;
-        
+
         /// <summary>
         /// dpNextShipDate control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadDatePicker dpNextShipDate;
-        
+
         /// <summary>
         /// ddIntervalType control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddIntervalType;
-        
+
         /// <summary>
         /// btnUpdate control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUpdate;
-        
+
         /// <summary>
         /// pnlDateEditNotice control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDateEditNotice;
-        
+
         /// <summary>
         /// lblNoDateEditingExplanation control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNoDateEditingExplanation;
-        
+
         /// <summary>
         /// divAddressInfo control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAddressInfo;
-        
+
         /// <summary>
         /// addressFrame control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlIframe addressFrame;
-        
+
         /// <summary>
         /// divItemsInfo control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divItemsInfo;
-        
+
         /// <summary>
         /// grdProducts control.
         /// </summary>
@@ -200,5 +202,59 @@ namespace AspDotNetStorefrontAdmin {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView grdProducts;
+
+        /// <summary>
+        /// divFaxInfo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divFaxInfo;
+
+        /// <summary>
+        /// div1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl div1;
+
+        /// <summary>
+        /// faxesGrid control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView faxesGrid;
+
+        /// <summary>
+        /// divPrescriptionsToFax control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPrescriptionsToFax;
+
+        /// <summary>
+        /// div3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl div3;
+
+        /// <summary>
+        /// lstPrescriptions control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListView lstPrescriptions;
     }
 }

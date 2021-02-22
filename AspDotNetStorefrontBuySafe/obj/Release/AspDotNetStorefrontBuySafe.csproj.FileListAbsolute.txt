@@ -182,3 +182,40 @@ C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefro
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.dll
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.pdb
 C:\Heartland Vet Supply\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.dll.config
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontBuySafe.pdb
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\itextsharp.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Dapper.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\Dapper.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\AspDotNetStorefrontBuySafe\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csprojAssemblyReference.cache
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.csproj.CopyComplete
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.dll
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.pdb
+C:\Backup\Code\AspDotNetStorefrontBuySafe\obj\Release\AspDotNetStorefrontBuySafe.XmlSerializers.dll
