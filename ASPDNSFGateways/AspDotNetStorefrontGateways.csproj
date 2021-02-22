@@ -108,12 +108,18 @@
     <Reference Include="ASPDNSFEncrypt">
       <HintPath>..\AssemblyReferences\ASPDNSFEncrypt.dll</HintPath>
     </Reference>
+    <Reference Include="AspDotNetStorefront.Models">
+      <HintPath>..\..\wwwroot\wwwroot\Bin\AspDotNetStorefront.Models.dll</HintPath>
+    </Reference>
     <Reference Include="ExcelWrapper">
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\AssemblyReferences\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\AssemblyReferences\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System">
       <Name>System</Name>
@@ -122,6 +128,7 @@
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel">
       <RequiredTargetFramework>3.0</RequiredTargetFramework>

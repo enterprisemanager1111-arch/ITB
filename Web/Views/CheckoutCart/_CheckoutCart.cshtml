@@ -245,7 +245,7 @@
                                 </div>
                                 <div style="margin-top: 10px">
                                     <a class="btn btn-complete" id="btnShowVetFillForm" href="#">
-                                        If your Vet not listed, Click here to enter your Vet
+                                        If your Vet is not listed, Click here to enter your Vet
                                     </a>
                                 </div>
                             </div>
@@ -378,22 +378,7 @@
             {
                 LookupVets(zip, city, phone);
             }
-        });
-        //PAGE INIT
-        $('.datepicker').datepicker({
-            useCurrent: true,
-            format: 'mm/dd/yyyy',
-            ignoreReadonly: true,
-            todayHighlight: true
-        });
-
-        var date = new Date();
-        $('.datepicker').datepicker('setDate', new Date(date.getFullYear(), date.getMonth(), date.getDate()));
-
-        $('.prescriptionRequired').each(function () {
-            var scId = $(this).attr('data-scid');
-            loadShoppingCartItems(scId);
-        });
+        });        
 
         //BEGIN PETS
         $('.btnGetPets').on("click", function () {
@@ -471,6 +456,11 @@
                     console.log(result);
                 }
             });
+        });
+                
+        $('.prescriptionRequired').each(function () {
+            var scId = $(this).attr('data-scid');
+            loadShoppingCartItems(scId);
         });
 
         function populatePets(scId) {
@@ -757,6 +747,18 @@
                 $("#VetFillForm").show();
             }
         }
+
+        //PAGE INIT
+        $('.datepicker').datepicker({
+            useCurrent: true,
+            format: 'mm/dd/yyyy',
+            ignoreReadonly: true,
+            todayHighlight: true
+        });
+
+        var date = new Date();
+        $('.datepicker').datepicker('setDate', new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+
     </script>
 
     if (Model.UseMaximumCartItemBehavor)

@@ -714,7 +714,7 @@ namespace AspDotNetStorefrontAdmin
 
 				// reset the checkboxes to defaults
 				chkOver13.Checked = false;
-				chkOkToEmail.Checked = false;
+				chkOkToEmail.Checked = true;
 
 				// reset the text to defaults
 				txtFirstName.Text = String.Empty;

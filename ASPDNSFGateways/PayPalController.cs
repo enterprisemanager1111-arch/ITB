@@ -305,7 +305,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				phone: payerInfo.Address.Phone != null
 					? payerInfo.Address.Phone
 					: string.Empty,
-				okToEmail: false
+				okToEmail: true
 				);
 
 			//Use the address from PayPal
@@ -429,89 +429,90 @@ namespace AspDotNetStorefrontGateways.Processors
 			ShoppingCart cartRecur = new ShoppingCart(cart.ThisCustomer.SkinID, cart.ThisCustomer, CartTypeEnum.RecurringCart, orderNumber, false,0);
 			Decimal CartTotalRecur = Decimal.Round(cartRecur.Total(true), 2, MidpointRounding.AwayFromZero);
 			Decimal RecurringAmount = CartTotalRecur - CommonLogic.IIF(cartRecur.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotalRecur < cartRecur.Coupon.DiscountAmount, CartTotalRecur, cartRecur.Coupon.DiscountAmount), 0);
-
-			int ecRecurringIntervalType = cartRecur.CartItems[0].RecurringIntervalType;    //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
-			int ecRecurringInterval = cartRecur.CartItems[0].RecurringInterval;
-            var IntervalDetail = VariantInterval.GetVariantIntervalDetail(cartRecur.CartItems[0].VariantID, cartRecur.CartItems[0].RecurringIntervalType);
-            int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
-
-            BasicAmountType ecRecurringAmount = new BasicAmountType();
-			ecRecurringAmount.currencyID = (CurrencyCodeType)Enum.Parse(typeof(CurrencyCodeType), AppLogic.AppConfig("Localization.StoreCurrency"), true);
-			ecRecurringAmount.Value = RecurringAmount.ToString();
-
-			BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(intervaldays, ecRecurringInterval);
-			varECSchedulePaymentDetails.Amount = ecRecurringAmount;
-			varECSchedulePaymentDetails.TotalBillingCyclesSpecified = false;
-
-			ScheduleDetailsType varECSchedule = new ScheduleDetailsType();
-			//Need a better description, but it must match the one sent in StartEC
-			varECSchedule.Description = "Recurring order created on " + System.DateTime.Now.ToShortDateString() + " from " + AppLogic.AppConfig("StoreName");
-			varECSchedule.MaxFailedPayments = 0;    //Cancel the order if a recurrence fails
-			varECSchedule.MaxFailedPaymentsSpecified = true;
-			varECSchedule.AutoBillOutstandingAmount = AutoBillType.NoAutoBill;
-			varECSchedule.AutoBillOutstandingAmountSpecified = true;
-			varECSchedule.PaymentPeriod = varECSchedulePaymentDetails;
-
-			RecurringPaymentsProfileDetailsType varECProfileDetails = new RecurringPaymentsProfileDetailsType();
-			varECProfileDetails.SubscriberName = cart.ThisCustomer.FirstName + " " + cart.ThisCustomer.LastName;
-			varECProfileDetails.BillingStartDate = nextRecurringShipDate;
-
-			varECRequestDetails.ScheduleDetails = varECSchedule;
-			varECRequestDetails.Token = payPalToken;
-			varECRequestDetails.RecurringPaymentsProfileDetails = varECProfileDetails;
-
-			if(cart.IsAllDownloadComponents())
+			if (cartRecur.CartItems.Count > 0)
 			{
-				PaymentDetailsItemType varECPaymentDetails = new PaymentDetailsItemType();
-				varECPaymentDetails.ItemCategory = ItemCategoryType.Digital;
-				varECPaymentDetails.ItemCategorySpecified = true;
+				int ecRecurringIntervalType = cartRecur.CartItems[0].RecurringIntervalType;    //We currently only support 1 interval per recurring order, so grabbing the first as a default should be safe
+				int ecRecurringInterval = cartRecur.CartItems[0].RecurringInterval;
+				var IntervalDetail = VariantInterval.GetVariantIntervalDetail(cartRecur.CartItems[0].VariantID, cartRecur.CartItems[0].RecurringIntervalType);
+				int intervaldays = IntervalDetail == null ? 0 : IntervalDetail.days;
 
-				List<PaymentDetailsItemType> ECPaymentDetailsList = new List<PaymentDetailsItemType>();
+				BasicAmountType ecRecurringAmount = new BasicAmountType();
+				ecRecurringAmount.currencyID = (CurrencyCodeType)Enum.Parse(typeof(CurrencyCodeType), AppLogic.AppConfig("Localization.StoreCurrency"), true);
+				ecRecurringAmount.Value = RecurringAmount.ToString();
 
-				ECPaymentDetailsList.Add(varECPaymentDetails);
+				BillingPeriodDetailsType varECSchedulePaymentDetails = GetECRecurringPeriodDetails(intervaldays, ecRecurringInterval);
+				varECSchedulePaymentDetails.Amount = ecRecurringAmount;
+				varECSchedulePaymentDetails.TotalBillingCyclesSpecified = false;
 
-				varECRequestDetails.PaymentDetailsItem = ECPaymentDetailsList.ToArray();
-			}
+				ScheduleDetailsType varECSchedule = new ScheduleDetailsType();
+				//Need a better description, but it must match the one sent in StartEC
+				varECSchedule.Description = "Recurring order created on " + System.DateTime.Now.ToShortDateString() + " from " + AppLogic.AppConfig("StoreName");
+				varECSchedule.MaxFailedPayments = 0;    //Cancel the order if a recurrence fails
+				varECSchedule.MaxFailedPaymentsSpecified = true;
+				varECSchedule.AutoBillOutstandingAmount = AutoBillType.NoAutoBill;
+				varECSchedule.AutoBillOutstandingAmountSpecified = true;
+				varECSchedule.PaymentPeriod = varECSchedulePaymentDetails;
 
-			varECRequest.Version = API_VER;
-			varECRequest.CreateRecurringPaymentsProfileRequestDetails = varECRequestDetails;
+				RecurringPaymentsProfileDetailsType varECProfileDetails = new RecurringPaymentsProfileDetailsType();
+				varECProfileDetails.SubscriberName = cart.ThisCustomer.FirstName + " " + cart.ThisCustomer.LastName;
+				varECProfileDetails.BillingStartDate = nextRecurringShipDate;
 
-			ECRecurringRequest.CreateRecurringPaymentsProfileRequest = varECRequest;
+				varECRequestDetails.ScheduleDetails = varECSchedule;
+				varECRequestDetails.Token = payPalToken;
+				varECRequestDetails.RecurringPaymentsProfileDetails = varECProfileDetails;
 
-			ECRecurringResponse = IPayPal.CreateRecurringPaymentsProfile(ECRecurringRequest);
-
-			if(ECRecurringResponse.Ack.ToString().StartsWith("success", StringComparison.InvariantCultureIgnoreCase))
-			{
-				result = AppLogic.ro_OK;
-			}
-			else
-			{
-				if(ECRecurringResponse.Errors != null)
+				if (cart.IsAllDownloadComponents())
 				{
-					bool first = true;
-					for(int ix = 0; ix < ECRecurringResponse.Errors.Length; ix++)
+					PaymentDetailsItemType varECPaymentDetails = new PaymentDetailsItemType();
+					varECPaymentDetails.ItemCategory = ItemCategoryType.Digital;
+					varECPaymentDetails.ItemCategorySpecified = true;
+
+					List<PaymentDetailsItemType> ECPaymentDetailsList = new List<PaymentDetailsItemType>();
+
+					ECPaymentDetailsList.Add(varECPaymentDetails);
+
+					varECRequestDetails.PaymentDetailsItem = ECPaymentDetailsList.ToArray();
+				}
+
+				varECRequest.Version = API_VER;
+				varECRequest.CreateRecurringPaymentsProfileRequestDetails = varECRequestDetails;
+
+				ECRecurringRequest.CreateRecurringPaymentsProfileRequest = varECRequest;
+
+				ECRecurringResponse = IPayPal.CreateRecurringPaymentsProfile(ECRecurringRequest);
+
+				if (ECRecurringResponse.Ack.ToString().StartsWith("success", StringComparison.InvariantCultureIgnoreCase))
+				{
+					result = AppLogic.ro_OK;
+				}
+				else
+				{
+					if (ECRecurringResponse.Errors != null)
 					{
-						if(!first)
+						bool first = true;
+						for (int ix = 0; ix < ECRecurringResponse.Errors.Length; ix++)
 						{
-							result += ", ";
+							if (!first)
+							{
+								result += ", ";
+							}
+							result += ECRecurringResponse.Errors[ix].LongMessage;
+							first = false;
 						}
-						result += ECRecurringResponse.Errors[ix].LongMessage;
-						first = false;
 					}
 				}
+
+				//Log the transaction
+				OrderTransactionCollection ecRecurringOrderTransaction = new OrderTransactionCollection(orderNumber);
+				ecRecurringOrderTransaction.AddTransaction("PayPal Express Checkout Recurring Profile Creation",
+					ECRecurringRequest.ToString(),
+					result,
+					payerID,    //PNREF = payerID
+					(ECRecurringResponse.CreateRecurringPaymentsProfileResponseDetails.ProfileID == null ? "No ProfileID provided" : ECRecurringResponse.CreateRecurringPaymentsProfileResponseDetails.ProfileID),    //Code = ProfileID
+					AppLogic.ro_PMPayPalExpress,
+					null,
+					RecurringAmount);
 			}
-
-			//Log the transaction
-			OrderTransactionCollection ecRecurringOrderTransaction = new OrderTransactionCollection(orderNumber);
-			ecRecurringOrderTransaction.AddTransaction("PayPal Express Checkout Recurring Profile Creation",
-				ECRecurringRequest.ToString(),
-				result,
-				payerID,    //PNREF = payerID
-				(ECRecurringResponse.CreateRecurringPaymentsProfileResponseDetails.ProfileID == null ? "No ProfileID provided" : ECRecurringResponse.CreateRecurringPaymentsProfileResponseDetails.ProfileID),    //Code = ProfileID
-				AppLogic.ro_PMPayPalExpress,
-				null,
-				RecurringAmount);
-
 			return result;
 		}
 

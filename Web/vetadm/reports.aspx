@@ -36,12 +36,14 @@
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.top10label %>" Value="Bestsellers" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.customerswhoboughtlabel %>" Value="CustomersByProduct" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.currentrecurringlabel %>" Value="CurrentRecurring" />
+						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.recurringemialhistory %>" Value="RecurringEmailHistory" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.customerlevelproductslabel %>" Value="ProductsByCustomerLevel" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.ordersbydaterange %>" Value="OrdersByDateRange" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.ordersbyitem %>" Value="OrdersByItem" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.sename %>" Value="SEName" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.emptyskulabel %>" Value="EmptySku" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.orderstatslabel %>" Value="OrderStats" />
+						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.orderpaymentstatuslabel %>" Value="OrderPaymentStatus" />
 					</asp:DropDownList>
 					<div>
 						<asp:Literal runat="server" ID="litReportDescription" />

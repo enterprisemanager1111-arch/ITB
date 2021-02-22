@@ -13,6 +13,7 @@ using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontGateways;
 using AspDotNetStorefront.Filters;
+using System.Data.SqlClient;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -38,7 +39,27 @@ namespace AspDotNetStorefront.Controllers
 		{
 			var customer = HttpContext.GetCustomer();
 			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
-
+			var qualifies = true;
+			foreach (var cartItem in cart.CartItems)
+			{
+				if (cartItem.VariantID != 0)
+				{
+					var RecurringIntervalType = DB.GetSqlN(@"
+                        SELECT RecurringIntervalType as N
+                        FROM ShoppingCart
+                        WHERE ShoppingCartRecID = @ShoppingCartRecID",
+						  new SqlParameter("ShoppingCartRecID", cartItem.ShoppingCartRecordID));
+					var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+						 new SqlParameter("VariantId", cartItem.VariantID));
+					if (RecurringCount != 0 && RecurringIntervalType > 1)
+					{
+						qualifies = false;
+					}
+				}
+			}
 			var paymentOptions = PaymentOptionProvider.GetPaymentOptions(customer, cart)
 				.Where(paymentOption => paymentOption.Available);
 
@@ -49,6 +70,7 @@ namespace AspDotNetStorefront.Controllers
 				.OrderBy(paymentOption => paymentOption.DisplayOrder);
 
 			var model = new PaymentMethodRenderModel(
+				isRecurring:qualifies,
 				onSitePaymentOptions: onSitePaymentOptions,
 				selectedPaymentMethod: selectedPaymentMethod != null
 					? selectedPaymentMethod.Info.Name
@@ -71,7 +93,27 @@ namespace AspDotNetStorefront.Controllers
 		{
 			var customer = HttpContext.GetCustomer();
 			var cart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.ShoppingCart, 0, false,0);
-
+			var qualifies = true;
+			foreach (var cartItem in cart.CartItems)
+			{
+				if (cartItem.VariantID != 0)
+				{
+					var RecurringIntervalType = DB.GetSqlN(@"
+                        SELECT RecurringIntervalType as N
+                        FROM ShoppingCart
+                        WHERE ShoppingCartRecID = @ShoppingCartRecID",
+						  new SqlParameter("ShoppingCartRecID", cartItem.ShoppingCartRecordID));
+					var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+						 new SqlParameter("VariantId", cartItem.VariantID));
+					if (RecurringCount != 0 && RecurringIntervalType > 1)
+					{
+						qualifies = false;
+					}
+				}
+			}
 			var alternatePaymentOptions = PaymentOptionProvider.GetPaymentOptions(customer, cart)
 				.Where(po => po.Available)
 				.Where(po => po.IsOffsiteForDisplay)
@@ -80,6 +122,7 @@ namespace AspDotNetStorefront.Controllers
 			var selectedPaymentMethod = PaymentOptionProvider.GetCustomerSelectedPaymentOption(alternatePaymentOptions, customer);
 
 			var model = new PaymentMethodRenderModel(
+				isRecurring: qualifies,
 				alternatePaymentOptions: alternatePaymentOptions,
 				selectedPaymentMethod: selectedPaymentMethod != null
 					? selectedPaymentMethod.Info.Name

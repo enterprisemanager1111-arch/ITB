@@ -206,3 +206,44 @@ C:\Heartland Vet Supply\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefr
 C:\Heartland Vet Supply\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.dll
 C:\Heartland Vet Supply\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.pdb
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefront.Filters.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefront.Filters.pdb
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Microsoft.Owin.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Microsoft.Owin.Host.SystemWeb.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Owin.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Helpers.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\itextsharp.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Dapper.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Microsoft.Owin.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Microsoft.Owin.Host.SystemWeb.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Helpers.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\Dapper.xml
+C:\Backup\Code\AspDotNetStorefront.Filters\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.csprojAssemblyReference.cache
+C:\Backup\Code\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.csproj.CopyComplete
+C:\Backup\Code\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.dll
+C:\Backup\Code\AspDotNetStorefront.Filters\obj\Release\AspDotNetStorefront.Filters.pdb

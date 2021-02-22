@@ -93,12 +93,14 @@ namespace AspDotNetStorefront.Classes
 					state: ResultState.Error,
 					message: AppLogic.GetString("lat_signin_process.aspx.2", skinId, targetCustomer.LocaleSetting));
 
-			if(((targetCustomer.IsAdminSuperUser || targetCustomer.IsAdminUser) 
-					&& targetCustomer.PwdChanged.AddDays(Settings.AdminPasswordChangeDays) < DateTime.Now) 
-				|| targetCustomer.PwdChangeRequired)
-				return new Result(
-					state: ResultState.PasswordChangeRequired,
-					message: AppLogic.GetString("lat_signin_process.aspx.4", skinId, targetCustomer.LocaleSetting));
+			// Below line comment for bypass the password expire features on 27-01-2021 told by kevin
+
+			//if(((!targetCustomer.IsAdminSuperUser || !targetCustomer.IsAdminUser) 
+			//		&& targetCustomer.PwdChanged.AddDays(Settings.AdminPasswordChangeDays) < DateTime.Now) 
+			//	|| targetCustomer.PwdChangeRequired)
+			//	return new Result(
+			//		state: ResultState.PasswordChangeRequired,
+			//		message: AppLogic.GetString("lat_signin_process.aspx.4", skinId, targetCustomer.LocaleSetting));
 
 			// Don't transfer information from one registered account to another
 			if(!signedInCustomer.IsRegistered || registering)

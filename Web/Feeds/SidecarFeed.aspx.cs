@@ -15,11 +15,12 @@ using System.Web.Script.Services;
 using System.Web.Hosting;
 using System.Text;
 using System.Xml.Serialization;
+using AspDotNetStorefrontCore;
 
 public partial class SidecarFeed : System.Web.UI.Page
 {
     public string ROOT_PATH = AppDomain.CurrentDomain.BaseDirectory.ToString() + "/images";
-    public const string HL_CONN = "Data Source = 10.160.147.249; Initial Catalog = heartlandvetsupply; User Id = heartlandvetsupply; Password=xafRefu8;Persist Security Info=True;Packet Size = 4096";
+    public string HL_CONN = DB.GetDBConn();
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -146,6 +147,16 @@ public partial class SidecarFeed : System.Web.UI.Page
                 sb.AppendLine("<g:unit_pricing_base_measure />");
                 sb.AppendLine("<g:promotion_id />");
 
+                if (dr["Vaccine"] != null)
+                {
+                    if (dr["Vaccine"].ToString() == "0")
+                        sb.AppendLine("<g:express_shipping>No</g:express_shipping>");
+                    else
+                        sb.AppendLine("<g:express_shipping>Yes</g:express_shipping>");
+                }
+                else
+                    sb.AppendLine("<g:express_shipping />");
+
                 sb.AppendLine("</item>");
                 //end for each
             }
@@ -216,7 +227,7 @@ public partial class SidecarFeed : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            dt.Rows.Add("error", ex);
+            //dt.Rows.Add("error", ex);
             err = ex.Message;
         }
         finally

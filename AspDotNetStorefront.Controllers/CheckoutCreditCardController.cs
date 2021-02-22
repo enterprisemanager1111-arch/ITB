@@ -5,8 +5,10 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web.Mvc;
+using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Classes;
 using AspDotNetStorefront.Filters;
@@ -24,6 +26,7 @@ namespace AspDotNetStorefront.Controllers
 		readonly CreditCardTypeProvider CreditCardTypeProvider;
 		readonly ICreditCardValidationProvider CreditCardValidationProvider;
 		readonly NoticeProvider NoticeProvider;
+		readonly ICachedShoppingCartProvider CachedShoppingCartProvider;
 		readonly IPaymentOptionProvider PaymentOptionProvider;
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly IWalletProvider WalletProvider;
@@ -32,6 +35,7 @@ namespace AspDotNetStorefront.Controllers
 			CreditCardTypeProvider creditCardTypeProvider,
 			ICreditCardValidationProvider creditCardValidationProvider,
 			NoticeProvider noticeProvider,
+			ICachedShoppingCartProvider cachedShoppingCartProvider,
 			IPaymentOptionProvider paymentOptionProvider,
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider,
 			IWalletProvider walletProvider)
@@ -39,6 +43,7 @@ namespace AspDotNetStorefront.Controllers
 			CreditCardTypeProvider = creditCardTypeProvider;
 			CreditCardValidationProvider = creditCardValidationProvider;
 			NoticeProvider = noticeProvider;
+			CachedShoppingCartProvider = cachedShoppingCartProvider;
 			PaymentOptionProvider = paymentOptionProvider;
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			WalletProvider = walletProvider;
@@ -329,7 +334,28 @@ namespace AspDotNetStorefront.Controllers
 				expirationDate = null,
 				startDate = null,
 				cvv = null;
-
+			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+			var qualifies = false;
+			foreach (var item in cart.CartItems)
+            {
+				if (item.VariantID != 0)
+				{
+					var RecurringIntervalType = DB.GetSqlN(@"
+                        SELECT RecurringIntervalType as N
+                        FROM ShoppingCart
+                        WHERE ShoppingCartRecID = @ShoppingCartRecID",
+						  new SqlParameter("ShoppingCartRecID", item.ShoppingCartRecordID));
+					var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+						 new SqlParameter("VariantId", item.VariantID));
+					if (RecurringCount != 0 && RecurringIntervalType > 1)
+					{
+						qualifies = true;
+					}
+				}
+			}
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 			if(checkoutContext.CreditCard != null)
 			{
@@ -369,6 +395,7 @@ namespace AspDotNetStorefront.Controllers
 				ValidateCreditCardNumber = AppLogic.AppConfigBool("ValidateCreditCardNumbers"),
 				WalletsAreEnabled = walletsAreEnabled,
 				DisplayWalletCards = displayWalletCards,
+				IsRecurringFound=qualifies,
 			};
 		}
 	}

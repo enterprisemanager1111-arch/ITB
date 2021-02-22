@@ -1190,7 +1190,8 @@ namespace AspDotNetStorefrontCore
 						m_StateID = DB.RSFieldInt(reader, "StateID");
 						m_Phone = DB.RSField(reader, "Phone");
 						m_ResidenceType = (ResidenceTypes)DB.RSFieldInt(reader, "ResidenceType");
-						PaymentMethodLastUsed = DB.RSField(reader, "PaymentMethodLastUsed");
+                        m_PaymentMethodLastUsed= DB.RSField(reader, "PaymentMethodLastUsed");
+                        PaymentMethodLastUsed = DB.RSField(reader, "PaymentMethodLastUsed");
 						CardType = DB.RSField(reader, "CardType");
 
 						CardNumber = DB.RSField(reader, "CardNumber");

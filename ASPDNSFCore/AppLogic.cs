@@ -2246,7 +2246,7 @@ namespace AspDotNetStorefrontCore
             {
 
                 var SubjectReceipt = AppConfig("StoreName") + " - Update Notification, for Order # " + orderNumber;
-                var hyperLinkSubject = " <a href='mailto:info@heartlandvetsupply.com?subject=faxed prescription request for Order # " + orderNumber + "' > info@heartlandvetsupply.com </a> ";
+                var hyperLinkSubject = " <a href='mailto:customerservice@hvrx.com?subject=faxed prescription request for Order # " + orderNumber + "' > customerservice@hvrx.com </a> ";
                 var body = "Hello <br />"
                      + "     We regret to inform you that we have not yet received a response from your veterinarian to our previously faxed prescription request. <br />"
                      + "  We are faxing another one to them in hopes that they will respond to this one quickly. <br />"
@@ -5657,6 +5657,19 @@ namespace AspDotNetStorefrontCore
         {
             var outPutDirectory = HttpContext.Current.Server.MapPath("~/Email Template");
             return File.ReadAllText(string.Format("{0}\\{1}.html", outPutDirectory, name));
+        }
+
+
+        public static void InsertEmailHistory(int orderNumber, string customerName, DateTime date,string customerEmail,int status,string detailMessage)
+        {
+            using (var con = new SqlConnection(DB.GetDBConn()))
+            {
+                con.Open();
+                var SQL = "insert into HistoryEmailReminder(OrderNumber,CustomerName,Date,CustomerEmail,Status,DetailMessage)"
+                                + "values('"+orderNumber+"','"+customerName+"', GETDATE(),'"+customerEmail+"',"+status+",'"+detailMessage+"')";
+
+                DB.ExecuteSQL(SQL);
+            }
         }
     }
 

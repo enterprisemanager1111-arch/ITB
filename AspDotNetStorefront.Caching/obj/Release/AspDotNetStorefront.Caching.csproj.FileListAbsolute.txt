@@ -176,3 +176,39 @@ C:\Heartland Vet Supply\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefr
 C:\Heartland Vet Supply\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.dll
 C:\Heartland Vet Supply\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.pdb
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefront.Caching.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefront.Caching.pdb
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefront.Checkout.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\itextsharp.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Dapper.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefront.Checkout.pdb
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\Dapper.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\AspDotNetStorefront.Caching\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.csprojAssemblyReference.cache
+C:\Backup\Code\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.csproj.CopyComplete
+C:\Backup\Code\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.dll
+C:\Backup\Code\AspDotNetStorefront.Caching\obj\Release\AspDotNetStorefront.Caching.pdb

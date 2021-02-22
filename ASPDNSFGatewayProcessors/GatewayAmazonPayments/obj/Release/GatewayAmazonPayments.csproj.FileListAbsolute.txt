@@ -182,3 +182,40 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Relea
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Helpers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Helpers.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAmazonPayments\obj\Release\GatewayAmazonPayments.pdb

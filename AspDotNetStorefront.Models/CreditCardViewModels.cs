@@ -130,5 +130,8 @@ namespace AspDotNetStorefront.Models
 
 		public bool ValidateCreditCardNumber
 		{ get; set; }
+		[Display(Name = "You have recurring orders that require your credit card info to be kept on file. If you uncheck this box, we will be unable to continue processing your recurring orders without contacting you for payment information.")]
+		public bool IsRecurringFound
+		{ get; set; }
 	}
 }

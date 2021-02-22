@@ -97,7 +97,6 @@
     };
 
     var initialize = function (options) {
-
         settings = $.extend(settings, options);
 
         // EVENT REGISTRATION
@@ -302,6 +301,7 @@
     };
 
     var updatePageDisplay = function (minicartData, cartType) {
+        debugger
         // Response requires a redirect
         if (minicartData.Status === 'RequiresLogin' || minicartData.Status === 'SessionTimeout' || minicartData.Status === 'Forbidden')
             return false;
