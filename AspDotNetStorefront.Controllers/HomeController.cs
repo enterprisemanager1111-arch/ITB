@@ -65,35 +65,38 @@ namespace AspDotNetStorefront.Controllers
                     try
                     {
                         var fax = p.VeterinaryFax;
-                        MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
-                            p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
-                            p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
-                            p.PetMedications, p.PetConditions, p.PetAllergies,
-                            p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
-
-                        if (requestForm != null)
+                        if (!string.IsNullOrEmpty(p.VeterinaryFax))
                         {
-                            p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
-                            if (!p.VeterinaryFax.StartsWith("1"))
-                            {
-                                p.VeterinaryFax = "1" + p.VeterinaryFax;
-                            }
+                            MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
+                                p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
+                                p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
+                                p.PetMedications, p.PetConditions, p.PetAllergies,
+                                p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
 
-                            var sFaxResponse =
-                                await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
-                                    requestForm);
-
-                            if (sFaxResponse != null)
+                            if (requestForm != null)
                             {
-                                if (p.StopFaxes == false) 
+                                p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
+                                if (!p.VeterinaryFax.StartsWith("1"))
                                 {
-                                    AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
+                                    p.VeterinaryFax = "1" + p.VeterinaryFax;
                                 }
-                         
-                                response.FaxNumbersSent.Add(p.VeterinaryFax);
-                                PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
-                                PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                sFaxResponse.Message, fax, p.Prescription);
+
+                                var sFaxResponse =
+                                    await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
+                                        requestForm);
+
+                                if (sFaxResponse != null)
+                                {
+                                    if (p.StopFaxes == false)
+                                    {
+                                        AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
+                                    }
+
+                                    response.FaxNumbersSent.Add(p.VeterinaryFax);
+                                    PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
+                                    PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
+                                    sFaxResponse.Message, fax, p.Prescription);
+                                }
                             }
                         }
                     }
@@ -216,7 +219,7 @@ namespace AspDotNetStorefront.Controllers
                 return Content(homeSlidersJson, contentType: "application/json");
             }
 
-            
+
             return Content(null, contentType: "application/json");
         }
     }

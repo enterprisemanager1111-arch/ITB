@@ -71,7 +71,7 @@ namespace AspDotNetStorefrontCore
             var lstInterval = new List<VariantInterval>();
 
             var sql = @"select I.IntervalID,I.[Name],I.DisplayOrder,IV.DiscountPercent from Intervals I
-                join Interval_Variant IV on I.IntervalID = IV.IntervalID where IV.ProductVariantID = " + ProductVariantID.ToString();
+                join Interval_Variant IV on I.IntervalID = IV.IntervalID where IV.ProductVariantID = " + ProductVariantID.ToString()+ " order by DisplayOrder";
 
             using (var conn = new SqlConnection(DB.GetDBConn()))
             {

@@ -47,7 +47,7 @@
 				<label>
 					<span>@Html.LabelFor(m => m.CreditCard.CardType)</span>
 				</label>
-				@Html.DropDownListFor(m => m.CreditCard.CardType, Model.CardTypeOptions, new
+				@Html.DropDownListFor(m => m.CreditCard.CardType, new SelectList(Model.CardTypeOptions, "Value","Text", Model.CreditCard.CardType) , new
 				   {
 					   @class = "form-control"
 				   })
@@ -56,14 +56,14 @@
 				<label>
 					<span>@Html.LabelFor(m => m.CreditCard.ExpirationMonth)</span>
 				</label>
-				@Html.DropDownListFor(m => m.CreditCard.ExpirationMonth, Model.ExpirationMonthOptions, new
-				   {
-					   @class = "form-control"
-				   })
-				@Html.DropDownListFor(m => m.CreditCard.ExpirationYear, Model.ExpirationYearOptions, new
-				   {
-					   @class = "form-control"
-				   })
+				@Html.DropDownListFor(m => m.CreditCard.ExpirationMonth, new SelectList(Model.ExpirationMonthOptions, "Value", "Text", Model.CreditCard.ExpirationMonth) , new
+           {
+               @class = "form-control"
+           })
+				@Html.DropDownListFor(m => m.CreditCard.ExpirationYear, new SelectList(Model.ExpirationYearOptions, "Value", "Text", Model.CreditCard.ExpirationYear), new
+           {
+               @class = "form-control"
+           })
 			</div>
 			<div class="form-group">
 				<label>

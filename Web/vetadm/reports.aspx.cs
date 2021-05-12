@@ -998,7 +998,7 @@ namespace AspDotNetStorefrontAdmin
                         + "LEFT JOIN Product p ON sc.ProductID = p.ProductID "
                         + "LEFT JOIN Customer c ON sc.CustomerID = c.CustomerID "
                         + "LEFT JOIN Orders o ON sc.OriginalRecurringOrderNumber = o.OrderNumber "
-                    + "WHERE sc.CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE())"
+                    + "WHERE sc.CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE()) and o.TransactionState = 'CAPTURED'"
                     + "ORDER BY sc.NextRecurringShipDate";
 
             BuildReportFromSql(sql);

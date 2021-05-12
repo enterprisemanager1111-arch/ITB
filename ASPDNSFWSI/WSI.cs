@@ -7599,6 +7599,7 @@ namespace AspDotNetStorefrontWSI
                             ShippedOn = System.DateTime.Now;
                         }
                         Status = Gateway.OrderManagement_MarkAsShipped(ord, m_ThisCustomer.LocaleSetting, XmlCommon.XmlAttribute(node, "ShippedCarrier"), XmlCommon.XmlAttribute(node, "TrackingNumber"), ShippedOn);
+                        //Autocapturing uncomment this if you want to start autocapturing when order mark as shipped
                         Gateway.OrderManagement_DoCapture(ord);
                         Results.WriteXml(String.Format(" Status=\"{0}\">", XmlCommon.XmlEncodeAttribute(Status)));
                         break;

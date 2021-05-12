@@ -89,17 +89,35 @@ namespace AspDotNetStorefront
 
 
                                 //});
-                                string body = @"<html>
+                                //string body = @"<html>
+                                //        <body>
+                                //        <p> Dear <b>" + CustomerName + @"</b>,</p>
+                                //        <br/>
+                                //        <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
+                                //        <br/>
+                                //        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reordering the same products while also offering a 5% discount to every shipment. Your Auto Reship is due to process in 1 week. If the credit card on file or your address has changed, please call customer service at 800-934-9398, also contact us if you need to make a change to or cancel your refill.  Please provide reference with your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
+                                //        <br/>
+                                //        <p>You’re next charge including shipping is below:</p>
+                                //        <p style='color: red;'>Item name (" + ProductName + @"): " + string.Format("${0:0.00}", ProductPrice) + @" </p>
+                                //        <p style='color: red;'>Quantity: " + string.Format("{0}", Quantity) + @" </p>";
+                                
+
+                               
+
+
+
+                               string body = @"<html>
                                         <body>
                                         <p> Dear <b>" + CustomerName + @"</b>,</p>
                                         <br/>
                                         <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
                                         <br/>
-                                        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reordering the same products while also offering a 5% discount to every shipment. Your Auto Reship is due to process in 1 week. If the credit card on file or your address has changed, please call customer service at 800-934-9398, also contact us if you need to make a change to or cancel your refill.  Please provide reference with your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
+                                        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reorder the same products while also offering a 5 % discount on every shipment.Your Auto Reship is due to process in 1 week.If the credit card on file or your address has changed, please call customer service at 800 - 934 - 9398.Contact us if you need to make a change to or cancel your refill. Please reference your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
                                         <br/>
-                                        <p>You’re next charge including shipping is below:</p>
+                                        <p>Your next charge including shipping is below:</p>
                                         <p style='color: red;'>Item name (" + ProductName + @"): " + string.Format("${0:0.00}", ProductPrice) + @" </p>
                                         <p style='color: red;'>Quantity: " + string.Format("{0}", Quantity) + @" </p>";
+
 
                                 if (productTotalPrice < 75)
                                 {
@@ -116,7 +134,7 @@ namespace AspDotNetStorefront
                                 }
 
                                 body = body + @"<br/>
-                                        <p>If you have any further questions, please email us at customerservice@hvrx.com. Thank you for continuing to be a valued customer with Heartland Veterinary Pharmacy.</p>
+                                        <p>If you have any further questions, please email us at customerservice@hvrx.com.Thank you for continuing to be a valued customer with Heartland Veterinary Pharmacy.</p>
                                 </body>
                                 </html>";
 

@@ -150,6 +150,9 @@
 				</div>
 				<div class="col-sm-3">
 					<asp:TextBox runat="server" ID="txtPhone" CssClass="form-control" MaxLength="20" />
+					<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" CssClass="text-danger"
+						ValidationGroup="vldMain" Display="Dynamic" ControlToValidate="txtPhone" ErrorMessage="Phone number is no in proper format."  
+ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>  
 					<asp:RequiredFieldValidator runat="server"
 						CssClass="text-danger"
 						ValidationGroup="vldMain"
