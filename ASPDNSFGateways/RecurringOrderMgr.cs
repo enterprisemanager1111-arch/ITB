@@ -41,7 +41,8 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var command = connection.CreateCommand())
             {
                 //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE()) and RecurringIntervalType != 1 and IsDelete is NULL";
+                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE()) and RecurringIntervalType != 1 and IsDelete is NULL";
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
@@ -49,6 +50,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     while (reader.Read())
                     {
                         int OriginalRecurringOrderNumber = reader.FieldInt("OriginalRecurringOrderNumber");
+                        int ShoppingCartRecID = reader.FieldInt("ShoppingCartRecID");
                         if (OriginalRecurringOrderNumber > 0)
                         {
                             output.AppendFormat(
@@ -71,7 +73,8 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var command = connection.CreateCommand())
             {
                 //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType!=1 and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
+                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType!=1 and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
@@ -89,7 +92,7 @@ namespace AspDotNetStorefrontGateways.Processors
                         }
                         catch (Exception ex)
                         {
-                            output.Append("Error occureed in this order ....<br/>");
+                            output.Append("Error occureed in this order " + reader.FieldInt("OriginalRecurringOrderNumber") + " and The shopping CartID = " + reader.FieldInt("ShoppingCartRecID") + "....<br/> ");
                         }
                     }
             }
@@ -145,10 +148,10 @@ namespace AspDotNetStorefrontGateways.Processors
                 String RecurringSubscriptionID = String.Empty;
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
+                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
                 Order originalOrder = new Order(OriginalRecurringOrderNumber);
                 //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
-                if (cart.CartItems.Count != 0 && cart.CartItems.Where(x => x.RecurringIntervalType == 1).Count() == 0)
+                if (cart.CartItems.Count != 0 && cart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
                 {
                     int OrderNumber = AppLogic.GetNextOrderNumber();
                     RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
@@ -259,7 +262,7 @@ namespace AspDotNetStorefrontGateways.Processors
                 String RecurringSubscriptionID = String.Empty;
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
+                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
                 Order originalOrder = new Order(OriginalRecurringOrderNumber);
                 //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
                 if (cart.CartItems.Count != 0)

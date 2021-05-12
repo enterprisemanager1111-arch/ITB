@@ -141,21 +141,30 @@ public partial class SidecarFeed : System.Web.UI.Page
                 sb.AppendLine("<g:availability_date />");
                 sb.AppendLine("<g:size_type />");
                 sb.AppendLine("<g:size_system />");
-                sb.AppendLine("<g:shipping_label />");
+                if (dr["Vaccine"] != null)
+                {
+                    if (dr["Vaccine"].ToString() == "0")
+                        sb.AppendLine("<g:shipping_label>No</g:shipping_label>");
+                    else
+                        sb.AppendLine("<g:shipping_label>Yes</g:shipping_label>");
+                }
+                else
+                    sb.AppendLine("<g:shipping_label />");
+                //sb.AppendLine("<g:shipping_label />");
                 sb.AppendLine("<g:is_bundle />");
                 sb.AppendLine("<g:unit_pricing_measure />");
                 sb.AppendLine("<g:unit_pricing_base_measure />");
                 sb.AppendLine("<g:promotion_id />");
 
-                if (dr["Vaccine"] != null)
-                {
-                    if (dr["Vaccine"].ToString() == "0")
-                        sb.AppendLine("<g:express_shipping>No</g:express_shipping>");
-                    else
-                        sb.AppendLine("<g:express_shipping>Yes</g:express_shipping>");
-                }
-                else
-                    sb.AppendLine("<g:express_shipping />");
+                //if (dr["Vaccine"] != null)
+                //{
+                //    if (dr["Vaccine"].ToString() == "0")
+                //        sb.AppendLine("<g:express_shipping>No</g:express_shipping>");
+                //    else
+                //        sb.AppendLine("<g:express_shipping>Yes</g:express_shipping>");
+                //}
+                //else
+                //    sb.AppendLine("<g:express_shipping />");
 
                 sb.AppendLine("</item>");
                 //end for each

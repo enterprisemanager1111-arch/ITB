@@ -1323,6 +1323,10 @@ namespace AspDotNetStorefrontGateways
                 String sql4 = "";
                 if (ShoppingCartRecID == 0)
                 {
+                    List<string> _shoppingcartRecIDs = cart.CartItems.ToList().Select(p => p.ShoppingCartRecordID.ToString()).ToList();
+
+                    string shoppingcartRecIDs = string.Join(",", _shoppingcartRecIDs);
+
                     sql4 = "INSERT INTO orders_ShoppingCart(OrderNumber,DistributorID,CartType,ShippingMethodID,ShippingMethod,"
                      + " Notes,ShippingAddressID,ExtensionData,ShoppingCartRecID,CustomerID,ProductID,"
                      + " VariantID,Quantity,ChosenColor,ChosenColorSKUModifier,ChosenSize,"
@@ -1350,8 +1354,8 @@ namespace AspDotNetStorefrontGateways
                      + " left join ZipTaxRate zr on zr.ZipCode = a.Zip and zr.TaxClassID = sc.TaxCLassID "
                      + string.Format("inner join (select distinct a.ProductID,a.StoreID from ShoppingCart a left join ProductStore b on a.ProductID = b.ProductID where ({0} = 0 or b.StoreID = a.StoreID)) productstore "
                      + "on sc.ProductID = productstore.ProductID and sc.StoreID = productstore.StoreID ", CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowProductFiltering") == true, 1, 0))
-                     + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0)and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
-                     +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID())
+                     + String.Format(" where (sc.Quantity IS NOT NULL and sc.Quantity > 0) and sc.ShoppingCartRecID in ({4}) and sc.CartType={0} and sc.customerid={1} and ({2} = 0 or sc.StoreID = {3})",
+                     +(int)cart.CartType, cart.ThisCustomer.CustomerID, CommonLogic.IIF(AppLogic.GlobalConfigBool("AllowShoppingcartFiltering") == true, 1, 0), AppLogic.StoreID(), shoppingcartRecIDs)
                      + RecurringOrderSql;
                 }
                 else
@@ -1419,7 +1423,11 @@ namespace AspDotNetStorefrontGateways
 
                                                 try
                                                 {
-                                                    string confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                    string confirmationId = "0";
+                                                    if (!string.IsNullOrEmpty(vet.Fax))
+                                                    {
+                                                        confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                    }
                                                 }
                                                 catch (Exception ex)
                                                 {
@@ -2519,7 +2527,10 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                             }
                         }
                         string ShippingAddress = originalOrder.ShippingAddress.m_Address1 + " " + originalOrder.ShippingAddress.m_City + " " + originalOrder.ShippingAddress.m_State + " " + originalOrder.ShippingAddress.m_Zip;
-                        confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                        if (!string.IsNullOrEmpty(objPrescription.VeterinaryFax))
+                        {
+                            confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                        }
 
                         try
                         {

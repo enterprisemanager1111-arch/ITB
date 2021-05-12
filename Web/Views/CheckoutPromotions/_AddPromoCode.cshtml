@@ -4,6 +4,7 @@
 	<h3 class="order-header">
 		@Html.StringResource("Header.PromotionCode")
 	</h3>
+    <h5>*Limit one promotion code per order</h5>
 	<div class="checkout-content">
 		@using(Html.BeginForm(ActionNames.AddPromoCode, ControllerNames.CheckoutPromotions, FormMethod.Post, new { @class = "form promo-entry-form" }))
 		{
