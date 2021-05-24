@@ -53,6 +53,20 @@ namespace AspDotNetStorefrontAdmin
             CurrentOrder = new Order(OrderNumber);
             OrderCustomer = new Customer(CurrentOrder.CustomerID);
             StoreId = Order.GetOrderStoreID(OrderNumber);
+            ShoppingCart cart = new ShoppingCart(OrderCustomer.SkinID, OrderCustomer, CartTypeEnum.RecurringCart, OrderNumber, true, 0);
+
+            //var orderOptions = FilterSelectedOrderOptions(LoadAllOrderOptions());
+
+            
+
+            //Decimal CartTotal = Prices.Total(true, CurrentOrder.CartItems, ThisCustomer, orderOptions, true, true);
+            //Decimal dShippingTotal = Prices.ShippingTotal(true, true, CurrentOrder.CartItems, ThisCustomer, orderOptions);
+            //Decimal dSubTotal = Prices.SubTotal(true, false, true, true, true, false, 0, false, CurrentOrder.CartItems, ThisCustomer, orderOptions, OrderNumber, false, true);
+            //Decimal RecurringDiscount = Prices.RecurringDiscount(CurrentOrder.CartItems);
+            //Decimal dTaxTotal = Prices.TaxTotal(ThisCustomer, CurrentOrder.CartItems, Prices.ShippingTotal(true, false, CurrentOrder.CartItems, ThisCustomer, orderOptions), orderOptions);
+            //Decimal NetTotal = CartTotal - CommonLogic.IIF(cart.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotal < cart.Coupon.DiscountAmount, CartTotal, cart.Coupon.DiscountAmount), 0);
+
+            //PromotionManager.FinalizePromotionsOnOrderComplete(cart, OrderNumber);
 
             if (!IsPostBack)
             {
@@ -86,6 +100,70 @@ namespace AspDotNetStorefrontAdmin
 
             btnClose.DataBind();
             btnCloseTop.DataBind();
+        }
+
+        IEnumerable<AspDotNetStorefrontCore.OrderOption> LoadAllOrderOptions()
+        {
+            var orderOptions = new List<AspDotNetStorefrontCore.OrderOption>();
+
+            using (var connection = new SqlConnection(DB.GetDBConn()))
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"
+					select distinct
+						OrderOption.*
+					from
+						OrderOption with(nolock)
+						left join OrderOptionStore with (nolock) on OrderOption.OrderOptionID = OrderOptionStore.OrderOptionID
+					where
+						@allowOrderOptionFiltering = 0
+						or OrderOptionStore.StoreID = @storeId
+					order by 
+						OrderOption.DisplayOrder";
+                command.Parameters.AddWithValue("allowOrderOptionFiltering", AppLogic.GlobalConfigBool("AllowOrderOptionFiltering"));
+                command.Parameters.AddWithValue("storeId", AppLogic.StoreID());
+
+                connection.Open();
+                using (var reader = command.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        var imgUrl = AppLogic.LookupImage(
+                            "OrderOption",
+                            reader.FieldInt("OrderOptionID"),
+                            "icon",
+                            ThisCustomer.SkinID,
+                            ThisCustomer.LocaleSetting);
+
+                        if (imgUrl.StartsWith("../"))
+                            imgUrl = imgUrl.Replace("../", string.Empty);
+
+                        var option = new AspDotNetStorefrontCore.OrderOption(
+                            id: reader.FieldInt("OrderOptionID"),
+                            name: reader.FieldByLocale("Name", ThisCustomer.LocaleSetting),
+                            description: reader.FieldByLocale("Description", ThisCustomer.LocaleSetting),
+                            displayOrder: reader.FieldInt("DisplayOrder"),
+                            uniqueId: reader.FieldGuid("OrderOptionGuid"),
+                            taxClassId: reader.FieldInt("TaxClassID"),
+                            cost: reader.FieldDecimal("Cost"),
+                            taxRate: Prices.OrderOptionVAT(ThisCustomer, reader.FieldDecimal("Cost"), DB.RSFieldInt(reader, "TaxClassID")),
+                            imageUrl: imgUrl);
+
+                        orderOptions.Add(option);
+                    }
+            }
+
+            return orderOptions;
+        }
+
+        IEnumerable<AspDotNetStorefrontCore.OrderOption> FilterSelectedOrderOptions(IEnumerable<AspDotNetStorefrontCore.OrderOption> allOptions)
+        {
+            return allOptions
+                .Join(
+                    (CurrentOrder.OrderOptions ?? string.Empty).ParseAsDelimitedList<Guid>(),
+                    orderOption => orderOption.UniqueID,
+                    orderOptionGuid => orderOptionGuid,
+                    (orderOption, orderOptionGuid) => orderOption)
+                .Distinct();
         }
 
         #region Page Setup
