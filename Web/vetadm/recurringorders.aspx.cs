@@ -33,7 +33,7 @@ namespace AspDotNetStorefrontAdmin
 				LEFT JOIN Store ON ShoppingCart.StoreId = Store.StoreId 
 				LEFT JOIN Customer ON ShoppingCart.CustomerID = Customer.CustomerID 
                 LEFT JOIN Orders  on Orders.OrderNumber=ShoppingCart.OriginalRecurringOrderNumber
-				WHERE IsDelete is NULL AND RecurringIntervalType!=1 AND NextRecurringShipDate > CONVERT(datetime, '2020-09-20') AND Orders.OrderDate > dateadd(day, -30, getdate()) AND ShoppingCart.CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
+				WHERE IsDelete is NULL AND RecurringIntervalType!=1 AND NextRecurringShipDate > CONVERT(datetime, '2020-09-20') AND ShoppingCart.CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() +
                 @" AND {1} 
 				GROUP BY ShoppingCart.OriginalRecurringOrderNumber, 
 				ShoppingCart.CustomerID, 
