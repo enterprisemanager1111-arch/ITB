@@ -148,7 +148,7 @@ namespace AspDotNetStorefrontGateways.Processors
                 String RecurringSubscriptionID = String.Empty;
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
+                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
                 Order originalOrder = new Order(OriginalRecurringOrderNumber);
                 //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
                 if (cart.CartItems.Count != 0 && cart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
