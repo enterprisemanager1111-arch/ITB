@@ -1299,6 +1299,13 @@ namespace AspDotNetStorefrontGateways
                     DB.ExecuteSQL(sql2);
                 }
 
+                if (!string.IsNullOrEmpty(cart.OriginalRecurringOrderNumber.ToString()) && cart.OriginalRecurringOrderNumber > 0)
+                {
+                    // remember to set special TransactionType for a gateway recurring autobill:
+                    sql2 = String.Format("update Orders set ParentOrderNumber={0} where OrderNumber={1}", cart.OriginalRecurringOrderNumber.ToString(), OrderNumber.ToString());
+                    DB.ExecuteSQL(sql2);
+                }
+
                 // order was ok, clean up shopping cart and move cart to order cart:
                 if (cart.HasCoupon())
                 {
@@ -1420,20 +1427,21 @@ namespace AspDotNetStorefrontGateways
 
                                             try
                                             {
-
-                                                try
+                                                if (order.ParentOrderNumber == 0)
                                                 {
-                                                    string confirmationId = "0";
-                                                    if (!string.IsNullOrEmpty(vet.Fax))
+                                                    try
                                                     {
-                                                        confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                        string confirmationId = "0";
+                                                        if (!string.IsNullOrEmpty(vet.Fax))
+                                                        {
+                                                            confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                        }
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+
                                                     }
                                                 }
-                                                catch (Exception ex)
-                                                {
-
-                                                }
-
                                                 PrescriptionToFax.Insert(OrderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
                                                 if (ipv.ContactType == "I have refills on file")
                                                 {
@@ -2414,7 +2422,12 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     sql2 = String.Format("update Orders set ParentOrderNumber={0}, TransactionType={1} where OrderNumber={2}", cart.OriginalRecurringOrderNumber.ToString(), ((int)AppLogic.TransactionTypeEnum.RECURRING_AUTO).ToString(), OrderNumber.ToString());
                     DB.ExecuteSQL(sql2);
                 }
-
+                if (!string.IsNullOrEmpty(cart.OriginalRecurringOrderNumber.ToString()) && cart.OriginalRecurringOrderNumber > 0)
+                {
+                    // remember to set special TransactionType for a gateway recurring autobill:
+                    sql2 = String.Format("update Orders set ParentOrderNumber={0} where OrderNumber={1}", cart.OriginalRecurringOrderNumber.ToString(), OrderNumber.ToString());
+                    DB.ExecuteSQL(sql2);
+                }
                 // order was ok, clean up shopping cart and move cart to order cart:
                 if (cart.HasCoupon())
                 {
@@ -2527,11 +2540,13 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                             }
                         }
                         string ShippingAddress = originalOrder.ShippingAddress.m_Address1 + " " + originalOrder.ShippingAddress.m_City + " " + originalOrder.ShippingAddress.m_State + " " + originalOrder.ShippingAddress.m_Zip;
-                        if (!string.IsNullOrEmpty(objPrescription.VeterinaryFax))
+                        if (newOriginalOrder.ParentOrderNumber == 0)
                         {
-                            confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                            if (!string.IsNullOrEmpty(objPrescription.VeterinaryFax))
+                            {
+                                confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                            }
                         }
-
                         try
                         {
 
