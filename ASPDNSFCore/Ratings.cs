@@ -347,7 +347,7 @@ namespace AspDotNetStorefrontCore
 							if(pageNumber > 1)
 							{
 								var url = Url.BuildProductLink(
-									id: CommonLogic.QueryStringUSInt("ProductID"),
+									id: ProductID,
 									additionalRouteValues: new Dictionary<string, object>
 									{
 										{ "OrderBy", orderIndex },
@@ -367,7 +367,7 @@ namespace AspDotNetStorefrontCore
 							if(pageNumber < pagesCount)
 							{
 								var url = Url.BuildProductLink(
-									id: CommonLogic.QueryStringUSInt("ProductID"),
+									id: ProductID,
 									additionalRouteValues: new Dictionary<string, object>
 									{
 										{ "OrderBy", orderIndex },
@@ -387,7 +387,7 @@ namespace AspDotNetStorefrontCore
 						if(pagesCount > 1)
 						{
 							var url = Url.BuildProductLink(
-								id: CommonLogic.QueryStringUSInt("ProductID"),
+								id: ProductID,
 								additionalRouteValues: new Dictionary<string, object>
 								{
 									{ "show", "all" },
