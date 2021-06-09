@@ -1443,9 +1443,16 @@ namespace AspDotNetStorefrontGateways
                                                     }
                                                 }
                                                 PrescriptionToFax.Insert(OrderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
-                                                if (ipv.ContactType == "I have refills on file")
+                                                if (order.ParentOrderNumber == 0)
                                                 {
-                                                    DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + OrderNumber);
+                                                    if (ipv.ContactType == "I have refills on file")
+                                                    {
+                                                        DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + OrderNumber);
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1, FaxSentCount = 0 where PrescriptionToFax.OrderNumber = " + OrderNumber);
                                                 }
                                                 //PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
                                             }
