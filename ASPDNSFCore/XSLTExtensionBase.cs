@@ -3045,10 +3045,18 @@ namespace AspDotNetStorefrontCore
             if (schemaPrice > 0)
             {
                 var storeDefaultCultureInfo = CultureInfo.GetCultureInfo(Localization.GetDefaultLocale());
-                var formattedSchemaPrice = String.Format(storeDefaultCultureInfo, "{0:C}", schemaPrice);
                 var schemaRegionInfo = new RegionInfo(storeDefaultCultureInfo.Name);
 
-                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", schemaPrice);
+                //google merchant center requires products
+                //with a minimum quantity to use the price
+                //for the minium quntity not the individual price
+                ProductVariant pv = new ProductVariant(variantID);
+                if(pv.MinimumQuantity > 1)
+                {
+                    schemaPrice *= pv.MinimumQuantity;
+                }
+
+                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", Math.Round(schemaPrice,2));
                 results.AppendFormat("<meta itemprop=\"priceCurrency\" content=\"{0}\"/>", schemaRegionInfo.ISOCurrencySymbol);
             }
 
