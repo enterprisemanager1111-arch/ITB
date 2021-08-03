@@ -3048,7 +3048,7 @@ namespace AspDotNetStorefrontCore
                 var formattedSchemaPrice = String.Format(storeDefaultCultureInfo, "{0:C}", schemaPrice);
                 var schemaRegionInfo = new RegionInfo(storeDefaultCultureInfo.Name);
 
-                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", formattedSchemaPrice);
+                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", schemaPrice);
                 results.AppendFormat("<meta itemprop=\"priceCurrency\" content=\"{0}\"/>", schemaRegionInfo.ISOCurrencySymbol);
             }
 
