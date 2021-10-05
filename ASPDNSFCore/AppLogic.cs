@@ -533,7 +533,7 @@ namespace AspDotNetStorefrontCore
         //}
 
 
-        public static WhatchaMaCallIt CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        public static RxRequestFormApiData CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
         {
             string base64Response = string.Empty;
             MultipartFormDataContent content = new MultipartFormDataContent();
@@ -614,12 +614,12 @@ namespace AspDotNetStorefrontCore
                 base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
             }
 
-            return new WhatchaMaCallIt(fileName, base64Response, content);
+            return new RxRequestFormApiData(fileName, base64Response, content);
         }
 
 
         //https://www.srfax.com/developers/internet-fax-api/queue_fax/
-        public static string SendSecureFax(string recipient, string faxNumber, WhatchaMaCallIt wmcit )
+        public static string SendSecureFax(string recipient, string faxNumber, RxRequestFormApiData wmcit )
         {
             var postData = new Dictionary<string, string>();
             postData.Add("action", "Queue_Fax");
@@ -5764,17 +5764,15 @@ namespace AspDotNetStorefrontCore
         public string ProductVariantFreeShipping { get; set; }
     }
 
-    public class WhatchaMaCallIt
+    public class RxRequestFormApiData
     {
-        public MultipartFormDataContent multiFormData { get; }
         public string b64Data { get; }
         public string fName { get; }
 
-        public WhatchaMaCallIt(string fileName, string base64FormData, MultipartFormDataContent multipartFormDataContent)
+        public RxRequestFormApiData(string fileName, string base64FormData)
         {
             fName = fileName;
             b64Data = base64FormData;
-            multiFormData = multipartFormDataContent;
         }
     }
 }

@@ -27,7 +27,7 @@ namespace AspDotNetStorefront.Controllers
             string DOB = "test dob";
             string Weight = "test weight";
 
-            WhatchaMaCallIt requestForm =
+            RxRequestFormApiData requestForm =
                 AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
 
