@@ -127,7 +127,16 @@ namespace AspDotNetStorefront.Controllers
                             if (faxResponse != null)
                             {
                                 response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), "what to put here??");
+                                string note = "OK";
+                                if (!string.IsNullOrWhiteSpace(faxResponse.ErrorCode))
+                                {
+                                    note = $"[ErrorCode:{faxResponse.ErrorCode}]-[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                else if (!faxResponse.SentStatus.EqualsIgnoreCase("Sent"))
+                                {
+                                    note = $"[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), note);
                             }
                         }
                         catch (Exception ex)
