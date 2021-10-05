@@ -47,3 +47,15 @@ BEGIN
 	SET ConfigValue = ''
 	WHERE Name = 'hvrx.srfax.senderemail'
 END
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.logging.response.enabled')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.logging.response.enabled', 'if true then responses are logged to aspdnsf syslog', 'false', 'boolean', NULL, 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = 'false'
+	WHERE Name = 'hvrx.srfax.logging.response.enabled'
+END
