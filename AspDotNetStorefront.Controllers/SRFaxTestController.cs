@@ -1,7 +1,6 @@
 ﻿using AspDotNetStorefrontCore;
 using System;
-using System.Net.Http;
-using System.Text.RegularExpressions;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 
@@ -37,7 +36,8 @@ namespace AspDotNetStorefront.Controllers
                 throw new Exception("Request Form Is Null");
             }
 
-            var x = await AppLogic.SrFax_Queue_Fax_With_Response(requestForm);
+            var x = await AppLogic.GetUpdatedFaxInformation();
+
 
             return Content(string.Empty);
         }
