@@ -67,7 +67,7 @@ namespace AspDotNetStorefront.Controllers
                         var fax = p.VeterinaryFax;
                         if (!string.IsNullOrEmpty(p.VeterinaryFax))
                         {
-                            MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
+                            WhatchaMaCallIt requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
                                 p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
                                 p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
                                 p.PetMedications, p.PetConditions, p.PetAllergies,
@@ -81,9 +81,9 @@ namespace AspDotNetStorefront.Controllers
                                     p.VeterinaryFax = "1" + p.VeterinaryFax;
                                 }
 
-                                var sFaxResponse =
-                                    await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
-                                        requestForm);
+                                string sFaxResponse = null;
+                                    /*await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
+                                        requestForm2);*/
 
                                 if (sFaxResponse != null)
                                 {
@@ -94,8 +94,8 @@ namespace AspDotNetStorefront.Controllers
 
                                     response.FaxNumbersSent.Add(p.VeterinaryFax);
                                     PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
-                                    PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                    sFaxResponse.Message, fax, p.Prescription);
+                                    //PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
+                                   // sFaxResponse.Message, fax, p.Prescription);
                                 }
                             }
                         }
