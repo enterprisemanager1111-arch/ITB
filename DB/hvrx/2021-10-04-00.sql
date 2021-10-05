@@ -27,7 +27,7 @@ END
 IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.senderfaxnumber')
 BEGIN
 	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
-	VALUES(0, 'hvrx.srfax.senderfaxnumber', 'the fax number associated to your srfax account found on account summary', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
+	VALUES(0, 'hvrx.srfax.senderfaxnumber', 'the 10 digit fax number associated to your srfax account found on account summary', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
 END
 ELSE
 BEGIN

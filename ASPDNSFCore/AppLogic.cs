@@ -611,14 +611,15 @@ namespace AspDotNetStorefrontCore
 
 
         //https://www.srfax.com/developers/internet-fax-api/queue_fax/
+        //todo: srfax api logic should be in it's own project
         public static string SrFax_Queue_Fax(RxRequestFormApiData rxRequestFormApiData)
         {
             var postData = new Dictionary<string, string>();
             postData.Add("action", "Queue_Fax");
-            postData.Add("access_id", "269490");//account number
-            postData.Add("access_pwd", "Aug2021!");//password on the users account 
-            postData.Add("sCallerID", "8662823510");//senders fax number (must be 10 digits) 8443345653
-            postData.Add("sSenderEmail", "christy@hvrx.com");//senders email address customerservice@hvrx.com
+            postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+            postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account 
+            postData.Add("sCallerID", rxRequestFormApiData.SendersFaxNumber);//senders fax number (must be 10 digits)
+            postData.Add("sSenderEmail", rxRequestFormApiData.SendersEmail);//senders email address
             postData.Add("sFaxType", "SINGLE");
             postData.Add("sToFaxNumber", rxRequestFormApiData.RecipientFaxNumber);
             postData.Add("sFileName_1", rxRequestFormApiData.FileName);
