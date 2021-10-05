@@ -631,7 +631,7 @@ namespace AspDotNetStorefrontCore
             {
                 Method = HttpMethod.Post,
                 Content = encodedContent,
-                RequestUri = new Uri("https://www.srfax.com/SRF_SecWebSvc.php")
+                RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
             };
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
@@ -5753,24 +5753,36 @@ namespace AspDotNetStorefrontCore
 
     public class RxRequestFormApiData
     {
+        public static string SR_FAX_API_URL = "https://www.srfax.com/SRF_SecWebSvc.php";
+
         public string Base64RequestForm { get; }
         public string FileName { get; }
         public string RecipientFaxNumber { get; }
+        
+        public string AccountNumber { get; }
+        public string AccountPassword { get; }
+        public string SendersFaxNumber { get; }
+        public string SendersEmail { get; }
 
         public RxRequestFormApiData(string recipientFaxNumber, string fileName, string base64RequestForm)
         {
             RecipientFaxNumber = CleanFaxNumber(recipientFaxNumber);
             FileName = fileName;
             Base64RequestForm = base64RequestForm;
-
+            AccountNumber = AppLogic.AppConfig("hvrx.srfax.accountnumber");
+            AccountPassword = AppLogic.AppConfig("hvrx.srfax.accountpassword");
+            SendersFaxNumber = AppLogic.AppConfig("hvrx.srfax.senderfaxnumber");
+            SendersEmail = AppLogic.AppConfig("hvrx.srfax.senderemail");
         }
 
         string CleanFaxNumber(string number)
         {
-            string faxNumber = Regex.Replace(number, "[^0-9]", "");
-            if (!faxNumber.StartsWith("1"))
+            const string cfn_1 = "1";
+            const string regx = "[^0-9]";
+            string faxNumber = Regex.Replace(number, regx, string.Empty);
+            if (!faxNumber.StartsWith(cfn_1))
             {
-                faxNumber = "1" + faxNumber;
+                faxNumber = cfn_1 + faxNumber;
             }
             return faxNumber;
         }

@@ -1,0 +1,49 @@
+
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.accountnumber')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.accountnumber', 'your srfax account number found in account summary', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = ''
+	WHERE Name = 'hvrx.srfax.accountnumber'
+END
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.accountpassword')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.accountpassword', 'your srfax account password', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = ''
+	WHERE Name = 'hvrx.srfax.accountpassword'
+END
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.senderfaxnumber')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.senderfaxnumber', 'the fax number associated to your srfax account found on account summary', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = ''
+	WHERE Name = 'hvrx.srfax.senderfaxnumber'
+END
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.senderemail')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.senderemail', 'the email address associated to your srfax account found on they my account section', '', 'string', NULL, 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = ''
+	WHERE Name = 'hvrx.srfax.senderemail'
+END
