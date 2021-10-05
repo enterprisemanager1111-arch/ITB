@@ -28,7 +28,7 @@ namespace AspDotNetStorefront.Controllers
             string Weight = "test weight";
 
             RxRequestFormApiData requestForm =
-                AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
+                AppLogic.CreateRXRequestFormApiData(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
 
             if(null == requestForm)
@@ -36,15 +36,7 @@ namespace AspDotNetStorefront.Controllers
                 throw new Exception("Request Form Is Null");
             }
 
-            faxNumber = Regex.Replace(faxNumber, "[^0-9]", "");
-            if (!faxNumber.StartsWith("1"))
-            {
-                faxNumber = "1" + faxNumber;
-            }
-
-            string response = AppLogic.SendSecureFax(vetName, faxNumber, requestForm);
-
-            var x = string.Empty;
+            string response = AppLogic.SrFax_Queue_Fax(requestForm);
 
             return Content(string.Empty);
         }

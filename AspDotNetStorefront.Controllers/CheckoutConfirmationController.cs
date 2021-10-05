@@ -255,19 +255,14 @@ namespace AspDotNetStorefront.Controllers
         //This method is also in Gateway.cs file please update code there as well
         private string sendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)
         {
-            RxRequestFormApiData requestForm = AppLogic.CreateRXRequestForm(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
+            RxRequestFormApiData requestForm = AppLogic.CreateRXRequestFormApiData(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
-            if (requestForm != null && fxType != "I have refills on file")
+            if (requestForm != null && !fxType.EqualsIgnoreCase("I have refills on file"))
             {
-                faxNumber = Regex.Replace(faxNumber, "[^0-9]", "");
-                if (!faxNumber.StartsWith("1"))
-                {
-                    faxNumber = "1" + faxNumber;
-                }
-                return AppLogic.SendSecureFax(vetName, faxNumber, requestForm);
+                return AppLogic.SrFax_Queue_Fax(requestForm);
             }
 
-            return "";
+            return string.Empty;
         }
 
         //Citytech
