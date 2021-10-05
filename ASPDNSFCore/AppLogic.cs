@@ -533,11 +533,13 @@ namespace AspDotNetStorefrontCore
         //}
 
 
-        public static MultipartFormDataContent CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        public static WhatchaMaCallIt CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
         {
+            string base64Response = string.Empty;
             MultipartFormDataContent content = new MultipartFormDataContent();
 
-            string newFile = CommonLogic.SafeMapPath("~/images/HVSRXForm" + Guid.NewGuid() + ".pdf");
+            string fileName = $"HVSRXForm{Guid.NewGuid()}.pdf";
+            string newFile = CommonLogic.SafeMapPath($"~/images/{fileName}");
 
             using (FileStream stream = new FileStream(newFile, FileMode.Create))
             {
@@ -608,20 +610,41 @@ namespace AspDotNetStorefrontCore
                 };
 
                 content.Add(fileContent, "file");
+
+                base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
             }
 
-            return content;
+            return new WhatchaMaCallIt(fileName, base64Response, content);
         }
 
-        public static string SendSecureFax(string recipient, string faxNumber, MultipartFormDataContent content)
+
+        //https://www.srfax.com/developers/internet-fax-api/queue_fax/
+        public static string SendSecureFax(string recipient, string faxNumber, WhatchaMaCallIt wmcit )
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+            var postData = new Dictionary<string, string>();
+            postData.Add("action", "Queue_Fax");
+            postData.Add("access_id", "269490");//account number
+            postData.Add("access_pwd", "Aug2021!");//password on the users account 
+            postData.Add("sCallerID", "8662823510");//senders fax number (must be 10 digits) 8443345653
+            postData.Add("sSenderEmail", "christy@hvrx.com");//senders email address customerservice@hvrx.com
+            postData.Add("sFaxType", "SINGLE");
+            postData.Add("sToFaxNumber", faxNumber);
+            postData.Add("sFileName_1", wmcit.fName);
+            postData.Add("sFileContent_1", wmcit.b64Data);
+
+            var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+            var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
+
+           /* foreach (var key in postData.Keys)
+            {
+                wmcit.multiFormData.Add(new StringContent(postData[key]), key);
+            }*/
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
                 Method = HttpMethod.Post,
-                Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
+                Content = encodedContent,
+                RequestUri = new Uri("https://www.srfax.com/SRF_SecWebSvc.php")
             };
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
@@ -5739,5 +5762,19 @@ namespace AspDotNetStorefrontCore
         public string ProductVariantInventory { get; set; }
         public string ProductVariantVaccine { get; set; }
         public string ProductVariantFreeShipping { get; set; }
+    }
+
+    public class WhatchaMaCallIt
+    {
+        public MultipartFormDataContent multiFormData { get; }
+        public string b64Data { get; }
+        public string fName { get; }
+
+        public WhatchaMaCallIt(string fileName, string base64FormData, MultipartFormDataContent multipartFormDataContent)
+        {
+            fName = fileName;
+            b64Data = base64FormData;
+            multiFormData = multipartFormDataContent;
+        }
     }
 }
