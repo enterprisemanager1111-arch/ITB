@@ -47,24 +47,7 @@ namespace AspDotNetStorefrontCore
 
     //SFfax ReceiveOutboundFax API Response
     public class SFaxOutboundFaxItem
-    {        
-        public bool IsSuccess { get; set; }
-        public int ResultCode { get; set; }        
-        public string ResultMessage { get; set; }
-        public string RecipientName { get; set; }
-        public string RecipientFax { get; set; }
-        public string TrackingCode { get; set; }
-        public DateTime FaxDateUtc { get; set; }
-        public object FaxId { get; set; }        
-        public int Attempts { get; set; }
-        public string SenderFax { get; set; }
-        public object BarcodeItems { get; set; }
-        public string FaxSuccess { get; set; }
-        public string OutboundFaxId { get; set; }
-        public string FaxPages { get; set; }
-        public DateTime FaxDateIso { get; set; }
-        public string WatermarkId { get; set; }             
-
+    {    
         public string SentStatus { get; set; }
         public string DateQueued { get; set; }
         public string EpochTime { get; set; }
