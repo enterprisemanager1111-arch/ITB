@@ -533,13 +533,13 @@ namespace AspDotNetStorefrontCore
         //}
 
 
-        public static RxRequestFormApiData CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        public static RxRequestFormApiData CreateRXRequestFormApiData(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
         {
             string base64Response = string.Empty;
-            MultipartFormDataContent content = new MultipartFormDataContent();
-
             string fileName = $"HVSRXForm{Guid.NewGuid()}.pdf";
             string newFile = CommonLogic.SafeMapPath($"~/images/{fileName}");
+
+            RxRequestFormApiData rxRequestFormApiData = null;
 
             using (FileStream stream = new FileStream(newFile, FileMode.Create))
             {
@@ -602,24 +602,16 @@ namespace AspDotNetStorefrontCore
 
                     stamper.FormFlattening = true;
                 }
-
-                var fileContent = new ByteArrayContent(File.ReadAllBytes(newFile));
-                fileContent.Headers.ContentDisposition = new ContentDispositionHeaderValue("attachment")
-                {
-                    FileName = newFile
-                };
-
-                content.Add(fileContent, "file");
-
                 base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
+                rxRequestFormApiData = new RxRequestFormApiData(faxNumber, fileName, base64Response);
             }
 
-            return new RxRequestFormApiData(fileName, base64Response, content);
+            return rxRequestFormApiData;
         }
 
 
         //https://www.srfax.com/developers/internet-fax-api/queue_fax/
-        public static string SendSecureFax(string recipient, string faxNumber, RxRequestFormApiData wmcit )
+        public static string SrFax_Queue_Fax(RxRequestFormApiData rxRequestFormApiData)
         {
             var postData = new Dictionary<string, string>();
             postData.Add("action", "Queue_Fax");
@@ -628,17 +620,12 @@ namespace AspDotNetStorefrontCore
             postData.Add("sCallerID", "8662823510");//senders fax number (must be 10 digits) 8443345653
             postData.Add("sSenderEmail", "christy@hvrx.com");//senders email address customerservice@hvrx.com
             postData.Add("sFaxType", "SINGLE");
-            postData.Add("sToFaxNumber", faxNumber);
-            postData.Add("sFileName_1", wmcit.fName);
-            postData.Add("sFileContent_1", wmcit.b64Data);
+            postData.Add("sToFaxNumber", rxRequestFormApiData.RecipientFaxNumber);
+            postData.Add("sFileName_1", rxRequestFormApiData.FileName);
+            postData.Add("sFileContent_1", rxRequestFormApiData.Base64RequestForm);
 
             var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
             var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
-
-           /* foreach (var key in postData.Keys)
-            {
-                wmcit.multiFormData.Add(new StringContent(postData[key]), key);
-            }*/
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
@@ -5766,13 +5753,26 @@ namespace AspDotNetStorefrontCore
 
     public class RxRequestFormApiData
     {
-        public string b64Data { get; }
-        public string fName { get; }
+        public string Base64RequestForm { get; }
+        public string FileName { get; }
+        public string RecipientFaxNumber { get; }
 
-        public RxRequestFormApiData(string fileName, string base64FormData)
+        public RxRequestFormApiData(string recipientFaxNumber, string fileName, string base64RequestForm)
         {
-            fName = fileName;
-            b64Data = base64FormData;
+            RecipientFaxNumber = CleanFaxNumber(recipientFaxNumber);
+            FileName = fileName;
+            Base64RequestForm = base64RequestForm;
+
+        }
+
+        string CleanFaxNumber(string number)
+        {
+            string faxNumber = Regex.Replace(number, "[^0-9]", "");
+            if (!faxNumber.StartsWith("1"))
+            {
+                faxNumber = "1" + faxNumber;
+            }
+            return faxNumber;
         }
     }
 }
