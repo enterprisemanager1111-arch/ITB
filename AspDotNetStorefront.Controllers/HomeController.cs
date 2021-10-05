@@ -67,7 +67,7 @@ namespace AspDotNetStorefront.Controllers
                         var fax = p.VeterinaryFax;
                         if (!string.IsNullOrEmpty(p.VeterinaryFax))
                         {
-                            WhatchaMaCallIt requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
+                            RxRequestFormApiData requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
                                 p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
                                 p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
                                 p.PetMedications, p.PetConditions, p.PetAllergies,
