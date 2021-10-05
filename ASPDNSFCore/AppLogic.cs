@@ -749,16 +749,26 @@ namespace AspDotNetStorefrontCore
             HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
             var task = await client.SendAsync(message);
             var response = await task.Content.ReadAsStringAsync();
-            if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+
+            try
             {
-                SysLog.LogMessage("[SR_FAX_DEBUG_GetUpdatedFaxInformation]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+                {
+                    SysLog.LogMessage("[SR_FAX_DEBUG_GetUpdatedFaxInformation]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
+                if (!sFaxResponse.IsSuccess)
+                {
+                    SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                return sFaxResponse;
             }
-            var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
-            if (!sFaxResponse.IsSuccess)
+            catch(Exception ex)
             {
-                SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
             }
-            return sFaxResponse;
+
+            return null;
         }
 
         private static void ResponseFinished(HttpResponseMessage response)
