@@ -114,18 +114,20 @@ namespace AspDotNetStorefront.Controllers
             if (prescriptionsToFax != null && prescriptionsToFax.Any())
             {
                 var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
-                if (sFaxResponse != null && sFaxResponse.isSuccess)
+                if (sFaxResponse != null && sFaxResponse.IsSuccess)
                 {
                     foreach (var p in prescriptionsToFax)
                     {
                         try
                         {
-                            var faxResponse = sFaxResponse.OutboundFaxItems.FirstOrDefault(f =>
-                                f.SendFaxQueueId.Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+                            var faxResponse = sFaxResponse.Result.FirstOrDefault(f => 
+                                !string.IsNullOrWhiteSpace(f.SendFaxQueueId()) &&
+                                f.SendFaxQueueId().Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+
                             if (faxResponse != null)
                             {
-                                response.FaxNumbersSent.Add(faxResponse.RecipientFax);
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId, faxResponse.ResultMessage);
+                                response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), faxResponse.ResultMessage);
                             }
                         }
                         catch (Exception ex)

@@ -47,18 +47,15 @@ namespace AspDotNetStorefrontCore
 
     //SFfax ReceiveOutboundFax API Response
     public class SFaxOutboundFaxItem
-    {
-        public string SendFaxQueueId { get; set; }
+    {        
         public bool IsSuccess { get; set; }
-        public int ResultCode { get; set; }
-        public int ErrorCode { get; set; }
+        public int ResultCode { get; set; }        
         public string ResultMessage { get; set; }
         public string RecipientName { get; set; }
         public string RecipientFax { get; set; }
         public string TrackingCode { get; set; }
         public DateTime FaxDateUtc { get; set; }
-        public object FaxId { get; set; }
-        public int Pages { get; set; }
+        public object FaxId { get; set; }        
         public int Attempts { get; set; }
         public string SenderFax { get; set; }
         public object BarcodeItems { get; set; }
@@ -66,17 +63,59 @@ namespace AspDotNetStorefrontCore
         public string OutboundFaxId { get; set; }
         public string FaxPages { get; set; }
         public DateTime FaxDateIso { get; set; }
-        public string WatermarkId { get; set; }
+        public string WatermarkId { get; set; }             
+
+        public string SentStatus { get; set; }
+        public string DateQueued { get; set; }
+        public string EpochTime { get; set; }
+        public string ToFaxNumber { get; set; }
+        public int Pages { get; set; }
+        public int Duration { get; set; }
+        public string RemoteID { get; set; }
+        public string ErrorCode { get; set; }
+        public string AccountCode { get; set; }
+        public string SenderEmail { get; set; }
+        public string Subject { get; set; }
+        public int Size { get; set; }
+        public string SubmittedFiles { get; set; }
+        public int User_ID { get; set; }
+        public string User_FaxNumber { get; set; }
+
+        //file name in result includes the SendFaxQueueId joined by a '|' (pipe)
+        [JsonProperty("FileName")]
+        public string FileNameWithJobID { get; set; }
+
+        public string FileName()
+        {
+            string fileName = FileNameWithJobID;
+            try
+            {
+                fileName = FileNameWithJobID.Split('|')[0];
+            }
+            catch { }
+
+            return fileName;
+        }
+
+        public string SendFaxQueueId()
+        {
+            string qId = string.Empty;
+            try
+            {
+                qId = FileNameWithJobID.Split('|')[1];
+            }
+            catch { }
+
+            return qId;
+        }
+
     }
 
     public class SFaxReceiveOutboundFaxResponse
     {
-        public List<SFaxOutboundFaxItem> OutboundFaxItems { get; set; }
-        public int FaxCount { get; set; }
-        public string LastWatermark { get; set; }
-        public string HasMoreItems { get; set; }
-        public bool isSuccess { get; set; }
-        public string message { get; set; }
+        public bool IsSuccess { get { return !string.IsNullOrWhiteSpace(Status) && Status.EqualsIgnoreCase("Success"); } }        
+        public string Status { get; set; }
+        public List<SFaxOutboundFaxItem> Result { get; set; }
     }
 
     public partial class AppLogic
@@ -609,7 +648,6 @@ namespace AspDotNetStorefrontCore
             return rxRequestFormApiData;
         }
 
-
         //https://www.srfax.com/developers/internet-fax-api/queue_fax/
         //todo: srfax api logic should be in it's own project
         public static string SrFax_Queue_Fax(RxRequestFormApiData rxRequestFormApiData)
@@ -638,7 +676,8 @@ namespace AspDotNetStorefrontCore
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
             var task = client.SendAsync(message).ContinueWith((t) => ResponseFinished(t.Result));
             task.Wait();
-
+            
+            //todo: Why is the task id being returned and then stored on IsGift on the orders_shoppingcart??
             return task.Id.ToString();
         }
 
@@ -670,31 +709,62 @@ namespace AspDotNetStorefrontCore
             HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
             var task = await client.SendAsync(message);
             var response = await task.Content.ReadAsStringAsync();
+            if(AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+            {
+                SysLog.LogMessage("[SR_FAX_DEBUG_SrFax_Queue_Fax_With_Response]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+            }
             var sFaxResponse = JsonConvert.DeserializeObject<SFaxResponse>(response);
+            if(!sFaxResponse.IsSuccess)
+            {
+                SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+            }
 
             return sFaxResponse;
         }
 
-
+        //https://www.srfax.com/developers/internet-fax-api/get_fax_outbox/
+        //todo: srfax api logic should be in it's own project
         public static async Task<SFaxReceiveOutboundFaxResponse> GetUpdatedFaxInformation()
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+            RxRequestFormApiData rxRequestFormApiData = new RxRequestFormApiData();
 
-            const string universalTimeFormat = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'";
-            var startDate = DateTime.Now.AddHours(-12).ToUniversalTime().ToString(universalTimeFormat);
-            var endDate = DateTime.Now.ToUniversalTime().ToString(universalTimeFormat);
+            const int pastXDays = 1;
+            const string timeFormat = "yyyyMMdd";
+            DateTime utcNow = DateTime.UtcNow;
+            var startDate = utcNow.AddDays(-pastXDays).ToString(timeFormat);
+            var endDate = utcNow.ToString(timeFormat);
+
+            var postData = new Dictionary<string, string>();
+            postData.Add("action", "Get_Fax_Outbox");
+            postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+            postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account            
+            postData.Add("sPeriod", "RANGE");//default is 'ALL'
+            postData.Add("sStartDate", startDate);
+            postData.Add("sEndDate", endDate);
+            postData.Add("sIncludeSubUsers", "Y");//if yes then access_id and access_pwd must be from master account. todo: make appconfig
+
+            var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+            var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
-                Method = HttpMethod.Get,
-                RequestUri = new Uri("https://api.sfaxme.com/api/ReceiveOutboundFax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&StartDateUTC=" + HttpUtility.UrlEncode(startDate) + "&EndDateUTC=" + HttpUtility.UrlEncode(endDate) + "&")
-            };
+                Method = HttpMethod.Post,
+                Content = encodedContent,
+                RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
+            };          
 
             HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
             var task = await client.SendAsync(message);
             var response = await task.Content.ReadAsStringAsync();
+            if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+            {
+                SysLog.LogMessage("[SR_FAX_DEBUG_GetUpdatedFaxInformation]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+            }
             var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
-
+            if (!sFaxResponse.IsSuccess)
+            {
+                SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+            }
             return sFaxResponse;
         }
 
@@ -703,6 +773,10 @@ namespace AspDotNetStorefrontCore
             //get response message
             var task = response.Content.ReadAsStringAsync().ContinueWith<string>(o =>
             {
+                if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+                {
+                    SysLog.LogMessage("[SR_FAX_DEBUG_SrFax_Queue_Fax]", o.Result, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
                 return o.Result;
             });
             task.Wait();
@@ -5779,15 +5853,20 @@ namespace AspDotNetStorefrontCore
         public string SendersFaxNumber { get; }
         public string SendersEmail { get; }
 
-        public RxRequestFormApiData(string recipientFaxNumber, string fileName, string base64RequestForm)
+        public RxRequestFormApiData()
         {
-            RecipientFaxNumber = CleanFaxNumber(recipientFaxNumber);
-            FileName = fileName;
-            Base64RequestForm = base64RequestForm;
             AccountNumber = AppLogic.AppConfig("hvrx.srfax.accountnumber");
             AccountPassword = AppLogic.AppConfig("hvrx.srfax.accountpassword");
             SendersFaxNumber = AppLogic.AppConfig("hvrx.srfax.senderfaxnumber");
             SendersEmail = AppLogic.AppConfig("hvrx.srfax.senderemail");
+        }
+
+        public RxRequestFormApiData(string recipientFaxNumber, string fileName, string base64RequestForm)
+            : this()
+        {
+            RecipientFaxNumber = CleanFaxNumber(recipientFaxNumber);
+            FileName = fileName;
+            Base64RequestForm = base64RequestForm;            
         }
 
         string CleanFaxNumber(string number)
