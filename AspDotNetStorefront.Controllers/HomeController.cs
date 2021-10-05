@@ -67,7 +67,7 @@ namespace AspDotNetStorefront.Controllers
                         var fax = p.VeterinaryFax;
                         if (!string.IsNullOrEmpty(p.VeterinaryFax))
                         {
-                            MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
+                            RxRequestFormApiData requestForm = AppLogic.CreateRXRequestFormApiData(p.VeterinaryName,
                                 p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
                                 p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
                                 p.PetMedications, p.PetConditions, p.PetAllergies,
@@ -75,19 +75,11 @@ namespace AspDotNetStorefront.Controllers
 
                             if (requestForm != null)
                             {
-                                p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
-                                if (!p.VeterinaryFax.StartsWith("1"))
-                                {
-                                    p.VeterinaryFax = "1" + p.VeterinaryFax;
-                                }
-
-                                var sFaxResponse =
-                                    await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
-                                        requestForm);
+                                var sFaxResponse = await AppLogic.SrFax_Queue_Fax_With_Response(requestForm);
 
                                 if (sFaxResponse != null)
                                 {
-                                    if (p.StopFaxes == false)
+                                    if (!p.StopFaxes == false)
                                     {
                                         AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
                                     }
@@ -95,7 +87,7 @@ namespace AspDotNetStorefront.Controllers
                                     response.FaxNumbersSent.Add(p.VeterinaryFax);
                                     PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
                                     PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                    sFaxResponse.Message, fax, p.Prescription);
+                                        sFaxResponse.Message, fax, p.Prescription);
                                 }
                             }
                         }
@@ -122,18 +114,29 @@ namespace AspDotNetStorefront.Controllers
             if (prescriptionsToFax != null && prescriptionsToFax.Any())
             {
                 var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
-                if (sFaxResponse != null && sFaxResponse.isSuccess)
+                if (sFaxResponse != null && sFaxResponse.IsSuccess)
                 {
                     foreach (var p in prescriptionsToFax)
                     {
                         try
                         {
-                            var faxResponse = sFaxResponse.OutboundFaxItems.FirstOrDefault(f =>
-                                f.SendFaxQueueId.Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+                            var faxResponse = sFaxResponse.Result.FirstOrDefault(f => 
+                                !string.IsNullOrWhiteSpace(f.SendFaxQueueId()) &&
+                                f.SendFaxQueueId().Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+
                             if (faxResponse != null)
                             {
-                                response.FaxNumbersSent.Add(faxResponse.RecipientFax);
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId, faxResponse.ResultMessage);
+                                response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
+                                string note = "OK";
+                                if (!string.IsNullOrWhiteSpace(faxResponse.ErrorCode))
+                                {
+                                    note = $"[ErrorCode:{faxResponse.ErrorCode}]-[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                else if (!faxResponse.SentStatus.EqualsIgnoreCase("Sent"))
+                                {
+                                    note = $"[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), note);
                             }
                         }
                         catch (Exception ex)
