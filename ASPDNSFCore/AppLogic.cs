@@ -741,7 +741,7 @@ namespace AspDotNetStorefrontCore
             postData.Add("sPeriod", "RANGE");//default is 'ALL'
             postData.Add("sStartDate", startDate);
             postData.Add("sEndDate", endDate);
-            postData.Add("sIncludeSubUsers", "Y");//if yes then access_id and access_pwd must be from master account. todo: make appconfig
+            postData.Add("sIncludeSubUsers", AppLogic.AppConfig("hvrx.srfax.includesubusers"));//if 'Y' then access_id and access_pwd must be from master account.
 
             var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
             var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");

@@ -59,3 +59,15 @@ BEGIN
 	SET ConfigValue = 'false'
 	WHERE Name = 'hvrx.srfax.logging.response.enabled'
 END
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.srfax.includesubusers')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.srfax.includesubusers', '"Y" or "N" if "Y" then faxes received by sub users will be returned in look ups', 'Y', 'enum', 'Y,N', 'hvrx', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = 'Y'
+	WHERE Name = 'hvrx.srfax.includesubusers'
+END
