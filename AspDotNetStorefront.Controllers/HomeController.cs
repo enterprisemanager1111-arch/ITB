@@ -127,7 +127,7 @@ namespace AspDotNetStorefront.Controllers
                             if (faxResponse != null)
                             {
                                 response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), faxResponse.ResultMessage);
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), "what to put here??");
                             }
                         }
                         catch (Exception ex)
