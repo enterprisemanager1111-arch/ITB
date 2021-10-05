@@ -27,11 +27,9 @@ using AspDotNetStorefront.Routing;
 using System.Net.Http;
 using AspDotNetStorefrontCore.Fax;
 using iTextSharp.text.pdf;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Dapper;
 using Newtonsoft.Json;
-using System.Reflection;
 
 namespace AspDotNetStorefrontCore
 {
@@ -40,9 +38,11 @@ namespace AspDotNetStorefrontCore
     //SFax SendFax API response
     public class SFaxResponse
     {
+        [JsonProperty("Result")]
         public string SendFaxQueueId { get; set; }
-        public bool IsSuccess { get; set; }
+        public bool IsSuccess { get { return !string.IsNullOrWhiteSpace(Status) && Status.EqualsIgnoreCase("Success"); } }
         public string Message { get; set; }
+        public string Status { get; set; }
     }
 
     //SFfax ReceiveOutboundFax API Response
@@ -642,15 +642,29 @@ namespace AspDotNetStorefrontCore
             return task.Id.ToString();
         }
 
-        public static async Task<SFaxResponse> SendSecureFaxReturnResponse(string recipient, string faxNumber, MultipartFormDataContent content)
+        //https://www.srfax.com/developers/internet-fax-api/queue_fax/
+        //todo: srfax api logic should be in it's own project
+        public static async Task<SFaxResponse> SrFax_Queue_Fax_With_Response(RxRequestFormApiData rxRequestFormApiData)
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+            var postData = new Dictionary<string, string>();
+            postData.Add("action", "Queue_Fax");
+            postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+            postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account 
+            postData.Add("sCallerID", rxRequestFormApiData.SendersFaxNumber);//senders fax number (must be 10 digits)
+            postData.Add("sSenderEmail", rxRequestFormApiData.SendersEmail);//senders email address
+            postData.Add("sFaxType", "SINGLE");
+            postData.Add("sToFaxNumber", rxRequestFormApiData.RecipientFaxNumber);
+            postData.Add("sFileName_1", rxRequestFormApiData.FileName);
+            postData.Add("sFileContent_1", rxRequestFormApiData.Base64RequestForm);
+
+            var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+            var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
                 Method = HttpMethod.Post,
-                Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
+                Content = encodedContent,
+                RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
             };
 
             HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };

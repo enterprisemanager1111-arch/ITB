@@ -2,13 +2,14 @@
 using System;
 using System.Net.Http;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 
 namespace AspDotNetStorefront.Controllers
 {
     public class SRFaxTestController : Controller
     {
-        public ActionResult QueueFax()
+        public async Task<ActionResult> QueueFax()
         {
             string vetName = "test vet";
             string orderNumber = "test order number";
@@ -36,7 +37,7 @@ namespace AspDotNetStorefront.Controllers
                 throw new Exception("Request Form Is Null");
             }
 
-            string response = AppLogic.SrFax_Queue_Fax(requestForm);
+            var x = await AppLogic.SrFax_Queue_Fax_With_Response(requestForm);
 
             return Content(string.Empty);
         }

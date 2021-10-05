@@ -75,27 +75,19 @@ namespace AspDotNetStorefront.Controllers
 
                             if (requestForm != null)
                             {
-                                p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
-                                if (!p.VeterinaryFax.StartsWith("1"))
-                                {
-                                    p.VeterinaryFax = "1" + p.VeterinaryFax;
-                                }
-
-                                string sFaxResponse = null;
-                                    /*await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
-                                        requestForm2);*/
+                                var sFaxResponse = await AppLogic.SrFax_Queue_Fax_With_Response(requestForm);
 
                                 if (sFaxResponse != null)
                                 {
-                                    if (p.StopFaxes == false)
+                                    if (!p.StopFaxes == false)
                                     {
                                         AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
                                     }
 
                                     response.FaxNumbersSent.Add(p.VeterinaryFax);
                                     PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
-                                    //PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                   // sFaxResponse.Message, fax, p.Prescription);
+                                    PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
+                                        sFaxResponse.Message, fax, p.Prescription);
                                 }
                             }
                         }
