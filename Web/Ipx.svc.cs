@@ -138,7 +138,7 @@ namespace AspDotNetStorefront
                                 </body>
                                 </html>";
 
-                                AppLogic.SendMail(subject: "Recurring order notification",
+                                AppLogic.SendMail(subject: "Heartland Vet Supply Recurring order notification",
                                                     body: body,
                                                     useHtml: true,
                                                     fromAddress: "customerservice@hvrx.com",

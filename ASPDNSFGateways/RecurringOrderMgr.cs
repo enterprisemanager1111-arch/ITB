@@ -88,7 +88,7 @@ namespace AspDotNetStorefrontGateways.Processors
                                 reader.FieldInt("OriginalRecurringOrderNumber"));
                             output.Append(recurringOrderMgr.ProcessRecurringOrderExe(reader.FieldInt("OriginalRecurringOrderNumber")));
                             output.Append("...<br/>");
-                            Thread.Sleep(1000 * 60 * 1);
+                            Thread.Sleep(1000 * 30 * 1);
                         }
                         catch (Exception ex)
                         {
