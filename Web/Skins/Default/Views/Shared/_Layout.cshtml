@@ -324,13 +324,13 @@
                     @Html.Action(ActionNames.Index, ControllerNames.Notice)
                 </div>
                 @Html.Action(
-                                             actionName: "Detail",
-                                             controllerName: "Breadcrumb",
-                                             routeValues: new
-                                             {
-                                                 PageTitle = ViewBag.PageTitle,
-                                                 PathInfo = ViewBag.PathInfo
-                                             })
+                                                  actionName: "Detail",
+                                                  controllerName: "Breadcrumb",
+                                                  routeValues: new
+                                                  {
+                                                      PageTitle = ViewBag.PageTitle,
+                                                      PathInfo = ViewBag.PathInfo
+                                                  })
 
                 <div class="body-wrapper">
                     <!-- Contents start -->
@@ -385,48 +385,48 @@
     <script type="text/javascript">
 
         function onSearchButtonClicked() {
-                //if ($("#search-box").val() !== "")
-                //    window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val();
+            //if ($("#search-box").val() !== "")
+            //    window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val();
 
-                if ($("#search-box").val() !== "")
-                    window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val();
+            if ($("#search-box").val() !== "")
+                window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val();
 
-            }
+        }
 
         $(document).ready(function () {
-                $(".footer-uls li").each(function () {
-                    $("a", this).attr("href", window.location.origin + "/" + $("a", this).attr('href'));
-                });
-                $('.navbar a.dropdown-toggle').on('click',
-                    function (e) {
-                        var $el = $(this);
-                        var $parent = $(this).offsetParent(".dropdown-menu");
-                        $(this).parent("li").toggleClass('open');
-
-                        if (!$parent.parent().hasClass('nav')) {
-                            $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
-                        }
-
-                        $('.nav li.open').not($(this).parents("li")).removeClass("open");
-
-                        return false;
-                    });
+            $(".footer-uls li").each(function () {
+                $("a", this).attr("href", window.location.origin + "/" + $("a", this).attr('href'));
             });
+            $('.navbar a.dropdown-toggle').on('click',
+                function (e) {
+                    var $el = $(this);
+                    var $parent = $(this).offsetParent(".dropdown-menu");
+                    $(this).parent("li").toggleClass('open');
+
+                    if (!$parent.parent().hasClass('nav')) {
+                        $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
+                    }
+
+                    $('.nav li.open').not($(this).parents("li")).removeClass("open");
+
+                    return false;
+                });
+        });
 
 
     </script>
 
     @*<script type="text/javascript" src="//downloads.mailchimp.com/js/signup-forms/popup/unique-methods/embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
-    <script type="text/javascript">
-        window.dojoRequire(["mojo/signup-forms/Loader"],
-            function (L) {
-                L.start({
-                    "baseUrl": "mc.us8.list-manage.com",
-                    "uuid": "ba57f38a0124a8222ae070209",
-                    "lid": "53a2fd97af",
-                    "uniqueMethods": true
-                })
-            })</script>*@
+        <script type="text/javascript">
+            window.dojoRequire(["mojo/signup-forms/Loader"],
+                function (L) {
+                    L.start({
+                        "baseUrl": "mc.us8.list-manage.com",
+                        "uuid": "ba57f38a0124a8222ae070209",
+                        "lid": "53a2fd97af",
+                        "uniqueMethods": true
+                    })
+                })</script>*@
 
     <script>
         $(document).ready(function () {
@@ -439,5 +439,8 @@
             });
         });
     </script>
+
+    <!-- start webpushr code -->
+    <script>(function (w, d, s, id) { if (typeof (w.webpushr) !== 'undefined') return; w.webpushr = w.webpushr || function () { (w.webpushr.q = w.webpushr.q || []).push(arguments) }; var js, fjs = d.getElementsByTagName(s)[0]; js = d.createElement(s); js.id = id; js.async = 1; js.src = "https://cdn.webpushr.com/app.min.js"; fjs.parentNode.appendChild(js); }(window, document, 'script', 'webpushr-jssdk')); webpushr('setup', { 'key': 'BCkUPiVHWViawf3-mscX6nQUQIedK3GcoR_M1woi7rDZ7DTz4vnIfytQS1MNeTYIRT_zxzetRiYct8ArbeMXNs4' });</script><!-- end webpushr code -->
 </body>
 </html>

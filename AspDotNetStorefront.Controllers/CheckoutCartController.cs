@@ -4,23 +4,22 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefront.Classes.Checkout;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
-using System;
-using System.Configuration;
-using System.Net;
-using System.Threading.Tasks;
-using System.IO;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -256,14 +255,23 @@ namespace AspDotNetStorefront.Controllers
         [HttpGet]
         public ActionResult SavePetVet(int petId, int vetId, int shoppingCartId, string contactType)
         {
-            db.ItemPetVets.InsertOnSubmit(new ItemPetVet()
+
+            if(db.ItemPetVets.Where(p=> p.PetID == petId && p.VetID == vetId && p.ShoppingCartID == shoppingCartId).Count() > 0)
             {
-                PetID = petId,
-                VetID = vetId,
-                ShoppingCartID = shoppingCartId,
-                ContactType = contactType
-            });
-            db.SubmitChanges();
+                //ItemPetVet item = db.ItemPetVets.FirstOrDefault(p => p.PetID == petId && p.VetID == vetId && p.ShoppingCartID == shoppingCartId);
+                //db.UpdateItemPetVet(item);
+            }
+            else
+            {
+                db.ItemPetVets.InsertOnSubmit(new ItemPetVet()
+                {
+                    PetID = petId,
+                    VetID = vetId,
+                    ShoppingCartID = shoppingCartId,
+                    ContactType = contactType
+                });
+                db.SubmitChanges();
+            }            
 
             return new JsonResult()
             {
