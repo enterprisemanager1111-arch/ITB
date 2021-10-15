@@ -560,7 +560,8 @@ namespace AspDotNetStorefrontCore
             string base64Response = string.Empty;
             string fileName = $"HVSRXForm{Guid.NewGuid()}.pdf";
             string newFile = CommonLogic.SafeMapPath($"~/images/{fileName}");
-            
+            bool fileCreated = false;
+
             RxRequestFormApiData rxRequestFormApiData = null;
 
             using (FileStream stream = new FileStream(newFile, FileMode.Create))
@@ -625,14 +626,20 @@ namespace AspDotNetStorefrontCore
                         //fields.SetField("undefined", "");
 
                         stamper.FormFlattening = true;
-                        base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
-                        rxRequestFormApiData = new RxRequestFormApiData(faxNumber, fileName, base64Response);
+                        fileCreated = true;
                     }
                     catch(Exception e)
                     {
                         SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                     }
                 }                
+            }
+
+            if (fileCreated)
+            {
+                //this has to be outside the using because the file is locked
+                base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
+                rxRequestFormApiData = new RxRequestFormApiData(faxNumber, fileName, base64Response);
             }
 
             return rxRequestFormApiData;
