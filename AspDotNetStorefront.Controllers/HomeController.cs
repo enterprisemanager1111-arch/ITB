@@ -90,10 +90,15 @@ namespace AspDotNetStorefront.Controllers
                                         sFaxResponse.Message, fax, p.Prescription);
                                 }
                             }
+                            else
+                            {
+                                SysLog.LogMessage("RxRequestFormApiData NULL", $"OrderNumber: {p.OrderNumber}", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                            }
                         }
                     }
                     catch (Exception ex)
                     {
+                        SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                         response.Result = ex.Message;
                         break;
                     }
