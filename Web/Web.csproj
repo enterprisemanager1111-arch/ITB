@@ -2330,7 +2330,6 @@
     <Content Include="HL_remote\rxPopup_files\gothic.ttf" />
     <Content Include="HL_remote\rxPopup_files\gothic.woff" />
     <Content Include="images\HVSRXForm_bak.pdf" />
-    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
@@ -2338,6 +2337,7 @@
     <Content Include="rxPopup_files\gothic.ttf" />
     <Content Include="rxPopup_files\gothic.woff" />
     <None Include="Properties\PublishProfiles\moco-stage.pubxml" />
+    <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\datetimepicker_css.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
