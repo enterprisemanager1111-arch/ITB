@@ -50,6 +50,7 @@ namespace AspDotNetStorefront.Controllers
         [HttpPost]
         public async Task<JsonResult> SendAutomatedFaxes(AutomatedFaxesRequest request)
         {
+            SysLog.LogMessage("SendAutomatedFaxes Recieved", null != request ? request.AccessCode : string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
             if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
 
