@@ -74,7 +74,7 @@ namespace AspDotNetStorefront.Controllers
         {
             // Get the current checkout state
             var customer = HttpContext.GetCustomer();
-            if (!customer.IsRegistered)
+            if (AppLogic.AppConfigBool("moco.checkout.redirect.ifnotregistered") && !customer.IsRegistered)
             {
                 return Redirect("/signin.aspx?ReturnUrl=shoppingcart.aspx");
             }
