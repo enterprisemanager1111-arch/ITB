@@ -151,7 +151,7 @@
 					<asp:Literal runat="server" Text="Phone Format : xxxxxxxxxx" />
 				</div>
 				<div class="col-sm-3">
-					<asp:TextBox runat="server" ID="txtPhone" CssClass="form-control" MaxLength="20" />
+					<asp:TextBox runat="server" ID="txtPhone" CssClass="form-control" MaxLength="10" onkeypress="return allowOnlyNumber(event);" />
 					<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" CssClass="text-danger"
 						ValidationGroup="vldMain" Display="Dynamic" ControlToValidate="txtPhone" ErrorMessage="Phone number is not in proper format."  
 ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>  
