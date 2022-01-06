@@ -201,3 +201,45 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\GatewayAuthorizeNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\GatewayAuthorizeNet.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontCommon.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\obj\Release\GatewayAuthorizeNet.pdb

@@ -46,7 +46,7 @@ namespace AspDotNetStorefront.Controllers
 			var taxTotal = cart.TaxTotal();
 
 			var shippingTotal = cart.ShippingTotal(
-				includeDiscount: true,
+				includeDiscount: false,
 				includeTax: true);
 
 			// Calculate lineitem and order level coupon and promotional discounts.

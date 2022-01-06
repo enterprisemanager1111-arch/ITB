@@ -1057,12 +1057,19 @@ namespace AspDotNetStorefrontCore
             }
             try
             {
-                String tmp = HttpContext.Current.Request.Cookies[paramName].Value.ToString();
-                if (decode)
+                String tmp = HttpContext.Current.Request.Cookies[paramName].Value;
+                if (!string.IsNullOrEmpty(tmp))
                 {
-                    tmp = HttpContext.Current.Server.UrlDecode(tmp);
+                    if (decode)
+                    {
+                        tmp = HttpContext.Current.Server.UrlDecode(tmp);
+                    }
+                    return tmp;
                 }
-                return tmp;
+                else
+                {
+                    return string.Empty;
+                }
             }
             catch
             {

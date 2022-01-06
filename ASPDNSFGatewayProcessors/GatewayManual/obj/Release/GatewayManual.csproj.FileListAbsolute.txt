@@ -193,3 +193,44 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDo
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\GatewayManual.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\GatewayManual.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewayManual\obj\Release\GatewayManual.csprojAssemblyReference.cache

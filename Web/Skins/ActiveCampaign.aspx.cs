@@ -228,7 +228,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		#region PROTECTED
 
-		#region WEBPAGE EVENTS
+		#region WEBPAGE EVENTS 
 
 		protected void Saves_Click(object sender, EventArgs e)
 		{
@@ -609,7 +609,7 @@ namespace Moco.ActiveCampaign.Prefix
 						checkAndAddExceptionData(myEx, methodName + "_returnValue.Quantity", 12);
 						checkAndAddExceptionData(myEx, methodName + "_stepA", "testingA");
 						checkAndAddExceptionData(myEx, methodName + "_stepB", "testingB");
-
+						 
 						if (ex == myEx)
 						{
 							throw;
@@ -629,7 +629,7 @@ namespace Moco.ActiveCampaign.Prefix
 					checkAndAddExceptionData(myEx, methodName + "_variantId", 55);
 					checkAndAddExceptionData(myEx, methodName + "_chosenSize", -1);
 					checkAndAddExceptionData(myEx, methodName + "_chosenColor", null);
-
+					 
 					if (ex == myEx)
 					{
 						throw;
@@ -699,13 +699,13 @@ namespace Moco.ActiveCampaign.Prefix
 		protected void Conn_Service_Click(object sender, EventArgs e)
 		{
 			AppConfigProvider appConfigProvider = CreateAppConfigProvider();
-			// txtSiteScript.Text = AppConfigValueStringWithDefault(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_CONTENT_NAME, DefaultStoreAppConfigId(), false, "");
+			// txtSiteScript.Text = AppConfigValueStringWithDefault(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_CONTENT_NAME, DefaultStoreAppConfigId(), false, ""); 
 		}
 
 		protected void Conn_Update_Click(object sender, EventArgs e)
 		{
 			AppConfigProvider appConfigProvider = CreateAppConfigProvider();
-			// txtSiteScript.Text = AppConfigValueStringWithDefault(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_CONTENT_NAME, DefaultStoreAppConfigId(), false, "");
+			// txtSiteScript.Text = AppConfigValueStringWithDefault(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_CONTENT_NAME, DefaultStoreAppConfigId(), false, ""); 
 		}
 
 		protected void BatchCustomers_Click(object sender, EventArgs e)
@@ -752,7 +752,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		#endregion
 
-		#region RUN
+		#region RUN 
 
 		protected void RunTest(ILog log, AppConfigProvider appConfigProvider, AcCustomer customer, NameValueCollection queries)
 		{
@@ -1006,14 +1006,14 @@ namespace Moco.ActiveCampaign.Prefix
 					switch (type)
 					{
 						case "list_add":
-							//formValues["list[sender_url]"];
-							//formValues["list[sender_country]"];
-							//formValues["list[sender_addr1]"];
-							//formValues["list[sender_reminder]"];
-							//formValues["list[sender_city]"];
-							//formValues["list[sender_addr2]"];
-							//formValues["list[sender_state]"];
-							//formValues["list[sender_zip]"];
+							//formValues["list[sender_url]"]; 
+							//formValues["list[sender_country]"]; 
+							//formValues["list[sender_addr1]"]; 
+							//formValues["list[sender_reminder]"]; 
+							//formValues["list[sender_city]"]; 
+							//formValues["list[sender_addr2]"]; 
+							//formValues["list[sender_state]"]; 
+							//formValues["list[sender_zip]"];   
 							returnValue = true;
 							break;
 					}
@@ -1049,17 +1049,17 @@ namespace Moco.ActiveCampaign.Prefix
 						case "bounce":
 							//formValues["bounce[type]"];
 							//formValues["bounce[code]"];
-							//formValues["bounce[description]"];
+							//formValues["bounce[description]"]; 
 							returnValue = true;
 							break;
 						case "reply":
 							//formValues["result"];
-							//formValues["message"];
+							//formValues["message"]; 
 							returnValue = true;
 							break;
 						case "link":
 							//formValues["link[id]"];
-							//formValues["link[url]"];
+							//formValues["link[url]"]; 
 							returnValue = true;
 							break;
 					}
@@ -1146,7 +1146,7 @@ namespace Moco.ActiveCampaign.Prefix
 						//formValues["campaign[id]"];
 						//formValues["campaign[status]"];
 						//formValues["campaign[recipients]"];
-						//formValues["campaign[type]"];
+						//formValues["campaign[type]"]; 
 						returnValue = true;
 						break;
 					case "share":
@@ -1158,7 +1158,7 @@ namespace Moco.ActiveCampaign.Prefix
 						//formValues["contact[ip]"];
 						//formValues["share[network]"];
 						//formValues["share[network_id]"];
-						//formValues["share[content]"];
+						//formValues["share[content]"]; 
 						returnValue = true;
 						break;
 					case "open":
@@ -1177,7 +1177,7 @@ namespace Moco.ActiveCampaign.Prefix
 						//formValues["contact[first_name]"];
 						//formValues["contact[last_name]"];
 						//formValues["contact[ip]"];
-						//formValues["forward[count]"];
+						//formValues["forward[count]"]; 
 						returnValue = true;
 						break;
 				}
@@ -1203,18 +1203,18 @@ namespace Moco.ActiveCampaign.Prefix
 				{
 					case "deal_pipeline_add":
 						//formValues["pipeline[id]"];
-						//formValues["pipeline[title]"];
+						//formValues["pipeline[title]"]; 
 						returnValue = true;
 						break;
 					case "deal_stage_add":
 						//formValues["stage[color]"];
 						//formValues["stage[id]"];
-						//formValues["stage[title]"];
+						//formValues["stage[title]"]; 
 						returnValue = true;
 						break;
 					case "deal_tasktype_add":
 						//formValues["tasktype[id]"];
-						//formValues["tasktype[title]"];
+						//formValues["tasktype[title]"]; 
 						returnValue = true;
 						break;
 				}
@@ -1353,7 +1353,7 @@ namespace Moco.ActiveCampaign.Prefix
 									}
 									catch (Exception ex2)
 									{
-										//I DONT CARE
+										//I DONT CARE 
 									}
 								}
 
@@ -1508,7 +1508,7 @@ namespace Moco.ActiveCampaign.Prefix
 				txtScriptReplaceCustomer.Text = AppConfigValueString(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_REPLACE_CUSTOMER_NAME, storeId, null);
 				txtScriptReplaceEnabled.Text = AppConfigValueString(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_REPLACE_ENABLE_NAME, storeId, null);
 				txtScriptEnable.Text = AppConfigValueString(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_ENABLE_NAME, storeId, null);
-				lblScriptFull.Text = Server.HtmlEncode(TopicContents(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_NAME)).Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", "\n<br />");
+				lblScriptFull.Text = Server.HtmlEncode(TopicContents(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_NAME)).Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", "\n<br />"); 
 			}
 
 			hypScriptFull.NavigateUrl = TopicUrl(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_NAME);
@@ -1638,7 +1638,7 @@ namespace Moco.ActiveCampaign.Prefix
 				chkEnableSiteTracking.Checked = AppConfigValueBool(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_ENABLE_NAME, storeId);
 
 				chkConnectionOnePer.Checked = AppConfigValueBool(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_CONNECTIONONLYONE_NAME, storeId, null, "true" == APPCONFIG_ACTIVECAMPAIGN_CONNECTIONONLYONE_VALUE);
-
+				 
 				if (!DoesTopicExistAndNotEmpty(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_NAME))
 				{
 					SetupSiteTrackingCode(appConfigProvider, storeId, log, customer);
@@ -1727,7 +1727,8 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected void RunEvent(ILog log, AppConfigProvider appConfigProvider)
 		{
-            string eventName = "NOT LOADED";
+
+			string eventName = "NOT LOADED";
 			int storeId = -1;
 			var storeUrl = "";
 			var eventUrl = eventName;
@@ -1741,15 +1742,23 @@ namespace Moco.ActiveCampaign.Prefix
 			{
 
 				xml = LoadFormDataXml();
-				storeId = int.Parse(xml.SelectSingleNode("/EventNotification/EventStore").InnerText);
-				storeUrl = xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText;
+				if(xml.SelectSingleNode("/EventNotification/EventStore") != null)
+                {
+					storeId = int.Parse(xml.SelectSingleNode("/EventNotification/EventStore").InnerText);
+				}
+				if(xml.SelectSingleNode("/EventNotification/EventStoreUrl") != null)
+                {
+					storeUrl = xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText;
+				}
+				
 				XmlNode eventNode = xml.SelectSingleNode("/EventNotification/Event");
 				eventName = eventNode.InnerText;
 				XmlNode eventData = xml.SelectSingleNode("//EventData");
 
 				if (storeId != CurrentStoreID())
 				{
-					//we are on the wrong store, send this to the right one.
+					
+					//we are on the wrong store, send this to the right one. 
 					otherStore = string.Format("{0}{1}", xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText.TrimEnd('/'), RELATIVE_FILE_PATH + "?Activate=events");
 					string content = xml.OuterXml;
 					HttpStatusCode code = RequestHelper(log, appConfigProvider, content, "POST", otherStore);
@@ -1818,7 +1827,7 @@ namespace Moco.ActiveCampaign.Prefix
 			}
 			catch (Exception ex)
 			{
-                LogRunEventException(log, appConfigProvider, eventName, storeId, storeUrl, eventUrl, eventXml, otherStore, info, ex);
+				LogRunEventException(log, appConfigProvider, eventName, storeId, storeUrl, eventUrl, eventXml, otherStore, info, ex);
 			}
 
 			Response.Clear();
@@ -1885,7 +1894,7 @@ namespace Moco.ActiveCampaign.Prefix
 				{
 					foreach (var eachAutomation in automation.Automations)
 					{
-						//document.getElementById('chkAutoAbandonedCart').checked = "true" == item.options[item.selectedIndex].getAttribute('ChkAbandoned');
+						//document.getElementById('chkAutoAbandonedCart').checked = "true" == item.options[item.selectedIndex].getAttribute('ChkAbandoned'); 
 						if (null != eachAutomation)
 						{
 							myItem = new System.Web.UI.WebControls.ListItem() { Text = eachAutomation.Name, Value = eachAutomation.Id.ToString() };
@@ -2022,7 +2031,7 @@ namespace Moco.ActiveCampaign.Prefix
 			//if (!returnValue.ContainsKey(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_REPLACE_BY_EMAIL_NAME))
 			//{
 			//    returnValue.Add(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_REPLACE_BY_EMAIL_NAME, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_REPLACE_BY_EMAIL_DESCRIPTION);
-			//}
+			//} 
 
 			if (!returnValue.ContainsKey(APPCONFIG_ACTIVECAMPAIGN_DISABLE_ACTIVECAMPAIGN_NAME))
 			{
@@ -2252,7 +2261,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		#endregion
 
-		#region EVENTS BY BATCH
+		#region EVENTS BY BATCH 
 
 
 		protected int RunBatchCustomers(ILog log, AppConfigProvider appConfigProvider, Dictionary<int, ActiveCampaignInfo> storeInfo, string dateStart, string dateEnd, int storeId, string emailAddresses, bool deleteCustomers)
@@ -3095,7 +3104,7 @@ namespace Moco.ActiveCampaign.Prefix
 					steps = "D";
 
 					EcomOrderWrapper requestData = CreateEcomOrderWrapper(log, appConfigProvider, info, source, customer, order);
-					steps = "E";
+					steps = "E"; 
 
 					EcomOrderWrapper responseData = service.Create(requestData);
 					steps = "F";
@@ -3107,7 +3116,7 @@ namespace Moco.ActiveCampaign.Prefix
 			catch (Exception ex)
 			{
 				if (ex is ActiveCampaignApiRequestException)
-				{
+				{ 
 					if ((((ActiveCampaignApiRequestException)ex).Duplicate) )
 					{
 						return;
@@ -3159,7 +3168,7 @@ namespace Moco.ActiveCampaign.Prefix
 				else
 				{
 					throw myEx;
-				}
+				} 
 			}
 
 		}
@@ -3169,7 +3178,7 @@ namespace Moco.ActiveCampaign.Prefix
 			bool returnValue = false;
 
 			string methodName = "RunEventOrderDeleted";
-			string steps = "";
+			string steps = ""; 
 
 			try
 			{
@@ -3179,9 +3188,9 @@ namespace Moco.ActiveCampaign.Prefix
 					steps = "A";
 
 					EcomOrderService service = CreateEcomOrderService(info);
-					steps = "B";
+					steps = "B"; 
 
-					IEnumerable<EcomOrderWrapper> orders = service.GetEcomOrderByOrderid(order.OrderNumber);
+					IEnumerable<EcomOrderWrapper> orders = service.GetEcomOrderByOrderid(order.OrderNumber); 
 					steps = "C";
 
 					if (null != orders && 0 < orders.Count())
@@ -3208,17 +3217,17 @@ namespace Moco.ActiveCampaign.Prefix
 									}
 								}
 							}
-						}
+						} 
 					}
 
-					steps = "I";
+					steps = "I"; 
 				}
 			}
 			catch (Exception ex)
-			{
+			{ 
 
 				Exception myEx = CreateException(ex, methodName);
-				checkAndAddExceptionData(myEx, methodName + "_steps", steps);
+				checkAndAddExceptionData(myEx, methodName + "_steps", steps); 
 
 				if (ex == myEx)
 				{
@@ -3374,7 +3383,7 @@ namespace Moco.ActiveCampaign.Prefix
 			{
 				Customer customer = CreateCustomer(customerId);
 				returnValue = CreateAcCustomerFromCustomer(appConfigProvider, storeIdForAppConfig, customer);
-			}
+			} 
 			else
 			{
 				Dictionary<int, AcCustomer> myAcCustomers = CreateAcCustomerDic(log, appConfigProvider, storeIdForAppConfig, string.Format(" c.CustomerID = {0}", customerId));
@@ -3418,8 +3427,8 @@ namespace Moco.ActiveCampaign.Prefix
 		{
 			int returnValue = 0;
 
-			bool useStoreFront = AppConfigValueBool(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_USE_STOREFRONT_ORDERS_NAME, storeIdForAppConfig, null, true);
-			string sql = string.Join("SELECT COUNT(*) as my_count FROM ({0}) AS fool", GetAcOrderSql(log, appConfigProvider, storeIdForAppConfig, sqlWhereCustomers));
+			bool useStoreFront = AppConfigValueBool(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_USE_STOREFRONT_ORDERS_NAME, storeIdForAppConfig, null, true); 
+			string sql = string.Join("SELECT COUNT(*) as my_count FROM ({0}) AS fool", GetAcOrderSql(log, appConfigProvider, storeIdForAppConfig, sqlWhereCustomers)); 
 
 			try
 			{
@@ -3449,8 +3458,8 @@ namespace Moco.ActiveCampaign.Prefix
 			return returnValue;
 		}
 
-		protected Dictionary<int, AcCustomer> CreateAcCustomerDic(ILog log, AppConfigProvider appConfigProvider, int storeIdForAppConfig, string sqlWhereCustomers)
-        {
+		protected Dictionary<int, AcCustomer> CreateAcCustomerDic(ILog log, AppConfigProvider appConfigProvider, int storeIdForAppConfig, string sqlWhereCustomers)  
+        { 
             Dictionary<int, AcCustomer> returnValue = new Dictionary<int, AcCustomer>();
 
             bool useStoreFront = AppConfigValueBool(appConfigProvider, APPCONFIG_ACTIVECAMPAIGN_USE_STOREFRONT_ORDERS_NAME, storeIdForAppConfig, null, true);
@@ -3548,7 +3557,7 @@ namespace Moco.ActiveCampaign.Prefix
 								checkAndAddExceptionData(myEx, methodName + "_loop", loop);
 								checkAndAddExceptionData(myEx, methodName + "_customerId", customerId);
 
-								LogException(log, myEx);
+								LogException(log, myEx); 
                             }
 
                         }
@@ -3563,7 +3572,7 @@ namespace Moco.ActiveCampaign.Prefix
                 checkAndAddExceptionData(myEx, methodName + "_sql", sql);
 
                 LogException(log, myEx);
-            }
+            } 
 
             return returnValue;
         }
@@ -3793,7 +3802,7 @@ namespace Moco.ActiveCampaign.Prefix
 		protected Exception CreateException(Exception ex, string methodName, string message = null)
 		{
 			return ex;
-		}
+		} 
 
 		protected void checkAndAddExceptionData(Exception ex, object key, object value)
 		{
@@ -3891,9 +3900,9 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected void WorkBatchOrders(ILog log, AppConfigProvider appConfigProvider, string emailAddresses, Dictionary<int, List<OrderInfo>> orderIds, bool deleteOrders, string dateStart, string dateEnd)
 		{
-
+			 
 			StringBuilder sb = new StringBuilder();
-			DateTime dateTime = DateTime.MinValue;
+			DateTime dateTime = DateTime.MinValue; 
 			Dictionary<int, ActiveCampaignInfo> storeInfo = new Dictionary<int, ActiveCampaignInfo>();
 			DateTime current = DateTime.Now;
 			DateTime started = DateTime.Now;
@@ -3930,7 +3939,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 				myOrderIds = orderIds[myKeys[x]].ToArray();
 				for (int y = 0; y < myOrderIds.Length; y++)
-				{
+				{ 
 					try
 					{
 						if (DateTime.Now.Subtract(current).TotalMinutes >= 5)
@@ -4037,10 +4046,10 @@ namespace Moco.ActiveCampaign.Prefix
 			int counter = 0;
 			int good = 0;
 			int errors = 0;
-			int deleted = 0;
+			int deleted = 0; 
 			List<int> badCustomerIds = new List<int>();
 			string range = " (Range " + (dateStart ?? "") + " to " + (dateEnd ?? "") + ")";
-
+			 
 			current = DateTime.Now;
 			sb = new StringBuilder("Results");
 			sb.Append(BATCH_START + "Url" + BATCH_SEPERATOR + liveServer);
@@ -4064,7 +4073,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 				myCustomers = customerIds[myKeys[x]].ToArray();
 				for (int y = 0; y < myCustomers.Length; y++)
-				{
+				{ 
 					try
 					{
 						if (DateTime.Now.Subtract(current).TotalMinutes >= 5)
@@ -4086,7 +4095,7 @@ namespace Moco.ActiveCampaign.Prefix
 							}
 							else
 							{
-								sb.Append(BATCH_START + BATCH_INDENT + "#Imported" + BATCH_SEPERATOR + good.ToString("000"));
+								sb.Append(BATCH_START + BATCH_INDENT + "#Imported" + BATCH_SEPERATOR + good.ToString("000")); 
 							}
 
 							sb.Append(BATCH_START + BATCH_INDENT + "#Problems" + BATCH_SEPERATOR + errors.ToString("000"));
@@ -4095,7 +4104,7 @@ namespace Moco.ActiveCampaign.Prefix
 						}
 						if (deleteCustomers)
 						{
-
+							
 						}
 						else
 						{
@@ -4140,7 +4149,7 @@ namespace Moco.ActiveCampaign.Prefix
 			{
 				sb.Append(BATCH_START + BATCH_INDENT + "#Imported" + BATCH_SEPERATOR + good.ToString("000"));
 			}
-
+			 
 			sb.Append(BATCH_START + BATCH_INDENT + "#Problems" + BATCH_SEPERATOR + errors.ToString("000"));
 			sb.Append(BATCH_START + BATCH_INDENT + "Problems" + BATCH_SEPERATOR + "[" + string.Join(",", badCustomerIds) + "]");
 
@@ -4354,7 +4363,7 @@ namespace Moco.ActiveCampaign.Prefix
 							}
 						}
 					}
-
+					 
 					NameValueCollection contentValues = null;
 					string contentStateFieldData = null;
 
@@ -4372,7 +4381,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 					contentValues = CreateFieldContentV2(log, aci, "Last Order Id", "LASTORDERID");
 					contentStateFieldData = ContentFromNameValueCollection("&", contentValues);
-					AdditionalFieldSyncV2(aci.UrlVersion2, contentStateFieldData);
+					AdditionalFieldSyncV2(aci.UrlVersion2, contentStateFieldData); 
 
 					ResetCache();
 					EnableDisableStoreBaseOnAccountName(appConfigProvider, aci, stores);
@@ -4678,7 +4687,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected NameValueCollection CreateFieldContentV2(ILog log, ActiveCampaignInfo info, string title, string personalTag)
 		{
-			//https://www.activecampaign.com/api/example.php?call=list_field_add
+			//https://www.activecampaign.com/api/example.php?call=list_field_add 
 
 			NameValueCollection returnValue = new NameValueCollection
 					{
@@ -4782,7 +4791,7 @@ namespace Moco.ActiveCampaign.Prefix
 						{ "first_name", !IsNullOrWhiteSpace(customer.FirstName) ? customer.FirstName : address.FirstName },
 						{ "last_name", !IsNullOrWhiteSpace(customer.LastName) ? customer.LastName : address.LastName },
                         { "phone", !IsNullOrWhiteSpace(customer.Phone) ? customer.Phone : address.Phone }
-                    };
+                    }; 
 
             if (!IsNullOrWhiteSpace(info.DefaultListID))
 			{
@@ -4794,7 +4803,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected NameValueCollection ContactContentV2WithEmail(ILog log, ActiveCampaignInfo info, int storeId, string email)
 		{
-			//https://www.activecampaign.com/api/example.php?call=contact_sync
+			//https://www.activecampaign.com/api/example.php?call=contact_sync 
 
 			NameValueCollection returnValue = new NameValueCollection
 					{
@@ -6500,7 +6509,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 			returnValue = string.Join(joinString, (from key in nvc.AllKeys
 												   from value in nvc.GetValues(key)
-												   select string.Format("{0}={1}", key, HttpUtility.UrlEncode(value))).ToArray());
+												   select string.Format("{0}={1}", key, HttpUtility.UrlEncode(value))).ToArray()); 
 
 			return returnValue;
 		}
@@ -7063,7 +7072,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected AcOrder CreateAcOrder(ILog log, AppConfigProvider appConfigProvider, int storeIdForAppConfig, int orderNumber)
 		{
-			AcOrder returnValue = null;
+			AcOrder returnValue = null; 
 			try
 			{
 				Dictionary<int, AcOrder> orders =  CreateAcOrderDic(log, appConfigProvider, storeIdForAppConfig, string.Format("OrderNumber = {0}", orderNumber), CartTypeEnum.ShoppingCart);
@@ -7077,7 +7086,7 @@ namespace Moco.ActiveCampaign.Prefix
 				string methodName = "CreateAcOrder";
 				Exception myEx = CreateException(ex, methodName);
 
-				checkAndAddExceptionData(myEx, methodName + "_orderNumber", orderNumber);
+				checkAndAddExceptionData(myEx, methodName + "_orderNumber", orderNumber); 
 
 				if (ex == myEx)
 				{
@@ -7087,7 +7096,7 @@ namespace Moco.ActiveCampaign.Prefix
 				{
 					throw myEx;
 				}
-			}
+			} 
 
 			return returnValue;
 		}
@@ -7104,7 +7113,7 @@ namespace Moco.ActiveCampaign.Prefix
 			string sql = string.Format("SELECT COUNT(*) as my_count FROM ({0}) AS fool" ,GetAcOrderSql(log, appConfigProvider, storeIdForAppConfig, sqlWhereOrders, cartType));
 
 			try
-			{
+			{ 
 
 				using (var conn = CreateDbConnection())
 				{
@@ -7114,10 +7123,10 @@ namespace Moco.ActiveCampaign.Prefix
 					{
 						while (reader.Read())
 						{
-							returnValue = RSFieldInt(reader, "my_count");
+							returnValue = RSFieldInt(reader, "my_count"); 
 
 						}
-					}
+					} 
 
 				}
 			}
@@ -7126,8 +7135,8 @@ namespace Moco.ActiveCampaign.Prefix
 				string methodName = "CountAcOrder";
 				Exception myEx = CreateException(ex, methodName);
 
-				checkAndAddExceptionData(myEx, methodName + "_sqlWhereOrders", sqlWhereOrders);
-				checkAndAddExceptionData(myEx, methodName + "_sql", sql);
+				checkAndAddExceptionData(myEx, methodName + "_sqlWhereOrders", sqlWhereOrders); 
+				checkAndAddExceptionData(myEx, methodName + "_sql", sql); 
 
 				if (ex == myEx)
 				{
@@ -7685,7 +7694,7 @@ namespace Moco.ActiveCampaign.Prefix
 			{
 				test.Source += "\r\n\r\n" + message + "\r\n\r\n" + details;
 			}
-			SysLog.LogException(test, messageType, messageSeverity);
+			SysLog.LogException(test, messageType, messageSeverity); 
 #else
 			SysLog.Log(message, details, messageType, messageSeverity, ex);
 #endif
@@ -7727,7 +7736,7 @@ namespace Moco.ActiveCampaign.Prefix
 #if (VERSION_SF_09_51)
 			return new ShoppingCart(skinId, CreateCustomer(customer), cartType, originalRecurringOrderNumber, onlyLoadRecurringItemsThatAreDue);
 #else
-			return new ShoppingCart(skinId, CreateCustomer(customer), cartType, originalRecurringOrderNumber, onlyLoadRecurringItemsThatAreDue,(int)(storeId==null?1:storeId));
+			return new ShoppingCart(skinId, CreateCustomer(customer), cartType, originalRecurringOrderNumber, onlyLoadRecurringItemsThatAreDue, 0, (int)(storeId == null ? 1 : storeId));
 #endif
 		}
 
@@ -8029,7 +8038,7 @@ namespace Moco.ActiveCampaign.Prefix
 				}
 			}
 			catch (Exception ex)
-			{
+			{ 
 				log.Error(ex.Message, ex, new Dictionary<string, string>() { { "URL", url } });
 			}
 
@@ -8056,7 +8065,7 @@ namespace Moco.ActiveCampaign.Prefix
 			}
 
 			AddOrUpdateTopic(APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_NAME, APPCONFIG_ACTIVECAMPAIGN_SITETRACKING_SCRIPT_DESCRIPTION, DefaultStoreAppConfigId(), scripts, customer);
-
+			
 		}
 
 		#region TOPICS
@@ -8084,8 +8093,8 @@ namespace Moco.ActiveCampaign.Prefix
 		}
 
 		protected void AddOrUpdateTopic(string name, string title,  int storeId, string configValue, AcCustomer customer)
-		{
-
+		{ 
+			 
 			Topic topic = new Topic(name);
 
 			if (0 == topic.TopicID)
@@ -8099,17 +8108,17 @@ namespace Moco.ActiveCampaign.Prefix
 		}
 
 		protected bool DoesAppconfigExist(string name)
-		{
+		{ 
 			return 0 != new Topic(name).TopicID;
 		}
 
 		protected string TopicContents(string name)
 		{
 			string returnValue = "";
-
+			
 			Topic topic = new Topic(name);
 
-			if (0 != topic.TopicID)
+			if (0 != topic.TopicID) 
 			{
 				returnValue = topic.ContentsRAW;
 			}
@@ -8125,9 +8134,9 @@ namespace Moco.ActiveCampaign.Prefix
 				published: published,
 				title: title,
 				isFrequent: isFrequent,
-				description: description,
+				description: description, 
 				requiresDisclaimer: requiresDisclaimer,
-				showInSiteMap: showInSiteMap,
+				showInSiteMap: showInSiteMap, 
 				storeId: storeId);
 
 			var sql = @"insert into Topic(TopicGUID, Name, DisplayOrder, Published, Title, IsFrequent, Description, Password, HTMLOk, RequiresDisclaimer, ShowInSiteMap, SEKeywords, SEDescription, SETitle, StoreID) 
@@ -8147,7 +8156,7 @@ namespace Moco.ActiveCampaign.Prefix
 
 		protected void UpdateTopic(int topicId, int storeId, string name = null, int? displayOrder = null, bool? published = null, string title = null, bool? isFrequent = null, string description = null, string password = null, bool? requiresDisclaimer = null, bool? showInSiteMap = null, string seTitle = null, string seKeywords = null, string seDescription = null, Customer customer = null)
 		{
-
+			
 #if (VERSION_SF_09_51 || VERSION_SF_10_00 || VERSION_SF_10_01 || VERSION_SF_10_02 || VERSION_SF_10_03 || VERSION_SF_10_04 || VERSION_SF_10_05 || VERSION_SF_10_06 || VERSION_SF_10_07 || VERSION_SF_10_08 || VERSION_SF_10_09 || VERSION_SF_10_10 || VERSION_SF_10_11 || VERSION_SF_10_12 || VERSION_SF_10_13 || VERSION_SF_10_14 || VERSION_SF_10_15 || VERSION_SF_10_16 || VERSION_SF_10_17 || VERSION_SF_10_18 || VERSION_SF_10_19)
 #else
 			// If we are changing the description, save a versioned copy of the existing description
@@ -8181,9 +8190,9 @@ namespace Moco.ActiveCampaign.Prefix
 					published: published,
 					title: title,
 					isFrequent: isFrequent,
-					description: description,
+					description: description, 
 					requiresDisclaimer: requiresDisclaimer,
-					showInSiteMap: showInSiteMap,
+					showInSiteMap: showInSiteMap, 
 					storeId: storeId)
 				.Concat(new[]
 					{
@@ -8218,9 +8227,9 @@ namespace Moco.ActiveCampaign.Prefix
 					new SqlParameter("@published", (object)published),
 					new SqlParameter("@title", (object)title),
 					new SqlParameter("@isFrequent", (object)isFrequent),
-					new SqlParameter("@description", (object)description),
+					new SqlParameter("@description", (object)description), 
 					new SqlParameter("@requiresDisclaimer", (object)requiresDisclaimer),
-					new SqlParameter("@showInSiteMap", (object)showInSiteMap),
+					new SqlParameter("@showInSiteMap", (object)showInSiteMap), 
 					new SqlParameter("@storeId", (object)storeId),
 				};
 		}
@@ -9159,7 +9168,7 @@ namespace Moco.ActiveCampaign.Prefix
 			_log = this;
 		}
 
-		#region METHODS
+		#region METHODS 
 
 		public bool Log(LogLevel logLevel, Func<string> messageFunc, Exception exception = null, Dictionary<string, string> pairs = null)
 		{
@@ -9480,7 +9489,7 @@ namespace Moco.Log
 
 			//https://www.regular-expressions.info/creditcard.html
 			List<string> regexList = new List<string>(){
-				//13 to 16 chars with - ignored
+				//13 to 16 chars with - ignored 
 				@"\b(?:\d[-]*?){13,20}\b",
 				//StoreFront
 			   @"\b(?:\d[ -]*[A-z]*\W*){13,16}\b",
@@ -9551,7 +9560,7 @@ namespace Moco.Log
 			{
 				test.Source += "\r\n\r\n" + message + "\r\n\r\n" + details;
 			}
-			SysLog.LogException(test, messageType, messageSeverity);
+			SysLog.LogException(test, messageType, messageSeverity); 
 #else
 				SysLog.Log(message, details, messageType, messageSeverity, exception);
 #endif
@@ -12523,7 +12532,7 @@ namespace Moco.ActiveCampaign.ApiWrapper.Services
 {
 
 	/// <summary>
-	/// Base class for other services to inherit from.
+	/// Base class for other services to inherit from. 
 	/// This class handles the building of the url, the call to api, and validating the response is successful.
 	/// </summary>
 	public abstract class ActiveCampaignServiceBase<F> : IGenericActiveCampaignService<F> where F : class
@@ -12549,7 +12558,7 @@ namespace Moco.ActiveCampaign.ApiWrapper.Services
 		/// [Overridable] - Entry point for calling the Active Campaign api
 		/// </summary>
 		/// <param name="httpMethod">GET,POST,PUT,DELETE</param>
-		/// <param name="pathData">The id of the resource if needed </param>        ///
+		/// <param name="pathData">The id of the resource if needed </param>        /// 
 		/// <param name="postPutData">Any class that implments the ISerializeSelf interface.</param>
 		/// <returns>ActiveCampaignApiResponse object which contains the response information</returns>
 		/// <exception>Throws ActiveCampaignApiRequestException when the response status code is not in the range 200-299</exception>

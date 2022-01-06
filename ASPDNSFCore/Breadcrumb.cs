@@ -20,6 +20,16 @@ namespace AspDotNetStorefrontCore
 		static UrlHelper Url
 		{ get { return DependencyResolver.Current.GetService<UrlHelper>(); } }
 
+        public static string GetFixedBuildEntityLink( string type, int id, string seName)
+        {
+            string returnValue = Url.BuildEntityLink(type, id, seName);
+            int index = returnValue.LastIndexOf("/");
+            if (0 < index && index< returnValue.Length)
+            {
+                returnValue = returnValue.Substring(index);
+            }
+            return returnValue;
+        } 
 		public static String GetProductBreadcrumb(int ProductID, String ProductName, String SourceEntity, int SourceEntityID, Customer ThisCustomer)
 		{
 			String CacheName = String.Empty;
@@ -43,7 +53,7 @@ namespace AspDotNetStorefrontCore
 				int ThisID = SourceEntityID;
 				while(ThisID != 0)
 				{
-					st.Insert(0, String.Format("<a class=\"SectionTitleText\" href=\"{0}\">{1}</a> {2} ", Url.BuildEntityLink(SourceEntity, ThisID, string.Empty), hlp.GetEntityName(ThisID, ThisCustomer.LocaleSetting), separator));
+					st.Insert(0, String.Format("<a class=\"SectionTitleText\" href=\"{0}\">{1}</a> {2} ", GetFixedBuildEntityLink(SourceEntity, ThisID, string.Empty), hlp.GetEntityName(ThisID, ThisCustomer.LocaleSetting), separator));
 					ThisID = hlp.GetParentEntity(ThisID);
 				}
 			}
@@ -84,7 +94,7 @@ namespace AspDotNetStorefrontCore
 			int ParentID = hlp.GetParentEntity(EntityID);
 			while(ParentID != 0)
 			{
-				st.Insert(0, String.Format("<a class=\"SectionTitleText\" href=\"{0}\">{1}</a> {2} ", Url.BuildEntityLink(SourceEntity, ParentID, string.Empty), hlp.GetEntityName(ParentID, ThisCustomer.LocaleSetting), separator));
+                st.Insert(0, String.Format("<a class=\"SectionTitleText\" href=\"{0}\">{1}</a> {2} ", GetFixedBuildEntityLink(SourceEntity, ParentID, string.Empty), hlp.GetEntityName(ParentID, ThisCustomer.LocaleSetting), separator));
 				ParentID = hlp.GetParentEntity(ParentID);
 			}
 			st.Append(EntityInstanceName);

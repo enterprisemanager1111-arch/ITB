@@ -186,10 +186,21 @@
 			return $('.js-country option:selected').val() != 'United States';
 		}
 
+        function isNumber(evt) {
+            evt = (evt) ? evt : window.event;
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            return true;
+        }
+
 		$(document).ready(function () {
 			$('#Address_FirstName')
 				.focus();
-
+            $('#Address_Phone').on("keypress", function (e) {
+                return isNumber(e);
+            });
 			toggleInternationalUI(isSelectedCountryInternational());
 
 			$('.js-country').change(function() {

@@ -671,7 +671,7 @@ namespace AspDotNetStorefrontCore
                 {
                     decimal cictotal = cic.Where(x => x.RecurringIntervalType <= 1 || x.IsRecurring == false).Select(x => (x.Price * x.Quantity)).Sum();
                     OrderPromotionDiscount orderPromotionDiscount = (OrderPromotionDiscount)cic.DiscountResults?.FirstOrDefault().Promotion.PromotionDiscounts.FirstOrDefault();
-                    if (DiscountType.Percentage == cic.DiscountResults?.FirstOrDefault().DiscountType)
+                    if (DiscountType.Percentage == orderPromotionDiscount.DiscountType)
                     {
                         //orderDiscount = cic.DiscountResults.Sum(dr => dr.OrderTotal);
 

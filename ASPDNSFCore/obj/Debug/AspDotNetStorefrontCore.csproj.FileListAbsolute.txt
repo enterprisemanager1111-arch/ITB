@@ -242,3 +242,105 @@ G:\FuckedUp_HVS_Source\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.
 G:\FuckedUp_HVS_Source\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CopyComplete
 G:\FuckedUp_HVS_Source\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
 G:\FuckedUp_HVS_Source\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+C:\Inetpub\HVRX\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojAssemblyReference.cache
+C:\Inetpub\HVRX\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CoreCompileInputs.cache
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Dapper.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\eWorld.UI.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\itextsharp.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Dapper.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+C:\Inetpub\HVRX\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+C:\Inetpub\HVRX\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CopyComplete
+C:\Inetpub\HVRX\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+C:\Inetpub\HVRX\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\Dapper.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\eWorld.UI.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\itextsharp.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFCore\bin\debug\Dapper.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll.config
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\AspDotNetStorefrontCore.pdb
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\ASPDNSFEncrypt.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Avalara.AvaTax.Adapter.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\CMPCDotNet.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Dapper.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\eWorld.UI.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\ExcelWrapper.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\itextsharp.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Microsoft.Web.Infrastructure.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Newtonsoft.Json.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Helpers.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Mvc.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Razor.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\GemBox.Spreadsheet.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\AspDotNetStorefrontPromotions.pdb
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Dapper.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\Newtonsoft.Json.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Helpers.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Mvc.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.Razor.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.Deployment.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\bin\debug\System.Web.WebPages.Razor.xml
+C:\Backup\latest code\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csprojAssemblyReference.cache
+C:\Backup\latest code\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CoreCompileInputs.cache
+C:\Backup\latest code\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.csproj.CopyComplete
+C:\Backup\latest code\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.dll
+C:\Backup\latest code\ITB\ASPDNSFCore\obj\Debug\AspDotNetStorefrontCore.pdb

@@ -687,7 +687,7 @@ namespace AspDotNetStorefrontCore
             m_Phone = String.Empty;
             m_EMail = String.Empty;
             m_Notes = String.Empty;
-            m_OKToEMail = false;
+            m_OKToEMail = true;
             m_CouponCode = String.Empty;
             m_Password = String.Empty;
             m_SaltKey = Security.ro_SaltKeyIsInvalid;
@@ -1328,7 +1328,7 @@ namespace AspDotNetStorefrontCore
 				command.Parameters.AddWithValue("@AffiliateID", AffiliateID ?? DBNull.Value);
 				command.Parameters.AddWithValue("@Referrer", (object)Referrer ?? DBNull.Value);
 				command.Parameters.AddWithValue("@CouponCode", (object)CouponCode ?? DBNull.Value);
-				command.Parameters.AddWithValue("@OkToEmail", OkToEmail ?? DBNull.Value);
+				command.Parameters.AddWithValue("@OkToEmail", OkToEmail ?? true);
 				command.Parameters.AddWithValue("@IsAdmin", IsAdmin ?? DBNull.Value);
 				command.Parameters.AddWithValue("@BillingEqualsShipping", BillingEqualsShipping ?? DBNull.Value);
 				command.Parameters.AddWithValue("@LastIPAddress", (object)LastIPAddress ?? DBNull.Value);

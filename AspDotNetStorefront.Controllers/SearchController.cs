@@ -89,6 +89,10 @@ namespace AspDotNetStorefront.Controllers
             return View("InstaSearch");
         }
 
-
+		public ActionResult SearchSpringResult()
+		{
+			return View("SearchSpring");
+		}
+		
 	}
 }

@@ -248,7 +248,7 @@ namespace AspDotNetStorefrontCore
                 ShippingTotal = ruleContext.ShippingTotal,
                 ShippingTaxTotal = 0,
                 OrderTaxTotal = 0,
-                OrderTotal = ruleContext.SubTotal,
+                OrderTotal = ruleContext.ShoppingCartItems.Sum(p=>p.Subtotal),
                 DiscountableItems = discountableItems,
                 BillingAddressId = ruleContext.BillingAddressId,
                 CustomerId = ruleContext.CustomerId,

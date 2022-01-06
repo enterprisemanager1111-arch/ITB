@@ -53,6 +53,20 @@ namespace AspDotNetStorefrontAdmin
             CurrentOrder = new Order(OrderNumber);
             OrderCustomer = new Customer(CurrentOrder.CustomerID);
             StoreId = Order.GetOrderStoreID(OrderNumber);
+            ShoppingCart cart = new ShoppingCart(OrderCustomer.SkinID, OrderCustomer, CartTypeEnum.RecurringCart, OrderNumber, true, 0);
+
+            //var orderOptions = FilterSelectedOrderOptions(LoadAllOrderOptions());
+
+            
+
+            //Decimal CartTotal = Prices.Total(true, CurrentOrder.CartItems, ThisCustomer, orderOptions, true, true);
+            //Decimal dShippingTotal = Prices.ShippingTotal(true, true, CurrentOrder.CartItems, ThisCustomer, orderOptions);
+            //Decimal dSubTotal = Prices.SubTotal(true, false, true, true, true, false, 0, false, CurrentOrder.CartItems, ThisCustomer, orderOptions, OrderNumber, false, true);
+            //Decimal RecurringDiscount = Prices.RecurringDiscount(CurrentOrder.CartItems);
+            //Decimal dTaxTotal = Prices.TaxTotal(ThisCustomer, CurrentOrder.CartItems, Prices.ShippingTotal(true, false, CurrentOrder.CartItems, ThisCustomer, orderOptions), orderOptions);
+            //Decimal NetTotal = CartTotal - CommonLogic.IIF(cart.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotal < cart.Coupon.DiscountAmount, CartTotal, cart.Coupon.DiscountAmount), 0);
+
+            //PromotionManager.FinalizePromotionsOnOrderComplete(cart, OrderNumber);
 
             if (!IsPostBack)
             {
@@ -86,6 +100,70 @@ namespace AspDotNetStorefrontAdmin
 
             btnClose.DataBind();
             btnCloseTop.DataBind();
+        }
+
+        IEnumerable<AspDotNetStorefrontCore.OrderOption> LoadAllOrderOptions()
+        {
+            var orderOptions = new List<AspDotNetStorefrontCore.OrderOption>();
+
+            using (var connection = new SqlConnection(DB.GetDBConn()))
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"
+					select distinct
+						OrderOption.*
+					from
+						OrderOption with(nolock)
+						left join OrderOptionStore with (nolock) on OrderOption.OrderOptionID = OrderOptionStore.OrderOptionID
+					where
+						@allowOrderOptionFiltering = 0
+						or OrderOptionStore.StoreID = @storeId
+					order by 
+						OrderOption.DisplayOrder";
+                command.Parameters.AddWithValue("allowOrderOptionFiltering", AppLogic.GlobalConfigBool("AllowOrderOptionFiltering"));
+                command.Parameters.AddWithValue("storeId", AppLogic.StoreID());
+
+                connection.Open();
+                using (var reader = command.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        var imgUrl = AppLogic.LookupImage(
+                            "OrderOption",
+                            reader.FieldInt("OrderOptionID"),
+                            "icon",
+                            ThisCustomer.SkinID,
+                            ThisCustomer.LocaleSetting);
+
+                        if (imgUrl.StartsWith("../"))
+                            imgUrl = imgUrl.Replace("../", string.Empty);
+
+                        var option = new AspDotNetStorefrontCore.OrderOption(
+                            id: reader.FieldInt("OrderOptionID"),
+                            name: reader.FieldByLocale("Name", ThisCustomer.LocaleSetting),
+                            description: reader.FieldByLocale("Description", ThisCustomer.LocaleSetting),
+                            displayOrder: reader.FieldInt("DisplayOrder"),
+                            uniqueId: reader.FieldGuid("OrderOptionGuid"),
+                            taxClassId: reader.FieldInt("TaxClassID"),
+                            cost: reader.FieldDecimal("Cost"),
+                            taxRate: Prices.OrderOptionVAT(ThisCustomer, reader.FieldDecimal("Cost"), DB.RSFieldInt(reader, "TaxClassID")),
+                            imageUrl: imgUrl);
+
+                        orderOptions.Add(option);
+                    }
+            }
+
+            return orderOptions;
+        }
+
+        IEnumerable<AspDotNetStorefrontCore.OrderOption> FilterSelectedOrderOptions(IEnumerable<AspDotNetStorefrontCore.OrderOption> allOptions)
+        {
+            return allOptions
+                .Join(
+                    (CurrentOrder.OrderOptions ?? string.Empty).ParseAsDelimitedList<Guid>(),
+                    orderOption => orderOption.UniqueID,
+                    orderOptionGuid => orderOptionGuid,
+                    (orderOption, orderOptionGuid) => orderOption)
+                .Distinct();
         }
 
         #region Page Setup
@@ -373,12 +451,45 @@ namespace AspDotNetStorefrontAdmin
                         faxesGrid.DataBind();
                     }
                 }
+                #region Code Commented For #1506
+                //else if (CurrentOrder.ParentOrderNumber > 0)
+                //{
+                //    FaxedPrescriptions = PrescriptionToFax.GetPrescriptionsToFax(CurrentOrder.ParentOrderNumber.ToString());
+                //    PrescriptionFaxes = PrescriptionToFaxHistory.GetPrescriptionToFaxHistory(CurrentOrder.ParentOrderNumber.ToString());
+                //    if (FaxedPrescriptions != null && FaxedPrescriptions.Any())
+                //    {
+                //        divFaxInfo.Visible = true;
+                //        divPrescriptionsToFax.Visible = true;
+                //        //lblCountFaxesSent.Text = FaxedPrescriptions.CountFaxesSent.ToString();
+                //        //lblLastDateFaxSent.Text = FaxedPrescriptions.LastDateFaxSent.ToString("MM/dd/yyyy");
+                //        //btnStopFaxes.Visible = !FaxedPrescriptions.StopFaxes;
+                //        //lblFaxesStopped.Visible = FaxedPrescriptions.StopFaxes;
+                //        lstPrescriptions.DataSource = FaxedPrescriptions;
+                //        lstPrescriptions.DataBind();
+
+                //        var faxedRecordsAvailable = PrescriptionFaxes != null && PrescriptionFaxes.Any();
+                //        faxesGrid.Visible = faxedRecordsAvailable;
+                //        if (faxedRecordsAvailable)
+                //        {
+                //            faxesGrid.DataSource = PrescriptionFaxes;
+                //            faxesGrid.DataBind();
+                //        }
+                //    }
+                //} 
+                #endregion
             }
         }
 
         void SetButtonState()
         {
             var transactionState = CurrentOrder.TransactionState;
+            //if (!(AppLogic.OrderHasShippableComponents(OrderNumber)
+            //  && CurrentOrder.ShippedOn == DateTime.MinValue) && txtTrackingNumber.Text.Length > 0 && transactionState != AppLogic.ro_TXStateCaptured)
+            //{
+            //    string status = Gateway.OrderManagement_DoCapture(CurrentOrder);
+            //}
+            //CurrentOrder = new Order(OrderNumber);
+            //transactionState = CurrentOrder.TransactionState;
 
             btnAdjustOrderWeight.Enabled = !CurrentOrder.HasMultipleShippingAddresses();
 
@@ -394,6 +505,8 @@ namespace AspDotNetStorefrontAdmin
                     || transactionState == AppLogic.ro_TXStatePending)
                 && CurrentOrder.ShippedOn != DateTime.MinValue
                 && CurrentOrder.TransactionType == AppLogic.TransactionTypeEnum.CHARGE;
+
+
 
             btnSendToShipManager.Text = CurrentOrder.ShippedOn == DateTime.MinValue
                 ? AppLogic.GetString("admin.orderframe.SendToFedExShipManager", ThisCustomer.LocaleSetting)
@@ -655,6 +768,7 @@ namespace AspDotNetStorefrontAdmin
         public void btnSendToShipManager_Click(object sender, EventArgs e)
         {
             string status = Gateway.OrderManagement_SendToFedexShippingMgr(CurrentOrder, ThisCustomer.LocaleSetting);
+
             ShowMessage(status, status != AppLogic.ro_OK);
 
             SetupOrderDisplay();
@@ -1226,7 +1340,7 @@ namespace AspDotNetStorefrontAdmin
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
                 ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
 
-                if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType == 1).Count() == 0)
+                if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
                 {
                     return "Yes";
                 }
@@ -1235,7 +1349,7 @@ namespace AspDotNetStorefrontAdmin
                     return "No";
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
                 SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);

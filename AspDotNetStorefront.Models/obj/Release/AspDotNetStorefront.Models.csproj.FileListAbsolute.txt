@@ -224,3 +224,46 @@ C:\Heartland Vet Supply\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefro
 C:\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.dll
 C:\Heartland Vet Supply\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Models.dll.config
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Models.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Models.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Checkout.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Validation.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\EntityFramework.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\EntityFramework.SqlServer.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Helpers.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\itextsharp.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Dapper.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Checkout.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Validation.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Helpers.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\Dapper.xml
+C:\Backup\Code\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.csprojAssemblyReference.cache
+C:\Backup\Code\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.csproj.CopyComplete
+C:\Backup\Code\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.dll
+C:\Backup\Code\AspDotNetStorefront.Models\obj\Release\AspDotNetStorefront.Models.pdb
