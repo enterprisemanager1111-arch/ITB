@@ -106,7 +106,7 @@ namespace GatewayAuthorizeNet
 			var paymentType = ServiceTools.CreatePaymentType(creditCardNumber, cardCode, expDate);
 			var paymentProfileType = ServiceTools.CreatePaymentProfileType(address, paymentType);
 
-			var response = serviceCtx.Service.CreateCustomerPaymentProfile(serviceCtx.MerchantAuthenticationType, this.ProfileId, paymentProfileType, ValidationMode);
+			var response = serviceCtx.Service.CreateCustomerPaymentProfile(serviceCtx.MerchantAuthenticationType, this.ProfileId, paymentProfileType, ValidationModeEnum.none);
 
 			var retResponse = ServiceTools.ParseDirectResponse(response.validationDirectResponse);
 			if(response.resultCode == MessageTypeEnum.Error)
@@ -138,7 +138,7 @@ namespace GatewayAuthorizeNet
 			var paymentType = ServiceTools.CreatePaymentType(creditCardNumber, cardCode, expDate);
 			var paymentProfileType = ServiceTools.CreatePaymentProfileExType(paymentProfileId, address, paymentType);
 
-			var response = serviceCtx.Service.UpdateCustomerPaymentProfile(serviceCtx.MerchantAuthenticationType, this.ProfileId, paymentProfileType, ValidationMode);
+			var response = serviceCtx.Service.UpdateCustomerPaymentProfile(serviceCtx.MerchantAuthenticationType, this.ProfileId, paymentProfileType, ValidationModeEnum.none);
 
 			return ServiceTools.ParseDirectResponse(response.validationDirectResponse);
 		}

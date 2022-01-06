@@ -383,6 +383,7 @@ namespace AspDotNetStorefront.Controllers
 					WHERE CartType = @cartType
 					AND CustomerID = @customerId 
 					AND StoreID = @storeId
+                    AND (IsDelete = 0 OR IsDelete is null)
 					ORDER BY OriginalRecurringOrderNumber DESC";
 
                 using (var connection = new SqlConnection(DB.GetDBConn()))
@@ -454,15 +455,15 @@ namespace AspDotNetStorefront.Controllers
                     creditCard.Name = customer.PrimaryBillingAddress.CardName;
                     creditCard.Number = customer.PrimaryBillingAddress.CardNumber;
                     creditCard.CardType = customer.PrimaryBillingAddress.CardType;
-                    creditCard.ExpirationMonth = int.Parse(customer.PrimaryBillingAddress.CardExpirationMonth);
-                    creditCard.ExpirationYear = int.Parse(customer.PrimaryBillingAddress.CardExpirationYear);
+                    creditCard.ExpirationMonth = !string.IsNullOrEmpty(customer.PrimaryBillingAddress.CardExpirationMonth) ? int.Parse(customer.PrimaryBillingAddress.CardExpirationMonth) : 0;
+                    creditCard.ExpirationYear =!string.IsNullOrEmpty(customer.PrimaryBillingAddress.CardExpirationYear)? int.Parse(customer.PrimaryBillingAddress.CardExpirationYear):0;
                     creditCard.CardStartMonth = !string.IsNullOrEmpty(customer.PrimaryBillingAddress.CardStartDate)
                         ? int.Parse(customer.PrimaryBillingAddress.CardStartDate.Substring(0, 2))
                         : 0;
                     creditCard.CardStartYear = !string.IsNullOrEmpty(customer.PrimaryBillingAddress.CardStartDate)
                         ? int.Parse(customer.PrimaryBillingAddress.CardStartDate.Substring(2, 4))
                         : 0;
-                    creditCard.CardIssueNumber = customer.PrimaryBillingAddress.CardIssueNumber;
+                    creditCard.CardIssueNumber = !string.IsNullOrEmpty(customer.PrimaryBillingAddress.CardIssueNumber) ? customer.PrimaryBillingAddress.CardIssueNumber : "";
                 }
 
                 return new RecurringOrderEditViewModel(
@@ -505,7 +506,7 @@ namespace AspDotNetStorefront.Controllers
                     address.CardNumber = creditCard.Number;
                     address.CardExpirationMonth = creditCard.ExpirationMonth.ToString();
                     address.CardExpirationYear = creditCard.ExpirationYear.ToString();
-                    address.CardIssueNumber = creditCard.CardIssueNumber;
+                    address.CardIssueNumber =!string.IsNullOrEmpty(creditCard.CardIssueNumber)?creditCard.CardIssueNumber:"";
                     address.CardStartDate = string.Format("{0:00}{1:0000}",
                             creditCard.CardStartMonth,
                             creditCard.CardStartYear);

@@ -631,7 +631,7 @@ namespace AspDotNetStorefrontCore
                         newItem.IsUpsell = DB.RSFieldBool(reader, "IsUpSell");
                         newItem.OrderShippingDetail = string.Empty;
 
-                        newItem.Price = DB.RSFieldDecimal(reader, "ProductPrice");
+                        newItem.Price = DB.RSFieldDecimal(reader, "Price");
                         newItem.CustomerEntersPrice = DB.RSFieldBool(reader, "CustomerEntersPrice");
 
                         if (!newItem.CustomerEntersPrice && cartType != CartTypeEnum.RecurringCart && !newItem.IsUpsell)
@@ -645,7 +645,7 @@ namespace AspDotNetStorefrontCore
                             }
                             else
                             {
-                                newItemPrice = DB.RSFieldDecimal(reader, "ProductPrice");
+                                newItemPrice = DB.RSFieldDecimal(reader, "Price");
                                 if (customerLevelDiscountPercent != 0.0M)
                                     newItemPrice = AppLogic.GetKitTotalPrice(ThisCustomer.CustomerID, ThisCustomer.CustomerLevelID, newItem.ProductID, newItem.VariantID, newItem.ShoppingCartRecordID);
                             }

@@ -148,6 +148,10 @@ namespace AspDotNetStorefrontAdmin
                 case "currentrecurring":
                     litReportDescription.Text = AppLogic.GetString("admin.reports.currentrecurringdescription", ThisCustomer.LocaleSetting);
                     break;
+                case "recurringemailhistory":
+                    litReportDescription.Text = AppLogic.GetString("admin.reports.recurringemialhistory", ThisCustomer.LocaleSetting);
+                    pnlDateSpecs.Visible = true;
+                    break;
                 case "sename":
                     litReportDescription.Text = AppLogic.GetString("admin.reports.senamedescription", ThisCustomer.LocaleSetting);
                     break;
@@ -155,6 +159,10 @@ namespace AspDotNetStorefrontAdmin
                     litReportDescription.Text = AppLogic.GetString("admin.reports.emptyskudescription", ThisCustomer.LocaleSetting);
                     break;
                 case "orderstats":
+                    litReportDescription.Text = AppLogic.GetString("admin.reports.orderstatsdescription", ThisCustomer.LocaleSetting);
+                    pnlDateSpecs.Visible = true;
+                    break;
+                case "orderpaymentstatus":
                     litReportDescription.Text = AppLogic.GetString("admin.reports.orderstatsdescription", ThisCustomer.LocaleSetting);
                     pnlDateSpecs.Visible = true;
                     break;
@@ -225,6 +233,9 @@ namespace AspDotNetStorefrontAdmin
                 case "currentrecurring":
                     BuildCurrentRecurringProductsReport();
                     break;
+                case "recurringemailhistory":
+                    BuildRecurringEmailHistory();
+                    break;
                 case "sename":
                     BuildSENamesReport();
                     break;
@@ -233,6 +244,9 @@ namespace AspDotNetStorefrontAdmin
                     break;
                 case "orderstats":
                     BuildOrderStatsReport();
+                    break;
+                case "orderpaymentstatus":
+                    BuildOrderPaymentStatusReport();
                     break;
             }
         }
@@ -977,18 +991,29 @@ namespace AspDotNetStorefrontAdmin
         {
             Parameters.Add(new SqlParameter("@CartType", ((int)CartTypeEnum.RecurringCart).ToString()));
 
-            var sql = "SELECT c.email AS 'Customer Email', p.Name AS 'Product Name', pv.Name AS 'Variant', sc.Quantity AS 'QTY', CONVERT(varchar, sc.NextRecurringShipDate, 101) AS 'Next Shipping Date', sc.RecurringIndex AS '# of Past Shipments', "
+            var sql = "SELECT c.email AS 'Customer Email', p.Name AS 'Product Name', o.PaymentMethod AS 'Payment Method', pv.Name AS 'Variant', sc.Quantity AS 'QTY', CONVERT(varchar, sc.NextRecurringShipDate, 101) AS 'Next Shipping Date', sc.RecurringIndex AS '# of Past Shipments', "
                 + "sc.OriginalRecurringOrderNumber AS 'Original Order Number' "
                     + "FROM ShoppingCart sc "
                         + "LEFT JOIN ProductVariant pv ON sc.VariantID = pv.VariantID "
                         + "LEFT JOIN Product p ON sc.ProductID = p.ProductID "
                         + "LEFT JOIN Customer c ON sc.CustomerID = c.CustomerID "
-                    + "WHERE CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE())"
+                        + "LEFT JOIN Orders o ON sc.OriginalRecurringOrderNumber = o.OrderNumber "
+                    + "WHERE sc.CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE()) and o.TransactionState = 'CAPTURED'"
                     + "ORDER BY sc.NextRecurringShipDate";
 
             BuildReportFromSql(sql);
         }
+        void BuildRecurringEmailHistory()
+        {
 
+
+            var sql = "SELECT HER.OrderNumber AS 'Order number', HER.CustomerName AS 'Customer Name', HER.CustomerEmail AS 'Customer Email', CONVERT(varchar, HER.Date, 101) AS 'Date', HER.Status AS 'Status', HER.DetailMessage AS 'Detail Message' "
+                    + "FROM HistoryEmailReminder HER "
+                    + "WHERE HER.Date>=@StartDate and HER.Date<=@EndDate";
+            PopulateDateParameters();
+            BuildReportFromSql(sql);
+        }
+        
         void BuildProductsByCustomerLevelReport()
         {
             Parameters.Add(new SqlParameter("@CustomerLevelID", ddCustomerLevel.SelectedValue));
@@ -1280,6 +1305,20 @@ namespace AspDotNetStorefrontAdmin
 							AND OrderDate <= @EndDate
 							AND (@StoreID = 0 OR @StoreID = StoreID)
 						GROUP BY TransactionState;";
+
+            PopulateDateParameters();
+            BuildReportFromSql(sql);
+        }
+
+        void BuildOrderPaymentStatusReport()
+        {
+            var sql = @"SELECT OrderNumber, 'Failed' AS PaymentStatus FROM FailedTransaction FT JOIN Customer C on FT.CustomerID = C.CustomerID
+                          UNION ALL
+                          SELECT OrderNumber, CASE WHEN TransactionState != 'CAPTURED' THEN 'Pending' ELSE 'Success' END AS PaymentStatus FROM Orders
+						WHERE OrderDate >= @StartDate
+							AND OrderDate <= @EndDate
+							AND (@StoreID = 0 OR @StoreID = StoreID)
+						Order by OrderNumber;";
 
             PopulateDateParameters();
             BuildReportFromSql(sql);

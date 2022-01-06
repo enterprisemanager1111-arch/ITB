@@ -193,3 +193,44 @@ C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Asp
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.dll
 C:\Heartland Vet Supply\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\GatewaySkipjack.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\GatewaySkipjack.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\itextsharp.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Dapper.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\Dapper.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.csprojAssemblyReference.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.csproj.CoreCompileInputs.cache
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.csproj.CopyComplete
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.dll
+C:\Backup\Code\ASPDNSFGatewayProcessors\GatewaySkipjack\obj\Release\GatewaySkipjack.pdb

@@ -14,81 +14,117 @@ using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Entry.Component
 {
-	public class LabelEntryComponent : IEntryComponenet<LabelContext>
-	{
-		public IHtmlString Build<TModel, TValue>(
-			HtmlHelper<TModel> htmlHelper,
-			Expression<Func<TModel, TValue>> expression,
-			LabelContext context)
-		{
-			var forHtmlFieldName = context.ForHtmlFieldName ?? ExpressionHelper.GetExpressionText(expression);
+    public class LabelEntryComponent : IEntryComponenet<LabelContext>
+    {
+        public IHtmlString Build<TModel, TValue>(
+            HtmlHelper<TModel> htmlHelper,
+            Expression<Func<TModel, TValue>> expression,
+            LabelContext context)
+        {
+            var forHtmlFieldName = context.ForHtmlFieldName ?? ExpressionHelper.GetExpressionText(expression);
 
-			var metadata = ModelMetadata.FromLambdaExpression(expression, htmlHelper.ViewData);
-			var labelText = context.LabelText
-				?? metadata.DisplayName
-				?? metadata.PropertyName
-				?? forHtmlFieldName
-					.Split('.')
-					.Last();
+            var metadata = ModelMetadata.FromLambdaExpression(expression, htmlHelper.ViewData);
+            var labelText = context.LabelText
+                ?? metadata.DisplayName
+                ?? metadata.PropertyName
+                ?? forHtmlFieldName
+                    .Split('.')
+                    .Last();
 
-			if(string.IsNullOrEmpty(labelText))
-				return MvcHtmlString.Empty;
+            if (metadata.DisplayName == "Save My Credit Card Info")
+            {
+                var labelClassModifier = "required";
 
-			var labelClassModifier = metadata.IsRequired
-				? "required"
-				: "optional";
+                var targetFieldId = TagBuilder.CreateSanitizedId(htmlHelper.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName(forHtmlFieldName));
 
-			var targetFieldId = TagBuilder.CreateSanitizedId(htmlHelper.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName(forHtmlFieldName));
+                var wrapSpanTagBuilder = new TagBuilder("span");
+                wrapSpanTagBuilder.AddCssClass("form-label-wrap");
+                wrapSpanTagBuilder.InnerHtml = htmlHelper.Encode(labelText);
+                var wrapSpanTag = wrapSpanTagBuilder.ToString(TagRenderMode.Normal);
 
-			var prefixSpanTagBuilder = new TagBuilder("span");
-			prefixSpanTagBuilder.AddCssClass(string.Format("form-label-prefix form-label-prefix-{0}", labelClassModifier));
-			prefixSpanTagBuilder.InnerHtml = metadata.IsRequired
-				? AppLogic.GetString("label.requiredPrefix")
-				: AppLogic.GetString("label.optionalPrefix");
-			var prefixSpanTag = prefixSpanTagBuilder.ToString(TagRenderMode.Normal);
+                var suffixSpanTagBuilder = new TagBuilder("span");
+                suffixSpanTagBuilder.AddCssClass(string.Format("form-label-suffix form-label-suffix-{0}", labelClassModifier));
+                suffixSpanTagBuilder.InnerHtml = "* Required for Recurring";
+                var suffixSpanTag = suffixSpanTagBuilder.ToString(TagRenderMode.Normal);
 
-			var wrapSpanTagBuilder = new TagBuilder("span");
-			wrapSpanTagBuilder.AddCssClass("form-label-wrap");
-			wrapSpanTagBuilder.InnerHtml = htmlHelper.Encode(labelText);
-			var wrapSpanTag = wrapSpanTagBuilder.ToString(TagRenderMode.Normal);
+                var labelTagBuilder = new TagBuilder("label");
+                if (!string.IsNullOrEmpty(context.AdditionalCssClasses))
+                    labelTagBuilder.AddCssClass(context.AdditionalCssClasses);
+                labelTagBuilder.AddCssClass(string.Format("form-label form-label-{0}", labelClassModifier));
+                labelTagBuilder.Attributes.Add("for", targetFieldId);
+                labelTagBuilder.MergeAttributes(context.HtmlAttributes, replaceExisting: true);
+                labelTagBuilder.InnerHtml =
+                    wrapSpanTag
+                    + suffixSpanTag;
 
-			var suffixSpanTagBuilder = new TagBuilder("span");
-			suffixSpanTagBuilder.AddCssClass(string.Format("form-label-suffix form-label-suffix-{0}", labelClassModifier));
-			suffixSpanTagBuilder.InnerHtml = metadata.IsRequired
-				? AppLogic.GetString("label.requiredSuffix")
-				: AppLogic.GetString("label.optionalSuffix");
-			var suffixSpanTag = suffixSpanTagBuilder.ToString(TagRenderMode.Normal);
+                var labelTag = labelTagBuilder.ToString(TagRenderMode.Normal);
 
-			var labelTagBuilder = new TagBuilder("label");
-			if(!string.IsNullOrEmpty(context.AdditionalCssClasses))
-				labelTagBuilder.AddCssClass(context.AdditionalCssClasses);
-			labelTagBuilder.AddCssClass(string.Format("form-label form-label-{0}", labelClassModifier));
-			labelTagBuilder.Attributes.Add("for", targetFieldId);
-			labelTagBuilder.MergeAttributes(context.HtmlAttributes, replaceExisting: true);
-			labelTagBuilder.InnerHtml =
-				prefixSpanTag
-				+ wrapSpanTag
-				+ suffixSpanTag;
+                return new MvcHtmlString(labelTag);
 
-			var labelTag = labelTagBuilder.ToString(TagRenderMode.Normal);
+            }
+            else
+            {
 
-			return new MvcHtmlString(labelTag);
-		}
-	}
 
-	public class LabelContext
-	{
-		public readonly string LabelText;
-		public readonly string ForHtmlFieldName;
-		public readonly string AdditionalCssClasses;
-		public readonly IDictionary<string, object> HtmlAttributes;
+                if (string.IsNullOrEmpty(labelText))
+                    return MvcHtmlString.Empty;
 
-		public LabelContext(string labelText = null, string forHtmlFieldName = null, string additionalCssClasses = null, IDictionary<string, object> htmlAttributes = null)
-		{
-			LabelText = labelText;
-			ForHtmlFieldName = forHtmlFieldName;
-			AdditionalCssClasses = additionalCssClasses;
-			HtmlAttributes = htmlAttributes;
-		}
-	}
+                var labelClassModifier = metadata.IsRequired
+                    ? "required"
+                    : "optional";
+
+                var targetFieldId = TagBuilder.CreateSanitizedId(htmlHelper.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName(forHtmlFieldName));
+
+                var prefixSpanTagBuilder = new TagBuilder("span");
+                prefixSpanTagBuilder.AddCssClass(string.Format("form-label-prefix form-label-prefix-{0}", labelClassModifier));
+                prefixSpanTagBuilder.InnerHtml = metadata.IsRequired
+                    ? AppLogic.GetString("label.requiredPrefix")
+                    : AppLogic.GetString("label.optionalPrefix");
+                var prefixSpanTag = prefixSpanTagBuilder.ToString(TagRenderMode.Normal);
+
+                var wrapSpanTagBuilder = new TagBuilder("span");
+                wrapSpanTagBuilder.AddCssClass("form-label-wrap");
+                wrapSpanTagBuilder.InnerHtml = htmlHelper.Encode(labelText);
+                var wrapSpanTag = wrapSpanTagBuilder.ToString(TagRenderMode.Normal);
+
+                var suffixSpanTagBuilder = new TagBuilder("span");
+                suffixSpanTagBuilder.AddCssClass(string.Format("form-label-suffix form-label-suffix-{0}", labelClassModifier));
+                suffixSpanTagBuilder.InnerHtml = metadata.IsRequired
+                    ? AppLogic.GetString("label.requiredSuffix")
+                    : AppLogic.GetString("label.optionalSuffix");
+                var suffixSpanTag = suffixSpanTagBuilder.ToString(TagRenderMode.Normal);
+
+                var labelTagBuilder = new TagBuilder("label");
+                if (!string.IsNullOrEmpty(context.AdditionalCssClasses))
+                    labelTagBuilder.AddCssClass(context.AdditionalCssClasses);
+                labelTagBuilder.AddCssClass(string.Format("form-label form-label-{0}", labelClassModifier));
+                labelTagBuilder.Attributes.Add("for", targetFieldId);
+                labelTagBuilder.MergeAttributes(context.HtmlAttributes, replaceExisting: true);
+                labelTagBuilder.InnerHtml =
+                    prefixSpanTag
+                    + wrapSpanTag
+                    + suffixSpanTag;
+
+                var labelTag = labelTagBuilder.ToString(TagRenderMode.Normal);
+
+                return new MvcHtmlString(labelTag);
+            }
+        }
+    }
+
+    public class LabelContext
+    {
+        public readonly string LabelText;
+        public readonly string ForHtmlFieldName;
+        public readonly string AdditionalCssClasses;
+        public readonly IDictionary<string, object> HtmlAttributes;
+
+        public LabelContext(string labelText = null, string forHtmlFieldName = null, string additionalCssClasses = null, IDictionary<string, object> htmlAttributes = null)
+        {
+            LabelText = labelText;
+            ForHtmlFieldName = forHtmlFieldName;
+            AdditionalCssClasses = additionalCssClasses;
+            HtmlAttributes = htmlAttributes;
+        }
+    }
 }

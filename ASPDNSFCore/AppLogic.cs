@@ -27,11 +27,9 @@ using AspDotNetStorefront.Routing;
 using System.Net.Http;
 using AspDotNetStorefrontCore.Fax;
 using iTextSharp.text.pdf;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Dapper;
 using Newtonsoft.Json;
-using System.Reflection;
 
 namespace AspDotNetStorefrontCore
 {
@@ -40,43 +38,67 @@ namespace AspDotNetStorefrontCore
     //SFax SendFax API response
     public class SFaxResponse
     {
+        [JsonProperty("Result")]
         public string SendFaxQueueId { get; set; }
-        public bool IsSuccess { get; set; }
+        public bool IsSuccess { get { return !string.IsNullOrWhiteSpace(Status) && Status.EqualsIgnoreCase("Success"); } }
         public string Message { get; set; }
+        public string Status { get; set; }
     }
 
     //SFfax ReceiveOutboundFax API Response
     public class SFaxOutboundFaxItem
-    {
-        public string SendFaxQueueId { get; set; }
-        public bool IsSuccess { get; set; }
-        public int ResultCode { get; set; }
-        public int ErrorCode { get; set; }
-        public string ResultMessage { get; set; }
-        public string RecipientName { get; set; }
-        public string RecipientFax { get; set; }
-        public string TrackingCode { get; set; }
-        public DateTime FaxDateUtc { get; set; }
-        public object FaxId { get; set; }
+    {    
+        public string SentStatus { get; set; }
+        public string DateQueued { get; set; }
+        public string EpochTime { get; set; }
+        public string ToFaxNumber { get; set; }
         public int Pages { get; set; }
-        public int Attempts { get; set; }
-        public string SenderFax { get; set; }
-        public object BarcodeItems { get; set; }
-        public string FaxSuccess { get; set; }
-        public string OutboundFaxId { get; set; }
-        public string FaxPages { get; set; }
-        public DateTime FaxDateIso { get; set; }
-        public string WatermarkId { get; set; }
+        public int Duration { get; set; }
+        public string RemoteID { get; set; }
+        public string ErrorCode { get; set; }
+        public string AccountCode { get; set; }
+        public string SenderEmail { get; set; }
+        public string Subject { get; set; }
+        public int Size { get; set; }
+        public string SubmittedFiles { get; set; }
+        public int User_ID { get; set; }
+        public string User_FaxNumber { get; set; }
+
+        //file name in result includes the SendFaxQueueId joined by a '|' (pipe)
+        [JsonProperty("FileName")]
+        public string FileNameWithJobID { get; set; }
+
+        public string FileName()
+        {
+            string fileName = FileNameWithJobID;
+            try
+            {
+                fileName = FileNameWithJobID.Split('|')[0];
+            }
+            catch { }
+
+            return fileName;
+        }
+
+        public string SendFaxQueueId()
+        {
+            string qId = string.Empty;
+            try
+            {
+                qId = FileNameWithJobID.Split('|')[1];
+            }
+            catch { }
+
+            return qId;
+        }
+
     }
 
     public class SFaxReceiveOutboundFaxResponse
     {
-        public List<SFaxOutboundFaxItem> OutboundFaxItems { get; set; }
-        public int FaxCount { get; set; }
-        public string LastWatermark { get; set; }
-        public string HasMoreItems { get; set; }
-        public bool isSuccess { get; set; }
-        public string message { get; set; }
+        public bool IsSuccess { get { return !string.IsNullOrWhiteSpace(Status) && Status.EqualsIgnoreCase("Success"); } }        
+        public string Status { get; set; }
+        public List<SFaxOutboundFaxItem> Result { get; set; }
     }
 
     public partial class AppLogic
@@ -533,144 +555,236 @@ namespace AspDotNetStorefrontCore
         //}
 
 
-        public static MultipartFormDataContent CreateRXRequestForm(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
+        public static RxRequestFormApiData CreateRXRequestFormApiData(string vetName, string orderNumber, string phoneNumber, string faxNumber, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight)
         {
-            MultipartFormDataContent content = new MultipartFormDataContent();
+            string base64Response = string.Empty;
+            string fileName = $"HVSRXForm{Guid.NewGuid()}.pdf";
+            string newFile = CommonLogic.SafeMapPath($"~/images/{fileName}");
+            bool fileCreated = false;
 
-            string newFile = CommonLogic.SafeMapPath("~/images/HVSRXForm" + Guid.NewGuid() + ".pdf");
+            RxRequestFormApiData rxRequestFormApiData = null;
 
             using (FileStream stream = new FileStream(newFile, FileMode.Create))
             {
                 PdfReader reader = new PdfReader(CommonLogic.SafeMapPath("~/images/HVSRXForm.pdf"));
                 using (PdfStamper stamper = new PdfStamper(reader, stream))
                 {
-                    AcroFields fields = stamper.AcroFields;
-
-                    fields.SetField("DVM clinic", vetName);
-                    fields.SetField("Pending Order", orderNumber);
-                    fields.SetField("Phone", phoneNumber);
-                    fields.SetField("Fax", faxNumber);
-                    fields.SetField("Medication Name and Strength", rxName);
-                    fields.SetField("Patient Name", petName);
-                    fields.SetField("Quantity Requested", rxQuantity);
-                    fields.SetField("Owner Name", ownerName);
-                    //fields.SetField("Pet Other Medications", otherRX);
-                    //fields.SetField("Pet Allergies", allergies);
-                    //fields.SetField("Pet Other Conditions", conditions);
-                    //JWL test
-                    fields.SetField("Date of Request", OrderDate);
-                    fields.SetField("Patient Date of Birth", DOB);
-                    fields.SetField("Patient Weight", Weight);
-                    fields.SetField("Owner Address", ShippingAddress);
-                    string CxDog = "0";
-                    string CxCat = "0";
-                    string CxHorse = "0";
-                    string CxOther = "0";
-                    string OtherSpecies = "";
-
-                    switch (species)
+                    try
                     {
-                        case "Dog":
-                            CxDog = "Yes";
-                            break;
-                        case "Cat":
-                            CxCat = "Yes";
-                            break;
-                        case "Horse":
-                            CxHorse = "Yes";
-                            break;
-                        default:
-                            CxOther = "Yes";
-                            OtherSpecies = species;
-                            break;
+                        AcroFields fields = stamper.AcroFields;
+
+                        fields.SetField("DVM clinic", vetName);
+                        fields.SetField("Pending Order", orderNumber);
+                        fields.SetField("Phone", phoneNumber);
+                        fields.SetField("Fax", faxNumber);
+                        fields.SetField("Medication Name and Strength", rxName);
+                        fields.SetField("Patient Name", petName);
+                        fields.SetField("Quantity Requested", rxQuantity);
+                        fields.SetField("Owner Name", ownerName);
+                        //fields.SetField("Pet Other Medications", otherRX);
+                        //fields.SetField("Pet Allergies", allergies);
+                        //fields.SetField("Pet Other Conditions", conditions);
+                        //JWL test
+                        fields.SetField("Date of Request", OrderDate);
+                        fields.SetField("Patient Date of Birth", DOB);
+                        fields.SetField("Patient Weight", Weight);
+                        fields.SetField("Owner Address", ShippingAddress);
+                        string CxDog = "0";
+                        string CxCat = "0";
+                        string CxHorse = "0";
+                        string CxOther = "0";
+                        string OtherSpecies = "";
+
+                        switch (species)
+                        {
+                            case "Dog":
+                                CxDog = "Yes";
+                                break;
+                            case "Cat":
+                                CxCat = "Yes";
+                                break;
+                            case "Horse":
+                                CxHorse = "Yes";
+                                break;
+                            default:
+                                CxOther = "Yes";
+                                OtherSpecies = species;
+                                break;
+                        }
+                        fields.SetField("Canine", CxDog);
+                        fields.SetField("Equine", CxHorse);
+                        fields.SetField("Feline", CxCat);
+                        fields.SetField("Other", CxOther);
+                        if (CxOther == "Yes")
+                        {
+                            fields.SetField("other", species);
+                        }
+
+                        //fields.SetField("no generics", "0");
+                        fields.SetField("is18Plus", "Yes");
+                        //fields.SetField("noGeneric", "X");
+                        //fields.SetField("undefined", "");
+
+                        stamper.FormFlattening = true;
+                        fileCreated = true;
                     }
-                    fields.SetField("Canine", CxDog);
-                    fields.SetField("Equine", CxHorse);
-                    fields.SetField("Feline", CxCat);
-                    fields.SetField("Other", CxOther);
-                    if (CxOther == "Yes")
+                    catch(Exception e)
                     {
-                        fields.SetField("other", species);
+                        SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                     }
-
-                    //fields.SetField("no generics", "0");
-                    fields.SetField("is18Plus", "Yes");
-                    //fields.SetField("noGeneric", "X");
-                    //fields.SetField("undefined", "");
-
-                    stamper.FormFlattening = true;
-                }
-
-                var fileContent = new ByteArrayContent(File.ReadAllBytes(newFile));
-                fileContent.Headers.ContentDisposition = new ContentDispositionHeaderValue("attachment")
-                {
-                    FileName = newFile
-                };
-
-                content.Add(fileContent, "file");
+                }                
             }
 
-            return content;
+            if (fileCreated)
+            {
+                //this has to be outside the using because the file is locked
+                base64Response = Convert.ToBase64String(File.ReadAllBytes(newFile));
+                rxRequestFormApiData = new RxRequestFormApiData(faxNumber, fileName, base64Response);
+            }
+
+            return rxRequestFormApiData;
         }
 
-        public static string SendSecureFax(string recipient, string faxNumber, MultipartFormDataContent content)
+        //https://www.srfax.com/developers/internet-fax-api/queue_fax/
+        //todo: srfax api logic should be in it's own project
+        public static string SrFax_Queue_Fax(RxRequestFormApiData rxRequestFormApiData)
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
+            var postData = new Dictionary<string, string>();
+            postData.Add("action", "Queue_Fax");
+            postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+            postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account 
+            postData.Add("sCallerID", rxRequestFormApiData.SendersFaxNumber);//senders fax number (must be 10 digits)
+            postData.Add("sSenderEmail", rxRequestFormApiData.SendersEmail);//senders email address
+            postData.Add("sFaxType", "SINGLE");
+            postData.Add("sToFaxNumber", rxRequestFormApiData.RecipientFaxNumber);
+            postData.Add("sFileName_1", rxRequestFormApiData.FileName);
+            postData.Add("sFileContent_1", rxRequestFormApiData.Base64RequestForm);
+
+            var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+            var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
 
             HttpRequestMessage message = new HttpRequestMessage()
             {
                 Method = HttpMethod.Post,
-                Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
+                Content = encodedContent,
+                RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
             };
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
             var task = client.SendAsync(message).ContinueWith((t) => ResponseFinished(t.Result));
             task.Wait();
-
+            
+            //todo: Why is the task id being returned and then stored on IsGift on the orders_shoppingcart??
             return task.Id.ToString();
         }
 
-        public static async Task<SFaxResponse> SendSecureFaxReturnResponse(string recipient, string faxNumber, MultipartFormDataContent content)
+        //https://www.srfax.com/developers/internet-fax-api/queue_fax/
+        //todo: srfax api logic should be in it's own project
+        public static async Task<SFaxResponse> SrFax_Queue_Fax_With_Response(RxRequestFormApiData rxRequestFormApiData)
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
-
-            HttpRequestMessage message = new HttpRequestMessage()
+            try
             {
-                Method = HttpMethod.Post,
-                Content = content,
-                RequestUri = new Uri("https://api.sfaxme.com/api/sendfax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&recipientname=" + HttpUtility.UrlEncode(recipient) + "&recipientfax=" + HttpUtility.UrlEncode(faxNumber) + "&")
-            };
+                var postData = new Dictionary<string, string>();
+                postData.Add("action", "Queue_Fax");
+                postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+                postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account 
+                postData.Add("sCallerID", rxRequestFormApiData.SendersFaxNumber);//senders fax number (must be 10 digits)
+                postData.Add("sSenderEmail", rxRequestFormApiData.SendersEmail);//senders email address
+                postData.Add("sFaxType", "SINGLE");
+                postData.Add("sToFaxNumber", rxRequestFormApiData.RecipientFaxNumber);
+                postData.Add("sFileName_1", rxRequestFormApiData.FileName);
+                postData.Add("sFileContent_1", rxRequestFormApiData.Base64RequestForm);
 
-            HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
-            var task = await client.SendAsync(message);
-            var response = await task.Content.ReadAsStringAsync();
-            var sFaxResponse = JsonConvert.DeserializeObject<SFaxResponse>(response);
+                var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+                var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
 
-            return sFaxResponse;
+                HttpRequestMessage message = new HttpRequestMessage()
+                {
+                    Method = HttpMethod.Post,
+                    Content = encodedContent,
+                    RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
+                };
+
+                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+                var task = await client.SendAsync(message);
+                var response = await task.Content.ReadAsStringAsync();
+           
+                if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+                {
+                    SysLog.LogMessage("[SR_FAX_DEBUG_SrFax_Queue_Fax_With_Response]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+
+                var sFaxResponse = JsonConvert.DeserializeObject<SFaxResponse>(response);
+                if (!sFaxResponse.IsSuccess)
+                {
+                    SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                //success
+                return sFaxResponse;
+            }
+            catch(Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+            //fail
+            return null;
         }
 
-
+        //https://www.srfax.com/developers/internet-fax-api/get_fax_outbox/
+        //todo: srfax api logic should be in it's own project
         public static async Task<SFaxReceiveOutboundFaxResponse> GetUpdatedFaxInformation()
         {
-            string xst = AESCrypto.GenerateSecurityTokenUrl("hvs_api", apikey, "IL5pE!#Up3^D3*X9V^3cxsum9FL7vHrr", "x49e*wJVXr8BrALE", false);
-
-            const string universalTimeFormat = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'";
-            var startDate = DateTime.Now.AddHours(-12).ToUniversalTime().ToString(universalTimeFormat);
-            var endDate = DateTime.Now.ToUniversalTime().ToString(universalTimeFormat);
-
-            HttpRequestMessage message = new HttpRequestMessage()
+            try
             {
-                Method = HttpMethod.Get,
-                RequestUri = new Uri("https://api.sfaxme.com/api/ReceiveOutboundFax?token=" + HttpUtility.UrlEncode(xst) + "&apikey=" + HttpUtility.UrlEncode(apikey) + "&StartDateUTC=" + HttpUtility.UrlEncode(startDate) + "&EndDateUTC=" + HttpUtility.UrlEncode(endDate) + "&")
-            };
+                RxRequestFormApiData rxRequestFormApiData = new RxRequestFormApiData();
 
-            HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
-            var task = await client.SendAsync(message);
-            var response = await task.Content.ReadAsStringAsync();
-            var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
+                const int pastXDays = 1;
+                const string timeFormat = "yyyyMMdd";
+                DateTime utcNow = DateTime.UtcNow;
+                var startDate = utcNow.AddDays(-pastXDays).ToString(timeFormat);
+                var endDate = utcNow.ToString(timeFormat);
 
-            return sFaxResponse;
+                var postData = new Dictionary<string, string>();
+                postData.Add("action", "Get_Fax_Outbox");
+                postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
+                postData.Add("access_pwd", rxRequestFormApiData.AccountPassword);//password on the owner's account            
+                postData.Add("sPeriod", "RANGE");//default is 'ALL'
+                postData.Add("sStartDate", startDate);
+                postData.Add("sEndDate", endDate);
+                postData.Add("sIncludeSubUsers", AppLogic.AppConfig("hvrx.srfax.includesubusers"));//if 'Y' then access_id and access_pwd must be from master account.
+
+                var encodedItems = postData.Select(i => HttpUtility.UrlEncode(i.Key) + "=" + HttpUtility.UrlEncode(i.Value));
+                var encodedContent = new StringContent(String.Join("&", encodedItems), null, "application/x-www-form-urlencoded");
+
+                HttpRequestMessage message = new HttpRequestMessage()
+                {
+                    Method = HttpMethod.Post,
+                    Content = encodedContent,
+                    RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
+                };          
+
+                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+                var task = await client.SendAsync(message);
+                var response = await task.Content.ReadAsStringAsync();
+           
+                if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+                {
+                    SysLog.LogMessage("[SR_FAX_DEBUG_GetUpdatedFaxInformation]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                var sFaxResponse = JsonConvert.DeserializeObject<SFaxReceiveOutboundFaxResponse>(response);
+                if (!sFaxResponse.IsSuccess)
+                {
+                    SysLog.LogMessage("[SR_FAX_ERROR]", response, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                //success
+                return sFaxResponse;
+            }
+            catch(Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+            //fail
+            return null;
         }
 
         private static void ResponseFinished(HttpResponseMessage response)
@@ -678,6 +792,10 @@ namespace AspDotNetStorefrontCore
             //get response message
             var task = response.Content.ReadAsStringAsync().ContinueWith<string>(o =>
             {
+                if (AppLogic.AppConfigBool("hvrx.srfax.logging.response.enabled"))
+                {
+                    SysLog.LogMessage("[SR_FAX_DEBUG_SrFax_Queue_Fax]", o.Result, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
                 return o.Result;
             });
             task.Wait();
@@ -2246,7 +2364,7 @@ namespace AspDotNetStorefrontCore
             {
 
                 var SubjectReceipt = AppConfig("StoreName") + " - Update Notification, for Order # " + orderNumber;
-                var hyperLinkSubject = " <a href='mailto:info@heartlandvetsupply.com?subject=faxed prescription request for Order # " + orderNumber + "' > info@heartlandvetsupply.com </a> ";
+                var hyperLinkSubject = " <a href='mailto:customerservice@hvrx.com?subject=faxed prescription request for Order # " + orderNumber + "' > customerservice@hvrx.com </a> ";
                 var body = "Hello <br />"
                      + "     We regret to inform you that we have not yet received a response from your veterinarian to our previously faxed prescription request. <br />"
                      + "  We are faxing another one to them in hopes that they will respond to this one quickly. <br />"
@@ -5658,6 +5776,19 @@ namespace AspDotNetStorefrontCore
             var outPutDirectory = HttpContext.Current.Server.MapPath("~/Email Template");
             return File.ReadAllText(string.Format("{0}\\{1}.html", outPutDirectory, name));
         }
+
+
+        public static void InsertEmailHistory(int orderNumber, string customerName, DateTime date,string customerEmail,int status,string detailMessage)
+        {
+            using (var con = new SqlConnection(DB.GetDBConn()))
+            {
+                con.Open();
+                var SQL = "insert into HistoryEmailReminder(OrderNumber,CustomerName,Date,CustomerEmail,Status,DetailMessage)"
+                                + "values('"+orderNumber+"','"+customerName+"', GETDATE(),'"+customerEmail+"',"+status+",'"+detailMessage+"')";
+
+                DB.ExecuteSQL(SQL);
+            }
+        }
     }
 
 
@@ -5726,5 +5857,47 @@ namespace AspDotNetStorefrontCore
         public string ProductVariantInventory { get; set; }
         public string ProductVariantVaccine { get; set; }
         public string ProductVariantFreeShipping { get; set; }
+    }
+
+    public class RxRequestFormApiData
+    {
+        public static string SR_FAX_API_URL = "https://www.srfax.com/SRF_SecWebSvc.php";
+
+        public string Base64RequestForm { get; }
+        public string FileName { get; }
+        public string RecipientFaxNumber { get; }
+        
+        public string AccountNumber { get; }
+        public string AccountPassword { get; }
+        public string SendersFaxNumber { get; }
+        public string SendersEmail { get; }
+
+        public RxRequestFormApiData()
+        {
+            AccountNumber = AppLogic.AppConfig("hvrx.srfax.accountnumber");
+            AccountPassword = AppLogic.AppConfig("hvrx.srfax.accountpassword");
+            SendersFaxNumber = AppLogic.AppConfig("hvrx.srfax.senderfaxnumber");
+            SendersEmail = AppLogic.AppConfig("hvrx.srfax.senderemail");
+        }
+
+        public RxRequestFormApiData(string recipientFaxNumber, string fileName, string base64RequestForm)
+            : this()
+        {
+            RecipientFaxNumber = CleanFaxNumber(recipientFaxNumber);
+            FileName = fileName;
+            Base64RequestForm = base64RequestForm;            
+        }
+
+        string CleanFaxNumber(string number)
+        {
+            const string cfn_1 = "1";
+            const string regx = "[^0-9]";
+            string faxNumber = Regex.Replace(number, regx, string.Empty);
+            if (!faxNumber.StartsWith(cfn_1))
+            {
+                faxNumber = cfn_1 + faxNumber;
+            }
+            return faxNumber;
+        }
     }
 }

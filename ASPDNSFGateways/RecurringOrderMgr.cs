@@ -4,12 +4,16 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
+using AspDotNetStorefront.Checkout;
 using AspDotNetStorefrontCore;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Text;
+using System.Threading;
 
 namespace AspDotNetStorefrontGateways.Processors
 {
@@ -37,18 +41,24 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var command = connection.CreateCommand())
             {
                 //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
+                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE()) and RecurringIntervalType != 1 and IsDelete is NULL";
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
                 using (var reader = command.ExecuteReader())
                     while (reader.Read())
                     {
-                        output.AppendFormat(
-                            AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
-                            reader.FieldInt("OriginalRecurringOrderNumber"));
-                        output.Append(recurringOrderMgr.ProcessRecurringOrder(reader.FieldInt("OriginalRecurringOrderNumber")));
-                        output.Append("...<br/>");
+                        int OriginalRecurringOrderNumber = reader.FieldInt("OriginalRecurringOrderNumber");
+                        int ShoppingCartRecID = reader.FieldInt("ShoppingCartRecID");
+                        if (OriginalRecurringOrderNumber > 0)
+                        {
+                            output.AppendFormat(
+                                AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
+                                OriginalRecurringOrderNumber);
+                            output.Append(recurringOrderMgr.ProcessRecurringOrder(OriginalRecurringOrderNumber));
+                            output.Append("...<br/>");
+                        }
                     }
             }
             return output;
@@ -63,84 +73,181 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var command = connection.CreateCommand())
             {
                 //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
+                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType!=1 and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
+                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
                 using (var reader = command.ExecuteReader())
                     while (reader.Read())
                     {
-                        output.AppendFormat(
-                            AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
-                            reader.FieldInt("OriginalRecurringOrderNumber"));
-                        output.Append(recurringOrderMgr.ProcessRecurringOrderExe(reader.FieldInt("OriginalRecurringOrderNumber")));
-                        output.Append("...<br/>");
+                        try
+                        {
+                            output.AppendFormat(
+                                AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
+                                reader.FieldInt("OriginalRecurringOrderNumber"));
+                            output.Append(recurringOrderMgr.ProcessRecurringOrderExe(reader.FieldInt("OriginalRecurringOrderNumber")));
+                            output.Append("...<br/>");
+                            Thread.Sleep(1000 * 30 * 1);
+                        }
+                        catch (Exception ex)
+                        {
+                            output.Append("Error occureed in this order " + reader.FieldInt("OriginalRecurringOrderNumber") + " and The shopping CartID = " + reader.FieldInt("ShoppingCartRecID") + "....<br/> ");
+                        }
                     }
             }
             return output;
         }
 
+        const string CheckoutContextSessionKey = "CheckoutContext";
 
+        public PersistedCheckoutContext LoadCheckoutContext(Customer customer)
+        {
+            var encryptedCheckoutContext = customer.ThisCustomerSession.Session(CheckoutContextSessionKey);
+            if (string.IsNullOrEmpty(encryptedCheckoutContext))
+                return new PersistedCheckoutContext(creditCard: null,
+                    payPalExpress: null,
+                    purchaseOrder: null,
+                    braintree: null,
+                    amazonPayments: null,
+                    termsAndConditionsAccepted: false,
+                    over13Checked: false,
+                    shippingEstimateDetails: null,
+                    offsiteRequiresBillingAddressId: null,
+                    offsiteRequiresShippingAddressId: null,
+                    email: null,
+                    selectedShippingMethodId: null);
+
+            var serializedCheckoutContext = Security.UnmungeString(encryptedCheckoutContext);
+            if (string.IsNullOrEmpty(serializedCheckoutContext))
+                return new PersistedCheckoutContext(creditCard: null,
+                    payPalExpress: null,
+                    purchaseOrder: null,
+                    braintree: null,
+                    amazonPayments: null,
+                    termsAndConditionsAccepted: false,
+                    over13Checked: false,
+                    shippingEstimateDetails: null,
+                    offsiteRequiresBillingAddressId: null,
+                    offsiteRequiresShippingAddressId: null,
+                    email: null,
+                    selectedShippingMethodId: null);
+
+            var checkoutContext = JsonConvert.DeserializeObject<PersistedCheckoutContext>(serializedCheckoutContext);
+            return checkoutContext;
+        }
         // main routine to process any active recurring order (can be subscription autobill or in-cart):
         public String ProcessRecurringOrder(int OriginalRecurringOrderNumber, string XID, DateTime PaymentTime, out int NewOrderNumber, int ShoppingCartRecID = 0)
         {
-            NewOrderNumber = 0;
             String status = AppLogic.ro_OK;
-            String RecurringSubscriptionID = String.Empty;
-            int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
-            Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
-            Order originalOrder = new Order(OriginalRecurringOrderNumber);
-            if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress)
+            NewOrderNumber = 0;
+            try
             {
-                int OrderNumber = AppLogic.GetNextOrderNumber();
-                RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
 
-                //we have to set the paymentmethod before processing a recurring order
-                Address useBillingAddress = new Address();
-                useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
-                useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
-                useBillingAddress.UpdateDB();
 
-                status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
-
-                if (status == AppLogic.ro_OK)
+                String RecurringSubscriptionID = String.Empty;
+                int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
+                Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
+                Order originalOrder = new Order(OriginalRecurringOrderNumber);
+                //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
+                if (cart.CartItems.Count != 0 && cart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
                 {
-                    NewOrderNumber = OrderNumber;
-                    if (!PaymentTime.Equals(DateTime.MinValue))
+                    int OrderNumber = AppLogic.GetNextOrderNumber();
+                    RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
+                    var persistedCheckoutContext = LoadCheckoutContext(cart.ThisCustomer);
+                    var gatewayToUse = AppLogic.ActivePaymentGatewayCleaned();
+                    //we have to set the paymentmethod before processing a recurring order
+                    Address useBillingAddress = new Address();
+                    useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+                    useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
+                    useBillingAddress.UpdateDB();
+                    if (useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
+                   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
                     {
-                        // update order record with actual time of transaction
-                        DB.ExecuteSQL("update orders set OrderDate=" + DB.DateQuote(PaymentTime)
-                            + ", CapturedOn=" + DB.DateQuote(PaymentTime)
-                            + " where OrderNumber=" + OrderNumber.ToString());
+
+                        var effectiveBillingAddress = new Address();
+                        effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+                        effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
+                        effectiveBillingAddress.CardNumber = string.Empty;
+                        effectiveBillingAddress.CardType = string.Empty;
+                        effectiveBillingAddress.CardExpirationMonth = string.Empty;
+                        effectiveBillingAddress.CardExpirationYear = string.Empty;
+                        effectiveBillingAddress.CardName = string.Empty;
+                        effectiveBillingAddress.CardStartDate = string.Empty;
+                        effectiveBillingAddress.CardIssueNumber = string.Empty;
+                        effectiveBillingAddress.UpdateDB();
+
+                        var transactionContext = new Dictionary<string, string>
+                {
+                    { "TENDER", "P" }
+                };
+
+                        gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
+                            ? Gateway.ro_GWPAYFLOWPRO
+                            : string.Empty;
+
+                        status = Gateway.MakeOrder(
+                           gatewayToUse,
+                           AppLogic.TransactionMode(),
+                           cart,
+                           OrderNumber,
+                           persistedCheckoutContext.PayPalExpress.Token,
+                           persistedCheckoutContext.PayPalExpress.PayerId,
+                           persistedCheckoutContext.PayPalExpress.Token,
+                           string.Empty,
+                           transactionContext);
+                    }
+                    else
+                    {
+                        status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
                     }
 
-                    if (AppLogic.AppConfigBool("Recurring.ClearIsNewFlag"))
+                    if (status == AppLogic.ro_OK)
                     {
-                        DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
-                    }
+                        NewOrderNumber = OrderNumber;
+                        if (!PaymentTime.Equals(DateTime.MinValue))
+                        {
+                            // update order record with actual time of transaction
+                            DB.ExecuteSQL("update orders set OrderDate=" + DB.DateQuote(PaymentTime)
+                                + ", CapturedOn=" + DB.DateQuote(PaymentTime)
+                                + " where OrderNumber=" + OrderNumber.ToString());
+                        }
 
-                    try
-                    {
-                        AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
+                        if (AppLogic.AppConfigBool("Recurring.ClearIsNewFlag"))
+                        {
+                            DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
+                        }
+
+                        try
+                        {
+                            AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
+                        }
+                        catch { }
                     }
-                    catch { }
                 }
-            }
-            else
-            {
-                status = "Recurring Cart Was Empty (Prior Processed?)";
-            }
+                else
+                {
+                    status = "Recurring Cart Was Empty (Prior Processed?)";
+                }
 
-            if (AppLogic.AppConfigBool("AuditLog.Enabled"))
-            {
-                StringBuilder sbDetails = new StringBuilder("Result=" + status);
-                sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
-                sbDetails.Append(", TransactionID=" + XID);
-                sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
-                AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
+                if (AppLogic.AppConfigBool("AuditLog.Enabled"))
+                {
+                    StringBuilder sbDetails = new StringBuilder("Result=" + status);
+                    sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
+                    sbDetails.Append(", TransactionID=" + XID);
+                    sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
+                    AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
+                }
+                return status;
             }
-            return status;
+            catch (Exception ex)
+            {
+                SysLog.LogMessage(String.Format("Process order error with order no: {0}", OriginalRecurringOrderNumber.ToString()), ex.ToString(),
+                                       MessageTypeEnum.Informational,
+                                       MessageSeverityEnum.Message);
+            }
+            return "Recurring Cart Was Empty (Prior Processed?)";
         }
 
         #region For Exe
@@ -148,61 +255,110 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             NewOrderNumber = 0;
             String status = AppLogic.ro_OK;
-            String RecurringSubscriptionID = String.Empty;
-            int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
-            Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, false, ShoppingCartRecID);
-            Order originalOrder = new Order(OriginalRecurringOrderNumber);
-            if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress)
+            try
             {
-                int OrderNumber = AppLogic.GetNextOrderNumber();
-                RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
 
-                //we have to set the paymentmethod before processing a recurring order
-                Address useBillingAddress = new Address();
-                useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
-                useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
-                useBillingAddress.UpdateDB();
 
-                status = Gateway.MakeRecurringOrderforExe(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
-
-                if (status == AppLogic.ro_OK)
+                String RecurringSubscriptionID = String.Empty;
+                int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
+                Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+                ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
+                Order originalOrder = new Order(OriginalRecurringOrderNumber);
+                //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
+                if (cart.CartItems.Count != 0)
                 {
-                    NewOrderNumber = OrderNumber;
-                    if (!PaymentTime.Equals(DateTime.MinValue))
+                    int OrderNumber = AppLogic.GetNextOrderNumber();
+                    RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
+                    var persistedCheckoutContext = LoadCheckoutContext(cart.ThisCustomer);
+                    var gatewayToUse = AppLogic.ActivePaymentGatewayCleaned();
+                    //we have to set the paymentmethod before processing a recurring order
+                    Address useBillingAddress = new Address();
+                    useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+                    useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
+                    useBillingAddress.UpdateDB();
+                    if (useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
+                   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
                     {
-                        // update order record with actual time of transaction
-                        DB.ExecuteSQL("update orders set OrderDate=" + DB.DateQuote(PaymentTime)
-                            + ", CapturedOn=" + DB.DateQuote(PaymentTime)
-                            + " where OrderNumber=" + OrderNumber.ToString());
-                    }
 
-                    if (AppLogic.AppConfigBool("Recurring.ClearIsNewFlag"))
-                    {
-                        DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
-                    }
+                        var effectiveBillingAddress = new Address();
+                        effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+                        effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
+                        effectiveBillingAddress.CardNumber = string.Empty;
+                        effectiveBillingAddress.CardType = string.Empty;
+                        effectiveBillingAddress.CardExpirationMonth = string.Empty;
+                        effectiveBillingAddress.CardExpirationYear = string.Empty;
+                        effectiveBillingAddress.CardName = string.Empty;
+                        effectiveBillingAddress.CardStartDate = string.Empty;
+                        effectiveBillingAddress.CardIssueNumber = string.Empty;
+                        effectiveBillingAddress.UpdateDB();
 
-                    try
-                    {
-                        AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
+                        var transactionContext = new Dictionary<string, string>
+                {
+                    { "TENDER", "P" }
+                };
+
+                        gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
+                            ? Gateway.ro_GWPAYFLOWPRO
+                            : string.Empty;
+
+                        status = Gateway.MakeOrder(
+                           gatewayToUse,
+                           AppLogic.TransactionMode(),
+                           cart,
+                           OrderNumber,
+                           persistedCheckoutContext.PayPalExpress.Token,
+                           persistedCheckoutContext.PayPalExpress.PayerId,
+                           persistedCheckoutContext.PayPalExpress.Token,
+                           string.Empty,
+                           transactionContext);
                     }
-                    catch { }
+                    status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+
+                    if (status == AppLogic.ro_OK)
+                    {
+                        NewOrderNumber = OrderNumber;
+                        if (!PaymentTime.Equals(DateTime.MinValue))
+                        {
+                            // update order record with actual time of transaction
+                            DB.ExecuteSQL("update orders set OrderDate=" + DB.DateQuote(PaymentTime)
+                                + ", CapturedOn=" + DB.DateQuote(PaymentTime)
+                                + " where OrderNumber=" + OrderNumber.ToString());
+                        }
+
+                        if (AppLogic.AppConfigBool("Recurring.ClearIsNewFlag"))
+                        {
+                            DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
+                        }
+
+                        try
+                        {
+                            AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
+                        }
+                        catch { }
+                    }
                 }
-            }
-            else
-            {
-                status = "Recurring Cart Was Empty (Prior Processed?)";
-            }
+                else
+                {
+                    status = "Recurring Cart Was Empty (Prior Processed?)";
+                }
 
-            if (AppLogic.AppConfigBool("AuditLog.Enabled"))
-            {
-                StringBuilder sbDetails = new StringBuilder("Result=" + status);
-                sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
-                sbDetails.Append(", TransactionID=" + XID);
-                sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
-                AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
+                if (AppLogic.AppConfigBool("AuditLog.Enabled"))
+                {
+                    StringBuilder sbDetails = new StringBuilder("Result=" + status);
+                    sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
+                    sbDetails.Append(", TransactionID=" + XID);
+                    sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
+                    AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
+                }
+                return status;
             }
-            return status;
+            catch (Exception ex)
+            {
+                SysLog.LogMessage(String.Format("Process order error with order no: {0}", OriginalRecurringOrderNumber.ToString()), ex.ToString(),
+                                       MessageTypeEnum.Informational,
+                                       MessageSeverityEnum.Message);
+            }
+            return "Recurring Cart Was Empty (Prior Processed?)";
         }
 
         #endregion
@@ -253,7 +409,7 @@ namespace AspDotNetStorefrontGateways.Processors
         }
 
         // main routine to cancel any active recurring order (can be subscription autobill or in-cart):
-        public String CancelRecurringOrder(int OriginalRecurringOrderNumber)
+        public String CancelRecurringOrder(int OriginalRecurringOrderNumber, int ShoppingCartRecID = 0)
         {
             String Status = AppLogic.ro_OK;
             if (OriginalRecurringOrderNumber != 0)
@@ -300,7 +456,15 @@ namespace AspDotNetStorefrontGateways.Processors
                 {
                     // now clean it up in the cart only if it cannot be restarted/reactivated
                     DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
-                    DB.ExecuteSQL(String.Format("delete from ShoppingCart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                    //DB.ExecuteSQL(String.Format("delete from ShoppingCart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                    if (ShoppingCartRecID > 0)
+                    {
+                        DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0} and ShoppingCartRecID={1}", OriginalRecurringOrderNumber.ToString(), ShoppingCartRecID));
+                    }
+                    else
+                    {
+                        DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                    }
 
                     // now notify customer of cancellation:
                     Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
@@ -367,7 +531,7 @@ namespace AspDotNetStorefrontGateways.Processors
             return Status;
         }
 
-        public string CancelPPECRecurringOrder(int OriginalOrderNumber, bool TriggeredByPayPal)
+        public string CancelPPECRecurringOrder(int OriginalOrderNumber, bool TriggeredByPayPal, int ShoppingCartRecID = 0)
         {
             String result = AppLogic.ro_OK;
             Order originalOrder = new Order(OriginalOrderNumber);
@@ -381,7 +545,10 @@ namespace AspDotNetStorefrontGateways.Processors
             {
                 //Cancel the recurring profile in the cart
                 DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalOrderNumber.ToString()));
-                DB.ExecuteSQL(String.Format("delete from ShoppingCart where OriginalRecurringOrderNumber={0}", OriginalOrderNumber.ToString()));
+                //DB.ExecuteSQL(String.Format("delete from ShoppingCart where OriginalRecurringOrderNumber={0}", OriginalOrderNumber.ToString()));
+
+                DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete = 1 where OriginalRecurringOrderNumber = {0} and ShoppingCartRecID = {1}", OriginalOrderNumber.ToString(), ShoppingCartRecID));
+
 
                 // now notify people of cancellation:
                 try

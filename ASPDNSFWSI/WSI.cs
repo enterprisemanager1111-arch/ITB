@@ -4981,7 +4981,7 @@ namespace AspDotNetStorefrontWSI
             Separator = AddXmlFieldToSQLFieldString("Phone", "Phone", node, sql, Separator, true, String.Empty);
             Separator = AddXmlFieldToSQLFieldString("FAX", "FAX", node, sql, Separator, true, String.Empty);
             Separator = AddXmlFieldToSQLFieldString("CouponCode", "CouponCode", node, sql, Separator, true, String.Empty);
-            Separator = AddXmlFieldToSQLFieldBool("OkToEMail", "OkToEMail", node, sql, Separator, false);
+            Separator = AddXmlFieldToSQLFieldBool("OkToEMail", "OkToEMail", node, sql, Separator, true);
             Separator = AddXmlFieldToSQLFieldInt("IsAdmin", "IsAdmin", node, sql, Separator, 0);
             Separator = AddXmlFieldToSQLFieldString("LocaleSetting", "LocaleSetting", node, sql, Separator, true, Localization.GetDefaultLocale());
             Separator = AddXmlFieldToSQLFieldString("CurrencySetting", "CurrencySetting", node, sql, Separator, true, Localization.GetPrimaryCurrency());
@@ -7599,6 +7599,8 @@ namespace AspDotNetStorefrontWSI
                             ShippedOn = System.DateTime.Now;
                         }
                         Status = Gateway.OrderManagement_MarkAsShipped(ord, m_ThisCustomer.LocaleSetting, XmlCommon.XmlAttribute(node, "ShippedCarrier"), XmlCommon.XmlAttribute(node, "TrackingNumber"), ShippedOn);
+                        //Autocapturing uncomment this if you want to start autocapturing when order mark as shipped
+                        Gateway.OrderManagement_DoCapture(ord);
                         Results.WriteXml(String.Format(" Status=\"{0}\">", XmlCommon.XmlEncodeAttribute(Status)));
                         break;
                     case OrderManagementActionEnum.SetTracking:

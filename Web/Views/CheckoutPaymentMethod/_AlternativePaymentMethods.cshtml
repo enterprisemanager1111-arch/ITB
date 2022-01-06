@@ -1,6 +1,6 @@
 ﻿@model PaymentMethodRenderModel
 
-@if(!Model.PaymentMethodComplete && Model.AlternatePaymentOptions.Any())
+@if(!Model.PaymentMethodComplete && Model.AlternatePaymentOptions.Any() && Model.IsRecurring)
 {
 	<div class="alternative-payment-methods">
 		@foreach(var paymentMethod in Model.AlternatePaymentOptions)

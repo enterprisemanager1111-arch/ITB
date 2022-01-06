@@ -1251,6 +1251,13 @@
     <Compile Include="vetadm\printreceipts.aspx.designer.cs">
       <DependentUpon>printreceipts.aspx</DependentUpon>
     </Compile>
+    <Compile Include="vetadm\productc.aspx.cs">
+      <DependentUpon>productc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\productc.aspx.designer.cs">
+      <DependentUpon>productc.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\product.aspx.cs">
       <DependentUpon>product.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2007,6 +2014,7 @@
     <Content Include="vetadm\PageNotFound.aspx" />
     <Content Include="vetadm\paypalreauthorder.aspx" />
     <Content Include="vetadm\printreceipts.aspx" />
+    <Content Include="vetadm\productc.aspx" />
     <Content Include="vetadm\product.aspx" />
     <Content Include="vetadm\products.aspx" />
     <Content Include="vetadm\producttype.aspx" />
@@ -2322,13 +2330,14 @@
     <Content Include="HL_remote\rxPopup_files\gothic.ttf" />
     <Content Include="HL_remote\rxPopup_files\gothic.woff" />
     <Content Include="images\HVSRXForm_bak.pdf" />
-    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
     <Content Include="rxPopup_files\gothic.eot" />
     <Content Include="rxPopup_files\gothic.ttf" />
     <Content Include="rxPopup_files\gothic.woff" />
+    <None Include="Properties\PublishProfiles\moco-stage.pubxml" />
+    <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\datetimepicker_css.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
@@ -2623,6 +2632,7 @@
     <Content Include="ImportFileSamples\ExcelImport.xls" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Topics\tokens.html" />
+    <Content Include="Views\CommingSoon.html" />
     <Content Include="Views\Entity\c-template.ascx" />
     <Content Include="Views\XmlPackage\Detail.cshtml">
       <SubType>Code</SubType>
@@ -2850,6 +2860,7 @@
     <Content Include="Views\CheckoutAddress\_AddressEdit.cshtml" />
     <Content Include="Views\Address\_Detail.cshtml" />
     <Content Include="Views\Search\InstaSearch.cshtml" />
+    <Content Include="Views\Search\SearchSpring.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

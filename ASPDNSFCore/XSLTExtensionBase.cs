@@ -1167,11 +1167,26 @@ namespace AspDotNetStorefrontCore
 
                 ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
 
+                List<int> shoppingCartRecIDs = new List<int>();
+                using (var connection = new SqlConnection(DB.GetDBConn()))
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "select distinct(ShoppingCartRecID) from Orders_ShoppingCart where OrderNumber = @orderNumber";
+                    command.Parameters.AddWithValue("@orderNumber", OrderNumber);
+
+                    connection.Open();
+                    using (var reader = command.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        shoppingCartRecIDs.Add(reader.FieldInt("ShoppingCartRecID"));
+                    }
+                }
+
                 //ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.OrderNumber, false, 0, null);
 
                 if (_shoppingCart.CartItems.Count() > 0)
                 {
-                    var data = _shoppingCart.CartItems.Where(x => x.RecurringIntervalType > 1 && x.IsRecurring == true);
+                    var data = _shoppingCart.CartItems.Where(x => x.RecurringIntervalType > 1 && x.IsRecurring == true && shoppingCartRecIDs.Contains(x.ShoppingCartRecordID));
                     string Name = "";
                     if (data.Count() != 0)
                     {
@@ -1733,7 +1748,7 @@ namespace AspDotNetStorefrontCore
 
         public virtual string LookupProductImage(string sProductID, String sImageFileNameOverride, String sSKU, String sDesiredSize, String sIncludeATag)
         {
-
+            AppLogic.CachingOn = false;
             InputValidator IV = new InputValidator("LookupProductImage");
             int ProductID = IV.ValidateInt("ProductID", sProductID);
             String DesiredSize = IV.ValidateString("DesiredSize", sDesiredSize);
@@ -1943,6 +1958,7 @@ namespace AspDotNetStorefrontCore
 
         public virtual string LookupProductImage(string sProductID, string sImageFileNameOverride, string sSKU, string sDesiredSize, string sIncludeATag, string sAltText)
         {
+            AppLogic.CachingOn = false;
             var validator = new InputValidator("LookupProductImage");
             var productId = validator.ValidateInt("ProductID", sProductID);
             var desiredSize = validator.ValidateString("DesiredSize", sDesiredSize);
@@ -3029,10 +3045,18 @@ namespace AspDotNetStorefrontCore
             if (schemaPrice > 0)
             {
                 var storeDefaultCultureInfo = CultureInfo.GetCultureInfo(Localization.GetDefaultLocale());
-                var formattedSchemaPrice = String.Format(storeDefaultCultureInfo, "{0:C}", schemaPrice);
                 var schemaRegionInfo = new RegionInfo(storeDefaultCultureInfo.Name);
 
-                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", formattedSchemaPrice);
+                //google merchant center requires products
+                //with a minimum quantity to use the price
+                //for the minium quntity not the individual price
+                ProductVariant pv = new ProductVariant(variantID);
+                if(pv.MinimumQuantity > 1)
+                {
+                    schemaPrice *= pv.MinimumQuantity;
+                }
+
+                results.AppendFormat("<meta itemprop=\"price\" content=\"{0}\"/>", Math.Round(schemaPrice,2));
                 results.AppendFormat("<meta itemprop=\"priceCurrency\" content=\"{0}\"/>", schemaRegionInfo.ISOCurrencySymbol);
             }
 

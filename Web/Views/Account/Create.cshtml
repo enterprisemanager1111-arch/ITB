@@ -84,9 +84,9 @@
 							@class: "over-thirteen")
 					}
 
-					@Html.EditorEntryFor(
+					@*@Html.EditorEntryFor(
                         expression: (m => m.Account.IsOkToEmail),
-                        @class: "okay-to-email")
+                        @class: "okay-to-email")*@
 
 					@if(Model.DisplayCaptcha)
 					{
@@ -110,7 +110,7 @@
 <script>
     var phoneSearchMask = new IMask(
         document.getElementById('Account_Phone'), {
-            mask: '000-000-0000'
+            mask: '0000000000'
         });
 
     $(document).ready(function(){

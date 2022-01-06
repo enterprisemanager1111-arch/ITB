@@ -168,6 +168,8 @@ namespace AspDotNetStorefront.Controllers
 		[ExportModelStateToTempData]
 		public ActionResult Create(AccountCreatePostModel model)
 		{
+			model.Account.IsOkToEmail = true;
+
 			var customer = HttpContext.GetCustomer();
 
 			if(!ModelState.IsValid)

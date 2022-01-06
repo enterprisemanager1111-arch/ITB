@@ -20,6 +20,9 @@ namespace AspDotNetStorefrontAdmin
     /// </summary>
     public partial class recurringorder : AspDotNetStorefront.Admin.AdminPageBase
     {
+        private int OrderNumber { get; set; }
+        private List<PrescriptionToFax> FaxedPrescriptions { get; set; }
+        private List<PrescriptionToFaxHistory> PrescriptionFaxes { get; set; }
         int OriginalRecurringOrderNumber = 0;
         int ShoppingCartRecID = 0;
         Customer OrderCustomer;
@@ -42,7 +45,7 @@ namespace AspDotNetStorefrontAdmin
 
             if (OriginalRecurringOrderNumber == 0)
                 Response.Redirect("recurringorders.aspx");
-
+            OrderNumber = OriginalRecurringOrderNumber;
             OrderCustomer = new Customer(GetRecurringCartCustomerId());
 
             //if (OrderCustomer.IsAdminUser && !ThisCustomer.IsAdminSuperUser)
@@ -89,7 +92,7 @@ namespace AspDotNetStorefrontAdmin
                 addressFrame.Src = String.Format("editaddressrecurring.aspx?addressid={0}&originalrecurringordernumber={1}", OrderCustomer.PrimaryBillingAddressID, OriginalRecurringOrderNumber);
 
                 bool isPPECorder = (recurringOrder.PaymentMethod == AppLogic.ro_PMPayPalExpress);
-                btnProcess.Visible = !isPPECorder;
+                //btnProcess.Visible = !isPPECorder;//CommentedOn_10072020
                 divAddressInfo.Visible = !isPPECorder;
 
                 //RecurringSubscriptionID means order already processed on the gateway so we can't change it
@@ -117,6 +120,46 @@ namespace AspDotNetStorefrontAdmin
                     btnUpdate.Enabled = false;
                 }
             }
+            SetupFaxDisplay();
+        }
+
+        void SetupFaxDisplay()
+        {
+            divFaxInfo.Visible = false;
+            divPrescriptionsToFax.Visible = false;
+            if (OrderNumber > 0)
+            {
+                FaxedPrescriptions = PrescriptionToFax.GetPrescriptionsToFax(OrderNumber.ToString());
+                PrescriptionFaxes = PrescriptionToFaxHistory.GetPrescriptionToFaxHistory(OrderNumber.ToString());
+                if (FaxedPrescriptions != null && FaxedPrescriptions.Any())
+                {
+                    divFaxInfo.Visible = true;
+                    divPrescriptionsToFax.Visible = true;
+                    //lblCountFaxesSent.Text = FaxedPrescriptions.CountFaxesSent.ToString();
+                    //lblLastDateFaxSent.Text = FaxedPrescriptions.LastDateFaxSent.ToString("MM/dd/yyyy");
+                    //btnStopFaxes.Visible = !FaxedPrescriptions.StopFaxes;
+                    //lblFaxesStopped.Visible = FaxedPrescriptions.StopFaxes;
+                    lstPrescriptions.DataSource = FaxedPrescriptions;
+                    lstPrescriptions.DataBind();
+
+                    var faxedRecordsAvailable = PrescriptionFaxes != null && PrescriptionFaxes.Any();
+                    faxesGrid.Visible = faxedRecordsAvailable;
+                    if (faxedRecordsAvailable)
+                    {
+                        faxesGrid.DataSource = PrescriptionFaxes;
+                        faxesGrid.DataBind();
+                    }
+                }
+            }
+        }
+
+        protected void btnStopFax_OnClick(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+            var prescriptionToFaxId = Convert.ToInt32(btn.CommandArgument);
+
+            PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
+            SetupFaxDisplay();
         }
 
         private int GetRecurringCartCustomerId()
@@ -173,9 +216,9 @@ namespace AspDotNetStorefrontAdmin
 
                 if (originalOrder.PaymentMethod == AppLogic.ro_PMPayPalExpress
                     && PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayPalExpress)
-                    result = recurringOrderManager.CancelPPECRecurringOrder(originalOrder.OrderNumber, false);
+                    result = recurringOrderManager.CancelPPECRecurringOrder(originalOrder.OrderNumber, false, ShoppingCartRecID);
                 else
-                    result = recurringOrderManager.CancelRecurringOrder(originalOrder.OrderNumber);
+                    result = recurringOrderManager.CancelRecurringOrder(originalOrder.OrderNumber, ShoppingCartRecID);
 
                 if (result == AppLogic.ro_OK)
                     AlertMessage.PushAlertMessage("admin.recurringorder.OrderCancelSuccess".StringResource(), AspDotNetStorefrontControls.AlertMessage.AlertType.Success);
@@ -198,7 +241,7 @@ namespace AspDotNetStorefrontAdmin
                 AlertMessage.PushAlertMessage(message, (message == AppLogic.ro_OK)
                     ? AspDotNetStorefrontControls.AlertMessage.AlertType.Success
                     : AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
-                Response.Redirect("recurringorder.aspx?originalorderid=" + OriginalRecurringOrderNumber+ "&shoppingrecid="+ShoppingCartRecID);
+                Response.Redirect("recurringorder.aspx?originalorderid=" + OriginalRecurringOrderNumber + "&shoppingrecid=" + ShoppingCartRecID);
             }
         }
 
@@ -238,14 +281,15 @@ namespace AspDotNetStorefrontAdmin
                 string body = AppLogic.GetHtmlTemplate("RecurringOrder");
                 body = body.Replace("%MESSAGE%", "admin.recurringorder.OrderUpdateSuccess".StringResource())
                     .Replace("%NAME%", string.Format("{0} {1}", ThisCustomer.FirstName, ThisCustomer.LastName))
+                    .Replace("%ORDERNUMBER%", OriginalRecurringOrderNumber.ToString())
                     .Replace("%NEXTSHIPMENTDATE%", newShipDate.ToShortDateString())
                     .Replace("%INTERVAL%", ddIntervalType.SelectedItem.Text);
 
-                /*Update email for recurring orders.*/
+                /*Update email for recurring orders. */
 
                 AppLogic.SendMail(
                     subject: "admin.recurringorder.OrderUpdateSuccess".StringResource(),
-                    body: AppLogic.GetHtmlTemplate("RecurringOrder"),
+                    body: body,
                     useHtml: true,
                     fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
                     fromName: AppLogic.AppConfig("GotOrderEMailFromName"),

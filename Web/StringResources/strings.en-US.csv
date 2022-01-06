@@ -353,6 +353,7 @@ checkout.wallet.expires, Expires,1
 checkout.wallet.instruction, Or select a payment type from your wallet.,1
 checkout.wallet.required, You need to select a payment type.,1
 checkout.wallet.save,Save to your wallet?,1
+checkout.creditcard.isrecurring,This is for testing,1
 checkoutaddress.chooseabillingaddress,Choose a billing address,1
 checkoutaddress.chooseabillingandshippingaddress,Choose your shipping and billing address,1
 checkoutaddress.chooseashippingaddress,Choose a shipping address,1
@@ -1011,6 +1012,7 @@ shoppingcart.cs.2,SKU,1
 shoppingcart.cs.20,Please make sure you have ordered at least {0} items - any {1} items from our site - before checking out.,1
 shoppingcart.cs.200,Discounts:,1
 shoppingcart.cs.201,Order Discounts:,1
+shoppingcart.cs.202,Order Discounts:,1
 shoppingcart.cs.24,Your MicroPay Balance is: {0},1
 shoppingcart.cs.25,Customization Text:,1
 shoppingcart.cs.3,Quantity,1

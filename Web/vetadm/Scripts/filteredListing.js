@@ -180,6 +180,7 @@ var FilteredListing = (function($) {
 				location.search = queryString
 					.remove(pagingStartQueryKey)	// Reset page index on filter
 					.toString();
+				debugger
 			}
 		}
 

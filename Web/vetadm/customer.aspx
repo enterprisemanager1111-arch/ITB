@@ -147,9 +147,14 @@
 			<div class="row form-group">
 				<div class="col-sm-3">				
 					<span class="text-danger">*</span><asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.customer.Phone %>" />
+					<br />
+					<asp:Literal runat="server" Text="Phone Format : xxxxxxxxxx" />
 				</div>
 				<div class="col-sm-3">
-					<asp:TextBox runat="server" ID="txtPhone" CssClass="form-control" MaxLength="20" />
+					<asp:TextBox runat="server" ID="txtPhone" CssClass="form-control" MaxLength="10" onkeypress="return allowOnlyNumber(event);" />
+					<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" CssClass="text-danger"
+						ValidationGroup="vldMain" Display="Dynamic" ControlToValidate="txtPhone" ErrorMessage="Phone number is not in proper format."  
+ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>  
 					<asp:RequiredFieldValidator runat="server"
 						CssClass="text-danger"
 						ValidationGroup="vldMain"

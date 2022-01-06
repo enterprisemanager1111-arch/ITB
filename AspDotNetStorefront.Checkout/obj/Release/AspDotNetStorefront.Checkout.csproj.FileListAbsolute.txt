@@ -207,3 +207,46 @@ C:\Heartland Vet Supply\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStoref
 C:\Heartland Vet Supply\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.csprojResolveAssemblyReference.cache
 C:\Heartland Vet Supply\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.dll
 C:\Heartland Vet Supply\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefront.Checkout.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefront.Checkout.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontCore.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontGateways.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Microsoft.Web.Infrastructure.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Newtonsoft.Json.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Helpers.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Mvc.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.Deployment.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.Razor.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\itextsharp.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Avalara.AvaTax.Adapter.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\CMPCDotNet.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\ASPDNSFEncrypt.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\ExcelWrapper.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Dapper.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\GatewayAmazonPayments.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\GemBox.Spreadsheet.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\OffAmazonPaymentsService.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontCore.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontCore.dll.config
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontGateways.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontGateways.dll.config
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Newtonsoft.Json.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Helpers.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Mvc.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.Deployment.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\System.Web.WebPages.Razor.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\Dapper.xml
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\GatewayAmazonPayments.pdb
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontCore.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\bin\Release\AspDotNetStorefrontGateways.XmlSerializers.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.csprojAssemblyReference.cache
+C:\Backup\Code\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.csproj.CoreCompileInputs.cache
+C:\Backup\Code\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.csproj.CopyComplete
+C:\Backup\Code\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.dll
+C:\Backup\Code\AspDotNetStorefront.Checkout\obj\Release\AspDotNetStorefront.Checkout.pdb

@@ -90,7 +90,7 @@ namespace AspDotNetStorefront.Promotions
                     break;
             }
 
-            if (discountContext.OrderTotal + retVal.OrderTotal < 0)
+            if ((discountContext.OrderTotal + retVal.OrderTotal) < 0)
                 retVal.OrderTotal = discountContext.OrderTotal * -1;
 
             return retVal;

@@ -50,6 +50,7 @@ namespace AspDotNetStorefront.Controllers
         [HttpPost]
         public async Task<JsonResult> SendAutomatedFaxes(AutomatedFaxesRequest request)
         {
+            SysLog.LogMessage("SendAutomatedFaxes Recieved", null != request ? request.AccessCode : string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
             if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
 
@@ -65,40 +66,40 @@ namespace AspDotNetStorefront.Controllers
                     try
                     {
                         var fax = p.VeterinaryFax;
-                        MultipartFormDataContent requestForm = AppLogic.CreateRXRequestForm(p.VeterinaryName,
-                            p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
-                            p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
-                            p.PetMedications, p.PetConditions, p.PetAllergies,
-                            p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
-
-                        if (requestForm != null)
+                        if (!string.IsNullOrEmpty(p.VeterinaryFax))
                         {
-                            p.VeterinaryFax = Regex.Replace(p.VeterinaryFax, "[^0-9]", "");
-                            if (!p.VeterinaryFax.StartsWith("1"))
-                            {
-                                p.VeterinaryFax = "1" + p.VeterinaryFax;
-                            }
+                            RxRequestFormApiData requestForm = AppLogic.CreateRXRequestFormApiData(p.VeterinaryName,
+                                p.OrderNumber, p.VeterinaryPhone, p.VeterinaryFax,
+                                p.CustomerName, p.Prescription, p.PrescriptionQuantity, p.PetName, p.PetSpecies,
+                                p.PetMedications, p.PetConditions, p.PetAllergies,
+                                p.ShippingAddress, p.OrderDate, p.PetDOB, p.PetWeight);
 
-                            var sFaxResponse =
-                                await AppLogic.SendSecureFaxReturnResponse(p.VeterinaryName, p.VeterinaryFax,
-                                    requestForm);
-
-                            if (sFaxResponse != null)
+                            if (requestForm != null)
                             {
-                                if (p.StopFaxes == false) 
+                                var sFaxResponse = await AppLogic.SrFax_Queue_Fax_With_Response(requestForm);
+
+                                if (sFaxResponse != null)
                                 {
-                                    AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
+                                    if (p.StopFaxes == false)
+                                    {
+                                        AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
+                                    }
+
+                                    response.FaxNumbersSent.Add(p.VeterinaryFax);
+                                    PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
+                                    PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
+                                        sFaxResponse.Message, fax, p.Prescription);
                                 }
-                         
-                                response.FaxNumbersSent.Add(p.VeterinaryFax);
-                                PrescriptionToFax.UpdateFaxSent(p.OrderNumber, ++p.CountFaxesSent, DateTime.Now);
-                                PrescriptionToFaxHistory.Insert(p.OrderNumber, sFaxResponse.SendFaxQueueId,
-                                sFaxResponse.Message, fax, p.Prescription);
+                            }
+                            else
+                            {
+                                SysLog.LogMessage("RxRequestFormApiData NULL", $"OrderNumber: {p.OrderNumber}", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
                             }
                         }
                     }
                     catch (Exception ex)
                     {
+                        SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                         response.Result = ex.Message;
                         break;
                     }
@@ -119,18 +120,29 @@ namespace AspDotNetStorefront.Controllers
             if (prescriptionsToFax != null && prescriptionsToFax.Any())
             {
                 var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
-                if (sFaxResponse != null && sFaxResponse.isSuccess)
+                if (sFaxResponse != null && sFaxResponse.IsSuccess)
                 {
                     foreach (var p in prescriptionsToFax)
                     {
                         try
                         {
-                            var faxResponse = sFaxResponse.OutboundFaxItems.FirstOrDefault(f =>
-                                f.SendFaxQueueId.Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+                            var faxResponse = sFaxResponse.Result.FirstOrDefault(f => 
+                                !string.IsNullOrWhiteSpace(f.SendFaxQueueId()) &&
+                                f.SendFaxQueueId().Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+
                             if (faxResponse != null)
                             {
-                                response.FaxNumbersSent.Add(faxResponse.RecipientFax);
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId, faxResponse.ResultMessage);
+                                response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
+                                string note = "OK";
+                                if (!string.IsNullOrWhiteSpace(faxResponse.ErrorCode))
+                                {
+                                    note = $"[ErrorCode:{faxResponse.ErrorCode}]-[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                else if (!faxResponse.SentStatus.EqualsIgnoreCase("Sent"))
+                                {
+                                    note = $"[SentStatus:{faxResponse.SentStatus}]";
+                                }
+                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), note);
                             }
                         }
                         catch (Exception ex)
@@ -206,13 +218,18 @@ namespace AspDotNetStorefront.Controllers
 
             XmlSerializer serializer = new XmlSerializer(typeof(Sliders));
             Sliders homeSliders;
-            using (TextReader reader = new StringReader(homeSlidersXML.ContentsRAW))
+            if (homeSlidersXML.ContentsRAW != string.Empty)
             {
-                homeSliders = (Sliders)serializer.Deserialize(reader);
+                using (TextReader reader = new StringReader(homeSlidersXML.ContentsRAW))
+                {
+                    homeSliders = (Sliders)serializer.Deserialize(reader);
+                }
+                var homeSlidersJson = JsonConvert.SerializeObject(homeSliders);
+                return Content(homeSlidersJson, contentType: "application/json");
             }
 
-            var homeSlidersJson = JsonConvert.SerializeObject(homeSliders);
-            return Content(homeSlidersJson, contentType: "application/json");
+
+            return Content(null, contentType: "application/json");
         }
     }
 

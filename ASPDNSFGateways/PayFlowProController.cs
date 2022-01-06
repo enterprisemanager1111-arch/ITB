@@ -426,7 +426,7 @@ namespace AspDotNetStorefrontGateways.Processors
                     phone: !string.IsNullOrEmpty(CommonLogic.ExtractToken(curString, "PHONENUM=", "&"))
                         ? CommonLogic.ExtractToken(curString, "PHONENUM=", "&")
                         : string.Empty,
-                    okToEmail: false
+                    okToEmail: true
                     );
 
                 //Use the address from PayPal

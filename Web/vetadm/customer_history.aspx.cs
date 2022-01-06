@@ -5,6 +5,8 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Web.Mvc;
 using AspDotNetStorefront.Routing;
@@ -28,10 +30,14 @@ namespace AspDotNetStorefrontAdmin
 			Response.Expires = 0;
 			Response.AddHeader("pragma", "no-cache");
 			int targetCustomerId = CommonLogic.QueryStringUSInt("CustomerID");
+			int DeleteRecurringOrderNumber = CommonLogic.QueryStringUSInt("DeleteID");
 
 			if (targetCustomerId == 0)
 			{
-				Response.Redirect(AppLogic.AdminLinkUrl("customers.aspx"));
+				if (DeleteRecurringOrderNumber == 0)
+				{
+					Response.Redirect(AppLogic.AdminLinkUrl("customers.aspx"));
+				}
 			}
 
 			TargetCustomer = new Customer(targetCustomerId, true);
@@ -150,7 +156,7 @@ namespace AspDotNetStorefrontAdmin
 					using (var dbconn = DB.dbConn())
 					{
 						dbconn.Open();
-						using (var rsr = DB.GetRS("Select distinct OriginalRecurringOrderNumber from ShoppingCart   with (NOLOCK)  where CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and CustomerID=" + TargetCustomer.CustomerID.ToString() + " order by OriginalRecurringOrderNumber desc", dbconn))
+						using (var rsr = DB.GetRS("Select distinct OriginalRecurringOrderNumber from ShoppingCart   with (NOLOCK)  where IsDelete is NULL and RecurringIntervalType != 1 and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and CustomerID=" + TargetCustomer.CustomerID.ToString() + " order by OriginalRecurringOrderNumber desc", dbconn))
 						{
 							while (rsr.Read())
 							{
@@ -231,6 +237,10 @@ namespace AspDotNetStorefrontAdmin
 				}
 				writer.Append("</tr>\n");
 
+
+				List<Dictionary<string, string>> paymentMethods = new List<Dictionary<string, string>>();
+				Dictionary<string, string> myDict =
+		   new Dictionary<string, string>();
 				using (var dbconn = DB.dbConn())
 				{
 					dbconn.Open();
@@ -241,14 +251,18 @@ namespace AspDotNetStorefrontAdmin
 						while (rs.Read())
 						{
 							String PaymentStatus = String.Empty;
+							myDict =new Dictionary<string, string>();
 							if (DB.RSField(rs, "PaymentMethod").Length != 0)
 							{
 								PaymentStatus = AppLogic.GetString("admin.order.PaymentMethod", SkinID, LocaleSetting) + " " + DB.RSField(rs, "PaymentMethod") + "<br/>";
+								myDict.Add(DB.RSFieldInt(rs, "OrderNumber").ToString(), PaymentStatus);
 							}
 							else
 							{
 								PaymentStatus = AppLogic.GetString("admin.order.PaymentMethod", SkinID, LocaleSetting) + " " + CommonLogic.IIF(DB.RSField(rs, "CardNumber").StartsWith(AppLogic.ro_PMPayPal, StringComparison.InvariantCultureIgnoreCase), AppLogic.ro_PMPayPal, "Credit Card") + "<br/>";
+								myDict.Add(DB.RSFieldInt(rs, "OrderNumber").ToString(), PaymentStatus);
 							}
+							paymentMethods.Add(myDict);
 
 							if (DB.RSField(rs, "RecurringSubscriptionID").Length > 0 && DB.RSField(rs, "PaymentGateway") == AspDotNetStorefrontGateways.Gateway.ro_GWPAYFLOWPRO)
 							{ // include link to recurringgatewaydetails.aspx for live gateway status 
@@ -350,6 +364,40 @@ namespace AspDotNetStorefrontAdmin
 						}
 					}
 				}
+
+
+				#region Deleted recurring order
+				using (var dbconn = DB.dbConn())
+				{
+					dbconn.Open();
+					using (var rs = DB.GetRS("Select OriginalRecurringOrderNumber,ProductPrice,CreatedOn from ShoppingCart   with (NOLOCK)  where IsDelete=1 and CartType=" + ((int)CartTypeEnum.RecurringCart).ToString() + " and CustomerID=" + TargetCustomer.CustomerID.ToString() + " order by OriginalRecurringOrderNumber desc", dbconn))
+					{
+						while (rs.Read())
+						{
+							var PaymentStatus = paymentMethods.Where(x => x.Keys.Contains(DB.RSFieldInt(rs, "OriginalRecurringOrderNumber").ToString()));
+                           
+							writer.Append("<tr>\n");
+							writer.Append("<td>" + DB.RSFieldInt(rs, "OriginalRecurringOrderNumber") + "&nbsp;<br/><br/> REC" + "</td>");
+							writer.Append("<td>" + Localization.ToNativeDateTimeString(DB.RSFieldDateTime(rs, "CreatedOn")));
+							writer.Append("</td>");
+							foreach (Dictionary<string, string> item in PaymentStatus)
+							{
+								writer.Append("<td>" + item.FirstOrDefault().Value + "&nbsp;" + "</td>");
+							}
+							
+							writer.Append("<td>&nbsp;</td>");
+							writer.Append("<td>" + ThisCustomer.CurrencyString(DB.RSFieldDecimal(rs, "ProductPrice")) + "</td>");
+							writer.Append("<td>&nbsp;</td>");
+							writer.Append("</tr>\n");
+							N++;
+						}
+					}
+				}
+				#endregion
+
+
+
+
 				writer.Append("</table>\n");
 				if (N == 0)
 				{

@@ -34,3 +34,15 @@ G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyRefer
 G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
 G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.dll
 G:\FuckedUp_HVS_Source\ITB\XsltObjects\obj\Debug\XsltObjects.pdb
+C:\Inetpub\HVRX\XsltObjects\bin\Debug\XsltObjects.dll
+C:\Inetpub\HVRX\XsltObjects\bin\Debug\XsltObjects.pdb
+C:\Inetpub\HVRX\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyReference.cache
+C:\Inetpub\HVRX\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
+C:\Inetpub\HVRX\XsltObjects\obj\Debug\XsltObjects.dll
+C:\Inetpub\HVRX\XsltObjects\obj\Debug\XsltObjects.pdb
+C:\Backup\Code\XsltObjects\bin\Debug\XsltObjects.dll
+C:\Backup\Code\XsltObjects\bin\Debug\XsltObjects.pdb
+C:\Backup\Code\XsltObjects\obj\Debug\XsltObjects.csproj.CoreCompileInputs.cache
+C:\Backup\Code\XsltObjects\obj\Debug\XsltObjects.dll
+C:\Backup\Code\XsltObjects\obj\Debug\XsltObjects.pdb
+C:\Backup\Code\XsltObjects\obj\Debug\XsltObjects.csprojAssemblyReference.cache
