@@ -76,7 +76,7 @@ namespace AspDotNetStorefront
                             decimal ProductPrice = DB.RSFieldDecimal(rs, "Price");
                             int Quantity = DB.RSFieldInt(rs, "Quantity");
                             decimal productTotalPrice = ProductPrice * Quantity;
-                            decimal Discount = (productTotalPrice * 5) / 100;
+                            decimal Discount = (productTotalPrice * 10) / 100;
                             try
                             {
                                 //str.Add(new ReminderEmail
@@ -112,7 +112,7 @@ namespace AspDotNetStorefront
                                         <br/>
                                         <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
                                         <br/>
-                                        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reorder the same products while also offering a 5 % discount on every shipment.Your Auto Reship is due to process in 1 week.If the credit card on file or your address has changed, please call customer service at 800 - 934 - 9398.Contact us if you need to make a change to or cancel your refill. Please reference your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
+                                        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reorder the same products while also offering a 10 % discount on every shipment. Your Auto Reship is due to process in 1 week. If the credit card on file or your address has changed, please call customer service at 800-934-9398. Contact us if you need to make a change to or cancel your reship. Please reference your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
                                         <br/>
                                         <p>Your next charge including shipping is below:</p>
                                         <p style='color: red;'>Item name (" + ProductName + @"): " + string.Format("${0:0.00}", ProductPrice) + @" </p>

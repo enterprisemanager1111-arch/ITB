@@ -80,7 +80,7 @@ namespace AspDotNetStorefront.Controllers
 
                                 if (sFaxResponse != null)
                                 {
-                                    if (!p.StopFaxes == false)
+                                    if (p.StopFaxes == false)
                                     {
                                         AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
                                     }

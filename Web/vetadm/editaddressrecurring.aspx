@@ -42,7 +42,10 @@
 						<asp:Label ID="lblCreateaccountaspx37" AssociatedControlID="txtPhone" runat="server" Text="<%$ Tokens: StringResource, address.cs.4%>" />
 					</div>
 					<div class="col-sm-3">
-						<asp:TextBox ID="txtPhone" MaxLength="25" runat="server" class="text-md" />
+						<asp:TextBox ID="txtPhone" MaxLength="10" runat="server" class="text-md" onkeypress="return allowOnlyNumber(event);" />
+						<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" CssClass="text-danger"
+						ValidationGroup="vldMain" Display="Dynamic" ControlToValidate="txtPhone" ErrorMessage="Phone number is not in proper format."  
+ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>
 						<asp:RequiredFieldValidator ID="valReqPhone" ValidationGroup="addressSave" ControlToValidate="txtPhone" runat="server" Display="Dynamic" CssClass="text-danger validator-error-adjustments" ErrorMessage="<%$ Tokens: StringResource, address.cs.15%>" />
 					</div>
 				</div>
@@ -137,5 +140,13 @@
 			</div>
 		</asp:Panel>
 	</form>
+	<script type="text/javascript">
+        function allowOnlyNumber(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+</script>
 </body>
 </html>
