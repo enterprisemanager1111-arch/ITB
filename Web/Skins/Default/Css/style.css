@@ -2073,6 +2073,7 @@ a {
 }
 
 #search-box {
+    z-index:inherit !important;
     width: 98%;
     height: 22px;
     background-color: white !important;

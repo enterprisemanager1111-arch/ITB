@@ -341,3 +341,12 @@ healthchecksdb
 *.pdb
 *.dll
 *.config
+.vs/
+Web/Web.csproj.user
+XsltObjects/obj/Release/XsltObjects.csproj.CoreCompileInputs.cache
+Web/obj/Release/Web.csproj.FileListAbsolute.txt
+Web/images/appstart.log
+.vs/config/applicationhost.config
+.vs/AspDotNetStorefront/v15/.suo
+Web/obj/Release/Web.csproj.FileListAbsolute.txt
+XsltObjects/obj/Release/XsltObjects.csproj.CoreCompileInputs.cache
