@@ -61,7 +61,7 @@ public partial class GMCFeed : System.Web.UI.Page
                 }
             }
 
-            sb.AppendLine("<link>" + GetProductUrl(dr["productid"].ToString().Trim(), dr["sename"].ToString().Trim()) + "</link>");
+            sb.AppendLine("<link>" + GetProductUrl(dr["productid"].ToString().Trim(), dr["sename"].ToString().Trim()) + "?variantid=" + dr["variantid"].ToString().Trim() + "</link>");
 
             string imgOverride = dr["ImageFileNameOverride"].ToString().Trim();
             if (imgOverride.Length > 0)
