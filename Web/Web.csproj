@@ -2861,6 +2861,10 @@
     <Content Include="Views\Address\_Detail.cshtml" />
     <Content Include="Views\Search\InstaSearch.cshtml" />
     <Content Include="Views\Search\SearchSpring.cshtml" />
+    <Content Include="Skins\Default\Views\Checkout\Index.cshtml" />
+    <Content Include="Skins\Default\XmlPackages\product.TabbedUI.xml.config">
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
