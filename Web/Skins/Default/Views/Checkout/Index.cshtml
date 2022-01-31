@@ -68,14 +68,14 @@
         }
 
         <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
-            <h3 class="checkout-header">
+            <h3 class="checkout-header" style="width:300px; display:block; float:left; border-bottom: 0">
                 <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
                 @Html.StringResource("checkout.header.account")
             </h3>
             <div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
                         (If ordering prescription items, you must FIRST log in/create an account to complete your order)
                     </div>
-            <div class="checkout-content">
+            <div class="checkout-content" >
                 @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
             </div>
         </div>
