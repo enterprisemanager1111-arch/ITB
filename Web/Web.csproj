@@ -2865,6 +2865,7 @@
     <Content Include="Skins\Default\XmlPackages\product.TabbedUI.xml.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Skins\Default\Views\Account\SignIn.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
