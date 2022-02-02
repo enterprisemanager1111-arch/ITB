@@ -82,8 +82,8 @@ namespace AspDotNetStorefront.Controllers
                 .Where(shippingMethod => shippingMethod.Id == 13)
                 .FirstOrDefault();
             }
-                //Make sure that the SelectedShippingMethodId is respected when the user changes it
-                if (checkoutContext.SelectedShippingMethodId.HasValue)
+            //Make sure that the SelectedShippingMethodId is respected when the user changes it
+            if (checkoutContext.SelectedShippingMethodId.HasValue)
             {
                 selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
@@ -116,6 +116,15 @@ namespace AspDotNetStorefront.Controllers
                 }
             }
 
+            if (selectedShippingMethodModel == null && vaccineItemsCount > 0)
+            {
+                selectedShippingMethodModel = shippingMethodModels
+                    .Where(shippingMethod => shippingMethod.Id == 9)
+                    .FirstOrDefault();
+                selectedShippingMethod = shippingMethods
+                    .Where(shippingMethod => shippingMethod.Id == 9)
+                    .FirstOrDefault();
+            }
             var model = new SelectShippingMethodViewModel
             {
                 RenderModel = new SelectShippingMethodRenderModel(
