@@ -495,9 +495,10 @@
             //});
 
             $('.editPet').on("click", function () {
+                debugger
                 $('input[id=Pet_Id]').val($(this).attr('data-Id'));
                 $('input[id=Pet_PetName]').val('' + $(this).attr('data-PetName') + '');
-                $('input[id=Pet_Species]').val($(this).attr('data-Species'));
+                $('select[id=Pet_Species]').val($(this).attr('data-Species'));
                 $('input[id=Pet_DOB]').val($(this).attr('data-DOB'));
                 $('input[id=Pet_Weight]').val($(this).attr('data-Weight'));
                 $('input[id=Pet_Medications]').val($(this).attr('data-Medications'));
