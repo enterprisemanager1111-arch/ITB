@@ -288,7 +288,7 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.phone.label", Prompt = "account.phone.example")]
 		[Required(ErrorMessage = "account.phone.required")]
 		[WhatsThis("account.phone.whats-this.content")]
-		[StringLength(maximumLength: 12, MinimumLength = 12, ErrorMessage = "Please enter a valid phone number")]
+		[StringLength(maximumLength: 10, MinimumLength = 10, ErrorMessage = "Please enter a valid phone number")]
         [DataType(DataType.PhoneNumber)]
         [Phone]
         public string Phone

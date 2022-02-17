@@ -1359,7 +1359,7 @@ namespace AspDotNetStorefrontCore
 				if (residenceType != ResidenceTypes.Unknown)
 					address.ResidenceType = residenceType;
 
-				address.ClearCCInfo();    //Just in case
+				//address.ClearCCInfo();    //Just in case
 				address.UpdateDB();
 			}
 			else
