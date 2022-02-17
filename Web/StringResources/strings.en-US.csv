@@ -183,10 +183,10 @@ address.makeprimaryshipping,Make Primary Shipping,1
 address.nickname.example,Mom's house,1
 address.nickname.label,Nick Name,1
 address.nickname.length,Your nick name for this address must be 100 characters or less,1
-address.phone.example,541-867-5309,1
+address.phone.example,5418675309,1
 address.phone.format,Please enter a valid phone number,1
 address.phone.label,Phone,1
-address.phone.length,Your phone number must be 25 characters or less,1
+address.phone.length,Your phone number must be 10 characters or less,1
 address.phone.required,Please enter your phone number,1
 address.postalcode.label,Postal Code,1
 address.region.label,Region/County/Province,1

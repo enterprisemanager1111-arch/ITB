@@ -1340,7 +1340,7 @@ namespace AspDotNetStorefrontCore
                         || shippingCalculationId == Shipping.ShippingCalculationEnum.UseRealTimeRates)
                     {
                         var subtotal = SubTotal(
-                            includeDiscount: true,
+                            includeDiscount: false,
                             onlyIncludeTaxableItems: false,
                             includeDownloadItems: true,
                             includeFreeShippingItems: true,

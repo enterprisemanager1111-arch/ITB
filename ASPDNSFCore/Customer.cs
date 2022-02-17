@@ -362,7 +362,8 @@ namespace AspDotNetStorefrontCore
 					EMail = @email 
 					and CustomerID != @customerId 
 					and (@excludeUnregisteredUsers = 0 or IsRegistered = 1)
-					and (@allowCustomerFiltering = 0 or StoreID = @storeId)",
+					and (@allowCustomerFiltering = 0 or StoreID = @storeId)
+                    and Deleted = 0",
 				new SqlParameter("@email", email),
 				new SqlParameter("@customerId", customerId),
 				new SqlParameter("@excludeUnregisteredUsers", excludeUnregisteredUsers),

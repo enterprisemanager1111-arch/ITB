@@ -161,12 +161,12 @@ namespace AspDotNetStorefront.Models
 			get { return AppLogic.GetCountryNameFromTwoLetterISOCode(AppLogic.AppConfig("RTShipping.OriginCountry")); }
 		}
 
-		[Phone(ErrorMessage = "address.phone.format")]
-		[DataType(DataType.PhoneNumber)]
-		[HtmlAutocompleteType(HtmlAutocomplete.Telephone)]
+		//[Phone(ErrorMessage = "address.phone.format")]
+		//[DataType(DataType.PhoneNumber)]
+		//[HtmlAutocompleteType(HtmlAutocomplete.Telephone)]
 		[Display(Name = "address.phone.label", Prompt = "address.phone.example")]
 		[RequiredIfAppConfigTrue("AddressPhoneRequired", ErrorMessage = "address.phone.required")]
-		[StringLength(25, ErrorMessage = "address.phone.length")]
+		[StringLength(10,ErrorMessage = "address.phone.length", MinimumLength = 10)]
 		public string Phone
 		{ get; set; }
 

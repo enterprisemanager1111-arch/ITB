@@ -1,8 +1,8 @@
 ﻿@model SelectShippingMethodViewModel
 
 @{ var visibleShippingMethods = Model.RenderModel.NumberOfMethodsToShow > 0
-                    ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
-                    : Model.RenderModel.ShippingMethods; }
+                                  ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
+                                  : Model.RenderModel.ShippingMethods; }
 
 @if (Model.RenderModel.SelectedShippingMethod != null)
 {
@@ -48,6 +48,11 @@ else
     {
 @Html.Action(ActionNames.ShippingEstimate, ControllerNames.CheckoutShippingEstimate, new { methodsWereReturned = Model.RenderModel.ShippingMethods.Any() })}
 
+    <div class="row">
+        <div class="col-xs-12">
+            We will ship all cooler items Next Day Air. No refunds/guarantees will be honored for orders with Express Delivery chosen.
+        </div>
+    </div>
     @if (Model.RenderModel.ShippingMethods.Any())
     {
         using (Html.BeginForm(
@@ -62,10 +67,10 @@ else
 <div class="shipping-method radio">
     <label>
         @Html.RadioButton(
-                      name: "SelectedShippingMethodId",
-                      value: shippingMethod.Id,
-                      isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
-                      htmlAttributes: new { @id = string.Format("{0}-{1}", "SelectedShippingMethodId", shippingMethod.Id), @class = "js-shipping-option" })
+                                          name: "SelectedShippingMethodId",
+                                          value: shippingMethod.Id,
+                                          isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
+                                          htmlAttributes: new { @id = string.Format("{0}-{1}", "SelectedShippingMethodId", shippingMethod.Id), @class = "js-shipping-option" })
 
         @if (!string.IsNullOrEmpty(shippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
         {
@@ -82,10 +87,10 @@ if (Model.RenderModel.ShippingMethods.Count() > visibleShippingMethods.Count())
 <div class="shipping-method radio">
     <label>
         @Html.RadioButton(
-                      name: "SelectedShippingMethodId",
-                      value: shippingMethod.Id,
-                      isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
-                      htmlAttributes: new { @class = "js-shipping-option" })
+                                          name: "SelectedShippingMethodId",
+                                          value: shippingMethod.Id,
+                                          isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
+                                          htmlAttributes: new { @class = "js-shipping-option" })
 
         @if (!string.IsNullOrEmpty(shippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
         {
@@ -150,5 +155,4 @@ if (Model.RenderModel.ShippingMethods.Count() > visibleShippingMethods.Count())
 			});
 
 		})(adnsf$);
-</script>
-}
+</script>}
