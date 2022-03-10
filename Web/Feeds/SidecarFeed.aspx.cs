@@ -79,6 +79,8 @@ public partial class SidecarFeed : System.Web.UI.Page
 
                 sb.AppendLine("<g:additional_image_link />");
                 sb.AppendLine("<g:condition>new</g:condition>");
+                
+                sb.AppendLine("<g:inventory>" + dr["inventory"].ToString().Trim() + "</g:inventory>");
 
                 if (dr["inventory"].ToString().Trim().Length > 0)
                 {

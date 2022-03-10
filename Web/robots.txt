@@ -66,3 +66,12 @@ Disallow: /twocheckout_return.aspx
 Disallow: /empty.htm
 Disallow: /refused.htm
 sitemap: http://www.heartlandvetsupply.com/sitemap.xml
+
+User-agent: bingbot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: SemrushBot-SA
+Crawl-delay: 10

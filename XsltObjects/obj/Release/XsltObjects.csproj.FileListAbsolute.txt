@@ -16,3 +16,6 @@ C:\Heartland Vet Supply\XsltObjects\obj\Release\XsltObjects.dll
 C:\Backup\Code\XsltObjects\bin\Release\XsltObjects.dll
 C:\Backup\Code\XsltObjects\obj\Release\XsltObjects.csproj.CoreCompileInputs.cache
 C:\Backup\Code\XsltObjects\obj\Release\XsltObjects.dll
+C:\git\clients\HeartlandVet\ITB\XsltObjects\bin\Release\XsltObjects.dll
+C:\git\clients\HeartlandVet\ITB\XsltObjects\obj\Release\XsltObjects.csproj.CoreCompileInputs.cache
+C:\git\clients\HeartlandVet\ITB\XsltObjects\obj\Release\XsltObjects.dll

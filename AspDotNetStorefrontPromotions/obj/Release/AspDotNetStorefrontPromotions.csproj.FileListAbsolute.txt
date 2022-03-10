@@ -29,3 +29,8 @@ C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontProm
 C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
 C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
 C:\Backup\Code\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb
+C:\git\clients\HeartlandVet\ITB\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.dll
+C:\git\clients\HeartlandVet\ITB\AspDotNetStorefrontPromotions\bin\Release\AspDotNetStorefrontPromotions.pdb
+C:\git\clients\HeartlandVet\ITB\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.csproj.CoreCompileInputs.cache
+C:\git\clients\HeartlandVet\ITB\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.dll
+C:\git\clients\HeartlandVet\ITB\AspDotNetStorefrontPromotions\obj\Release\AspDotNetStorefrontPromotions.pdb

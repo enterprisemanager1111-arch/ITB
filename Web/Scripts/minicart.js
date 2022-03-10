@@ -97,6 +97,7 @@
     };
 
     var initialize = function (options) {
+
         settings = $.extend(settings, options);
 
         // EVENT REGISTRATION
@@ -301,7 +302,6 @@
     };
 
     var updatePageDisplay = function (minicartData, cartType) {
-        debugger
         // Response requires a redirect
         if (minicartData.Status === 'RequiresLogin' || minicartData.Status === 'SessionTimeout' || minicartData.Status === 'Forbidden')
             return false;
@@ -360,6 +360,7 @@
                 else {
                     $(titleCountLabelSelector).text(settings.minicart_CountLabel);
                 }
+                debugger;
                 if (minicartData.CartCount > 1) {
                     $("#MinicartViewCartStrings").text('items');
                 }

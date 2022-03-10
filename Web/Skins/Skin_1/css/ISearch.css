@@ -1,0 +1,59 @@
+﻿.AddToCartForm{}
+.filterList{border:1px dotted black;vertical-align: top; width:170px; }
+.FilterLabel{color:#333;font-size:14px;font-weight:bold;padding-top:10px;border-bottom:1px solid #333;}
+.FilterInput{}
+.FilterTable{ border:1px solid #CCC; }
+.LoadingImage{display: block;margin-left: 350px;margin-top: 200px;position: absolute;}
+.LoadingOverLay{opacity: 0.2;filter: alpha(opacity = 20); height:100%; width:100%;}
+.PageConrols{text-align: right;}
+.ProductPrice{ font-size: 16px; margin:10px 0 10px 0; font-weight:500 }
+.ProductName{}
+.ProductImage{}
+.ProductCell{}
+.Paging{float:right;}
+.Paging a{text-decoration: none;}
+.Paging .NextPrevLink{padding: 0px 5px 0px 5px;}
+.Paging .PageLink{padding: 0px 1px 0px 1px;}
+.Paging .ActivePageLink{padding: 0px 1px 0px 1px;font-weight: bold;color: Blue;}
+.PageNumberDisplay{float:left;}
+.PageConrols{}
+.RestingOverLay{}
+.RestingImage{display: none;}
+.ResultsArea{padding: 10px 0 0 0;margin: 5px 0 0 0;border-top: dashed 1px #d2d2d2;}
+.FilterValues{width:155px; overflow: auto;} /*Removed height: 150px; - BDB - */
+    .FilterValues > div > a {
+        pointer-events: none;
+    } /*Removes links for better functionality - BDB - */
+.ClearBoth{clear:both;}
+
+.ProductLine {border:1px dotted black;clear:both;display:inline-block;font-family:arial verdana tahoma;margin:10px;width:100%;}
+.ProductLine .Image{float:left;margin:15px;}
+.ProductLine .Image img{}
+.ProductLine .Discription{}
+.ProductLine .Discription .Link{font-size:larger;margin-top:10px;}
+.ProductLine .Discription .Summary{display:inline-block;position:static;}
+.ProductLine .Discription .Price{margin:10px;}
+.ProductLine .Discription .Price br{display:none;}
+.ProductLine .Discription .RegularPrice{margin-right:10px;}
+.ProductLine .Discription .SalePrice{}
+.ProductLine .AddToCartForm{margin:10px;}
+.ProductLine .AddToCartForm #Quantity{}
+.ProductLine .AddToCartForm #Size{}
+.ProductLine .AddToCartForm #Color{}
+.ProductLine .AddToCartForm .AddToCartButton{}
+.ProductLine .AddToCartForm .AddToWishButton{}
+
+.ContentTable{clear:both;}
+.ContentRow{}
+
+/*added*/
+.namelink a:link {
+  font-size: 15px;
+  font-weight: 600;
+  color: #717171;
+}
+.namelink a:visited {
+  font-size: 15px;
+  font-weight: 600;
+  color: #717171;
+}

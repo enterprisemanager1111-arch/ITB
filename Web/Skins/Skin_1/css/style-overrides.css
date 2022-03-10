@@ -1,0 +1,11 @@
+﻿/* this styles are found in the minicart-style.css */
+#miniCartWrap.withdropdown
+{
+    height:65px;
+    position:initial; /*<-- property was hidden */
+}
+#miniCartWrap.withdropdown #miniAbsWrap
+{
+    position:absolute;
+	width:95%; /*<-- changed: orignal(100) */
+}
