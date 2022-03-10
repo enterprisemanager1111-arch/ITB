@@ -1,0 +1,19 @@
+﻿
+
+div#fancybox-content {font-size:12px;}
+#AddSProductInRESPop {width:412px; padding:5px;}
+table.popupTable {border:none; border-collapse:collapse; width:100%;}
+table.popupTable #txtemail, table.popupTable #txtpassword {width:200px;}
+#fancybox-content h2,#fancybox-content h3,h3checkoutPopupHeader{font-size:15px; margin:0 0 10px 0; padding:0;}
+#fancybox-content h3.checkoutPopupHeader{font-size:14px; text-align:center;}
+#AddSProductInRESPop input {margin-right:3px;}
+
+.Vibe_CustomerRESList,.VibeRESProductList{width:100%;}
+#popVibeRESProductList{width:412px;}
+
+
+#gvVibeRES {margin-top:10px; clear:right; }
+#lkDeleteAll {font-weight:bold; float:right; display:block;}
+
+#fancybox-content > div {border: solid 1px #ccc; overflow:auto !important; padding:5px;}
+#LkaAddRES {display:block; margin-top:5px;}

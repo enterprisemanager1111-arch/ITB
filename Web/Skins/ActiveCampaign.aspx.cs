@@ -1742,22 +1742,14 @@ namespace Moco.ActiveCampaign.Prefix
 			{
 
 				xml = LoadFormDataXml();
-				if(xml.SelectSingleNode("/EventNotification/EventStore") != null)
-                {
-					storeId = int.Parse(xml.SelectSingleNode("/EventNotification/EventStore").InnerText);
-				}
-				if(xml.SelectSingleNode("/EventNotification/EventStoreUrl") != null)
-                {
-					storeUrl = xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText;
-				}
-				
+				storeId = int.Parse(xml.SelectSingleNode("/EventNotification/EventStore").InnerText);
+				storeUrl = xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText;
 				XmlNode eventNode = xml.SelectSingleNode("/EventNotification/Event");
 				eventName = eventNode.InnerText;
 				XmlNode eventData = xml.SelectSingleNode("//EventData");
 
 				if (storeId != CurrentStoreID())
 				{
-					
 					//we are on the wrong store, send this to the right one. 
 					otherStore = string.Format("{0}{1}", xml.SelectSingleNode("/EventNotification/EventStoreUrl").InnerText.TrimEnd('/'), RELATIVE_FILE_PATH + "?Activate=events");
 					string content = xml.OuterXml;

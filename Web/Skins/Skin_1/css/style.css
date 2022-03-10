@@ -1,0 +1,504 @@
+/* styles 3/31/2015 */
+body {
+    background-color: #FFFFFF;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: #333;
+}
+
+    a:hover, a:focus {
+        color: #8b0000;
+    }
+
+#header-wrap {
+    background: #fff;
+}
+
+#logo {
+    background: url(img/logo.gif);
+    float: left;
+    height: 86px;
+    display: block;
+    width: 593px;
+}
+
+.shop-button-line-1 {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.shop-button-line-2 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #8b0000;
+}
+
+.shop-button-line-1,
+.shop-button-line-2 {
+    display: block;
+    height: 15px;
+    line-height: 13px;
+    overflow: hidden;
+    text-indent: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.navbar-collapse {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+#navWrap {
+    background-color: #f8f8f8;
+    border-color: #e7e7e7;
+}
+
+.navbar {
+    margin-bottom: 0px;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+    color: #8b0000;
+    text-decoration: none;
+    background-color: #ccc;
+}
+
+.dropdown-menu > li > p {
+    display: block;
+    padding: 3px 20px;
+    clear: both;
+    font-weight: normal;
+    line-height: 1.428571429;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.sub-dept {
+    font-weight: 600;
+    color: #8b0000;
+}
+
+.btn-primary {
+    background-color: #333;
+    border-color: #222;
+}
+
+    .btn-primary:hover, btn-primary:focus, btn-primary:active, btn-primary.active, .open .dropdown-toggle.btn-primary, {
+        background-color: #8b0000;
+        border-color: #222;
+        color: #fff;
+    }
+
+.bg-white {
+    background: #fff;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid rgb(234, 234, 234);
+}
+
+.footer-topic {
+    color: #8b0000;
+    font-size: 20px;
+}
+
+#content {
+    background-color: #fff;
+    border-radius: 0 0 10px 10px;
+    /*overflow: hidden;*/
+}
+
+    #content h2,
+    #content h3 {
+        font-size: 20px;
+    }
+
+#breadcrumb a {
+    color: #8b0000;
+    font-size: 14px;
+}
+
+#breadcrumb {
+    margin-top: 10px;
+    margin-bottom: 10px; /* <- added */
+    padding-left: 5px; /* <- added */
+}
+
+.leftNav {
+    border: 1px #888 solid;
+    padding: 5px 1px 5px 5px;
+    background-color: #E8E8E8;
+}
+
+.navHeader {
+    padding-left: 5px;
+    color: #888;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tame {
+    list-style: none;
+    padding: 0;
+}
+
+.catMark {
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: -3px;
+}
+
+#best-sellers h3 {
+    border-bottom: 1px solid #ccc;
+}
+
+#best-sellers ul {
+    display: block;
+    text-align: left;
+}
+
+@media (max-width: 1023px) {
+    /*#logo-2 was originally here. The others were added */
+    #logo-2, #theawsome-banners, #carousel-example-generic, #ShippingInformation, #best-sellers, #shipping-message-main, #trust-guard-container {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    #mobile-dropdown {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+
+    #mega-dropdown {
+        display: none;
+    }
+
+    #content {
+        border-radius: 0;
+    }
+
+    .bg-white {
+        border-radius: 0px;
+    }
+
+    #leftWrap {
+        display: none;
+    }
+
+    #rightWrap {
+        width: 99%;
+        float: left;
+    }
+}
+
+
+/* Compunix - tSearch */
+#tsearch_results {
+    margin: 33px 0 0 10px;
+    padding: 0;
+    width: 250px;
+    border: solid 1px #999999;
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    line-height: 125%;
+    z-index: 10000;
+}
+
+    #tsearch_results ul {
+        margin: 0;
+        padding: 5px;
+    }
+
+        #tsearch_results ul li {
+            list-style: none;
+            padding: 2px;
+        }
+
+            #tsearch_results ul li a, #tsearch_results ul li a:visited {
+                text-decoration: none;
+            }
+
+                #tsearch_results ul li a:hover {
+                    text-decoration: underline;
+                }
+
+                #tsearch_results ul li a z {
+                    color: Red;
+                    font-size: 100%;
+                }
+
+            #tsearch_results ul li.tSearchEntityHeader {
+                font-weight: bold;
+                padding: 10px 0 0 0;
+            }
+
+            #tsearch_results ul li img {
+                float: left;
+                height: 40px !important;
+                margin: 0 4px 0 0;
+            }
+
+    #tsearch_results .tSearchTopX {
+        float: left;
+        padding: 3px;
+        color: #666666;
+    }
+
+    #tsearch_results .tSearchViewAll {
+        float: right;
+        padding: 3px;
+        color: #666666;
+    }
+
+/*New styles added*/
+
+
+/* END Compunix - tSearch */
+
+.redB {
+    color: red;
+}
+
+.blueB {
+    color: blue;
+}
+
+a {
+    color: black;
+}
+
+
+.shipping_tbl {
+    border-top: 1px solid #b8b4b4;
+}
+
+    .shipping_tbl table.PetVetInfo td {
+        width: 33%;
+    }
+
+.PetVetInfo input[type=text] {
+    height: 35px;
+    padding: 5px 10px;
+    width: 90%;
+    margin-bottom: 10px;
+}
+
+.PetVetInfo {
+    border: 1px solid #000;
+    padding: 20px;
+}
+
+    .PetVetInfo input[type="radio"], .PetVetInfo input[type="checkbox"] {
+        line-height: normal;
+        margin: 4px 10px 0 0;
+    }
+
+    .PetVetInfo label {
+        display: inline;
+        font-size: 13px;
+    }
+
+.AjaxLoading {
+    background: rgba(255, 255, 255, 0.68);
+    height: 100%;
+    padding: 22%;
+    position: fixed !important;
+    text-align: center;
+    width: 100%;
+    z-index: 5;
+    top: 0;
+    left: 0;
+}
+
+.shipping_tbl td > table td {
+    width: 46%;
+}
+
+#CartForm div {
+    position: relative;
+}
+
+.date_ico {
+    margin-left: -25px;
+}
+
+.toggle_form span {
+    float: left;
+    margin-right: 5px;
+}
+
+.toggle_form {
+    color: #8b0000;
+}
+
+    .toggle_form:focus {
+        outline: none;
+    }
+
+.shipping_tbl hr {
+    margin: 10px 0;
+}
+
+.UpdateCartButton {
+    background: #cccccc;
+    border: 1px solid #b7b7b7;
+    border-radius: 4px;
+    color: #544d4d;
+    margin: 6px 10px;
+    padding: 5px 10px;
+}
+
+.CartDeleteButton {
+    background: #8b0000;
+    border: medium none;
+    color: #ffffff;
+    padding: 3px 10px;
+}
+
+#pnlCartAllowsShippingMethodSelection {
+    padding: 10px;
+}
+
+.PetVetheader {
+    background: #ebebeb;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.innertoggle_form {
+    position: absolute;
+    /* right: 20px;
+    top: 12px; */
+    line-height: 40px;
+}
+
+.shipping_tbl table.PetVetInfo td .PetVetheader td {
+    display: block;
+    width: 200px;
+}
+
+
+@import url(http://fonts.googleapis.com/css?family=Roboto);
+
+
+#CartForm {
+    font-family: 'Roboto', sans-serif;
+}
+
+.PetVetheader p {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    padding: 10px;
+    float: left;
+}
+
+.shipping_tbl td > table td {
+    width: auto;
+}
+
+.PetVetInfo .PetVetInfo {
+    border: none;
+}
+
+.PetVetInfo {
+    border: 2px solid #e0e0e0;
+    padding: 15px;
+}
+
+.shipping_tbl table.PetVetInfo td {
+    width: 1%;
+}
+
+.PetVetInfo span label {
+    cursor: pointer;
+}
+
+.PetVetInfo .PetVetInfo input[type=button] {
+    background: #cccccc;
+    border: 1px solid #b7b7b7;
+    border-radius: 4px;
+    color: #544d4d;
+    margin: 15px 10px 0px 0;
+    padding: 5px 10px;
+}
+
+    .PetVetInfo .PetVetInfo input[type=button]:last-child {
+        background: #8b0000 none repeat scroll 0 0;
+        border-color: #8b0000;
+        color: #ffffff;
+    }
+
+.PetVetInfo select {
+    width: 90%;
+    height: 35px;
+    margin-bottom: 10px;
+    padding: 0 5px;
+}
+
+@media screen and (max-width:1024px) {
+    #calBorder {
+        left: auto !important;
+        right: 30px;
+    }
+}
+
+@media screen and (max-width:640px) {
+
+    /*.shipping_tbl table.PetVetInfo td {
+        display: block;
+        width: 100%;
+    }*/
+    .shipping_tbl table.PetVetInfo table td {
+        width: 100%;
+        display: block;
+    }
+
+    .PetVetInfo input[type="text"] {
+        width: 100%;
+    }
+
+    .PetVetInfo select {
+        width: 100%;
+    }
+
+    .CartDeleteButton {
+        margin: 5px 0;
+    }
+
+    .shipping_tbl td:first-child a img {
+        width: 70px;
+    }
+}
+
+.PetVetInfo {
+    width: 82% !important;
+}
+
+    .PetVetInfo .PetVetInfo {
+        width: 100% !important;
+    }
+
+@media screen and (max-width:767px) {
+    .PetVetInfo {
+        width: 100% !important;
+    }
+}
+
+#ErrorMsgLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: Red;
+}
+ 

@@ -1,0 +1,165 @@
+﻿.productName {
+    font-weight: bold;
+    }
+
+.productOptionsWrap {
+    border: 1px solid #ccc;
+}
+
+.variantOptionsLabel {
+    /*background: #ddd;
+    border-bottom: 1px solid #ccc;*/
+    padding-left: 10px;
+    padding-top: 10px;
+    font-size:15px;
+    font-weight:bold
+}
+
+.variantOptions {
+    padding-left: 10px;
+}
+
+.variantRadioWrap {
+    padding-bottom: 10px;
+}
+
+    .variantRadioWrap:first-child {
+        padding-top: 10px;
+    }
+
+.variantLabel {
+    padding-left: 10px;
+}
+
+.productSKU {
+    font-size: 16px;
+    padding: 5px;
+}
+
+.variantprice,
+.RegularPrice,
+.SalePrice {
+    font-size: 18px;
+    padding: 5px;
+}
+
+.variantprice {
+    font-weight: bold;
+}
+
+.SalePrice {
+    color: #008000 !important;
+    font-weight: bold;
+}
+
+.addToCartWrap {
+    margin-bottom: 10px;
+}
+
+.AddToCartButton {
+    background-color: #008000;
+    border: 1px #000 solid;
+    color: #fff;
+    font-size: 16px;
+}
+
+.AddToWishButton{
+    font-size: 12px;
+    background-color: #ddd;
+    border: 1px #000 solid;
+}
+
+.AddToCartButton:hover,
+.AddToCartButton:active,
+#AddToCartButtonGreen:hover,
+#AddToCartButtonGreen:active {
+    background-color: #7FFF00;
+}
+
+.PrescriptFormBTN {
+    margin-left: 5px;
+}
+
+
+/*For Mobile View*/
+@media (max-width: 767px) {
+
+    .AddToCartButton {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .AddToWishButton {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+
+/* Tabs */
+ul.tabbitTabs,
+.tabbitTabs li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tabbitTabs {
+    border-bottom: solid 1px #ccc;
+}
+
+.tabbitTabs li {
+    display: inline;
+    font-size: 14px;
+}
+
+.tabbitTabs li a {
+    text-decoration: none;
+    display: inline-block;
+    padding: 5px 10px;
+    background: #ddd;
+    border: solid 1px #ccc;
+    border-bottom: none;
+    margin-bottom: -1px;
+    color: #666;
+    font-weight: bold;
+    outline: none; 
+}
+
+.tabbitTabs li a:hover {
+    background: #fff;
+}
+
+.tabbitTabs a.state-active {
+    background: #fff;
+    cursor: default;
+}
+
+.tabbitTabWrap
+{
+    padding: 10px;
+    border: solid 1px #ccc;
+    border-top: none;
+}
+
+.tabbitTabWrap .state-default {
+    display: none;
+}
+
+.tabbitTabWrap .state-active {
+    display: block;
+    padding-left: 10px;
+}
+
+/* Tabs - Responsive */
+
+@media (max-width: 767px) {
+    .tabbitTabs li {
+        display: block;
+    }
+
+    .tabbitTabs li a {
+        padding: 10px;
+        width: 100%;
+    }
+}

@@ -36,3 +36,10 @@ C:\Backup\Code\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csprojAssembl
 C:\Backup\Code\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
 C:\Backup\Code\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CopyComplete
 C:\Backup\Code\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.dll
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\bin\Release\AspDotNetStorefrontCommon.dll
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\bin\Release\ASPDNSFEncrypt.dll
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\bin\Release\ExcelWrapper.dll
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\bin\Release\GemBox.Spreadsheet.dll
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CoreCompileInputs.cache
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.csproj.CopyComplete
+C:\git\clients\HeartlandVet\ITB\ASPDNSFCommon\obj\Release\AspDotNetStorefrontCommon.dll

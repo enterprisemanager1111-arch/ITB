@@ -826,18 +826,18 @@ admin.InventoryControl.Header.MiddleSection.Subtext,In-stock / Out-of-stock labe
 admin.InventoryControl.Header.TopSection,Behavior Based on Inventory levels,1
 admin.InventoryControl.HideProductsWithLessThanThisInventoryLevel,Hide products with less than this inventory level,1
 admin.InventoryControl.InputNumber,Please input number,1
-admin.InventoryControl.KitItemOutOfStockSellAnyway,'Out of stock but buy it anyway' label text,1
+admin.InventoryControl.KitItemOutOfStockSellAnyway,"'Out of stock but buy it anyway' label text",1
 admin.InventoryControl.Kits.AllowSaleOfOutOfStock,"Allow purchase, even when out-of-stock",1
 admin.InventoryControl.Kits.ShowOutOfStock,Show 'out-of-stock' labels,1
 admin.InventoryControl.LimitCartInQuantityInHand,Limit cart to quantity on hand,1
 admin.InventoryControl.OutOfStockThreshold,Out-of-stock label display threshold,1
 admin.InventoryControl.ProductInStockMessage,Label text when product is in stock,1
 admin.InventoryControl.ProductOutOfStockMessage,Label text when product is below inventory threshold,1
-admin.InventoryControl.ProductPageOutOfStockRedirect,Redirect to 'Page Not Found' if product is hidden,1
+admin.InventoryControl.ProductPageOutOfStockRedirect,"Redirect to 'Page Not Found' if product is hidden",1
 admin.InventoryControl.SendLowStockWarningsThreshold,What is your admin alert level (low stock warning)? (this is likely your re-order level),1
 admin.InventoryControl.ShowInEntityPages,Show in-stock / out-of-stock labels,1
 admin.InventoryControl.ShowInProductPages,Show in-stock / out-of-stock labels,1
-admin.InventoryControl.Tooltip.DisplayOutOfStockProducts,"If enabled, 'Out-of-Stock' or 'In-stock' labels appear depending on product inventory levels. If the inventory is less than the 'Out-of-stock Label Display Threshold' value, 'Out-of-Stock' labels appear; otherwise, 'In-stock labels will appear.""",1
+admin.InventoryControl.Tooltip.DisplayOutOfStockProducts,"If enabled, 'Out-of-Stock' or 'In-stock' labels appear depending on product inventory levels. If the inventory is less than the 'Out-of-stock Label Display Threshold' value, 'Out-of-Stock' labels appear; otherwise, 'In-stock" labels will appear.",1
 admin.InventoryControl.Tooltip.EntityInStockMessage,The label text which appears on product listing pages when a product's quantity is greater than the 'Out-of-Stock label display threshold.',1
 admin.InventoryControl.Tooltip.EntityOutOfStockMessage,The label text which appears on product pages when a product's quantity is less than the 'Out-of-stock label display threshold.',1
 admin.InventoryControl.Tooltip.HideProductsWithLessThanThisInventoryLevel,"Hides from all pages products whose inventory falls *below* the value you set here. For example, to hide all products with inventory of 5, set this value to 6. Set this value to -1 to show all products regardless of inventory level.",1
@@ -1191,7 +1191,6 @@ admin.orderOption.OptionName,Name,1
 admin.orderOption.TaxClass,Tax Class,1
 admin.orderoptions.ConfirmDelete,Are you sure you want to delete this cart upsell?,1
 admin.orders.BulkPrinting.IsPrinted,Printed?,1
-admin.orders.BulkPrinting.IsRecurring,Recurring?,1
 admin.orders.BulkPrinting.Items,Items,1
 admin.orders.EndDate,End Date:,1
 admin.orders.IsNew,New?,1
@@ -1434,7 +1433,6 @@ admin.recurringimport.ProcessRecords,Process Records,1
 admin.recurringimport.RawTextContents,This should be the raw text contents of both Successful.csv and Failed.csv.,1
 admin.recurringimport.Todays,Today's ,1
 admin.recurringorder.OrderCancelSuccess, Recurring order has been cancelled successfully.,1
-admin.recurringorder.OrderUpdateSuccess, Your Recurring order has been updated successfully.,1
 admin.recurringorder.OrderCouldNotBeFound, Order {0} could not be found.,1
 admin.recurringorder.OrderShipmentDateNotEditable,Order shipment date details are not editable for Gateway Internal Recurring Billing.,1
 admin.refund.forcelabel, NOTE: This will mark the order as Refunded in Storefront. It WILL NOT submit any Refund calls to any Gateways.,1
@@ -1456,7 +1454,6 @@ admin.reports.chooseentity,Choose an entity:,1
 admin.reports.choosereport,Report:,1
 admin.reports.currentrecurringdescription,"Recurring orders that are still current (have not been cancelled), regardless of recurring frequency / next recurrence date.",1
 admin.reports.currentrecurringlabel,Current Recurring Orders,1
-admin.reports.recurringemialhistory,Email Reminder History,1
 admin.reports.custom,Custom Reports:,1
 admin.reports.customerlevel,Customer Levels:,1
 admin.reports.customerlevelproductsdescription,List products mapped to the selected customer level,1
@@ -1492,7 +1489,6 @@ admin.reports.ordersbyitemdescription,"Lists items sold by date range.  The same
 admin.reports.ordershipping,Order Shipping:,1
 admin.reports.orderstatsdescription,Summary of order data for the selected date range,1
 admin.reports.orderstatslabel,Order Statistics,1
-admin.reports.orderpaymentstatuslabel,Order Payment Status,1
 admin.reports.ordersubtotals,Order Subtotals:,1
 admin.reports.ordertax,Order Tax:,1
 admin.reports.ordertotals,Order Totals:,1
