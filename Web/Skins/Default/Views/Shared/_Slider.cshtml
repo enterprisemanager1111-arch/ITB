@@ -1,7 +1,7 @@
 ﻿
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.9/slick.min.css">
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.9/slick-theme.min.css">
-<script src="//cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.9/slick.min.js"></script>
+<script async src="//cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.9/slick.min.js"></script>
 
 <style>
     .arrows {
@@ -137,115 +137,102 @@
         display: block !important;
     }
 </style>
-<script>
-            $(document).ready(function() {
-                var prepHTML = "";
-                var mbHtml = "";
 
-                function getDesktopResult() {
-                    var deferred = $.Deferred();
-                    $.get("@Url.Action("GetHomeSliders", "Home")").done(function(desktopResult) {
-                        //$.get("https://www.pet-tools.co/v3/api/index.php/carousel/healthypets").done(function (desktopResult) {
-                        deferred.resolve(desktopResult);
+@*THIS IS IN Google Tag Manager*@
+<script>
+window.__cfRLUnblockHandlers = 1;
+    $(document).ready(function () {
+
+        var prepHTML = "";
+        var mbHtml = "";
+
+        function getDesktopResult() {
+            var deferred = $.Deferred();
+            $.get("https://www.pet-tools.co/v3/api/index.php/carousel/hvrx").done(function (desktopResult) {
+                deferred.resolve(desktopResult);
+            })
+            return deferred.promise();
+        }
+
+        function getMobileResult() {
+            var deferred = $.Deferred();
+            $.get("https://www.pet-tools.co/v3/api/index.php/carousel/hvrxmb").done(function (mobileResult) {
+                deferred.resolve(mobileResult);
+            })
+            return deferred.promise();
+
+        }
+
+        $.when(getDesktopResult(), getMobileResult())
+            .done(function (desktopResult, mobileResult) {
+                $('div.slide-wrap').removeClass('reserveHeight');
+                jQuery.each(desktopResult, function (k, v) {
+                    var href = v['link'];
+                    var img = v['image'];
+                    var color = v['bgColor'];
+                    prepHTML += '<div class="image" style="background:' + color + ';"><a href="' + href + '"><img src="' + img + '" /></a></div>';
+                });
+
+                if (jQuery('.home-slider')) {
+                    jQuery('.home-slider').append(prepHTML);
+                    jQuery('.nextSlide').click(function () {
+                        jQuery('.home-slider').slick('slickNext');
                     });
-                    return deferred.promise();
+
+                    jQuery('.prevSlide').click(function () {
+                        jQuery('.home-slider').slick('slickPrev');
+                    });
+
+                    jQuery('.home-slider').slick({
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        fade: false,
+                        autoplay: true,
+                        dots: true,
+                        autoplaySpeed: 5000,
+                        touchThreshold: 20
+                    });
+
+                    jQuery('.slide-wrap').css('overflow', 'visible');
                 }
 
-                //function getMobileResult() {
-                //    var deferred = $.Deferred();
-                //    $.get("").done(function (mobileResult) {
-                //    //$.get("https://www.pet-tools.co/v3/api/index.php/carousel/healthypets_mobile").done(function (mobileResult) {
-                //        deferred.resolve(mobileResult);
-                //    });
-                //    return deferred.promise();
-                //}
+                jQuery.each(mobileResult, function (k, v) {
+                    var href = v['link'];
+                    var img = v['image'];
+                    var color = v['bgColor'];
+                    mbHtml += "<div class='MBimage'><a href='" + href + "'><img src='" + img + "' /></a></div>";
 
-                $.when(getDesktopResult())
-                    .done(function(desktopResult) {
-                        $('div.slide-wrap').removeClass('reserveHeight');
-                        jQuery.each(desktopResult.Slider,
-                            function(k, v) {
-                                if (!v.Mobile) {
-                                    var href = v['Contentlink'];
-                                    var img = v['Contentimage'];
-                                    var color = v['Backgroundimage'];
-                                    prepHTML += '<div class="image" style="background:' +
-                                        color +
-                                        ';"><a href="' +
-                                        href +
-                                        '"><img src="' +
-                                        img +
-                                        '"/></a></div>';
-                                }
-                            });
-
-                        if (jQuery('.home-slider')) {
-                            jQuery('.home-slider').append(prepHTML);
-                            jQuery('.nextSlide').click(function() {
-                                jQuery('.home-slider').slick('slickNext');
-                            });
-
-                            jQuery('.prevSlide').click(function() {
-                                jQuery('.home-slider').slick('slickPrev');
-                            });
-
-                            jQuery('.home-slider').slick({
-                                slidesToShow: 1,
-                                slidesToScroll: 1,
-                                arrows: false,
-                                fade: false,
-                                autoplay: true,
-                                dots: true,
-                                autoplaySpeed: 5000,
-                                touchThreshold: 20
-                            });
-
-                            jQuery('.slide-wrap').css('overflow', 'visible');
-                        }
-
-                        jQuery.each(desktopResult.Slider,
-                            function(k, v) {
-                                if (v.Mobile) {
-                                    var href = v['Contentlink'];
-                                    var img = v['Contentimage'];
-                                    var color = v['Backgroundimage'];
-                                    mbHtml += "<div class='MBimage'><a href='" +
-                                        href +
-                                        "'><img src='" +
-                                        img +
-                                        "'/></a></div>";
-                                }
-                            });
+                });
 
 
-                        if (jQuery('.mobile-slider')) {
-                            jQuery('.mobile-slider').html(mbHtml);
-                            jQuery('.nextSlide').click(function() {
-                                jQuery('.mobile-slider').slick('slickNext');
-                            });
-
-                            jQuery('.prevSlide').click(function() {
-                                jQuery('.mobile-slider').slick('slickPrev');
-                            });
-
-                            jQuery('.mobile-slider').slick({
-                                slidesToShow: 1,
-                                slidesToScroll: 1,
-                                arrows: false,
-                                fade: false,
-                                autoplay: true,
-                                dots: true,
-                                autoplaySpeed: 5000,
-                                touchThreshold: 20
-                            });
-                        }
+                if (jQuery('.mobile-slider')) {
+                    jQuery('.mobile-slider').html(mbHtml);
+                    jQuery('.nextSlide').click(function () {
+                        jQuery('.mobile-slider').slick('slickNext');
                     });
-            })
+
+                    jQuery('.prevSlide').click(function () {
+                        jQuery('.mobile-slider').slick('slickPrev');
+                    });
+
+                    jQuery('.mobile-slider').slick({
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        fade: false,
+                        autoplay: true,
+                        dots: true,
+                        autoplaySpeed: 5000,
+                        touchThreshold: 20
+                    });
+                }
+        });
+    });
 </script>
 
 <div class="slide-wrap" style="width: 100%; overflow: visible;">
     <div class="slide-wrap reserveHeight" style="width: 100%">
-
         <div class="home-slider">
         </div>
         <div class="mobile-slider">

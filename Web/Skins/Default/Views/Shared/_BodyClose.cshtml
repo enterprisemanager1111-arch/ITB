@@ -2,6 +2,7 @@
 @Html.XmlPackage("skin.trustedstores")
 @Html.Action(ViewNames.AddTimerPartial, ControllerNames.SessionTimeout)
 
+
 <script type="text/javascript">
 	window.postalCodeRegexConfiguration = {
 		postalCodeRegexMapUrl: @Html.JavascriptString(Url.Action(ActionNames.PostalCodeRegexMap, ControllerNames.Country)),
@@ -16,7 +17,7 @@
 		Url.AppRelativeSkinUrl("scripts/bootstrap.js"),
 		"~/scripts/addtocart.js",
 		"~/scripts/jquery.validate.js",
-        "~/scripts/additional-methods.js",
+		"~/scripts/additional-methods.js",
 		"~/scripts/validationoptions.js",
 		"~/scripts/jquery.validate.unobtrusive.js",
 		"~/scripts/jquery.validate.bootstrap.js",
@@ -45,6 +46,26 @@
 
 	adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
 </script>
+<script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7"></script>
+<script>
+	dataLayer = [];
+	$(document).ready(function () {
+		$('#search-box').focus(function () {
+			$('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
+		});
 
+		$('#search-box').blur(function () {
+			//if ($("#search-box").val() != "") { window.location.href = "t-search-results.aspx\#stq=" + $('#search-box').val() + "&stp=1"; }
+			//if ($("#search-box").val() !== "") { window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val(); }
+			if ($("#search-box").val() !== "") { window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val(); }
+			$('#search-box').closest('div.form-group').removeClass('col-md-10').addClass('col-md-4');
+		});
+	});
+</script>
+
+<!-- start webpushr code -->
+<script async>(function (w, d, s, id) { if (typeof (w.webpushr) !== 'undefined') return; w.webpushr = w.webpushr || function () { (w.webpushr.q = w.webpushr.q || []).push(arguments) }; var js, fjs = d.getElementsByTagName(s)[0]; js = d.createElement(s); js.id = id; js.async = 1; js.src = "https://cdn.webpushr.com/app.min.js"; fjs.parentNode.appendChild(js); }(window, document, 'script', 'webpushr-jssdk')); webpushr('setup', { 'key': 'BCkUPiVHWViawf3-mscX6nQUQIedK3GcoR_M1woi7rDZ7DTz4vnIfytQS1MNeTYIRT_zxzetRiYct8ArbeMXNs4' });</script><!-- end webpushr code -->
+@*<script defer src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+	<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>*@
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
 @*@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })*@
