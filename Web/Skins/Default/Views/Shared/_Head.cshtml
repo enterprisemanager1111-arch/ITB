@@ -10,19 +10,6 @@
 <link rel="preconnect" href="https://use.fontawesome.com">
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
-@* Bundle and minify CSS. *@
-@AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
-	bundlePath: Url.SkinUrl("css/bundled"),
-	filePaths: new[]
-	{
-		Url.AppRelativeSkinUrl("css/bootstrap.css"),
-		Url.AppRelativeSkinUrl("css/base.css"),
-		Url.AppRelativeSkinUrl("css/style.css"),
-		Url.AppRelativeSkinUrl("css/minicart-style.css"),
-	}
-)
-<link rel="preload" href="https://use.fontawesome.com/releases/v5.15.2/css/all.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<link rel="preload" href="https://use.fontawesome.com/releases/v5.15.2/css/v4-shims.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 @* Bundle and minify jQuery. *@
 <script src="~/Scripts/jquery-1.10.2.min.js"></script>
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
@@ -35,5 +22,20 @@
 )
 
 @*@{Response.Redirect("https://www.heartlandvetsupply.com/Maintenance"); }*@
+
+@* Bundle and minify CSS. *@
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
+    bundlePath: Url.SkinUrl("css/bundled"),
+    filePaths: new[]
+    {
+        Url.AppRelativeSkinUrl("css/bootstrap.css"),
+        Url.AppRelativeSkinUrl("css/font-awesome.css"),
+        Url.AppRelativeSkinUrl("css/base.css"),
+        Url.AppRelativeSkinUrl("css/style.css"),
+        Url.AppRelativeSkinUrl("css/minicart-style.css"),
+    }
+)
+
+
 
 @Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
