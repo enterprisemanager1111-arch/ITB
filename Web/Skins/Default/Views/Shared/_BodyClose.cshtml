@@ -2,7 +2,6 @@
 @Html.XmlPackage("skin.trustedstores")
 @Html.Action(ViewNames.AddTimerPartial, ControllerNames.SessionTimeout)
 
-
 <script type="text/javascript">
 	window.postalCodeRegexConfiguration = {
 		postalCodeRegexMapUrl: @Html.JavascriptString(Url.Action(ActionNames.PostalCodeRegexMap, ControllerNames.Country)),
@@ -65,7 +64,7 @@
 
 <!-- start webpushr code -->
 <script async>(function (w, d, s, id) { if (typeof (w.webpushr) !== 'undefined') return; w.webpushr = w.webpushr || function () { (w.webpushr.q = w.webpushr.q || []).push(arguments) }; var js, fjs = d.getElementsByTagName(s)[0]; js = d.createElement(s); js.id = id; js.async = 1; js.src = "https://cdn.webpushr.com/app.min.js"; fjs.parentNode.appendChild(js); }(window, document, 'script', 'webpushr-jssdk')); webpushr('setup', { 'key': 'BCkUPiVHWViawf3-mscX6nQUQIedK3GcoR_M1woi7rDZ7DTz4vnIfytQS1MNeTYIRT_zxzetRiYct8ArbeMXNs4' });</script><!-- end webpushr code -->
-@*<script defer src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
-	<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>*@
+<script defer src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+	<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
 @*@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })*@
