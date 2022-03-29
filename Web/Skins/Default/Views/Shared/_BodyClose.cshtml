@@ -47,7 +47,6 @@
 </script>
 <script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7"></script>
 <script>
-	dataLayer = [];
 	$(document).ready(function () {
 		$('#search-box').focus(function () {
 			$('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
@@ -65,4 +64,4 @@
 <script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
 <script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
-@*@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })*@
+@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
