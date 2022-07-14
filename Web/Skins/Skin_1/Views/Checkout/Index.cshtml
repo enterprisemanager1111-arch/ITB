@@ -98,14 +98,14 @@
     public enum StateCheck : int
     {
         Nothing = 0,
-        Login = -1,
-        AddressShipping = 1,
-        AddressBilling = 2,
-        ShippingMethod = 3,
-        PaymentMethod = 4,
-        CheckoutItems = 5,
-        OrderInfo = 6,
-        CheckoutDetails = 7
+        Login = 1,
+        AddressShipping = 2,
+        AddressBilling = 3,
+        ShippingMethod = 4,
+        PaymentMethod = 5,
+        CheckoutItems = 6,
+        OrderInfo = 7,
+        CheckoutDetails = 8
     }
 
     private bool? _valid_customer = null;
@@ -183,11 +183,19 @@
                         @Model.OffsiteCheckoutError
                     </div>
                 }
-                @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
+
+                <div class="@(ValidCustomer() ? "" : "checkout-hid")">
+
+                    @if (1 != CustomerLevel)
+                    {
+                        @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
+                    }
+
+                </div>
 
                 <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
                     <h3 class="checkout-header">
-                        <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
+                        <i class="checkout-status @GetStatusIcon(Model.AccountStageState)">@GetStatusValue(StateCheck.Login)</i>
                         @Html.StringResource("checkout.header.account")
                     </h3>
                     <div class="checkout-content">
@@ -399,9 +407,9 @@
                                 @Html.EditorEntryFor(model => model.Over13Selected)
                             }
 
-                            if(Model.ShowOkToEmail)
+                            @if (Model.ShowOkToEmail)
                             {
-                            @Html.EditorEntryFor(model => model.OkToEmailSelected)
+                                @Html.EditorEntryFor(model => model.OkToEmailSelected)
                             }
 
                             @if (Model.ShowTermsAndConditions)

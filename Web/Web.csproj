@@ -3918,6 +3918,7 @@
     <Content Include="Views\Minicart\_MiniCartResources.cshtml" />
     <Content Include="Skins\Skin_1\Views\Checkout\EmptyCart.cshtml" />
     <Content Include="Skins\Skin_1\Views\Checkout\Index.cshtml" />
+    <Content Include="Skins\Default\Views\Checkout\EmptyCart.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
