@@ -3588,6 +3588,7 @@
     <Content Include="HL_remote\rxPopup_files\gothic.woff" />
     <Content Include="images\HVSRXForm_bak.pdf" />
     <Content Include="HVSRXForm.pdf" />
+    <Content Include="ConnectionStrings.moco-stage.config" />
     <None Include="Properties\PublishProfiles\HeartlandStaging.pubxml" />
     <None Include="Properties\PublishProfiles\HVS Staging - Web Deploy.pubxml" />
     <None Include="Properties\PublishProfiles\Local.pubxml" />
@@ -3916,6 +3917,8 @@
     <Content Include="Views\UpsellProducts\EditorTemplates\ShoppingCartUpsellItem.cshtml" />
     <Content Include="Scripts\validate.creditCardFutureExpirationDate.js" />
     <Content Include="Views\Minicart\_MiniCartResources.cshtml" />
+    <Content Include="Skins\Skin_1\Views\Checkout\EmptyCart.cshtml" />
+    <Content Include="Skins\Skin_1\Views\Checkout\Index.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
@@ -4387,6 +4390,7 @@
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+    <None Include="Web.moco-stage.config" />
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
