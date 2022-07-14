@@ -3919,6 +3919,8 @@
     <Content Include="Skins\Skin_1\Views\Checkout\EmptyCart.cshtml" />
     <Content Include="Skins\Skin_1\Views\Checkout\Index.cshtml" />
     <Content Include="Skins\Default\Views\Checkout\EmptyCart.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_LayoutCheckout.cshtml" />
+    <Content Include="Skins\Skin_1\Views\Shared\_LayoutCheckout.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
