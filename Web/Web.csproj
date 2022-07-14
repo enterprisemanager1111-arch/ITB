@@ -1755,7 +1755,6 @@
     <Content Include="blog.css" />
     <Content Include="Category-Page-Banner.jpg" />
     <Content Include="Category-Page-Banner3.jpg" />
-    <Content Include="Credelio_video_1.mp4" />
     <Content Include="EditPet.aspx" />
     <Content Include="editPet.html" />
     <Content Include="editVet.html" />
@@ -4301,40 +4300,12 @@
     <Content Include="Skins\Skin_1\Views\Shared\_Layout.cshtml" />
     <Content Include="Skins\Skin_1\Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Skins\Skin_1\Views\_ViewStart.cshtml" />
-    <Content Include="Skins\Skin_1\XmlPackages\entitymenu.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.catalog.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.catalogBackup.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.catalogipad.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_categories.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_inventory.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_products.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_transactions.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\minicartcontent.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\minicartdriver.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\MissingImages.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\MissingImagesSQL.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\MissingUPCs.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\MissingUPCsSQL.xml.config" />
     <Content Include="Skins\Skin_1\XmlPackages\notification.receipt.xml.config-BAK032717" />
     <Content Include="Skins\Skin_1\XmlPackages\notification.receipt.xml.config_old" />
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttons.xml %282%29.config_022112" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttons.xml.config" />
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttons.xml.config_backup" />
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttons.xml.config_BACKUP_022112" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM.xml - Copy on 9-1-13.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM_MultiImage.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM_new.xml.config" />
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM_new.xml.config.BAD" />
-    <Content Include="Skins\Skin_1\XmlPackages\product.MiniCartPlain.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.cat.tabs.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.cat.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.categories.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.departments.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.dept.tabs.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.manu.tabs.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.manufacturers.xml.config" />
-    <Content Include="Skins\Skin_1\XmlPackages\rev.product.xml.config" />
     <Content Include="Topics\descriptions\productspecs\2007DrugsMedsGuidelines.pdf" />
     <Content Include="Topics\descriptions\productspecs\2007MailOrderForm.pdf" />
     <Content Include="Topics\descriptions\productspecs\2010MailOrderForm.pdf" />
@@ -4408,7 +4379,6 @@
     <Content Include="XmlPackages\feed.mybuys_transactions.xml.config" />
     <Content Include="XmlPackages\feed.nextopia.xml.config" />
     <Content Include="XmlPackages\feed.pricegrabber.xml.config" />
-    <Content Include="XmlPackages\feed.sidecar.xml.config" />
     <Content Include="XmlPackages\feed.turnto.xml.config" />
     <Content Include="XmlPackages\moco.activecampaign.abandoncart.xml.config" />
     <Content Include="XmlPackages\moco.activecampaign.customer.xml.config" />
@@ -4417,8 +4387,6 @@
     <Content Include="XmlPackages\notification.receipt.xml.config-BAK032317" />
     <Content Include="XmlPackages\notification.receiptv1.xml.config" />
     <Content Include="XmlPackages\notification.receiptv1.xml.config.bak_09-Feb-2017" />
-    <Content Include="XmlPackages\rss.godatafeed.xml.config" />
-    <Content Include="XmlPackages\VortxRPG.xml.config" />
     <None Include="XmlPackages\xmlpackage.xsd">
       <SubType>Designer</SubType>
     </None>
