@@ -1,0 +1,514 @@
+﻿@model CheckoutIndexViewModel
+
+@{
+    Layout = ViewEngines.Engines.FindViewPath(ViewContext.Controller.ControllerContext, "_LayoutCheckout");
+}
+
+@helper GetStatusCssClass(CheckoutStageDisplayState state)
+{
+    switch (state)
+    {
+        case CheckoutStageDisplayState.Passing:
+        case CheckoutStageDisplayState.Disabled:
+            @:block-success
+            break;
+        case CheckoutStageDisplayState.Failing:
+            @:block-danger
+            break;
+        default:
+            @:block-normal
+            break;
+    }
+}
+
+@helper GetStatusIcon(CheckoutStageDisplayState state)
+{
+    @("fas")
+}
+
+@helper GetStatusValue(StateCheck state)
+{
+    @(((int)state).ToString())
+}
+
+@helper GetStateCheck(StateCheck state)
+{
+    switch (state)
+    {
+        case StateCheck.Login:
+            break;
+        case StateCheck.AddressShipping:
+        case StateCheck.AddressBilling:
+            if (!ValidCustomer())
+            {
+                @:checkout-mask
+            }
+            break;
+        case StateCheck.ShippingMethod:
+            if (!ValidCustomer() ||
+            CheckoutStageDisplayState.Unknown == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Unknown == Model.BillingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.BillingAddressStageState)
+            {
+                @:checkout-mask
+            }
+            break;
+        case StateCheck.PaymentMethod:
+            if (!ValidCustomer() ||
+            CheckoutStageDisplayState.Unknown == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Unknown == Model.BillingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.BillingAddressStageState ||
+            CheckoutStageDisplayState.Unknown == Model.ShippingMethodStageState ||
+            CheckoutStageDisplayState.Failing == Model.ShippingMethodStageState)
+            {
+                @:checkout-mask
+            }
+            break;
+        case StateCheck.CheckoutDetails:
+            if (!ValidCustomer() ||
+            CheckoutStageDisplayState.Unknown == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.ShippingAddressStageState ||
+            CheckoutStageDisplayState.Unknown == Model.BillingAddressStageState ||
+            CheckoutStageDisplayState.Failing == Model.BillingAddressStageState ||
+            CheckoutStageDisplayState.Unknown == Model.ShippingMethodStageState ||
+            CheckoutStageDisplayState.Failing == Model.ShippingMethodStageState ||
+            CheckoutStageDisplayState.Unknown == Model.PaymentMethodStageState ||
+            CheckoutStageDisplayState.Failing == Model.PaymentMethodStageState)
+            {
+                @:checkout-mask
+            }
+            break;
+        case StateCheck.CheckoutItems:
+            if (!ValidCustomer())
+            {
+                @:checkout-mask
+            }
+            break;
+        case StateCheck.OrderInfo:
+            if (!ValidCustomer())
+            {
+                @:checkout-mask
+            }
+            break;
+    }
+}
+@functions{
+    public enum StateCheck : int
+    {
+        Nothing = 0,
+        Login = -1,
+        AddressShipping = 1,
+        AddressBilling = 2,
+        ShippingMethod = 3,
+        PaymentMethod = 4,
+        CheckoutItems = 5,
+        OrderInfo = 6,
+        CheckoutDetails = 7
+    }
+
+    private bool? _valid_customer = null;
+    protected int? _customerLevel = null;
+
+    public bool ValidCustomer()
+    {
+        bool returnValue = false;
+        if (!_valid_customer.HasValue)
+        {
+
+            AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider PersistedCheckoutContextProvider = DependencyResolver.Current.GetService<AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider>
+                    ();
+            ICheckoutAccountStatusProvider CheckoutAccountStatusProvider = DependencyResolver.Current.GetService<ICheckoutAccountStatusProvider>
+                ();
+
+            var customer = Context.GetCustomer();
+            var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
+
+            var email = customer.IsRegistered
+            ? customer.EMail
+            : checkoutContext.Email ?? string.Empty;
+
+            var checkoutAccountStatus = CheckoutAccountStatusProvider.GetCheckoutAccountStatus(customer, email);
+
+            _valid_customer = (CheckoutAccountAction.None == checkoutAccountStatus.NextAction && CheckoutAccountState.Registered == checkoutAccountStatus.State) ||
+            (CheckoutAccountAction.CanCreateAccount == checkoutAccountStatus.NextAction && CheckoutAccountState.Guest == checkoutAccountStatus.State);
+
+        }
+
+        returnValue = _valid_customer.Value;
+
+        return returnValue;
+    }
+
+    public int CustomerLevel
+    {
+        get
+        {
+            if (!_customerLevel.HasValue)
+            {
+                _customerLevel = Customer.Current.CustomerLevelID;
+            }
+
+            return _customerLevel.Value;
+        }
+    }
+}
+
+<h1>
+    @Model.PageTitle
+    @if (!string.IsNullOrEmpty(Model.ContinueShoppingUrl))
+    {
+        <span class="continue-shopping-text">
+            @Html.StringResourceFormat(
+                "checkout.continueshoppingtext",
+                Model.ContinueShoppingUrl)
+        </span>
+    }
+</h1>
+
+<div class="checkout-page">
+    <div class="row">
+        <div class="col-md-8 js-checkout-update-container">
+            @if (Model.PayPalBanner != null)
+            {
+                <div class="@(ValidCustomer() ? "" : "checkout-hid")">
+                    @Html.Raw(Model.PayPalBanner)
+                </div>
+            }
+            <div class="checkout-details">
+                @if (!string.IsNullOrEmpty(Model.OffsiteCheckoutError))
+                {
+                    <div class="offsite-error field-validation-error">
+                        @Model.OffsiteCheckoutError
+                    </div>
+                }
+                @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
+
+                <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
+                    <h3 class="checkout-header">
+                        <i class="checkout-status @GetStatusIcon(Model.AccountStageState)"></i>
+                        @Html.StringResource("checkout.header.account")
+                    </h3>
+                    <div class="checkout-content">
+                        @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
+                    </div>
+                </div>
+
+                <div class="row addresses-row">
+                    @if (Model.DisplayShippingSection)
+                    {
+                        <div class="col-sm-6 col-md-12 col-lg-6 shipping-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressShipping)">
+                            @if (Model.ShippingInfoIsRequired)
+                            {
+                                <div class="checkout-block shipping-address @GetStatusCssClass(Model.ShippingAddressStageState)">
+                                    <h3 class="checkout-header">
+                                        <i class="checkout-status @GetStatusIcon(Model.ShippingAddressStageState)">@GetStatusValue(StateCheck.AddressShipping)</i>
+                                        @Html.StringResource("checkout.header.shippingto")
+                                    </h3>
+                                    <div class="checkout-content">
+                                        @Html.Action(
+                                            actionName: ActionNames.SelectAddress,
+                                            controllerName: ControllerNames.CheckoutAddress,
+                                            routeValues: new { addressType = AddressTypes.Shipping })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="checkout-block shipping-method @GetStatusCssClass(Model.ShippingMethodStageState)">
+                                    <h3 class="checkout-header">
+                                        <i class="checkout-status @GetStatusIcon(Model.ShippingMethodStageState)">@GetStatusValue(StateCheck.AddressShipping)</i>
+                                        @Html.StringResource("checkout.header.shipping")
+                                    </h3>
+                                    <div class="checkout-content">
+                                        <p>
+                                            @Html.StringResource("checkout.noshippingrequired")
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.DisplayBillingSection)
+                    {
+                        <div class="@Html.AttributeBool(Model.DisplayShippingSection && Model.AllowShipToDifferentThanBillTo, "col-sm-6 col-md-12 col-lg-6", "col-sm-12") billing-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressBilling)">
+                            <div class="checkout-block billing-address @GetStatusCssClass(Model.BillingAddressStageState)">
+                                <h3 class="checkout-header">
+                                    <i class="checkout-status @GetStatusIcon(Model.BillingAddressStageState)">@GetStatusValue(StateCheck.AddressBilling)</i>
+                                    @if (!Model.AllowShipToDifferentThanBillTo)
+                                    {
+                                        @Html.StringResource("checkout.header.billingandshipping")
+                                    }
+                                    else
+                                    {
+                                        @Html.StringResource("checkout.header.billingto")
+                                    }
+                                </h3>
+                                <div class="checkout-content">
+                                    @Html.Action(
+                                        actionName: ActionNames.SelectAddress,
+                                        controllerName: ControllerNames.CheckoutAddress,
+                                        routeValues: new { addressType = AddressTypes.Billing })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (Model.DisplayShippingSection && Model.ShippingInfoIsRequired)
+                {
+                    <div class="checkout-block shipping-method @GetStatusCssClass(Model.ShippingMethodStageState) @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.ShippingMethod)">
+                        <h3 class="checkout-header">
+                            <i class="checkout-status @GetStatusIcon(Model.ShippingMethodStageState)">@GetStatusValue(StateCheck.ShippingMethod)</i>
+                            @Html.StringResource("checkout.header.shippingvia")
+                        </h3>
+                        <div class="checkout-content">
+                            @Html.Action(ActionNames.ShippingMethod, ControllerNames.CheckoutShippingMethod)
+                        </div>
+                    </div>
+                }
+
+                @if (!Model.CheckoutIsOffsiteOnly)
+                {
+                    <div class="checkout-block payment-method @GetStatusCssClass(Model.PaymentMethodStageState) @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.PaymentMethod)">
+                        <h3 class="checkout-header">
+                            <i class="checkout-status @GetStatusIcon(Model.PaymentMethodStageState)">@GetStatusValue(StateCheck.PaymentMethod)</i>
+                            @Html.StringResource("checkout.header.payingwith")
+                        </h3>
+                        <div class="checkout-content">
+                            @if (!Model.GiftCardCoversTotal)
+                            {
+                                @Html.Action(ActionNames.PaymentMethod, ControllerNames.CheckoutPaymentMethod, new { paymentMethodComplete = Model.PaymentMethodStageState == CheckoutStageDisplayState.Passing })
+                            }
+                            @if (Model.ShowGiftCards)
+                            {
+                                <div class="row @(ValidCustomer() ? "" : "checkout-hid")">
+                                    <div class="col-sm-8">
+                                        <label class="form-label" for="Code">
+                                            @Html.StringResource("Header.GiftCard")
+                                        </label>
+                                        @Html.Action(ActionNames.AddGiftCard, ControllerNames.CheckoutGiftCardEntry)
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.DisplayGiftCardSetup)
+                {
+                    <div class="checkout-block gift-card-setup @GetStatusCssClass(Model.GiftCardSetupStageState) @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.PaymentMethod)">
+                        <h3 class="checkout-header">
+                            <i class="checkout-status @GetStatusIcon(Model.GiftCardSetupStageState)"></i>
+                            @Html.StringResource("checkout.header.giftcard")
+                        </h3>
+                        <div class="checkout-content">
+                            <div class="checkout-actions gift-card-actions">
+                                <a class="btn btn-default address-gift-cards-button" href="@Url.Action(ActionNames.GiftCardSetup, ControllerNames.CheckoutGiftCardSetup)">
+                                    @Html.StringResource("checkout.giftcard.setaddress")
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="order-details cart-details">
+                    <h3 class="checkout-header">
+                        @Html.StringResource("checkout.header.shoppingcart")
+                    </h3>
+                    <div class="checkout-content">
+                        @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
+                    </div>
+                </div>
+
+                @Html.Action(ActionNames.ShoppingCartUpsells, ControllerNames.UpsellProducts)
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="order-details checkout-details-bar">
+                <div class="optional-checkout-items js-checkout-update-container">
+                    @if (Model.ShowOrderOptions)
+                    {
+                        <div class="order-block checkout-order-options block-normal @(ValidCustomer() ? "" : "checkout-hid")">
+                            <h3 class="order-header">
+                                @Html.StringResource("checkout.header.orderoptions")
+                            </h3>
+                            <div class="checkout-content">
+                                @Html.Action(ActionNames.OrderOption, ControllerNames.CheckoutOrderOption)
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.ShowPromotions)
+                    {
+                        @Html.Action(ActionNames.AddPromoCode, ControllerNames.CheckoutPromotions)
+                    }
+
+                    @if (Model.ShowGiftCards && Model.CheckoutIsOffsiteOnly)
+                    {
+                        <h3 class="order-header">
+                            @Html.StringResource("Header.GiftCard")
+                        </h3>
+                        <div class="checkout-content">
+                            @Html.Action(ActionNames.AddGiftCard, ControllerNames.CheckoutGiftCardEntry)
+                        </div>
+                    }
+
+                    @if (Model.ShowOrderNotes)
+                    {
+                        <div class="checkout-block checkout-order-notes block-normal @(ValidCustomer() ? "" : "checkout-hid")">
+                            <h3 class="order-header">@Html.StringResource("checkout.header.ordernotes")</h3>
+                            <div class="checkout-content">
+                                @Html.Action(ActionNames.OrderNotes, ControllerNames.CheckoutOrderNotes)
+                            </div>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="order-block">
+                    <h3 class="order-header">@Html.StringResource("checkout.header.ordersummary")</h3>
+                    <div class="checkout-content">
+                        @Html.Action(ActionNames.OrderSummary, ControllerNames.CheckoutOrderSummary)
+                    </div>
+                </div>
+
+                @if (Model.DisplayTwoCheckoutText)
+                {
+                    <div class="order-block two-checkout-info @(ValidCustomer() ? "" : "checkout-hid")">
+                        @Html.StringResource("twocheckout.Info")
+                    </div>
+                }
+
+                <div class="order-block">
+                    @using (Html.BeginForm(
+                        actionName: ActionNames.PlaceOrder,
+                        controllerName: ControllerNames.Checkout,
+                        routeValues: null,
+                        method: FormMethod.Post,
+                        htmlAttributes: new { @class = "form js-disable-buttons-on-submit" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="order-block @(ValidCustomer() ? "" : "checkout-hid")">
+                            @if (Model.ShowOver13Required)
+                            {
+                                @Html.EditorEntryFor(model => model.Over13Selected)
+                            }
+
+                            if(Model.ShowOkToEmail)
+                            {
+                            @Html.EditorEntryFor(model => model.OkToEmailSelected)
+                            }
+
+                            @if (Model.ShowTermsAndConditions)
+                            {
+                                <div class="form-group terms-and-conditions">
+                                    @Html.EditorEntryFor(model => model.TermsAndConditionsAccepted)
+                                    <div class="form-text">
+                                        @Html.Topic("checkouttermsandconditions")
+                                    </div>
+                                </div>
+                            }
+
+                            <button type="submit"
+                                    class="btn btn-lg btn-block btn-success place-order-button @GetStateCheck(StateCheck.CheckoutDetails)"
+                                    disabled="@Html.AttributeBool(Model.CheckoutButtonDisabled, "disabled")">
+                                @if (Model.DisplayContinueOffsite)
+                                {
+                                    @Html.StringResource("checkout.continueoffsite")
+                                }
+                                else
+                                {
+                                    @Html.StringResource("checkoutreview.aspx.7")
+                                }
+                            </button>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="loading-overlay-wrap js-loading-overlay-wrap off">
+    <div class="loading-overlay"></div>
+    <div class="loading-message-wrap">
+        <div class="loading-message">
+            @Html.StringResource("Checkout.Updating")
+        </div>
+        <div class="loading-animation loading-style-dark"></div>
+    </div>
+</div>
+<script type="text/javascript" src="~/Scripts/checkout.js"></script>
+<script type="text/javascript">
+	adnsf$('.js-disable-buttons-on-submit').on('adnsfFormValidated', function (event) {
+		showLoading(@Html.JavascriptString(AppLogic.GetString("Checkout.PlacingOrder")));
+		adnsf$(this).find('button[type="submit"]').prop('disabled', true);
+	});
+
+	function showLoading(loadingMessage) {
+		loadingMessage = loadingMessage || @Html.JavascriptString(AppLogic.GetString("Checkout.Updating"));
+		adnsf$('.js-loading-overlay-wrap .loading-message').text(loadingMessage);
+		adnsf$('.js-loading-overlay-wrap').removeClass('off');
+	}
+
+	adnsf$('.js-checkout-update-container').on('adnsfFormValidated', function (event) {
+		showLoading();
+    });
+
+    //guided checkout scripts
+    setTimeout(function () {
+        $('.js-loading-overlay-wrap').addClass('off');
+    }, 2000);
+
+    if (0 === $('.block-danger').length) {
+        $('.js-loading-overlay-wrap').removeClass('off');
+        if (0 !== $('.block-normal').length) {
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $(".block-normal").offset().top - 100
+            }, 1000, function () {
+                $('.js-loading-overlay-wrap').addClass('off');
+            });
+        }
+        else {
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $(".checkout-details-bar").offset().top
+            }, 1000, function () {
+                $('.js-loading-overlay-wrap').addClass('off');
+            });
+        }
+    }
+    else {
+        $('.js-loading-overlay-wrap').removeClass('off');
+        $([document.documentElement, document.body]).animate({
+            scrollTop: $(".block-danger").offset().top - 100
+        }, 1000, function () {
+            $('.js-loading-overlay-wrap').addClass('off');
+        });
+    }
+</script>
+
+@if (Model.ShowRealTimeShippingInfo)
+{
+    @Html.Action(ActionNames.DebugRealTimeShipping, ControllerNames.CheckoutDebugRealTimeShipping)
+}
+<style>
+    .checkout-hid {
+        display: none;
+    }
+
+    .checkout-mask {
+        opacity: 0.2;
+        pointer-events: none;
+    }
+
+    .checkout-header {
+        font-weight: bold;
+    }
+</style>
