@@ -184,20 +184,14 @@
                     </div>
                 }
 
-                <div class="@(ValidCustomer() ? "" : "checkout-hid")">
-
-                    @if (1 != CustomerLevel)
-                    {
-                        @Html.Action(ActionNames.AlternativePaymentMethods, ControllerNames.CheckoutPaymentMethod)
-                    }
-
-                </div>
-
                 <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
-                    <h3 class="checkout-header">
+                    <h3 class="checkout-header" style="width:300px; display:block; float:left; border-bottom: 0">
                         <i class="checkout-status @GetStatusIcon(Model.AccountStageState)">@GetStatusValue(StateCheck.Login)</i>
                         @Html.StringResource("checkout.header.account")
                     </h3>
+                    <div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
+                        (If ordering prescription items, you must FIRST log in/create an account to complete your order)
+                    </div>
                     <div class="checkout-content">
                         @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
                     </div>
@@ -397,7 +391,7 @@
                         controllerName: ControllerNames.Checkout,
                         routeValues: null,
                         method: FormMethod.Post,
-                        htmlAttributes: new { @class = "form js-disable-buttons-on-submit" }))
+                        htmlAttributes: new { id = "orderForm", @class = "form js-disable-buttons-on-submit" }))
                     {
                         @Html.AntiForgeryToken()
 
@@ -405,11 +399,6 @@
                             @if (Model.ShowOver13Required)
                             {
                                 @Html.EditorEntryFor(model => model.Over13Selected)
-                            }
-
-                            @if (Model.ShowOkToEmail)
-                            {
-                                @Html.EditorEntryFor(model => model.OkToEmailSelected)
                             }
 
                             @if (Model.ShowTermsAndConditions)
@@ -443,6 +432,15 @@
     </div>
 </div>
 
+<div id="address-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="padding-bottom:40px">
+
+
+        </div>
+    </div>
+</div>
+
 <div class="loading-overlay-wrap js-loading-overlay-wrap off">
     <div class="loading-overlay"></div>
     <div class="loading-message-wrap">
@@ -468,6 +466,24 @@
 	adnsf$('.js-checkout-update-container').on('adnsfFormValidated', function (event) {
 		showLoading();
     });
+
+$(".place-order-button").click(function() {
+        var orderNotes = $("#OrderNotes");
+        $('<input>').attr({
+            value: orderNotes.val(),
+            type: 'hidden',
+            id: 'OrderNotesInForm',
+            name: 'OrderNotes'
+        }).appendTo("#orderForm");
+    });
+
+    $("#OrderNotes").change(function() {
+        $.post('@Url.Action("OrderNotes", "CheckoutOrderNotes")', { OrderNotes: $(this).val() });
+    });
+
+    $("input#OkToEmailSelected.check-box").css("display", "none").prop("checked", true);
+    var parentLabel = $("input#OkToEmailSelected.check-box").parents()[0];
+    $(parentLabel).css("display", "none");
 
     //guided checkout scripts
     setTimeout(function () {
