@@ -3921,6 +3921,7 @@
     <Content Include="Skins\Default\Views\Checkout\EmptyCart.cshtml" />
     <Content Include="Skins\Default\Views\Shared\_LayoutCheckout.cshtml" />
     <Content Include="Skins\Skin_1\Views\Shared\_LayoutCheckout.cshtml" />
+    <Content Include="Skins\Default\Css\moco.guidedcheckout.css" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">

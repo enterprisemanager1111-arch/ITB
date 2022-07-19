@@ -117,10 +117,11 @@
         if (!_valid_customer.HasValue)
         {
 
-            AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider PersistedCheckoutContextProvider = DependencyResolver.Current.GetService<AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider>
-                    ();
-            ICheckoutAccountStatusProvider CheckoutAccountStatusProvider = DependencyResolver.Current.GetService<ICheckoutAccountStatusProvider>
-                ();
+            AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider PersistedCheckoutContextProvider =
+                DependencyResolver.Current.GetService<AspDotNetStorefront.Checkout.IPersistedCheckoutContextProvider>();
+
+            ICheckoutAccountStatusProvider CheckoutAccountStatusProvider = 
+                DependencyResolver.Current.GetService<ICheckoutAccountStatusProvider>();
 
             var customer = Context.GetCustomer();
             var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
@@ -185,7 +186,7 @@
                     }
 
                     <div class="checkout-block checkout-account @GetStatusCssClass(Model.AccountStageState)">
-                        <h3 class="checkout-header" style="width:300px; display:block; float:left; border-bottom: 0">
+                        <h3 class="checkout-header">
                             <i class="checkout-status @GetStatusIcon(Model.AccountStageState)">@GetStatusValue(StateCheck.Login)</i>
                             @Html.StringResource("checkout.header.account")
                         </h3>
@@ -197,10 +198,10 @@
                         </div>
                     </div>
 
-                    <div class="row addresses-row">
+                    <div class="row addresses-row" style="padding:0;margin-bottom:50px;">
                         @if (Model.DisplayShippingSection)
                         {
-                            <div class="col-sm-6 col-md-12 col-lg-6 shipping-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressShipping)">
+                            <div class="col-xs-12 shipping-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressShipping)">
                                 @if (Model.ShippingInfoIsRequired)
                                 {
                                     <div class="checkout-block shipping-address @GetStatusCssClass(Model.ShippingAddressStageState)">
@@ -232,10 +233,12 @@
                                 }
                             </div>
                         }
+                        </div>
 
+                    <div class="row addresses-row" style="padding:0;margin-bottom:50px;">
                         @if (Model.DisplayBillingSection)
                         {
-                            <div class="@Html.AttributeBool(Model.DisplayShippingSection && Model.AllowShipToDifferentThanBillTo, "col-sm-6 col-md-12 col-lg-6", "col-sm-12") billing-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressBilling)">
+                            <div class="@Html.AttributeBool(Model.DisplayShippingSection && Model.AllowShipToDifferentThanBillTo, "col-xs-12", "col-xs-12") billing-address-column @(ValidCustomer() ? "" : "checkout-hid") @GetStateCheck(StateCheck.AddressBilling)">
                                 <div class="checkout-block billing-address @GetStatusCssClass(Model.BillingAddressStageState)">
                                     <h3 class="checkout-header">
                                         <i class="checkout-status @GetStatusIcon(Model.BillingAddressStageState)">@GetStatusValue(StateCheck.AddressBilling)</i>
