@@ -1,9 +1,14 @@
 ﻿.checkout-hid {
 	display: none;
 }
+
 .checkout-mask { 
 	opacity: 0.2;
 	pointer-events: none;
+}
+
+.checkout-header {
+    font-weight: bold;
 }
 
 .checkout-page {
