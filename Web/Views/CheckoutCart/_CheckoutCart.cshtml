@@ -60,7 +60,7 @@
 
     //check if step 6 icon is needed
     string cssClass = string.Empty;
-    if(hasRxRequiredItems)
+    if(HttpContext.Current.GetCustomer().IsRegistered && hasRxRequiredItems)
     {
         cssClass = "js-cart-details block-normal";
         if(hasFilledOutAllItems)
@@ -70,6 +70,16 @@
     }
 
 }
+
+@if(cssClass.EqualsIgnoreCase("js-cart-details block-normal"))
+{
+    <script>
+        $(document).ready(function (e) {
+            $(".place-order-button").attr("disabled", "disabled");
+        });
+    </script>
+}
+
 <div class="order-details cart-details @(cssClass)">
     <h3 class="checkout-header">
         @if(!string.IsNullOrWhiteSpace(cssClass)) 
@@ -831,6 +841,7 @@
 
         var date = new Date();
         $('.datepicker').datepicker('setDate', new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+
 
     </script>
 
