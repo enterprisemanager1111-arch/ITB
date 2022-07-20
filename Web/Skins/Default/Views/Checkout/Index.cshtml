@@ -319,14 +319,7 @@
                         </div>
                     }
 
-                    <div class="order-details cart-details">
-                        <h3 class="checkout-header">
-                            @Html.StringResource("checkout.header.shoppingcart")
-                        </h3>
-                        <div class="checkout-content">
-                            @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)
-                        </div>
-                    </div>
+                    @Html.Action(ActionNames.CheckoutCart, ControllerNames.CheckoutCart)                   
 
                     @Html.Action(ActionNames.ShoppingCartUpsells, ControllerNames.UpsellProducts)
 

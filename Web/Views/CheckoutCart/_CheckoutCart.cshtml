@@ -37,290 +37,339 @@
 @*<script src="https://unpkg.com/imask"></script>*@
 <script src="/Scripts/imask.js"></script>
 
-@if (cartItemsCount > 0)
-{
-    using (Html.BeginForm(
-        actionName: ActionNames.CheckoutCart,
-        controllerName: ControllerNames.CheckoutCart,
-        method: FormMethod.Post,
-        htmlAttributes: new { @class = "cart-form" }))
-    {
-        <div class="cart-items">
-            @if (Model.UseMaximumCartItemBehavor)
-            {
-                var visibleItems = Model.CartItems.Take(Model.MaximumCartItemsToDisplay);
-                var hiddenItems = Model.CartItems.Skip(Model.MaximumCartItemsToDisplay);
+@{ 
+    //logic for initial page load to check if any required prescriptions have
+    //already been filled out
+    bool hasRxRequiredItems = Model.CartItems.Any(x => x.IsPrescriptionRequired);
+    bool hasFilledOutAllItems = true;
 
-                <div class="visible-cart-items">
-                    @Html.EditorForCartMany(
-                        expression: o => visibleItems,
-                        templateName: "CheckoutCartItem",
-                        fieldName: "CartItems")
-                </div>
-                <div id="hidden-cart-items">
-                    @Html.EditorForCartMany(
-                        expression: o => hiddenItems,
-                        templateName: "CheckoutCartItem",
-                        fieldName: "CartItems",
-                        index: Model.MaximumCartItemsToDisplay)
-                </div>}
-            else
+    //pulled code from check in place order method
+    foreach (var itm in Model.CartItems)
+    {
+        if (Prescription.PrescriptionRequired(itm.VariantId))
+        {
+            string sql = "SELECT Count(id)AS N FROM ItemPetVet where ShoppingCartID = " + itm.Id.ToString();
+            int output = DB.GetSqlN(sql);
+            if (output <= 0)
             {
-                @Html.EditorForCartMany(model => model.CartItems, "CheckoutCartItem")
+                hasFilledOutAllItems = false;
+                break;
             }
-        </div>
-        <div class="checkout-action-row cart-actions">
-            @if (Model.UseMaximumCartItemBehavor)
-            {
-                <button type="button" id="view-all-cart-items" class="btn btn-default view-all-cart-button on">
-                    @Html.StringResource("shoppingcart.viewall")
-                </button>
-                <button type="button" id="hide-cart-items" class="btn btn-default view-less-cart-button off">
-                    @Html.StringResource("shoppingcart.viewless")
-                </button>}
-            <input type="submit" class="btn btn-default update-cart-button" value="@Html.StringResource("checkout.updatecart")" />
-        </div>
+        }
     }
 
-    <div id="addpet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
-        <div class="modal-dialog" style="margin-bottom:50px;">
-            <div class="modal-content">
-                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddPet" }))
-                {
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title">Add Pet</h4>
+    //check if step 6 icon is needed
+    string cssClass = string.Empty;
+    if(hasRxRequiredItems)
+    {
+        cssClass = "js-cart-details block-normal";
+        if(hasFilledOutAllItems)
+        {
+            cssClass = "js-cart-details block-success";
+        }
+    }
 
-                    </div>
-                    <div class="modal-body">
-                        <div class="form">
-                            @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.PetName)
+}
+<div class="order-details cart-details @(cssClass)">
+    <h3 class="checkout-header">
+        @if(!string.IsNullOrWhiteSpace(cssClass)) 
+        {
+            <i class="checkout-status fas">6</i>
+        }
+        @Html.StringResource("checkout.header.shoppingcart")
+    </h3>
+    <div class="checkout-content">
 
-                            @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
-                            @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Species)
+        @if (cartItemsCount > 0)
+        {
+            using (Html.BeginForm(
+                actionName: ActionNames.CheckoutCart,
+                controllerName: ControllerNames.CheckoutCart,
+                method: FormMethod.Post,
+                htmlAttributes: new { @class = "cart-form" }))
+            {
+                <div class="cart-items">
+                    @if(Model.UseMaximumCartItemBehavor)
+                    {
+                        var visibleItems = Model.CartItems.Take(Model.MaximumCartItemsToDisplay);
+                        var hiddenItems = Model.CartItems.Skip(Model.MaximumCartItemsToDisplay);
 
-                            @Html.LabelFor(x => Model.Pet.DOB)
-                            @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
-                            @Html.ValidationMessageFor(x => Model.Pet.DOB)
-
-                            @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Weight)
-
-                            @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Medications)
-
-                            @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Allergies)
-
-                            @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Conditions)
-
-                            <br />
-                            <span>To ensure prompt processing, please complete this form in its entirety.</span>
+                        <div class="visible-cart-items">
+                            @Html.EditorForCartMany(
+                                expression: o => visibleItems,
+                                templateName: "CheckoutCartItem",
+                                fieldName: "CartItems")
                         </div>
+                        <div id="hidden-cart-items">
+                            @Html.EditorForCartMany(
+                                expression: o => hiddenItems,
+                                templateName: "CheckoutCartItem",
+                                fieldName: "CartItems",
+                                index: Model.MaximumCartItemsToDisplay)
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.EditorForCartMany(model => model.CartItems, "CheckoutCartItem")
+                    }
+                </div>
+                <div class="checkout-action-row cart-actions">
+                    @if (Model.UseMaximumCartItemBehavor)
+                    {
+                        <button type="button" id="view-all-cart-items" class="btn btn-default view-all-cart-button on">
+                            @Html.StringResource("shoppingcart.viewall")
+                        </button>
+                        <button type="button" id="hide-cart-items" class="btn btn-default view-less-cart-button off">
+                            @Html.StringResource("shoppingcart.viewless")
+                        </button>
+                    }
+                    <input type="submit" class="btn btn-default update-cart-button" value="@Html.StringResource("checkout.updatecart")" />
+                </div>
+            }
 
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <button type="button" id="btnSavePet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Pet</button>
+            <div id="addpet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+                <div class="modal-dialog" style="margin-bottom:50px;">
+                    <div class="modal-content">
+                        @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddPet" }))
+                        {
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <h4 class="modal-title">Add Pet</h4>
+
                             </div>
-                        </div>
+                            <div class="modal-body">
+                                <div class="form">
+                                    @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.PetName)
+
+                                    @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
+                                    @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Species)
+
+                                    @Html.LabelFor(x => Model.Pet.DOB)
+                                    @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.DOB)
+
+                                    @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Weight)
+
+                                    @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Medications)
+
+                                    @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Allergies)
+
+                                    @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Conditions)
+
+                                    <br />
+                                    <span>To ensure prompt processing, please complete this form in its entirety.</span>
+                                </div>
+
+                            </div>
+                            <div class="modal-footer">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button type="button" id="btnSavePet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Pet</button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     </div>
-                }
+                </div>
             </div>
-        </div>
-    </div>
 
-    <div id="pet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
-        <div class="modal-dialog" style="margin-bottom:50px;">
-            <div class="modal-content">
-                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmPet" }))
-                {
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title">Edit Pet</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form">
-                            @Html.HiddenFor(x => Model.Pet.Id)
-
-                            @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.PetName)
-
-                            @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
-                            @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Species)
-
-                            @Html.LabelFor(x => Model.Pet.DOB)
-                            @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
-                            @Html.ValidationMessageFor(x => Model.Pet.DOB)
-
-                            @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Weight)
-
-                            @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Medications)
-
-                            @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Allergies)
-
-                            @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Pet.Conditions)
-
-                            <br />
-                            <span>To ensure prompt processing, please complete this form in its entirety.</span>
-                        </div>
-
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <button type="button" id="btnDeletePet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+            <div id="pet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+                <div class="modal-dialog" style="margin-bottom:50px;">
+                    <div class="modal-content">
+                        @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmPet" }))
+                        {
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <h4 class="modal-title">Edit Pet</h4>
                             </div>
-                            <div class="col-sm-8">
-                                <button type="button" id="btnEditPet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                            <div class="modal-body">
+                                <div class="form">
+                                    @Html.HiddenFor(x => Model.Pet.Id)
+
+                                    @Html.LabelFor(x => Model.Pet.PetName, "Pet Name (Required)", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.PetName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.PetName)
+
+                                    @Html.LabelFor(x => Model.Pet.Species, new { @class = "form-label form-label-required" })
+                                    @Html.DropDownListFor(x => Model.Pet.Species, Model.SpeciesOptions, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Species)
+
+                                    @Html.LabelFor(x => Model.Pet.DOB)
+                                    @Html.TextBoxFor(x => Model.Pet.DOB, new { @class = "form-control datepicker" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.DOB)
+
+                                    @Html.LabelFor(x => Model.Pet.Weight, "Weight (lbs)", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Weight, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Weight)
+
+                                    @Html.LabelFor(x => Model.Pet.Medications, "Current Medications", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Medications, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Medications)
+
+                                    @Html.LabelFor(x => Model.Pet.Allergies, new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Allergies, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Allergies)
+
+                                    @Html.LabelFor(x => Model.Pet.Conditions, "Current Medical Conditions", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Pet.Conditions, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Pet.Conditions)
+
+                                    <br />
+                                    <span>To ensure prompt processing, please complete this form in its entirety.</span>
+                                </div>
+
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <button type="button" id="btnDeletePet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <button type="button" id="btnEditPet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     </div>
-                }
+                </div>
             </div>
-        </div>
-    </div>
 
-    <div id="addvet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
-        <div class="modal-dialog" style="margin-bottom:50px;">
-            <div class="modal-content">
-                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddVet" }))
-                {
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title">Add Vet</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form">
-                            <div style="background-color:#e3e3e3; padding:10px">
-                                <div>
-                                    <h4>
-                                        <i class="fa fa-search"></i>&nbsp;To search for your vet, enter Zip, City or Phone number of your vet
-                                    </h4>
-                                </div>
+            <div id="addvet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+                <div class="modal-dialog" style="margin-bottom:50px;">
+                    <div class="modal-content">
+                        @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmAddVet" }))
+                        {
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <h4 class="modal-title">Add Vet</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form">
+                                    <div style="background-color:#e3e3e3; padding:10px">
+                                        <div>
+                                            <h4>
+                                                <i class="fa fa-search"></i>&nbsp;To search for your vet, enter Zip, City or Phone number of your vet
+                                            </h4>
+                                        </div>
 
-                                <div id="ZipLookup" class="form" style="margin-top: 10px">
-                                    <label class="form-label" for="LookupVetZip">Zip Code</label>
-                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Zipcode" id="LookupVetZip" class="form-control" type="text" value="">
+                                        <div id="ZipLookup" class="form" style="margin-top: 10px">
+                                            <label class="form-label" for="LookupVetZip">Zip Code</label>
+                                            <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Zipcode" id="LookupVetZip" class="form-control" type="text" value="">
 
-                                </div>
-                                <div id="CityLookup" class="form">
-                                    <label class="form-label" for="LookupVetCity">City</label>
-                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="City" id="LookupVetCity" class="form-control" type="text" value="">
+                                        </div>
+                                        <div id="CityLookup" class="form">
+                                            <label class="form-label" for="LookupVetCity">City</label>
+                                            <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="City" id="LookupVetCity" class="form-control" type="text" value="">
 
-                                </div>
-                                <div id="PhoneLookup" class="form">
-                                    <label class="form-label" for="LookupVetPhone">Phone</label>
-                                    <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Phone" id="LookupVetPhone" class="form-control" type="text" value="">
+                                        </div>
+                                        <div id="PhoneLookup" class="form">
+                                            <label class="form-label" for="LookupVetPhone">Phone</label>
+                                            <input style="background-color:#FFF;" readonly onfocus="this.removeAttribute('readonly');" name="Phone" id="LookupVetPhone" class="form-control" type="text" value="">
 
-                                </div>
-                                @*<div id="StateLookup" class="form">
-                                        <label class="form-label" for="LookupVetState">State</label>
-                                        @Html.DropDownList(
-                                        "LookupVetState",
-                                         Model.StateOptions,
-                                        "",
-                                        htmlAttributes: new { @class="form-control" })
-                                    </div>*@
-                                <div id="VetResults">
-                                </div>
-                                <div style="margin-top: 10px">
-                                    <a class="btn btn-complete" id="btnShowVetFillForm" href="#">
-                                        If your Vet is not listed, Click here to enter your Vet
-                                    </a>
+                                        </div>
+                                        @*<div id="StateLookup" class="form">
+                                            <label class="form-label" for="LookupVetState">State</label>
+                                            @Html.DropDownList(
+                                            "LookupVetState",
+                                             Model.StateOptions,
+                                            "",
+                                            htmlAttributes: new { @class="form-control" })
+                                        </div>*@
+                                        <div id="VetResults">
+                                        </div>
+                                        <div style="margin-top: 10px">
+                                            <a class="btn btn-complete" id="btnShowVetFillForm" href="#">
+                                                If your Vet is not listed, Click here to enter your Vet
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div style="display: none" id="VetFillForm">
+                                        @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
+                                        @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control create-vet-name" })
+                                        @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
+
+                                        @Html.LabelFor(x => Model.Vet.Phone, "Phone (Required)", new { @class = "form-label form-label-required" })
+                                        @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control create-vet-phone" })
+                                        @Html.ValidationMessageFor(x => Model.Vet.Phone)
+
+                                        @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
+                                        @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(x => Model.Vet.Fax)
+                                        <br />
+                                        <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                                    </div>
                                 </div>
                             </div>
-                            <div style="display: none" id="VetFillForm">
-                                @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
-                                @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control create-vet-name" })
-                                @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
-
-                                @Html.LabelFor(x => Model.Vet.Phone, "Phone (Required)", new { @class = "form-label form-label-required" })
-                                @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control create-vet-phone" })
-                                @Html.ValidationMessageFor(x => Model.Vet.Phone)
-
-                                @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label" })
-                                @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
-                                @Html.ValidationMessageFor(x => Model.Vet.Fax)
-                                <br />
-                                <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                            <div class="modal-footer">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button type="button" id="btnSaveVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Vet</button>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                         }
                     </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <button type="button" id="btnSaveVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Add Vet</button>
-                            </div>
-                        </div>
-                    </div>
-                }
+                </div>
             </div>
-        </div>
-    </div>
 
 
-    <div id="vet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
-        <div class="modal-dialog" style="margin-bottom:50px;">
-            <div class="modal-content">
-                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmVet" }))
-                {
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                        <h4 class="modal-title">Edit Vet</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form">
-                            @Html.HiddenFor(x => Model.Vet.Id)
-
-                            @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
-
-                            @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.Phone)
-
-                            @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label form-label-required" })
-                            @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(x => Model.Vet.Fax)
-                            <br />
-                            <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <button type="button" id="btnDeleteVet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+            <div id="vet-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+                <div class="modal-dialog" style="margin-bottom:50px;">
+                    <div class="modal-content">
+                        @using (Html.BeginForm("", "", FormMethod.Post, new { id = "frmVet" }))
+                        {
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <h4 class="modal-title">Edit Vet</h4>
                             </div>
-                            <div class="col-sm-8">
-                                <button type="button" id="btnEditVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                            <div class="modal-body">
+                                <div class="form">
+                                    @Html.HiddenFor(x => Model.Vet.Id)
+
+                                    @Html.LabelFor(x => Model.Vet.VeterinarianName, "Veterinarian Name (Required)", new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Vet.VeterinarianName, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Vet.VeterinarianName)
+
+                                    @Html.LabelFor(x => Model.Vet.Phone, new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Vet.Phone, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Vet.Phone)
+
+                                    @Html.LabelFor(x => Model.Vet.Fax, new { @class = "form-label form-label-required" })
+                                    @Html.TextBoxFor(x => Model.Vet.Fax, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => Model.Vet.Fax)
+                                    <br />
+                                    <strong>To ensure prompt processing, please complete this form in its entirety.</strong>
+                                </div>
                             </div>
-                        </div>
+                            <div class="modal-footer">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <button type="button" id="btnDeleteVet" data-selectedScId="0" class="btn btn-block btn-default ios" style="background-color:#FFF;"><i class="fa fa-trash"></i> Delete</button>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <button type="button" id="btnEditVet" data-selectedScId="0" class="btn btn-block btn-success ios"><i class="fa fa-save"></i> Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                         }
                     </div>
-                }
+                </div>
             </div>
-        </div>
+        }
     </div>
+</div>
+
     <link href="~/Skins/Default/Css/bootstrap-datepicker.css" rel="stylesheet" />
     <script src="~/Scripts/bootstrap-datepicker.js"></script>
     <script>
@@ -649,9 +698,31 @@
                     $('.btnGetVets').hide();
                     $('#petDetails_' + scrId).hide();
                     $('#vetDetails_' + scrId).hide();
+                    $("body").trigger("hvrx.prescription.complete")
                 }
             });
             //return false;
+        });
+
+        //check if all required items have been filled out
+        $("body").on("hvrx.prescription.complete", function (e) {
+            $.ajax({
+                type: 'GET',
+                url: '/checkoutcart/allrequiredcomplete',
+                dataType: 'json',
+                success: function (result) {
+                    if (result) {
+                        $(".js-cart-details").removeClass("block-normal");
+                        $(".js-cart-details").addClass("block-success");
+                        $(".place-order-button").removeAttr("disabled");
+                    }
+                    else {
+                        $(".js-cart-details").removeClass("block-success");
+                        $(".js-cart-details").addClass("block-normal");
+                        $(".place-order-button").attr("disabled","disabled");
+                    }
+                }
+            });
         });
 
         function loadShoppingCartItems(scId) {
@@ -691,6 +762,7 @@
                             $('.btnGetPets[data-scid=' + scId + '], .btnGetVets[data-scid=' + scId + ']').removeClass('btn-complete').addClass('btn-current');
                             $('.petVetWarning[data-scId="' + scId + '"]').show();
                             $('.petVetList[data-scId="' + scId + '"]').hide().html('');
+                            $("body").trigger("hvrx.prescription.complete")
                         }
                         else {
                             addPetVetItems(result, scId);
@@ -762,7 +834,7 @@
 
     </script>
 
-    if (Model.UseMaximumCartItemBehavor)
+    @if (Model.UseMaximumCartItemBehavor)
     {
         <script>
             (function ($) {
@@ -797,4 +869,4 @@
             })(adnsf$);
         </script>
     }
-}
+
