@@ -405,7 +405,7 @@
                             }
 
                             <button type="submit"
-                                    class="btn btn-lg btn-block btn-success place-order-button @GetStateCheck(StateCheck.CheckoutDetails) @(Model.CheckoutButtonDisabled ? "" : "place-order-button-complete")"
+                                    class="btn btn-lg btn-block btn-success place-order-button @GetStateCheck(StateCheck.CheckoutDetails)"
                                     disabled="@Html.AttributeBool(Model.CheckoutButtonDisabled, "disabled")">
                                 @if (Model.DisplayContinueOffsite)
                                 {
@@ -522,5 +522,10 @@ $(".place-order-button").click(function() {
         background-color: #398439 !important;
         color: white !important;
         border-color: #255625 !important;
+    }
+
+    .place-order-button[disable='disabled'] {
+        background-color: #D9534F;
+        border-color: #D9534F;
     }
 </style>
