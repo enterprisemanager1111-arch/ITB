@@ -728,7 +728,12 @@
                         $(".js-cart-details").addClass("block-success");
                         $(".place-order-button").addClass("place-order-button-complete");
                         $(".place-order-button").removeClass("place-order-button-disabled");
-                        $(".place-order-button").removeAttr("disabled");                        
+                        $(".place-order-button").removeAttr("disabled");
+                        $([document.documentElement, document.body]).animate({
+                            scrollTop: $(".checkout-details-bar").offset().top
+                        }, 1000, function () {
+                            $('.js-loading-overlay-wrap').addClass('off');
+                        });
                     }
                     else {
                         $(".js-cart-details").removeClass("block-success");
