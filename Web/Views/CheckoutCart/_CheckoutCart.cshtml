@@ -688,6 +688,7 @@
         //END VETS---
 
         $('.btnSave').on("click", function () {
+            var thisBtn = this;
             var scrId = $(this).attr('data-scid');
             var petId = $('.radPet[data-scId="' + scrId + '"]:checked').val();
             var vetId = $('.radVet[data-scId="' + scrId + '"]:checked').val();
