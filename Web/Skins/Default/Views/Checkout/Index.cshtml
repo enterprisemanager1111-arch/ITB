@@ -160,7 +160,7 @@
     @Model.PageTitle
     @if (!string.IsNullOrEmpty(Model.ContinueShoppingUrl))
     {
-        <span class="continue-shopping-text">
+        <span class="continue-shopping-text btn btn-default" style="font-weight:bold;">
             @Html.StringResourceFormat(
                 "checkout.continueshoppingtext",
                 Model.ContinueShoppingUrl)
@@ -190,9 +190,6 @@
                             <i class="checkout-status @GetStatusIcon(Model.AccountStageState)">@GetStatusValue(StateCheck.Login)</i>
                             @Html.StringResource("checkout.header.account")
                         </h3>
-<div style="font-size:11px; color: red; padding-top:10px; padding-bottom:9px; border-bottom: solid 1px #b1c6a9">
-                        (If ordering prescription items, you must FIRST log in/create an account to complete your order)
-                    </div>
                         <div class="checkout-content">
                             @Html.Action(ActionNames.Account, ControllerNames.CheckoutAccount)
                         </div>
@@ -419,6 +416,7 @@
                                     @Html.StringResource("checkoutreview.aspx.7")
                                 }
                             </button>
+                            @Html.StringResource("hvrx.checkout.place-order-btn-under")
                         </div>
                     }
 
