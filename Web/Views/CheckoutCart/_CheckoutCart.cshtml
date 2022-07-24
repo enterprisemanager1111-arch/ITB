@@ -30,7 +30,8 @@
 
     .media-object.cart-item-image {
         width: 60px;
-    }
+    }    
+
 </style>
 
 <script src="/Scripts/datetimepicker_css.js"></script>
@@ -725,11 +726,15 @@
                     if (result) {
                         $(".js-cart-details").removeClass("block-normal");
                         $(".js-cart-details").addClass("block-success");
-                        $(".place-order-button").removeAttr("disabled");
+                        $(".place-order-button").addClass("place-order-button-complete");
+                        $(".place-order-button").removeClass("place-order-button-disabled");
+                        $(".place-order-button").removeAttr("disabled");                        
                     }
                     else {
                         $(".js-cart-details").removeClass("block-success");
                         $(".js-cart-details").addClass("block-normal");
+                        $(".place-order-button").removeClass("place-order-button-complete");
+                        $(".place-order-button").addClass("place-order-button-disabled");
                         $(".place-order-button").attr("disabled","disabled");
                     }
                 }
