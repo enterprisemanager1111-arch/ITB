@@ -66,7 +66,7 @@
         cssClass = "js-cart-details block-normal";
         if(hasFilledOutAllItems)
         {
-            cssClass = "js-cart-details block-success";
+            cssClass = "js-cart-details block-success fas-passing";
         }
     }
 
@@ -895,8 +895,9 @@
 
 <script>
     $(document).ready(function (e) {
+        var steps = @(hasRxRequiredItems ? 5 : 4);
         //make button green on page load if all steps have already been completed
-        if ($(".checkout-status.fas").length == 6 && !$(".place-order-button").hasClass("place-order-button-complete")) {
+        if ($(".fas-passing").length == steps && !$(".place-order-button").hasClass("place-order-button-complete")) {
             $(".place-order-button").addClass("place-order-button-complete");
         }
     });
