@@ -1,0 +1,114 @@
+﻿.checkout-hid {
+	display: none;
+}
+
+.checkout-mask { 
+	opacity: 0.2;
+	pointer-events: none;
+}
+
+.checkout-header {
+    font-weight: bold;
+}
+
+.checkout-page {
+	margin-top: 4rem;
+}
+
+.checkout-page .has-success .form-control {
+	border-color: green;
+}
+
+.checkout-page .has-success .form-control:focus {
+	box-shadow: 0 0 6px #278FE1;
+}
+
+.checkout-block, .order-block {
+	margin-bottom: 5rem;
+}
+
+.checkout-account,
+.shipping-address-column,
+.billing-address-column,
+.checkout-block.shipping-method,
+.payment-method {
+	border-radius: 5px;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+	padding: 3rem 3rem 2rem;
+}
+
+.addresses-row {
+	margin-left: auto;
+	margin-right: auto;
+	padding: 15px;
+}
+
+.checkout-status {
+    border-radius: 100%;
+    padding: 10px 5px;
+    background: #fff;
+    position: absolute;
+    top: -52px;
+    left: 50%;
+    font-size: inherit;
+    border: 4px solid #ddd;
+    display: inline-block;
+    transform: translateX(-50%);
+    min-width: 55px;
+    font-weight: 900;
+    font-style: normal;
+}
+
+.block-margin {
+	margin-bottom: 5rem !important;
+}
+
+.checkout-status > span {
+	text-align:center;
+	font-family: "omnes-pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+.fas {
+	text-align: center;
+}
+
+.checkout-status > span {
+	font-family: "omnes-pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+.block-success .checkout-header,
+.block-success .checkout-status {
+	color: green;
+	border-color: green;
+}
+
+.block-danger > .checkout-header,
+.block-danger > .checkout-header > i,
+.block-danger .checkout-status {
+	border-color: #bf1818;
+	color: #bf1818;
+}
+
+.block-normal > .checkout-header,
+.block-normal > .checkout-header > i,
+.block-normal .checkout-status {
+	border-color: red;
+	color: red;
+}
+
+.checkout-mask > .checkout-header,
+.checkout-mask > .checkout-header > i,
+.checkout-mask .checkout-status {
+	border-color: #ddd;
+	color: black;
+}
+
+
+@media(max-width: 1200px) {
+	.save-email-button,
+	.create-account-button {
+		padding: 15px;
+	}
+}
+
+
