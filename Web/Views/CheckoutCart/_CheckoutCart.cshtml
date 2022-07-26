@@ -30,15 +30,14 @@
 
     .media-object.cart-item-image {
         width: 60px;
-    }    
-
+    }
 </style>
 
 <script src="/Scripts/datetimepicker_css.js"></script>
 @*<script src="https://unpkg.com/imask"></script>*@
 <script src="/Scripts/imask.js"></script>
 
-@{ 
+@{
     //logic for initial page load to check if any required prescriptions have
     //already been filled out
     bool hasRxRequiredItems = Model.CartItems.Any(x => x.IsPrescriptionRequired);
@@ -61,18 +60,18 @@
 
     //check if step 6 icon is needed
     string cssClass = string.Empty;
-    if(HttpContext.Current.GetCustomer().IsRegistered && hasRxRequiredItems)
+    if (HttpContext.Current.GetCustomer().IsRegistered && hasRxRequiredItems)
     {
         cssClass = "js-cart-details block-normal";
-        if(hasFilledOutAllItems)
+        if (hasFilledOutAllItems)
         {
-            cssClass = "js-cart-details block-success fas-passing";
+            cssClass = "js-cart-details block-success";
         }
     }
 
 }
 
-@if(cssClass.EqualsIgnoreCase("js-cart-details block-normal"))
+@if (cssClass.EqualsIgnoreCase("js-cart-details block-normal"))
 {
     <script>
         $(document).ready(function (e) {
@@ -83,7 +82,7 @@
 
 <div class="order-details cart-details @(cssClass)">
     <h3 class="checkout-header">
-        @if(!string.IsNullOrWhiteSpace(cssClass)) 
+        @if (!string.IsNullOrWhiteSpace(cssClass))
         {
             <i class="checkout-status fas">6</i>
         }
@@ -100,7 +99,7 @@
                 htmlAttributes: new { @class = "cart-form" }))
             {
                 <div class="cart-items">
-                    @if(Model.UseMaximumCartItemBehavor)
+                    @if (Model.UseMaximumCartItemBehavor)
                     {
                         var visibleItems = Model.CartItems.Take(Model.MaximumCartItemsToDisplay);
                         var hiddenItems = Model.CartItems.Skip(Model.MaximumCartItemsToDisplay);
@@ -290,13 +289,13 @@
 
                                         </div>
                                         @*<div id="StateLookup" class="form">
-                                            <label class="form-label" for="LookupVetState">State</label>
-                                            @Html.DropDownList(
-                                            "LookupVetState",
-                                             Model.StateOptions,
-                                            "",
-                                            htmlAttributes: new { @class="form-control" })
-                                        </div>*@
+                                                <label class="form-label" for="LookupVetState">State</label>
+                                                @Html.DropDownList(
+                                                "LookupVetState",
+                                                 Model.StateOptions,
+                                                "",
+                                                htmlAttributes: new { @class="form-control" })
+                                            </div>*@
                                         <div id="VetResults">
                                         </div>
                                         <div style="margin-top: 10px">
@@ -329,7 +328,7 @@
                                     </div>
                                 </div>
                             </div>
-                         }
+                        }
                     </div>
                 </div>
             </div>
@@ -373,7 +372,7 @@
                                     </div>
                                 </div>
                             </div>
-                         }
+                        }
                     </div>
                 </div>
             </div>
@@ -381,9 +380,9 @@
     </div>
 </div>
 
-    <link href="~/Skins/Default/Css/bootstrap-datepicker.css" rel="stylesheet" />
-    <script src="~/Scripts/bootstrap-datepicker.js"></script>
-    <script>
+<link href="~/Skins/Default/Css/bootstrap-datepicker.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-datepicker.js"></script>
+<script>
         var phoneSearchMask = new IMask(
             document.getElementById('LookupVetPhone'), {
                 mask: '(000)000-0000'
@@ -438,7 +437,7 @@
             {
                 LookupVets(zip, city, phone);
             }
-        });        
+        });
 
         //BEGIN PETS
         $('.btnGetPets').on("click", function () {
@@ -517,7 +516,7 @@
                 }
             });
         });
-                
+
         $('.prescriptionRequired').each(function () {
             var scId = $(this).attr('data-scid');
             loadShoppingCartItems(scId);
@@ -854,44 +853,44 @@
         $('.datepicker').datepicker('setDate', new Date(date.getFullYear(), date.getMonth(), date.getDate()));
 
 
+</script>
+
+@if (Model.UseMaximumCartItemBehavor)
+{
+    <script>
+        (function ($) {
+            function showCartItems() {
+                $('#hidden-cart-items').show();
+                $('#view-all-cart-items').hide();
+                $('#hide-cart-items').show();
+            }
+            function hideCartItems() {
+                $('#hidden-cart-items').hide();
+                $('#hide-cart-items').hide();
+                $('#view-all-cart-items').show();
+            }
+
+            $('#view-all-cart-items').on("click", function () {
+                sessionStorage.setItem('showAllCartItems', true);
+                showCartItems();
+            });
+            $('#hide-cart-items').on("click", function () {
+                sessionStorage.setItem('showAllCartItems', false);
+                hideCartItems();
+            });
+
+            var showAllCartItems = sessionStorage.getItem('showAllCartItems');
+            if (showAllCartItems === 'true') {
+                showCartItems();
+            }
+            else {
+                hideCartItems();
+            }
+
+        })(adnsf$);
+
     </script>
-
-    @if (Model.UseMaximumCartItemBehavor)
-    {
-        <script>
-            (function ($) {
-                function showCartItems() {
-                    $('#hidden-cart-items').show();
-                    $('#view-all-cart-items').hide();
-                    $('#hide-cart-items').show();
-                }
-                function hideCartItems() {
-                    $('#hidden-cart-items').hide();
-                    $('#hide-cart-items').hide();
-                    $('#view-all-cart-items').show();
-                }
-
-                $('#view-all-cart-items').on("click", function () {
-                    sessionStorage.setItem('showAllCartItems', true);
-                    showCartItems();
-                });
-                $('#hide-cart-items').on("click", function () {
-                    sessionStorage.setItem('showAllCartItems', false);
-                    hideCartItems();
-                });
-
-                var showAllCartItems = sessionStorage.getItem('showAllCartItems');
-                if (showAllCartItems === 'true') {
-                    showCartItems();
-                }
-                else {
-                    hideCartItems();
-                }
-
-            })(adnsf$);
-            
-        </script>
-    }
+}
 
 <script>
     $(document).ready(function (e) {
