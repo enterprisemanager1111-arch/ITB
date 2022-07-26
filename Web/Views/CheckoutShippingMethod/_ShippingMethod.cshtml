@@ -1,8 +1,35 @@
 ﻿@model SelectShippingMethodViewModel
 
 @{ var visibleShippingMethods = Model.RenderModel.NumberOfMethodsToShow > 0
-                                  ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
-                                  : Model.RenderModel.ShippingMethods;
+                                   ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
+                                   : Model.RenderModel.ShippingMethods;
+}
+
+@if (Model.RenderModel.SelectedShippingMethod != null)
+{
+    <div class="selected-shipping-option js-selected-shipping-option">
+        <div class="row">
+            <div class="col-xs-12">
+                We will ship all cooler items Next Day Air. No refunds/guarantees will be honored for orders with Express Delivery chosen.
+            </div>
+        </div>
+        <div class="row" style="margin-top:40px;">
+            <div class="col-xs-12">
+                @if (!string.IsNullOrEmpty(Model.RenderModel.SelectedShippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
+                {
+                    <img class="shipping-method-icon" src="~/images/shipping/@Model.RenderModel.SelectedShippingMethod.ImageFileName" />
+                }
+                @Model.RenderModel.SelectedShippingMethod.Name @Model.RenderModel.SelectedShippingMethod.RateDisplay
+            </div>
+            <div class="col-xs-4">
+                <div class="checkout-actions shipping-method-actions">
+                    <button type="button" id="shipping-methods-change" class="btn btn-default change-shipping-method-checkout-button">
+                        @Html.StringResource("common.change")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 }
 
 @if (!Model.RenderModel.ShippingMethods.Any())
@@ -11,7 +38,7 @@
     {
         <p class="no-shipping-methods-available">
             @Html.StringResource("checkout.freeshippingnorateselection")
-        </p> 
+        </p>
     }
     else
     {
@@ -21,7 +48,7 @@
     }
 }
 
-<div class="shipping-options js-shipping-options">
+<div class="shipping-options js-shipping-options @Html.AttributeBool(Model.RenderModel.SelectedShippingMethod == null, "on", "off")">
     @if (!Model.RenderModel.CartIsAllFreeShipping)
     {
         @Html.Action(ActionNames.ShippingEstimate, ControllerNames.CheckoutShippingEstimate, new { methodsWereReturned = Model.RenderModel.ShippingMethods.Any() })
@@ -57,7 +84,7 @@
 
                         @shippingMethod.Name @shippingMethod.RateDisplay
                     </label>
-                </div> 
+                </div>
             }
 
             if (Model.RenderModel.ShippingMethods.Count() > visibleShippingMethods.Count())
@@ -81,11 +108,11 @@
                                 @shippingMethod.Name @shippingMethod.RateDisplay
                             </label>
                         </div>
-                     }
+                    }
                 </div>
             }
         }
-     }
+    }
 </div>
 
 @if (Model.RenderModel.ShippingMethods.Count() > visibleShippingMethods.Count() && Model.RenderModel.SelectedShippingMethod == null)
@@ -94,6 +121,15 @@
         @Html.StringResource("checkout.moreoptions")
     </a>
 }
+
+<div class="checkout-actions shipping-method-actions">
+    @if (Model.RenderModel.SelectedShippingMethod != null && Model.RenderModel.ShippingMethods.Count() > 1)
+    {
+        <button type="button" id="shipping-methods-cancel" class="btn btn-default off">
+            @Html.StringResource("checkout.hideoptions")
+        </button>
+    }
+</div>
 
 @if (Model.RenderModel.ShippingMethods.Any())
 {

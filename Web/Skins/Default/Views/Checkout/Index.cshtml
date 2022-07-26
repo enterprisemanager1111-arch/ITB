@@ -23,15 +23,7 @@
 
 @helper GetStatusIcon(CheckoutStageDisplayState state)
 {
-    switch (state)
-    {
-        case CheckoutStageDisplayState.Passing:
-            @("fas fas-passing")
-            break;
-        default: 
-            @("fas")
-        break;
-    }
+    @("fas")
 }
 
 @helper GetStatusValue(StateCheck state)
