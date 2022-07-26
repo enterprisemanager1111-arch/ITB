@@ -133,7 +133,7 @@ namespace AspDotNetStorefront.Controllers
                     showShippingIcons: AppLogic.AppConfigBool("ShowShippingIcons"),
                     cartIsAllFreeShipping: !AppLogic.AppConfigBool("FreeShippingAllowsRateSelection") && cart.IsAllFreeShippingComponents(),
                     numberOfMethodsToShow: AppLogic.AppConfigNativeInt("NumberOfShippingMethodsToDisplay")),
-                SelectedShippingMethodId = selectedShippingMethod?.Id ?? 0,
+                SelectedShippingMethodId = checkoutContext.SelectedShippingMethodId
             };
             
             if (selectedShippingMethod != null)
