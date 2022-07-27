@@ -281,6 +281,35 @@ namespace AspDotNetStorefront.Controllers
         }
 
         [HttpGet]
+        public ActionResult AllRequiredComplete()
+        {
+            var customer = HttpContext.GetCustomer();
+            var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+            bool hasFilledOutAllItems = true;
+
+            //pulled code from check in place order method
+            foreach (var itm in cart.CartItems)
+            {
+                if (Prescription.PrescriptionRequired(itm.VariantID))
+                {
+                    string sql = "SELECT Count(id)AS N FROM ItemPetVet where ShoppingCartID = " + itm.ShoppingCartRecordID.ToString();
+                    int output = DB.GetSqlN(sql);
+                    if (output <= 0)
+                    {
+                        hasFilledOutAllItems = false;
+                        break;
+                    }
+                }
+            }
+
+            return new JsonResult()
+            {
+                Data = hasFilledOutAllItems,
+                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+            };
+        }
+
+        [HttpGet]
         public ActionResult DeletePetVet(int id, int scrId)
         {
             db.ItemPetVets.DeleteOnSubmit(db.ItemPetVets.Where(x => x.Id == id).First());

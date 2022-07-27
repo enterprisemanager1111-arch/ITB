@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    @Html.Partial("_Head")
+</head>
+<body>
+    @Html.Partial("_BodyOpen")
+    <div class="background">
+        <div class="body-background">
+
+            <div class="header-wrapper">
+                <header class="site-header">
+                    <div class="container">
+                        <div class="row vcenter" style="background-color: #932729">
+                            <div class="col-sm-5">
+                                <div class="site-logo">
+                                    @Html.Topic("Template.Logo")
+                                </div>
+                            </div>
+                            <div class="col-sm-7">
+                            </div>
+                        </div>
+                        <div id="navWrap" class="row">
+                            <div class="container">
+                                @Html.Topic("Checkout_top_vertical_menu")
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+
+            <div class="container">
+
+                <div class="notices">
+                    @Html.Action(ActionNames.Index, ControllerNames.Notice)
+                </div>
+                @Html.Action(
+                    actionName: "Detail",
+                    controllerName: "Breadcrumb",
+                    routeValues: new
+                    {
+                        PageTitle = ViewBag.PageTitle,
+                        PathInfo = ViewBag.PathInfo
+                    })
+
+
+                <div id="maincontent" class="main-content-wrapper">
+                    <!-- Contents start -->
+                    <main>
+                        @RenderBody()
+                    </main>
+                    <!-- Contents end -->
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <footer>
+            <!-- Site Footer -->
+            <div class="site-footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            @Html.Topic("Template.SubFooter")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+    </div>
+    <!-- Minicart modal -->
+    @Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.ShoppingCart })
+
+    <!-- Miniwish modal -->
+    @Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.WishCart })
+
+    <!-- Minicart and miniwish resources (javascript and overlay html) -->
+    @Html.Action(ActionNames.MinicartResources, ControllerNames.Minicart)
+
+    @Html.Partial("_BodyClose")
+</body>
+</html>
