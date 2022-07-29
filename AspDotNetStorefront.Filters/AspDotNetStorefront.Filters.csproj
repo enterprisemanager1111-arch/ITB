@@ -91,6 +91,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CJCookieFilterAttribute.cs" />
     <Compile Include="ContentSecurityPolicyFilterAttribute.cs" />
     <Compile Include="CopyRouteDataValueAttribute.cs" />
     <Compile Include="CustomerQueryStringFilterAttribute.cs" />
