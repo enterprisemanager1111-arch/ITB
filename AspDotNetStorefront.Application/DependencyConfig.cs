@@ -430,6 +430,9 @@ namespace AspDotNetStorefront.Application
 				.AsActionFilterFor<Controller>();
 
 			builder
+                .Register(c => new CJCookieFilterAttribute())
+                .AsActionFilterFor<Controller>();
+            builder
 				.Register(c => new CustomerQueryStringFilterAttribute())
 				.AsActionFilterFor<Controller>();
 
