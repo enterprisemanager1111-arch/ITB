@@ -6,10 +6,13 @@
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
@@ -4407,6 +4410,59 @@ namespace AspDotNetStorefrontCore
 
         #endregion
 
+        public void CjServerTrackingCall()
+        {
+            try
+            {
+                if (!AppLogic.AppConfigBool("hvs.cjcookie.enabled") || !AppLogic.AppConfigBool("hvs.cjcookie.s2s.enabled"))
+                {
+                    return;
+                }
+                int ordNum = CommonLogic.QueryStringUSInt("orderNumber");
+                if (ordNum <= 0)
+                    return;
+                string cjEventId = CommonLogic.CookieCanBeDangerousContent("cje",false);
+                string cid = AppLogic.AppConfig("hvs.cjcookie.cid");
+                string type = AppLogic.AppConfig("hvs.cjcookie.type");
+                string signature = AppLogic.AppConfig("hvs.cjcookie.signature");
+                string method = "S2S";
+                Order o = new Order(ordNum);
+                string eventTime = o.OrderDate.ToString("o");
+                string currency = AppLogic.AppConfig("Localization.StoreCurrency");
+                NameValueCollection nameValues = HttpUtility.ParseQueryString(String.Empty);
+                nameValues.Add("OID", ordNum.ToString());
+                nameValues.Add("CID", cid);
+                nameValues.Add("TYPE", type);
+                nameValues.Add("METHOD", method);
+                nameValues.Add("SIGNATURE", signature);
+                nameValues.Add("CJEVENT", cjEventId);
+                nameValues.Add("eventTime", eventTime);
+                nameValues.Add("currency", currency);
+                nameValues.Add("discount", "0");//todo: send total amount of discount
+                for(int i=0; i<o.CartItems.Count; i++)
+                {
+                    nameValues.Add("ITEM" + (i + 1), o.CartItems[i].SKU);
+                    nameValues.Add("AMT" + (i + 1), o.CartItems[i].Price.ToString());
+                    nameValues.Add("QTY" + (i + 1), o.CartItems[i].Quantity.ToString());
+                    nameValues.Add("DCNT" + (i + 1), "0");//todo: send line item discount
+                }
+                string nvc = nameValues.ToString();
+                SysLog.LogMessage("cjServerTest", nvc, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                string url = "https://www.emjcd.com/u?{0}";
+                var request = WebRequest.Create(string.Format(url, nvc.ToString()));                       
+                request.Method = "GET";
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+                using (Stream stream = response.GetResponseStream())
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    SysLog.LogMessage("cj s2s response", reader.ReadToEnd(), MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+        }
     }
 
 }
