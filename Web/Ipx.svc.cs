@@ -28,27 +28,51 @@ namespace AspDotNetStorefront
 
         public string DoItUsernamePwd(string email, string password, string document)
         {
+			bool isDebug = AppLogic.AppConfigBool("moco.wsi.debug.enabled");
             var wsi = new WSI();
             if (!wsi.AuthenticateRequest(email, password))
+			{
+				if(isDebug)
+					SysLog.LogMessage("Authentication Failed: " + email, document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+
                 throw new ArgumentException("Authentication Failed");
+			}
 
             try
             {
+				if(isDebug)
+					SysLog.LogMessage("Start WSI Call", document, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
                 wsi.LoadFromString(document);
                 wsi.DoIt();
 
-                return wsi
+				string responseXml = wsi
                     .GetResults()
                     .InnerXml;
+
+				if(isDebug)
+					SysLog.LogMessage("End WSI Call", responseXml, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
+                return responseXml;
             }
-            catch (XmlException)
+			catch(XmlException x)
             {
+				if(isDebug)
+					SysLog.LogException(x, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+
                 throw new ArgumentException("Invalid Import XmlDocument");
             }
-            catch
+			catch(Exception e)
             {
-                return wsi.GetResultsAsString();
-            }
+                string result = wsi.GetResultsAsString();
+				if(isDebug)
+				{
+					SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+					SysLog.LogMessage(result, string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+				}
+				return result;
+			}
+            
         }
 
         public List<ReminderEmail> GetRemainderEmailList()
