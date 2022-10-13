@@ -670,7 +670,7 @@ namespace AspDotNetStorefrontCore
                 RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
             };
 
-            HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300000) };
+            HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300) };
             var task = client.SendAsync(message).ContinueWith((t) => ResponseFinished(t.Result));
             task.Wait();
             
@@ -705,7 +705,7 @@ namespace AspDotNetStorefrontCore
                     RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
                 };
 
-                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300) };
                 var task = await client.SendAsync(message);
                 var response = await task.Content.ReadAsStringAsync();
            
@@ -763,7 +763,7 @@ namespace AspDotNetStorefrontCore
                     RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
                 };          
 
-                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300000) };
+                HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300) };
                 var task = await client.SendAsync(message);
                 var response = await task.Content.ReadAsStringAsync();
            
