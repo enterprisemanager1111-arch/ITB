@@ -67,7 +67,7 @@ namespace AspDotNetStorefrontCore
                     {
                         cmd.Parameters.AddWithValue("@sFaxId", sFaxId);
                         cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
-                        cmd.Parameters.AddWithValue("@note", note);
+                        cmd.Parameters.AddWithValue("@note", note ?? string.Empty);
                         cmd.Parameters.AddWithValue("@faxNumber", faxNumber);
                         cmd.Parameters.AddWithValue("@prescription", prescription);
 
