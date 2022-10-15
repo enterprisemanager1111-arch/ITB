@@ -36,6 +36,11 @@
     }
 )
 
+@* Run before GTM *@
+@Html.XmlPackage("ga4.events")
+
+@*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run at the top of the head tag*@
+@Html.XmlPackage("script.head", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
 
 
 
