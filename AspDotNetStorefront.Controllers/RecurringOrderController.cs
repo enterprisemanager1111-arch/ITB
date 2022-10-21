@@ -368,7 +368,7 @@ namespace AspDotNetStorefront.Controllers
                     recurringOrders: BuildRecurringOrderViewModels(customer));
             }
 
-            IEnumerable<RecurringOrderViewModel> BuildRecurringOrderViewModels(Customer customer)
+            List<RecurringOrderViewModel> BuildRecurringOrderViewModels(Customer customer)
             {
                 var parameters = new[]
                     {
@@ -384,17 +384,28 @@ namespace AspDotNetStorefront.Controllers
 					AND CustomerID = @customerId 
 					AND StoreID = @storeId
                     AND (IsDelete = 0 OR IsDelete is null)
+                    AND ISNULL(OriginalRecurringOrderNumber,0) <> 0
 					ORDER BY OriginalRecurringOrderNumber DESC";
+
+                List<RecurringOrderViewModel> returnList = new List<RecurringOrderViewModel>();
 
                 using (var connection = new SqlConnection(DB.GetDBConn()))
                 {
                     connection.Open();
                     using (var reader = DB.GetRS(query, parameters, connection))
+                    {
                         while (reader.Read())
-                            yield return BuildRecurringOrderViewModel(
+                        {
+                            var vm = BuildRecurringOrderViewModel(
                                 recurringOrderId: DB.RSFieldInt(reader, "OriginalRecurringOrderNumber"),
                                 customer: customer);
+
+                            returnList.Add(vm);
+                        }
+                    }
                 }
+
+                return returnList;
             }
 
             public RecurringOrderViewModel BuildRecurringOrderViewModel(int recurringOrderId, Customer customer)
