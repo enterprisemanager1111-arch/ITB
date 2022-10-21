@@ -69,6 +69,11 @@ namespace AspDotNetStorefront.Controllers
         {
             var customer = HttpContext.GetCustomer();
             var ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
+            if(null == ShoppingCart)
+            {
+                return RedirectToAction(ActionNames.Index);
+            }
+
             var CartItem = ShoppingCart.CartItems.Where(x => x.ShoppingCarRecId == ShoppingCarRecordId).FirstOrDefault();
             decimal productprice = Convert.ToDecimal(CartItem.Price.Replace(@"$", string.Empty));
             DateTime NextRecurringShipDate = CartItem.NextRecurringShipDate;
@@ -400,7 +405,10 @@ namespace AspDotNetStorefront.Controllers
                                 recurringOrderId: DB.RSFieldInt(reader, "OriginalRecurringOrderNumber"),
                                 customer: customer);
 
-                            returnList.Add(vm);
+                            if (null != vm)
+                            {
+                                returnList.Add(vm);
+                            }
                         }
                     }
                 }
@@ -412,6 +420,9 @@ namespace AspDotNetStorefront.Controllers
             {
 
                 var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false, 0);
+                if (null == shoppingCart.CartItems || shoppingCart.CartItems.Count <= 0)
+                    return null;
+
                 var cartItem = (CartItem)shoppingCart.CartItems[0];
                 var recurringOrder = new Order(recurringOrderId);
 
