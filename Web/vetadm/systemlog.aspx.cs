@@ -49,7 +49,14 @@ namespace AspDotNetStorefrontAdmin
 						litLogId.Text = DB.RSFieldInt(reader, "SysLogId").ToString();
 						litLogCreatedOn.Text = DB.RSFieldDateTime(reader, "CreatedOn").ToString();
 						litLogMessage.Text = DB.RSField(reader, "Message");
-						litLogDetails.Text = Server.HtmlDecode(DB.RSField(reader, "Details")).Replace("\r\n", "<br />");	//Try to make the errors a bit more readable
+                        if (AppLogic.AppConfigBool("moco.systemlog.details.decode"))
+                        {
+                            litLogDetails.Text = Server.HtmlDecode(DB.RSField(reader, "Details")).Replace("\r\n", "<br />");    //Try to make the errors a bit more readable
+                        }
+                        else
+                        {
+                            litLogDetails.Text = DB.RSField(reader, "Details");
+                        }
 					}
 				}
 			}
