@@ -15,9 +15,9 @@ namespace AspDotNetStorefront.Models
     {
         public readonly bool LinkToProduct;
         public string RecurringIntervalType { get; set; }
-        public readonly IEnumerable<RecurringOrderViewModel> RecurringOrders;
+        public readonly List<RecurringOrderViewModel> RecurringOrders;
 
-        public RecurringOrderIndexViewModel(bool linkToProduct, IEnumerable<RecurringOrderViewModel> recurringOrders)
+        public RecurringOrderIndexViewModel(bool linkToProduct, List<RecurringOrderViewModel> recurringOrders)
         {
             LinkToProduct = linkToProduct;
             RecurringOrders = recurringOrders;

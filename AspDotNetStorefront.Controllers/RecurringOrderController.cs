@@ -69,6 +69,11 @@ namespace AspDotNetStorefront.Controllers
         {
             var customer = HttpContext.GetCustomer();
             var ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
+            if(null == ShoppingCart)
+            {
+                return RedirectToAction(ActionNames.Index);
+            }
+
             var CartItem = ShoppingCart.CartItems.Where(x => x.ShoppingCarRecId == ShoppingCarRecordId).FirstOrDefault();
             decimal productprice = Convert.ToDecimal(CartItem.Price.Replace(@"$", string.Empty));
             DateTime NextRecurringShipDate = CartItem.NextRecurringShipDate;
@@ -368,7 +373,7 @@ namespace AspDotNetStorefront.Controllers
                     recurringOrders: BuildRecurringOrderViewModels(customer));
             }
 
-            IEnumerable<RecurringOrderViewModel> BuildRecurringOrderViewModels(Customer customer)
+            List<RecurringOrderViewModel> BuildRecurringOrderViewModels(Customer customer)
             {
                 var parameters = new[]
                     {
@@ -384,23 +389,40 @@ namespace AspDotNetStorefront.Controllers
 					AND CustomerID = @customerId 
 					AND StoreID = @storeId
                     AND (IsDelete = 0 OR IsDelete is null)
+                    AND ISNULL(OriginalRecurringOrderNumber,0) <> 0
 					ORDER BY OriginalRecurringOrderNumber DESC";
+
+                List<RecurringOrderViewModel> returnList = new List<RecurringOrderViewModel>();
 
                 using (var connection = new SqlConnection(DB.GetDBConn()))
                 {
                     connection.Open();
                     using (var reader = DB.GetRS(query, parameters, connection))
+                    {
                         while (reader.Read())
-                            yield return BuildRecurringOrderViewModel(
+                        {
+                            var vm = BuildRecurringOrderViewModel(
                                 recurringOrderId: DB.RSFieldInt(reader, "OriginalRecurringOrderNumber"),
                                 customer: customer);
+
+                            if (null != vm)
+                            {
+                                returnList.Add(vm);
+                            }
+                        }
+                    }
                 }
+
+                return returnList;
             }
 
             public RecurringOrderViewModel BuildRecurringOrderViewModel(int recurringOrderId, Customer customer)
             {
 
                 var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false, 0);
+                if (null == shoppingCart.CartItems || shoppingCart.CartItems.Count <= 0)
+                    return null;
+
                 var cartItem = (CartItem)shoppingCart.CartItems[0];
                 var recurringOrder = new Order(recurringOrderId);
 
