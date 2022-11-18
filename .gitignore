@@ -9,6 +9,7 @@
 *.user
 *.userosscache
 *.sln.docstates
+.vs
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -350,3 +351,4 @@ Web/images/appstart.log
 .vs/AspDotNetStorefront/v15/.suo
 Web/obj/Release/Web.csproj.FileListAbsolute.txt
 XsltObjects/obj/Release/XsltObjects.csproj.CoreCompileInputs.cache
+/.vs
