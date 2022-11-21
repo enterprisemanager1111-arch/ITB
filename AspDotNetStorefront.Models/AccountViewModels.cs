@@ -241,7 +241,7 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.firstname.label", Prompt = "account.firstname.example")]
 		[Required(ErrorMessage = "account.firstname.required")]
 		[StringLength(100, ErrorMessage = "account.firstname.length")]
-        [RegularExpression("[A-Za-z]", ErrorMessage = "account.firstname.regex")]
+        [RegularExpression("[A-Za-z]+", ErrorMessage = "account.firstname.regex")]
 		public string FirstName
 		{ get; set; }
 
@@ -249,7 +249,7 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.lastname.label", Prompt = "account.lastname.example")]
 		[Required(ErrorMessage = "account.lastname.required")]
 		[StringLength(100, ErrorMessage = "account.lastname.length")]
-        [RegularExpression("[A-Za-z]", ErrorMessage = "account.firstname.regex")]
+        [RegularExpression("[A-Za-z]+", ErrorMessage = "account.firstname.regex")]
         public string LastName
 		{ get; set; }
 

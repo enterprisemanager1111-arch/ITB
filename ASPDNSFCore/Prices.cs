@@ -711,24 +711,57 @@ namespace AspDotNetStorefrontCore
         {
             Decimal subTotal = Decimal.Zero;
             IEnumerable<CartItem> tmpList = cic;
+            bool? isFirstAutoShip = null;
             foreach (CartItem ci in tmpList)
-                subTotal += LineItemRecurringDiscount(ci);
+            {
+                if(!isFirstAutoShip.HasValue)
+                {
+                    isFirstAutoShip = ci.ThisCustomer.IsFirstAutoShipOrder();
+                }
+
+                subTotal += LineItemRecurringDiscount(ci, isFirstAutoShip.Value);
+                
+            }
             return Math.Round(subTotal, 2, MidpointRounding.AwayFromZero); ;
         }
 
-        public static Decimal LineItemRecurringDiscount(CartItem cartItem)
+        //20% discount on first autoship order
+        //10% discount on non-first autoship orders
+        //ability to exclude manufacturers
+        static Decimal LineItemRecurringDiscount(CartItem cartItem, bool isFirst)
         {
             Decimal discount = Decimal.Zero;
-            if (cartItem.RecurringIntervalType > 1)
+
+            if (1 != cartItem.RecurringIntervalType)
+                return discount;
+            
+            VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
+
+            if (null == intervalDetail)
+                return discount;
+
+            if(isFirst && AppLogic.AppConfigBool("hvrx.recurringdiscount.firstorderdiscount.enabled") && !ItemIsExcluded(cartItem))
             {
-                VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-                if (intervalDetail != null && intervalDetail.discountpercent > 0)
-                {
-                    discount = (discount + ((cartItem.Price * intervalDetail.discountpercent) / 100))*cartItem.Quantity * -1;
-                }
+                decimal firstOrderDiscountAmt = AppLogic.AppConfigUSDecimal("hvrx.recurringdiscount.firstorderdiscount.amount");
+                discount = ((cartItem.Price * firstOrderDiscountAmt) / 100) * cartItem.Quantity * -1;
             }
+            else if (intervalDetail.discountpercent > 0)
+            {
+                discount = ((cartItem.Price * intervalDetail.discountpercent) / 100) * cartItem.Quantity * -1;
+            } 
+            
             return discount;
         }
+
+        static bool ItemIsExcluded(CartItem cartItem)
+        {
+            bool isExcluded = false;
+
+
+
+            return isExcluded;
+        }
+
         #endregion
 
         #region Customer Level Discount
