@@ -498,17 +498,6 @@ namespace AspDotNetStorefrontCore
                     if (price < 0)
                         price = 0;
                 }
-
-                /*if (cartItem.RecurringIntervalType > 1 && cartItem.IsRecurring == true)
-                {
-                    VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
-                    if (intervalDetail != null && intervalDetail.discountpercent > 0)
-                    {
-                        price = price - ((price * intervalDetail.discountpercent) / 100);
-                        if (price < 0)
-                            price = 0;
-                    }
-                }*/
                 
             }
 
@@ -730,10 +719,7 @@ namespace AspDotNetStorefrontCore
             }
             return Math.Round(subTotal, 2, MidpointRounding.AwayFromZero); ;
         }
-
-        //20% discount on first autoship order
-        //10% discount on non-first autoship orders
-        //ability to exclude manufacturers
+        
         static Decimal LineItemRecurringDiscountWithoutQuantity(CartItem cartItem, bool isFirst)
         {
             Decimal discount = Decimal.Zero;
