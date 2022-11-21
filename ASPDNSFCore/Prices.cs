@@ -491,9 +491,15 @@ namespace AspDotNetStorefrontCore
                     }
                 }
 
-                //if (isDiscountApplied == false)
-                //{
-                if (cartItem.RecurringIntervalType > 1 && cartItem.IsRecurring == true)
+                //recurring discount is negative
+                if (cartItem.IsRecurring)
+                {
+                    price += LineItemRecurringDiscount(cartItem, customer.IsFirstAutoShipOrder());
+                    if (price < 0)
+                        price = 0;
+                }
+
+                /*if (cartItem.RecurringIntervalType > 1 && cartItem.IsRecurring == true)
                 {
                     VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
                     if (intervalDetail != null && intervalDetail.discountpercent > 0)
@@ -502,8 +508,8 @@ namespace AspDotNetStorefrontCore
                         if (price < 0)
                             price = 0;
                     }
-                }
-                // }
+                }*/
+                
             }
 
 
@@ -732,7 +738,7 @@ namespace AspDotNetStorefrontCore
         {
             Decimal discount = Decimal.Zero;
 
-            if (1 != cartItem.RecurringIntervalType)
+            if (cartItem.RecurringIntervalType <= 1)
                 return discount;
             
             VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(cartItem.VariantID, cartItem.RecurringIntervalType);
@@ -740,7 +746,7 @@ namespace AspDotNetStorefrontCore
             if (null == intervalDetail)
                 return discount;
 
-            if(isFirst && AppLogic.AppConfigBool("hvrx.recurringdiscount.firstorderdiscount.enabled") && !ItemIsExcluded(cartItem))
+            if (isFirst && AppLogic.AppConfigBool("hvrx.recurringdiscount.firstorderdiscount.enabled") && !ItemIsExcluded(cartItem))
             {
                 decimal firstOrderDiscountAmt = AppLogic.AppConfigUSDecimal("hvrx.recurringdiscount.firstorderdiscount.amount");
                 discount = ((cartItem.Price * firstOrderDiscountAmt) / 100) * cartItem.Quantity * -1;
