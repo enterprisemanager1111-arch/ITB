@@ -754,12 +754,17 @@ namespace AspDotNetStorefrontCore
         }
 
         static bool ItemIsExcluded(CartItem cartItem)
-        {
-            bool isExcluded = false;
+        {            
+            int manuId = AppLogic.GetProductManufacturerID(cartItem.ProductID);
+            if (manuId <= 0)
+                return false;
 
+            string excludeConfig = AppLogic.AppConfig("hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer");
+            if (string.IsNullOrWhiteSpace(excludeConfig))
+                return false;
 
-
-            return isExcluded;
+            string[] excludeList = excludeConfig.Split(',');
+            return excludeList.Contains(manuId.ToString());
         }
 
         #endregion
