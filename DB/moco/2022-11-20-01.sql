@@ -26,3 +26,16 @@ BEGIN
 	SET ConfigValue = 'true'
 	WHERE Name = 'hvrx.recurringdiscount.firstorderdiscount.enabled'
 END
+
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer', 'comma separated list of manufacturer ids to not allow first autoship order discounts', '48,167', 'string', NULL, 'MOCO', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = '48,167'
+	WHERE Name = 'hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer'
+END
