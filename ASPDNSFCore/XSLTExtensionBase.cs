@@ -4464,15 +4464,13 @@ namespace AspDotNetStorefrontCore
             }
         }
 
-        public string GetDiscountPercentage(string productId, string originalDiscountPercentage)
+        public string GetDiscountPercentage(string productId)
         {
-            string discountPercentage = originalDiscountPercentage;
-
+            string discountPercentage = "0";
             if (ThisCustomer.IsFirstAutoShipOrder() && AppLogic.AppConfigBool("hvrx.recurringdiscount.firstorderdiscount.enabled") && !ItemIsExcluded(productId))
             {
                 discountPercentage = AppLogic.AppConfigUSDecimal("hvrx.recurringdiscount.firstorderdiscount.amount").ToString();
             }
-
             return discountPercentage;
         }
 
