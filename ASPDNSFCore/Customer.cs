@@ -2661,7 +2661,7 @@ namespace AspDotNetStorefrontCore
             {
                 dbconn.Open();
                 using (IDataReader dr = DB.GetRS(@"
- declare @m money = (select top 1 isnull(o.RecurringDiscount,0) as RecurringDiscount from Orders o where o.CustomerID = @customerId)
+ declare @m money = (select top 1 isnull(abs(o.RecurringDiscount),0) as RecurringDiscount from Orders o where o.CustomerID = @customerId)
  select case when ISNULL(@m, 0) > 0 then 0 else 1 end IsFirstAutoShipOrder", dbconn, new SqlParameter[] { new SqlParameter("@customerId", this.CustomerID) }))
                 {
                     if(dr.Read())
