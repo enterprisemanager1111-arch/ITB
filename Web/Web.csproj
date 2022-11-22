@@ -4391,6 +4391,9 @@
     <Content Include="XmlPackages\notification.receipt.xml.config-BAK032317" />
     <Content Include="XmlPackages\notification.receiptv1.xml.config" />
     <Content Include="XmlPackages\notification.receiptv1.xml.config.bak_09-Feb-2017" />
+    <Content Include="XmlPackages\script.head.xml.config" />
+    <Content Include="XmlPackages\ga4.events.xml.config" />
+    <Content Include="XmlPackages\ga4.viewitemlist.xml.config" />
     <None Include="XmlPackages\xmlpackage.xsd">
       <SubType>Designer</SubType>
     </None>
