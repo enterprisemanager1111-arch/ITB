@@ -8,3 +8,7 @@ truncate table [Orders_ShoppingCart]
 truncate table [OrderFax]
 delete  [Orders]
 truncate table [Profile]
+
+update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.accountnumber'
+update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.accountpassword'
+update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.senderemail'
