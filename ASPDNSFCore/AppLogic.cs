@@ -649,6 +649,11 @@ namespace AspDotNetStorefrontCore
         //todo: srfax api logic should be in it's own project
         public static string SrFax_Queue_Fax(RxRequestFormApiData rxRequestFormApiData)
         {
+            if (!OnLiveServer())
+            {
+                return "0";
+            }
+
             var postData = new Dictionary<string, string>();
             postData.Add("action", "Queue_Fax");
             postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
@@ -668,7 +673,7 @@ namespace AspDotNetStorefrontCore
                 Method = HttpMethod.Post,
                 Content = encodedContent,
                 RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
-            };
+            };            
 
             HttpClient client = new HttpClient() { Timeout = TimeSpan.FromSeconds(300) };
             var task = client.SendAsync(message).ContinueWith((t) => ResponseFinished(t.Result));
@@ -684,6 +689,11 @@ namespace AspDotNetStorefrontCore
         {
             try
             {
+                if (!OnLiveServer())
+                {
+                    return null;
+                }
+
                 var postData = new Dictionary<string, string>();
                 postData.Add("action", "Queue_Fax");
                 postData.Add("access_id", rxRequestFormApiData.AccountNumber);//account number
@@ -736,6 +746,11 @@ namespace AspDotNetStorefrontCore
         {
             try
             {
+                if (!OnLiveServer())
+                {
+                    return null;
+                }
+
                 RxRequestFormApiData rxRequestFormApiData = new RxRequestFormApiData();
 
                 const int pastXDays = 1;
@@ -761,7 +776,7 @@ namespace AspDotNetStorefrontCore
                     Method = HttpMethod.Post,
                     Content = encodedContent,
                     RequestUri = new Uri(RxRequestFormApiData.SR_FAX_API_URL)
-                };          
+                };
 
                 HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(300) };
                 var task = await client.SendAsync(message);
