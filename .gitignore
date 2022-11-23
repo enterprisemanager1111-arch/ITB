@@ -9,6 +9,7 @@
 *.user
 *.userosscache
 *.sln.docstates
+.vs
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -172,7 +173,6 @@ publish/
 *.azurePubxml
 # Note: Comment the next line if you want to checkin your web deploy settings,
 # but database connection strings (with potential passwords) will be unencrypted
-*.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to
@@ -350,3 +350,4 @@ Web/images/appstart.log
 .vs/AspDotNetStorefront/v15/.suo
 Web/obj/Release/Web.csproj.FileListAbsolute.txt
 XsltObjects/obj/Release/XsltObjects.csproj.CoreCompileInputs.cache
+/.vs
