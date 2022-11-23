@@ -4463,6 +4463,34 @@ namespace AspDotNetStorefrontCore
                 SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
             }
         }
+
+        public string GetDiscountPercentage(string productId)
+        {
+            string discountPercentage = "0";
+            if (ThisCustomer.IsFirstAutoShipOrder() && AppLogic.AppConfigBool("hvrx.recurringdiscount.firstorderdiscount.enabled") && !ItemIsExcluded(productId))
+            {
+                discountPercentage = AppLogic.AppConfigUSDecimal("hvrx.recurringdiscount.firstorderdiscount.amount").ToString();
+            }
+            return discountPercentage;
+        }
+
+        static bool ItemIsExcluded(string productId)
+        {
+            int pId = 0;
+            if (!int.TryParse(productId, out pId))
+                return true;
+
+            int manuId = AppLogic.GetProductManufacturerID(pId);
+            if (manuId <= 0)
+                return false;
+
+            string excludeConfig = AppLogic.AppConfig("hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer");
+            if (string.IsNullOrWhiteSpace(excludeConfig))
+                return false;
+
+            string[] excludeList = excludeConfig.Split(',');
+            return excludeList.Contains(manuId.ToString());
+        }
     }
 
 }
