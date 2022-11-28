@@ -774,7 +774,7 @@ namespace AspDotNetStorefrontCore
         {            
             int manuId = AppLogic.GetProductManufacturerID(cartItem.ProductID);
             if (manuId <= 0)
-                return false;
+                return true;
 
             string excludeConfig = AppLogic.AppConfig("hvrx.recurringdiscount.firstorderdiscount.excludelist.manufacturer");
             if (string.IsNullOrWhiteSpace(excludeConfig))
