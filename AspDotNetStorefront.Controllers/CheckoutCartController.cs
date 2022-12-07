@@ -524,10 +524,9 @@ namespace AspDotNetStorefront.Controllers
                         && cartItem.SKU.Length > 0,
                     ContactTypeOptions = new List<SelectListItem>()
                     {
-                    new SelectListItem() { Text = "I want Heartland to contact my vet", Value = "I want Heartland to contact my vet" },//
-                    new SelectListItem() { Text = "I have refills on file", Value = "I have refills on file"  },
-                    new SelectListItem() { Text = "I will mail in the prescription", Value = "I will mail in the prescription" },
-                    //new SelectListItem() { Text = "I will contact my vet", Value = "I will contact my vet" }
+                        new SelectListItem() { Text = "I have refills on file", Value = "I have refills on file"  },
+                        new SelectListItem() { Text = "I want Heartland to contact my vet", Value = "I want Heartland to contact my vet" },                    
+                        new SelectListItem() { Text = "I will mail in the prescription", Value = "I will mail in the prescription" }                    
                     },
                     //jwl
                     IsPrescriptionRequired = Prescription.PrescriptionRequired(cartItem.VariantID),
