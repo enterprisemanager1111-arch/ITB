@@ -991,18 +991,24 @@ namespace AspDotNetStorefrontAdmin
         {
             Parameters.Add(new SqlParameter("@CartType", ((int)CartTypeEnum.RecurringCart).ToString()));
 
-            var sql = "SELECT c.email AS 'Customer Email', p.Name AS 'Product Name', o.PaymentMethod AS 'Payment Method', pv.Name AS 'Variant', sc.Quantity AS 'QTY', CONVERT(varchar, sc.NextRecurringShipDate, 101) AS 'Next Shipping Date', sc.RecurringIndex AS '# of Past Shipments', "
-                + "sc.OriginalRecurringOrderNumber AS 'Original Order Number' "
-                    + "FROM ShoppingCart sc "
-                        + "LEFT JOIN ProductVariant pv ON sc.VariantID = pv.VariantID "
-                        + "LEFT JOIN Product p ON sc.ProductID = p.ProductID "
-                        + "LEFT JOIN Customer c ON sc.CustomerID = c.CustomerID "
-                        + "LEFT JOIN Orders o ON sc.OriginalRecurringOrderNumber = o.OrderNumber "
-                    + "WHERE sc.CartType=@CartType and sc.RecurringIntervalType>1 and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE()) and o.TransactionState = 'CAPTURED'"
-                    + "ORDER BY sc.NextRecurringShipDate";
+            var sql = @"SELECT c.email AS 'Customer Email', p.Name AS 'Product Name', o.PaymentMethod AS 'Payment Method',     
+                pv.Name AS 'Variant', sc.Quantity AS 'QTY', CONVERT(varchar, sc.NextRecurringShipDate, 101) AS 'Next Shipping Date', 
+                sc.RecurringIndex AS '# of Past Shipments',
+                sc.OriginalRecurringOrderNumber AS 'Original Order Number',
+				(select top 1 o2.OrderDate from Orders o2 where o2.OrderNumber = sc.OriginalRecurringOrderNumber) as 'Original Order Date'
+                    FROM ShoppingCart sc
+                        LEFT JOIN ProductVariant pv ON sc.VariantID = pv.VariantID 
+                        LEFT JOIN Product p ON sc.ProductID = p.ProductID
+                        LEFT JOIN Customer c ON sc.CustomerID = c.CustomerID
+                        LEFT JOIN Orders o ON sc.OriginalRecurringOrderNumber = o.OrderNumber
+                    WHERE sc.CartType=@CartType and sc.RecurringIntervalType>1 
+					and sc.NextRecurringShipDate>=DATEADD(DAY, -1, GETDATE()) 
+					and o.TransactionState = 'CAPTURED'
+                    ORDER BY sc.NextRecurringShipDate";
 
             BuildReportFromSql(sql);
         }
+
         void BuildRecurringEmailHistory()
         {
 
