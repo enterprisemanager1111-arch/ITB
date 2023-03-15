@@ -216,7 +216,7 @@ namespace AspDotNetStorefront
                                             fromName: "Sales",
                                             toAddress: email.Email,
                                             toName: string.Empty,
-                                            bccAddresses: string.Empty,
+                                            bccAddresses: AppLogic.AppConfig("hvrx.reminderemail.bcc"),
                                             server: AppLogic.MailServer());
 
                         AppLogic.InsertEmailHistory(email.OriginalRecurringOrderNumber, email.FullName, DateTime.Now, email.Email, 1, "Successfully sent");
