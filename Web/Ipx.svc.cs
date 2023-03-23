@@ -88,18 +88,18 @@ namespace AspDotNetStorefront
                     using (var rs = DB.GetRS(@"
                     SELECT c.Email,c.FirstName,c.LastName,sc.NextRecurringShipDate,sc.OriginalRecurringOrderNumber,
                     o.OrderSubtotal, o.OrderTax, o.OrderShippingCosts, o.OrderTotal, isnull(abs(o.RecurringDiscount), 0) as RecurringDiscount,
-                    osc.OrderedProductName, osc.OrderedProductPrice, osc.OrderedProductRegularPrice, osc.OrderedProductSalePrice, osc.OrderedProductExtendedPrice,
-                    osc.Quantity
+                    (select concat(osc.OrderedProductName,' - ',OrderedProductVariantName) from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as OrderedProductName, 
+                    (select osc.OrderedProductPrice from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as OrderedProductPrice,  
+                    (select osc.OrderedProductRegularPrice from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as OrderedProductRegularPrice, 
+                    (select osc.OrderedProductSalePrice from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as OrderedProductSalePrice, 
+                    (select osc.OrderedProductExtendedPrice from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as OrderedProductExtendedPrice, 
+                    (select osc.Quantity from Orders_ShoppingCart osc where osc.ShoppingCartRecID = sc.ShoppingCartRecID and osc.OrderNumber = o.OrderNumber) as Quantity
                     FROM ShoppingCart as sc WITH (NOLOCK) 
                     inner join Orders o on sc.OriginalRecurringOrderNumber = o.OrderNumber
-                    inner join Orders_ShoppingCart osc on o.OrderNumber = osc.OrderNumber
                     join Customer as c On  sc.CustomerID = c.CustomerID
-                    WHERE sc.CartType = 2 AND isnull(sc.IsDelete,0) = 0 
+                    WHERE sc.CartType = 2 AND isnull(sc.IsDelete,0) = 0
                     AND CONVERT(date, sc.NextRecurringShipDate) = CONVERT(date, DATEADD(DAY, 7, GETDATE()))
-                    GROUP BY c.Email,c.FirstName,c.LastName,sc.NextRecurringShipDate,sc.OriginalRecurringOrderNumber,
-                    o.OrderSubtotal, o.OrderTax, o.OrderShippingCosts, o.OrderTotal, RecurringDiscount,
-                    osc.OrderedProductName, osc.OrderedProductPrice, osc.OrderedProductRegularPrice, osc.OrderedProductSalePrice, osc.OrderedProductExtendedPrice,
-                    osc.Quantity ORDER BY OriginalRecurringOrderNumber", con))
+                    ORDER BY OriginalRecurringOrderNumber", con))
                     {
                         while (rs.Read())
                         {
