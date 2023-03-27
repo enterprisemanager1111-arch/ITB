@@ -7,7 +7,9 @@
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
 using System.ServiceModel;
+using System.Text;
 using System.Xml;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
@@ -75,119 +77,152 @@ namespace AspDotNetStorefront
             
         }
 
+        //The checkout sets up the recurring cart after the original order is created
+        //so all we need is the original order number and customer id
+        //the calculations will come from the aspdnsf cart object
         public List<ReminderEmail> GetRemainderEmailList()
         {
-            List<ReminderEmail> str = new List<ReminderEmail>();
+            List<ReminderEmail> emailList = new List<ReminderEmail>();
             try
             {
                 using (var con = new SqlConnection(DB.GetDBConn()))
                 {
                     con.Open();
-                    using (var rs = DB.GetRS(@"SELECT c.Email,c.FirstName,c.LastName,sc.NextRecurringShipDate,sc.OriginalRecurringOrderNumber,p.Name,sc.ProductPrice,sc.Quantity,sm.FixedRate,pv.Price FROM ShoppingCart as sc WITH (NOLOCK) 
-                    join Customer as c On  sc.CustomerID = c.CustomerID
-                    join ShippingMethod as sm on sc.ShippingMethodID = sm.ShippingMethodID
-                    join Product as p on sc.ProductID = p.ProductID
-                    join ProductVariant pv on sc.VariantID = pv.VariantID
-                    WHERE sc.CartType = @CartType AND (sc.IsDelete is null or sc.IsDelete = 0) AND CONVERT(date, sc.NextRecurringShipDate) = CONVERT(date, DATEADD(DAY, 7, GETDATE()))", con, new SqlParameter("@CartType", (int)CartTypeEnum.RecurringCart)))
+                    using (var rs = DB.GetRS(@"
+                    SELECT c.CustomerID, sc.OriginalRecurringOrderNumber
+                    FROM ShoppingCart as sc WITH (NOLOCK) 
+                    join Customer as c on sc.CustomerID = c.CustomerID
+                    WHERE sc.CartType = 2 AND isnull(sc.IsDelete,0) = 0
+                    AND CONVERT(date, sc.NextRecurringShipDate) = CONVERT(date, DATEADD(DAY, 7, GETDATE()))
+                    ORDER BY OriginalRecurringOrderNumber", con))
                     {
                         while (rs.Read())
                         {
-                            string CustomerName = string.Format("{0} {1}", DB.RSField(rs, "FirstName"), DB.RSField(rs, "LastName"));
                             int OriginalRecurringOrderNumber = DB.RSFieldInt(rs, "OriginalRecurringOrderNumber");
-                            decimal FixedRate = DB.RSFieldDecimal(rs, "FixedRate");
-                            string Email = DB.RSField(rs, "Email");
-                            string ProductName = DB.RSField(rs, "Name");
-                            decimal ProductPrice = DB.RSFieldDecimal(rs, "Price");
-                            int Quantity = DB.RSFieldInt(rs, "Quantity");
-                            decimal productTotalPrice = ProductPrice * Quantity;
-                            decimal Discount = (productTotalPrice * 5) / 100;
+                            int customerId = DB.RSFieldInt(rs, "CustomerId");
+
                             try
                             {
-                                //str.Add(new ReminderEmail
-                                //{
-                                //    Email = DB.RSField(rs, "Email"),
-                                //    FirstName = DB.RSField(rs, "FirstName"),
-                                //    LastName = DB.RSField(rs, "LastName"),
-                                //    NextRecurringShipDate = DB.RSFieldDateTime(rs, "NextRecurringShipDate"),
-                                //    OriginalRecurringOrderNumber = DB.RSFieldInt(rs, "OriginalRecurringOrderNumber")
-
-
-                                //});
-                                //string body = @"<html>
-                                //        <body>
-                                //        <p> Dear <b>" + CustomerName + @"</b>,</p>
-                                //        <br/>
-                                //        <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
-                                //        <br/>
-                                //        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reordering the same products while also offering a 5% discount to every shipment. Your Auto Reship is due to process in 1 week. If the credit card on file or your address has changed, please call customer service at 800-934-9398, also contact us if you need to make a change to or cancel your refill.  Please provide reference with your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
-                                //        <br/>
-                                //        <p>You’re next charge including shipping is below:</p>
-                                //        <p style='color: red;'>Item name (" + ProductName + @"): " + string.Format("${0:0.00}", ProductPrice) + @" </p>
-                                //        <p style='color: red;'>Quantity: " + string.Format("{0}", Quantity) + @" </p>";
-                                
-
-                               
-
-
-
-                               string body = @"<html>
-                                        <body>
-                                        <p> Dear <b>" + CustomerName + @"</b>,</p>
-                                        <br/>
-                                        <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
-                                        <br/>
-                                        <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reorder the same products while also offering a 5 % discount on every shipment.Your Auto Reship is due to process in 1 week.If the credit card on file or your address has changed, please call customer service at 800 - 934 - 9398.Contact us if you need to make a change to or cancel your refill. Please reference your order number,<b> " + OriginalRecurringOrderNumber + @".</b></p>
-                                        <br/>
-                                        <p>Your next charge including shipping is below:</p>
-                                        <p style='color: red;'>Item name (" + ProductName + @"): " + string.Format("${0:0.00}", ProductPrice) + @" </p>
-                                        <p style='color: red;'>Quantity: " + string.Format("{0}", Quantity) + @" </p>";
-
-
-                                if (productTotalPrice < 75)
+                                ReminderEmail reminderEmail = emailList.FirstOrDefault(x => x.OriginalRecurringOrderNumber == OriginalRecurringOrderNumber);
+                                if (null == reminderEmail)
                                 {
-                                    decimal Total = FixedRate + productTotalPrice - Discount;
-                                    body = body + "<p style='color: red;'>Shipping: " + string.Format("${0:0.00}", FixedRate) + @"  </p>
-                                                    <p style='color: red;'>Discount: " + string.Format("${0:0.00}", Discount) + @" </p>
-                                                   <p style='color: red;'>Total: " + string.Format("${0:0.00}", Total) + @" </p>";
+                                    reminderEmail = new ReminderEmail();
+                                    reminderEmail.OriginalRecurringOrderNumber = OriginalRecurringOrderNumber;
+                                    reminderEmail.CustomerId = customerId;
+                                    emailList.Add(reminderEmail);
                                 }
-                                else
-                                {
-                                    decimal Total = productTotalPrice - Discount;
-                                    body = body + "<p style='color: red;'>Discount: " + string.Format("${0:0.00}", Discount) + @" </p>
-                                                   <p style='color: red;'>Total: " + string.Format("${0:0.00}", Total) + @" </p>";
-                                }
-
-                                body = body + @"<br/>
-                                        <p>If you have any further questions, please email us at customerservice@hvrx.com.Thank you for continuing to be a valued customer with Heartland Veterinary Pharmacy.</p>
-                                </body>
-                                </html>";
-
-                                AppLogic.SendMail(subject: "Recurring order notification",
-                                                    body: body,
-                                                    useHtml: true,
-                                                    fromAddress: "customerservice@hvrx.com",
-                                                    fromName: "Sales",
-                                                    toAddress: Email,
-                                                    toName: string.Empty,
-                                                    bccAddresses: string.Empty,
-                                                    server: AppLogic.MailServer());
-
-                                AppLogic.InsertEmailHistory(OriginalRecurringOrderNumber, CustomerName, DateTime.Now, Email, 1, "Successfully sent");
-
                             }
                             catch (Exception ex)
                             {
-                                AppLogic.InsertEmailHistory(OriginalRecurringOrderNumber, CustomerName, DateTime.Now, Email, 0, ex.ToString());
+                                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                             }
                         }
+                    }
+                }
+
+                decimal freeShippingThreshold = AppLogic.AppConfigNativeDecimal("FreeShippingThreshold");
+                foreach (var email in emailList)
+                {
+                    string customerFullName = string.Empty;
+                    string customerEmail = string.Empty;
+                    try
+                    {
+                        Customer c = new Customer(email.CustomerId);
+                        ShoppingCart cart = new ShoppingCart(c.SkinID, c, CartTypeEnum.RecurringCart, email.OriginalRecurringOrderNumber, false, 0);
+
+                        customerFullName = c.FullName();
+                        customerEmail = c.EMail;
+
+                        StringBuilder sb = new StringBuilder();
+                        sb.AppendFormat(@"<html>
+                            <body>
+                            <p> Dear <b>{0}</b>, </p>
+                            <br/>
+                            <p>This is a reminder that the items listed in your order below are on an Auto Reship profile:</p>
+                            <br/>
+                            <p>Our Auto Reship program allows customers to avoid the hassle of having to continually reorder the 
+                                same products while also offering a discount on every shipment.Your Auto Reship is due to process in 1 week.
+                                If the credit card on file or your address has changed, please call customer service at <a href='tel:18009349398'>800-934-9398</a>.  
+                                Contact us if you need to make a change to or cancel your refill. 
+                                Please reference your order number,<b> {1}.</b></p>
+                            <br/>
+                            <p>Your next charge including shipping is below:</p>", customerFullName, email.OriginalRecurringOrderNumber);
+
+
+
+                        sb.Append("<table><thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th></th></tr></thead><tbody>");
+                        foreach (var item in cart.CartItems)
+                        {
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>{0} - {1}</td>", item.ProductName, item.VariantName);
+                            sb.AppendFormat("<td>{0:C}</td>", item.Price);
+                            sb.AppendFormat("<td>{0}</td>", item.Quantity);
+                            sb.Append("</tr>");
+                        }
+
+                        //spacing
+                        sb.Append("<tr><td></td></tr>");
+
+                        decimal cartTotal = cart.Total(true);
+                        decimal shippingTotal = cart.ShippingTotal(true, true);
+                        decimal recurringDiscount = cart.RecurringDiscount();
+
+                        if (cartTotal < freeShippingThreshold)
+                        {
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>Shipping: {0:C}</td>", shippingTotal);
+                            sb.Append("</tr>");
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>Discount: {0:C}</td>", recurringDiscount);
+                            sb.Append("</tr>");
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>Total: {0:C}</td>", cartTotal);
+                            sb.Append("</tr>");
+                        }
+                        else
+                        {
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>Discount: {0:C}</td>", recurringDiscount);
+                            sb.Append("</tr>");
+                            sb.Append("<tr>");
+                            sb.AppendFormat("<td>Total: {0:C}</td>", cartTotal - shippingTotal);
+                            sb.Append("</tr>");
+                        }
+                        sb.Append("</tbody></table>");
+
+                        sb.Append(@"<br/>
+                        <p>If you have any further questions, please email us at 
+                        <a href='mailto:customerservice@hvrx.com'>customerservice@hvrx.com</a>.
+                        Thank you for continuing to be a valued customer with Heartland Veterinary Pharmacy.</p>
+                    </body>
+                    </html>");
+
+                        AppLogic.SendMail(subject: "Recurring order notification",
+                                            body: sb.ToString(),
+                                            useHtml: true,
+                                            fromAddress: "customerservice@hvrx.com",
+                                            fromName: "Sales",
+                                            toAddress: customerEmail,
+                                            toName: string.Empty,
+                                            bccAddresses: AppLogic.AppConfig("hvrx.reminderemail.bcc"),
+                                            server: AppLogic.MailServer());
+
+                        AppLogic.InsertEmailHistory(email.OriginalRecurringOrderNumber, customerFullName, DateTime.Now, customerEmail, 1, "Successfully sent");
+                    }
+                    catch (Exception ex)
+                    {
+                        AppLogic.InsertEmailHistory(email.OriginalRecurringOrderNumber, customerFullName, DateTime.Now, customerEmail, 0, ex.ToString());
                     }
                 }
             }
             catch (Exception ex)
             {
-
+                SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
             }
-            return str;
+
+            //not sure what is supposed to be 
+            //returned if anything??
+            return new List<ReminderEmail>();
         }
 
         public string GetValue()
