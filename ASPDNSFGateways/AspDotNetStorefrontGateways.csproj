@@ -108,9 +108,6 @@
     <Reference Include="ASPDNSFEncrypt">
       <HintPath>..\AssemblyReferences\ASPDNSFEncrypt.dll</HintPath>
     </Reference>
-    <Reference Include="AspDotNetStorefront.Models">
-      <HintPath>..\AspDotNetStorefront.Models\bin\Release\AspDotNetStorefront.Models.dll</HintPath>
-    </Reference>
     <Reference Include="ExcelWrapper">
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
     </Reference>
@@ -293,6 +290,10 @@
     <ProjectReference Include="..\AspDotNetStorefrontPromotions\AspDotNetStorefrontPromotions.csproj">
       <Project>{0D9EB42C-B770-4F86-961F-9D1DE341BFCE}</Project>
       <Name>AspDotNetStorefrontPromotions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
+      <Project>{C1692A7C-76A6-462C-9815-0B2EFCD145F0}</Project>
+      <Name>Hvrx.DataAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
