@@ -328,10 +328,13 @@
     </Compile>
     <Compile Include="vetadm\App_Code\DashboardStatistics.cs" />
     <Compile Include="vetadm\App_Code\ImpersonationHandler.cs" />
-    <Content Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
+    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
       <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
-    </Content>
+    </Compile>
+    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.designer.cs">
+      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\Controls\Listing\ShippingMethodFilter.ascx.cs">
       <DependentUpon>ShippingMethodFilter.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
