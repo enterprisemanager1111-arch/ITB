@@ -25,10 +25,8 @@ using System.Web.UI;
 using System.Xml;
 using AspDotNetStorefront.Routing;
 using System.Net.Http;
-using AspDotNetStorefrontCore.Fax;
 using iTextSharp.text.pdf;
 using System.Threading.Tasks;
-using Dapper;
 using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontCore
@@ -5711,27 +5709,6 @@ namespace AspDotNetStorefrontCore
         {
             var regex = new Regex(AppConfig("BotUserAgentRegEx"));
             return regex.IsMatch(HttpContext.Current.Request.UserAgent.ToLower());
-        }
-
-        public static async Task<List<ProductDTO>> GetProductFeed()
-        {
-            using (var conn = new SqlConnection(DB.GetDBConn()))
-            {
-                var lookup = new Dictionary<int, ProductDTO>();
-                await conn.QueryAsync<ProductDTO, ProductVariantDTO, ProductDTO>("FeedonomicsFeed", (p, pv) =>
-                {
-                    ProductDTO product;
-                    if (!lookup.TryGetValue(p.ProductID, out product))
-                    {
-                        lookup.Add(p.ProductID, product = p);
-                    }
-                    if (product.ProductVariants == null)
-                        product.ProductVariants = new List<ProductVariantDTO>();
-                    product.ProductVariants.Add(pv);
-                    return product;
-                }, splitOn: "ProductVariantID");
-                return lookup.Values.ToList();
-            }
         }
 
 

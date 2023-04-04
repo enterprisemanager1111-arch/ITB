@@ -9,6 +9,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using AspDotNetStorefront.Validation.DataAttribute;
 using AspDotNetStorefrontCore;
+using Hvrx.DataAccess;
 
 namespace AspDotNetStorefront.Models
 {
