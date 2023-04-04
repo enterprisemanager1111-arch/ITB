@@ -86,6 +86,10 @@
     <Reference Include="Braintree-2.46.0">
       <HintPath>..\AssemblyReferences\Braintree-2.46.0.dll</HintPath>
     </Reference>
+    <Reference Include="CompunixCommon, Version=10.0.6850.27166, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
+    </Reference>
     <Reference Include="ExcelWrapper, Version=1.0.0.1, Culture=neutral, PublicKeyToken=05fbe04bc92b4120, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
@@ -324,6 +328,10 @@
     </Compile>
     <Compile Include="vetadm\App_Code\DashboardStatistics.cs" />
     <Compile Include="vetadm\App_Code\ImpersonationHandler.cs" />
+    <Content Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
+      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
     <Compile Include="vetadm\Controls\Listing\ShippingMethodFilter.ascx.cs">
       <DependentUpon>ShippingMethodFilter.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3088,6 +3096,7 @@
     <Content Include="vetadm\buysafeframe.aspx" />
     <Content Include="vetadm\buysafesetup.aspx" />
     <Content Include="vetadm\changeencryptkey.aspx" />
+    <Content Include="vetadm\Compunix_ExistingRedirects.aspx" />
     <Content Include="vetadm\config.aspx" />
     <Content Include="vetadm\ConfigurationAtoms\PaymentMethod.AmazonPayments.xml">
       <SubType>Designer</SubType>

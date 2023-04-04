@@ -14,7 +14,6 @@ using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using System.Text;
 using System.Data;
-using CompunixCommon;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -278,16 +277,6 @@ namespace AspDotNetStorefront.Controllers
             return sb.ToString();
         }
        //by citytech 25/10/2016
-
-        public void CompunixCommonSearch()
-        {
-            //CompunixCommon.ISearch isearch = new CompunixCommon.ISearch();
-            ////compunixcommon.isearch isearch = new compunixcommon.isearch();
-
-            //if (CommonLogic.QueryStringCanBeDangerousContent("pagesize").Length > 0)
-            //{
-            //    isearch.LoadResultsInToResponse();// loadresultsintoresponse();
-            //}
-        }
+       
     }
 }
