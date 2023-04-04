@@ -17,8 +17,6 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways;
-using System.Net.Http;
-using System.Text.RegularExpressions;
 using Hvrx.DataAccess;
 
 namespace AspDotNetStorefront.Controllers
