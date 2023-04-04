@@ -259,6 +259,10 @@
       <Project>{6d4b79bd-a41f-4691-940a-6a0d8a8ecb74}</Project>
       <Name>AspDotNetStorefront.Models</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
+      <Project>{C1692A7C-76A6-462C-9815-0B2EFCD145F0}</Project>
+      <Name>Hvrx.DataAccess</Name>
+    </ProjectReference>
     <Reference Include="ASPDNSFApplication">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AssemblyReferences\ASPDNSFApplication.dll</HintPath>

@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AspDotNetStorefront.Models
+namespace Hvrx.DataAccess
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;
