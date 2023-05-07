@@ -249,9 +249,17 @@ namespace AspDotNetStorefront
 
         public string ProcessAllRecurringOrder()
         {
+            bool isDebug = AppLogic.AppConfigBool("moco.wsi.debug.enabled");
+
             var recurringOrderMgr = new RecurringOrderMgr();
+
             //return "Sucessfully process.";
-            return recurringOrderMgr.ProcessRecurringOrderAllForExe().ToString();
+            string returnMessage = recurringOrderMgr.ProcessRecurringOrderAllForExe().ToString();
+
+            if (isDebug)
+                SysLog.LogMessage("[WSI::ProcessAllRecurringOrder]", returnMessage, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
+            return returnMessage;
         }
 
 
