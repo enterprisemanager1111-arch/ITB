@@ -60,7 +60,7 @@ namespace AspDotNetStorefrontGateways.Processors
                         }
                         catch (Exception ex)
                         {
-                            output.Append($"Error occureed in this order {num} [Error]::{ex.Message} <br/>");
+                            output.Append($"Error occurred in this order {num} [Error]::[{ex.Message}] <br/>");
                             SysLog.LogException(ex, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
                         }
                     }
@@ -71,7 +71,7 @@ namespace AspDotNetStorefrontGateways.Processors
             {
                 output.AppendFormat(AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"), i);
                 output.Append(recurringOrderMgr.ProcessRecurringOrder(i));
-                output.Append("...<br/>");
+                output.Append("<br/>");
             }
 
             return output;
@@ -105,7 +105,7 @@ namespace AspDotNetStorefrontGateways.Processors
                         }
                         catch (Exception ex)
                         {
-                            output.Append($"Error occureed in this order {num} [Error]::{ex.Message} <br/>");
+                            output.Append($"Error occurred in this order {num} [Error]::[{ex.Message}] <br/>");
                             SysLog.LogException(ex, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
                         }
                     }
@@ -117,7 +117,7 @@ namespace AspDotNetStorefrontGateways.Processors
             {
                 output.AppendFormat(AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"), i);
                 output.Append(recurringOrderMgr.ProcessRecurringOrderExe(i));
-                output.Append("...<br/>");
+                output.Append("<br/>");
                 //todo: change this to await Task.Delay and update the custom console program on the server to use async
                 Thread.Sleep(sleepMiliseconds);
             }
