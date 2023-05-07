@@ -36,31 +36,44 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             var output = new StringBuilder();
             var recurringOrderMgr = new RecurringOrderMgr();
+            List<int> recurringOrderNumbers = new List<int>();
 
             using (var connection = new SqlConnection(DB.GetDBConn()))
             using (var command = connection.CreateCommand())
             {
-                //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate =  CONVERT(DATE, GETDATE()) and RecurringIntervalType != 1 and IsDelete is NULL";
                 command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
                 using (var reader = command.ExecuteReader())
+                {
                     while (reader.Read())
                     {
-                        int OriginalRecurringOrderNumber = reader.FieldInt("OriginalRecurringOrderNumber");
-                        int ShoppingCartRecID = reader.FieldInt("ShoppingCartRecID");
-                        if (OriginalRecurringOrderNumber > 0)
+                        int num = -1;
+                        try
                         {
-                            output.AppendFormat(
-                                AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
-                                OriginalRecurringOrderNumber);
-                            output.Append(recurringOrderMgr.ProcessRecurringOrder(OriginalRecurringOrderNumber));
-                            output.Append("...<br/>");
+                            num = reader.FieldInt("OriginalRecurringOrderNumber");
+                            if (num > 0)
+                            { 
+                                recurringOrderNumbers.Add(num);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            output.Append($"Error occureed in this order {num} [Error]::{ex.Message} <br/>");
+                            SysLog.LogException(ex, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
                         }
                     }
+                }
             }
+
+            foreach (int i in recurringOrderNumbers)
+            {
+                output.AppendFormat(AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"), i);
+                output.Append(recurringOrderMgr.ProcessRecurringOrder(i));
+                output.Append("...<br/>");
+            }
+
             return output;
         }
 
@@ -68,34 +81,47 @@ namespace AspDotNetStorefrontGateways.Processors
         {
             var output = new StringBuilder();
             var recurringOrderMgr = new RecurringOrderMgr();
+            List<int> recurringOrderNumbers = new List<int>();
 
             using (var connection = new SqlConnection(DB.GetDBConn()))
             using (var command = connection.CreateCommand())
             {
-                //command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and NextRecurringShipDate < dateadd(d,1,getDate())";
-                //command.CommandText = "Select OriginalRecurringOrderNumber, ShoppingCartRecID from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType!=1 and NextRecurringShipDate =  CONVERT(DATE, GETDATE())";
                 command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
                 using (var reader = command.ExecuteReader())
+                {
                     while (reader.Read())
                     {
+                        int num = -1;
                         try
                         {
-                            output.AppendFormat(
-                                AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"),
-                                reader.FieldInt("OriginalRecurringOrderNumber"));
-                            output.Append(recurringOrderMgr.ProcessRecurringOrderExe(reader.FieldInt("OriginalRecurringOrderNumber")));
-                            output.Append("...<br/>");
-                            Thread.Sleep(1000 * 30 * 1);
+                            num = reader.FieldInt("OriginalRecurringOrderNumber");
+                            if (num > 0)
+                            {
+                                recurringOrderNumbers.Add(num);
+                            }
                         }
                         catch (Exception ex)
                         {
-                            output.Append("Error occureed in this order " + reader.FieldInt("OriginalRecurringOrderNumber") + " and The shopping CartID = " + reader.FieldInt("ShoppingCartRecID") + "....<br/> ");
+                            output.Append($"Error occureed in this order {num} [Error]::{ex.Message} <br/>");
+                            SysLog.LogException(ex, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
                         }
                     }
+                }
             }
+
+            const int sleepMiliseconds = 10000;
+            foreach(int i in recurringOrderNumbers)
+            {
+                output.AppendFormat(AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"), i);
+                output.Append(recurringOrderMgr.ProcessRecurringOrderExe(i));
+                output.Append("...<br/>");
+                //todo: change this to await Task.Delay and update the custom console program on the server to use async
+                Thread.Sleep(sleepMiliseconds);
+            }
+
             return output;
         }
 
