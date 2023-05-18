@@ -182,6 +182,7 @@
     <Compile Include="API Requests Responses\PurgeDataResponse.cs" />
     <Compile Include="API Requests Responses\Slider.cs" />
     <Compile Include="API Requests Responses\Sliders.cs" />
+    <Compile Include="RecurringOrderProcessorController.cs" />
     <Compile Include="SRFaxTestController.cs" />
     <Compile Include="UpsellProductsController.cs" />
     <Compile Include="ContactUsController.cs" />
