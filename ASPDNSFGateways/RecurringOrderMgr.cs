@@ -77,7 +77,7 @@ namespace AspDotNetStorefrontGateways.Processors
             return output;
         }
 
-        public StringBuilder ProcessRecurringOrderAllForExe()
+        public string ProcessRecurringOrderAllForExe()
         {
             var output = new StringBuilder();
             var recurringOrderMgr = new RecurringOrderMgr();
@@ -118,11 +118,12 @@ namespace AspDotNetStorefrontGateways.Processors
                 output.AppendFormat(AppLogic.GetString("admin.recurring.ProcessingNextOccurrence"), i);
                 output.Append(recurringOrderMgr.ProcessRecurringOrderExe(i));
                 output.Append("<br/>");
-                //todo: change this to await Task.Delay and update the custom console program on the server to use async
+                //todo: change this to await Task.Delay
                 Thread.Sleep(sleepMiliseconds);
             }
 
-            return output;
+            string result = output.ToString();
+            return string.IsNullOrWhiteSpace(result) ? "No Orders To Process!" : result;
         }
 
         const string CheckoutContextSessionKey = "CheckoutContext";
@@ -283,8 +284,6 @@ namespace AspDotNetStorefrontGateways.Processors
             String status = AppLogic.ro_OK;
             try
             {
-
-
                 String RecurringSubscriptionID = String.Empty;
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
