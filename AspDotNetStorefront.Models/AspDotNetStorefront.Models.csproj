@@ -34,14 +34,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\AssemblyReferences\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\AssemblyReferences\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\AssemblyReferences\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
       <Private>True</Private>
@@ -105,12 +97,6 @@
     <Compile Include="CreditCardViewModels.cs" />
     <Compile Include="DebugRealTimeShippingViewModel.cs" />
     <Compile Include="DownloadsModels.cs" />
-    <Compile Include="Entity.designer.cs">
-      <DependentUpon>Entity.dbml</DependentUpon>
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-    </Compile>
-    <Compile Include="EntityDataContext.cs" />
     <Compile Include="EntityViewModel.cs" />
     <Compile Include="ErrorViewModels.cs" />
     <Compile Include="GiftCardViewModels.cs" />
@@ -164,11 +150,6 @@
     <None Include="App.Config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Entity.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Entity.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -188,15 +169,14 @@
       <Project>{f47ff746-d6a3-4725-afd2-2d23de1bd2cb}</Project>
       <Name>AspDotNetStorefront.Validation</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
+      <Project>{C1692A7C-76A6-462C-9815-0B2EFCD145F0}</Project>
+      <Name>Hvrx.DataAccess</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Entity.dbml.layout">
-      <DependentUpon>Entity.dbml</DependentUpon>
-    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

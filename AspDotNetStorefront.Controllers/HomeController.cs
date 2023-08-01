@@ -196,21 +196,6 @@ namespace AspDotNetStorefront.Controllers
             return Json(response);
         }
 
-        //[HttpPost]
-        //public async Task<XmlResult> ProductFeed()
-        //{
-        //    //if (key != "7c3cdd3d-1e1a-472a-a6c1-9b565ddaad51") return new XmlResult(new ProductFeedResponse { Status = "Invalid Request" });
-
-        //    //var products = await AppLogic.GetProductFeed();
-        //    var response = new ProductFeedResponse
-        //    {
-        //        Status = "OK",
-        //        Products = new List<ProductDTO>()
-        //    };
-
-        //    return new XmlResult(response);
-        //}
-
         [HttpGet]
         public ContentResult GetHomeSliders()
         {

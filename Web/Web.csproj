@@ -86,6 +86,10 @@
     <Reference Include="Braintree-2.46.0">
       <HintPath>..\AssemblyReferences\Braintree-2.46.0.dll</HintPath>
     </Reference>
+    <Reference Include="CompunixCommon, Version=10.0.6850.27166, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
+    </Reference>
     <Reference Include="ExcelWrapper, Version=1.0.0.1, Culture=neutral, PublicKeyToken=05fbe04bc92b4120, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
@@ -324,6 +328,13 @@
     </Compile>
     <Compile Include="vetadm\App_Code\DashboardStatistics.cs" />
     <Compile Include="vetadm\App_Code\ImpersonationHandler.cs" />
+    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.cs">
+      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\Compunix_ExistingRedirects.aspx.designer.cs">
+      <DependentUpon>Compunix_ExistingRedirects.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\Controls\Listing\ShippingMethodFilter.ascx.cs">
       <DependentUpon>ShippingMethodFilter.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3088,6 +3099,7 @@
     <Content Include="vetadm\buysafeframe.aspx" />
     <Content Include="vetadm\buysafesetup.aspx" />
     <Content Include="vetadm\changeencryptkey.aspx" />
+    <Content Include="vetadm\Compunix_ExistingRedirects.aspx" />
     <Content Include="vetadm\config.aspx" />
     <Content Include="vetadm\ConfigurationAtoms\PaymentMethod.AmazonPayments.xml">
       <SubType>Designer</SubType>
@@ -3922,6 +3934,34 @@
     <Content Include="Skins\Default\Views\Shared\_LayoutCheckout.cshtml" />
     <Content Include="Skins\Skin_1\Views\Shared\_LayoutCheckout.cshtml" />
     <Content Include="Skins\Default\Css\moco.guidedcheckout.css" />
+    <Content Include="Skins\Skin_1\XmlPackages\entitymenu.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.catalog.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.catalogBackup.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.catalogipad.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_categories.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_inventory.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_products.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\feed.mybuys_transactions.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\minicartcontent.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\minicartdriver.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\MissingImages.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\MissingImagesSQL.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\MissingUPCs.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\MissingUPCsSQL.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttons.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM.xml - Copy on 9-1-13.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM_MultiImage.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM_new.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\product.MiniCartPlain.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.cat.tabs.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.cat.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.categories.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.departments.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.dept.tabs.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.manu.tabs.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.manufacturers.xml.config" />
+    <Content Include="Skins\Skin_1\XmlPackages\rev.product.xml.config" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
@@ -4394,6 +4434,9 @@
     <Content Include="XmlPackages\script.head.xml.config" />
     <Content Include="XmlPackages\ga4.events.xml.config" />
     <Content Include="XmlPackages\ga4.viewitemlist.xml.config" />
+    <Content Include="XmlPackages\feed.sidecar.xml.config" />
+    <Content Include="XmlPackages\rss.godatafeed.xml.config" />
+    <Content Include="XmlPackages\VortxRPG.xml.config" />
     <None Include="XmlPackages\xmlpackage.xsd">
       <SubType>Designer</SubType>
     </None>
