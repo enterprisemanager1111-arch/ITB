@@ -1,5 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Compunix_ExistingRedirects.aspx.cs"
-    Inherits="AspDotNetStorefrontAdmin.Compunix_ExistingRedirects" MasterPageFile="~/App_Templates/Admin_Default/AdminMaster.master" %>
+<%@ Page Language="C#" AutoEventWireup="True" CodeBehind="Compunix_ExistingRedirects.aspx.cs" Inherits="AspDotNetStorefrontAdmin.Compunix_ExistingRedirects" MasterPageFile="~/App_Templates/Admin_Default/AdminMaster.master" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="bodyContentPlaceholder" runat="server">
     <div style="padding: 10px;">
