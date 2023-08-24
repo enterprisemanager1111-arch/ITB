@@ -76,7 +76,8 @@ namespace AspDotNetStorefront
 			}
             
         }
-
+        
+        //There is an exe on the server that calls this method
         //The checkout sets up the recurring cart after the original order is created
         //so all we need is the original order number and customer id
         //the calculations will come from the aspdnsf cart object

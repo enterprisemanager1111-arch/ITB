@@ -6,7 +6,7 @@ using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 
 /// <summary>
-/// This controlle is designed to be used in conjuction with an external process 
+/// This controller is designed to be used in conjuction with an external process 
 /// to kick off the processing of the recurring orders queue
 /// Currently this is done via AWS CloudWatch
 /// </summary>
