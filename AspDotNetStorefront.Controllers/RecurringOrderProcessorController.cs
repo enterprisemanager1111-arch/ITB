@@ -47,5 +47,43 @@ namespace AspDotNetStorefront.Controllers
             //only logs need to know
             return new HttpStatusCodeResult(HttpStatusCode.OK,"OK");
         }
+
+        [HttpGet]
+        public ActionResult ReminderEmailStatusCheck(string sk)
+        {
+            try
+            {
+                string storeSharedKey = AppLogic.AppConfig("hvrx.recurringorderprocessor.sharedkey");
+
+                if (!storeSharedKey.Equals(sk))
+                {
+                    return new HttpStatusCodeResult(HttpStatusCode.Forbidden);
+                }
+
+                //check if GetRemainderEmailList in Ipx.svc.cs has run in the past 7 days
+                int xDays = AppLogic.AppConfigNativeInt("hvrx.recurringorderprocessor.emailstatuscheck.xdays");
+                int numOfEmailsSentInLast7Days = AppLogic.EmailHistoryCountInLastXDays(xDays);
+                if(0 == numOfEmailsSentInLast7Days)
+                {
+                    string subject = AppLogic.AppConfig("hvrx.recurringorderprocessor.emailstatuscheck.subject");
+                    string to = AppLogic.AppConfig("hvrx.recurringorderprocessor.emailstatuscheck.to");
+                    string bccList = AppLogic.AppConfig("hvrx.recurringorderprocessor.emailstatuscheck.bcc");
+
+                    //notify someone no emails have been sent in last x days
+                    AppLogic.SendMail(
+                        subject:subject,
+                        toAddress: to,
+                        bccAddresses: bccList,
+                        body: $"The reminder email process has not sent an email in the past {xDays}"
+                    );
+                }
+            }
+            catch (Exception e)
+            {
+                SysLog.LogException(e, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
+            }
+
+            return new HttpStatusCodeResult(HttpStatusCode.OK, "OK");
+        }
     }
 }
