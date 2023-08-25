@@ -5781,6 +5781,11 @@ namespace AspDotNetStorefrontCore
                 DB.ExecuteSQL(SQL);
             }
         }
+
+        public static int EmailHistoryCountInLastXDays(int numberOfPastDays)
+        {
+            return DB.GetSqlN("select count(*) as N from HistoryEmailReminder where [Date] > (GETDATE() - @pastDays)", new SqlParameter("pastDays", numberOfPastDays));
+        }
     }
 
 
