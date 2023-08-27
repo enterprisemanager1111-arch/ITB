@@ -74,7 +74,7 @@ namespace AspDotNetStorefront.Controllers
                         subject:subject,
                         toAddress: to,
                         bccAddresses: bccList,
-                        body: $"The reminder email process has not sent an email in the past {xDays}"
+                        body: $"The reminder email process has not sent an email in the past {xDays} days"
                     );
                 }
             }
