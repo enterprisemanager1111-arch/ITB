@@ -1432,7 +1432,7 @@ namespace AspDotNetStorefrontGateways
                                                         string confirmationId = "0";
                                                         if (!string.IsNullOrEmpty(vet.Fax))
                                                         {
-                                                            confirmationId = sendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
+                                                            confirmationId = SendRXRequestToVet(OrderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
                                                         }
                                                     }
                                                     catch (Exception ex)
@@ -2549,7 +2549,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         {
                             if (!string.IsNullOrEmpty(objPrescription.VeterinaryFax))
                             {
-                                confirmationId = sendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
+                                confirmationId = SendRXRequestToVet(OrderNumber.ToString(), objPrescription.VeterinaryPhone, objPrescription.VeterinaryFax, objPrescription.VeterinaryName, objPrescription.CustomerName, objPrescription.PetName, objPrescription.PrescriptionQuantity.ToString(), objPrescription.PetName, objPrescription.PetSpecies, objPrescription.PetMedications, objPrescription.PetConditions, objPrescription.PetAllergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", DateTime.Now), String.Format("{0:MM/dd/yyyy}", objPrescription.PetDOB), objPrescription.PetWeight.ToString(), contactType);
                             }
                         }
                         try
@@ -3092,7 +3092,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
         }
 
 
-        private static string sendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)
+        private static string SendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)
         {
             RxRequestFormApiData requestForm = AppLogic.CreateRXRequestFormApiData(vetName, orderNumber, phoneNumber, faxNumber, ownerName, rxName, rxQuantity, petName, species, otherRX, conditions, allergies, ShippingAddress, OrderDate, DOB, Weight);
 
