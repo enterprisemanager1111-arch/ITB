@@ -2369,7 +2369,7 @@ namespace AspDotNetStorefrontCore
             }
             return tmp.Trim();
         }
-        public static void sendAutoEmailForFax(string customerID, string customerName, string orderNumber)
+        public static void SendAutoEmailForFax(string customerID, string customerName, string orderNumber)
         {
             var MailServer = AppLogic.MailServer();
             if (MailServer.Length != 0 &&
