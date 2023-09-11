@@ -4603,6 +4603,10 @@
       <Project>{3f7d3652-dcc8-4b47-af21-09b452866555}</Project>
       <Name>AspDotNetStorefront</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HVRX.Models\Hvrx.Models.csproj">
+      <Project>{16FB3B24-F93B-440D-9B80-8E3A6B3714BB}</Project>
+      <Name>Hvrx.Models</Name>
+    </ProjectReference>
     <ProjectReference Include="..\XsltObjects\XsltObjects.csproj">
       <Project>{5487d70a-c4dc-4062-82cd-3f2ef1db1a1b}</Project>
       <Name>XsltObjects</Name>
