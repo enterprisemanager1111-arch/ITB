@@ -276,7 +276,7 @@ namespace AspDotNetStorefront
 
         public FeedConsumerResponse ConsumeGTIN(string apiKey, List<FeedConsumerGTINItem> items)
         {
-            string sentApiKey = apiKey;
+            /*string sentApiKey = apiKey;
             if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
             {
                 return new FeedConsumerResponse("Not Authorized");
@@ -288,7 +288,8 @@ namespace AspDotNetStorefront
             }
 
             FeedConsumerProcessor processor = new FeedConsumerProcessor();
-            return processor.ProcessItems(items);
+            return processor.ProcessItems(items);*/
+            return new FeedConsumerResponse("Hello World");
         }
     }
 }
