@@ -80,9 +80,9 @@ namespace AspDotNetStorefront.Controllers
 
                                 if (sFaxResponse != null)
                                 {
-                                    if (p.StopFaxes == false)
+                                    if (!p.StopFaxes && p.CountFaxesSent > 1)
                                     {
-                                        AppLogic.sendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
+                                        AppLogic.SendAutoEmailForFax(p.CustomerID, p.CustomerName, p.OrderNumber);
                                     }
 
                                     response.FaxNumbersSent.Add(p.VeterinaryFax);
