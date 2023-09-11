@@ -15,6 +15,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 using AspDotNetStorefrontWSI;
+using Hvrx.AppCode;
 using HVRX.Models;
 
 namespace AspDotNetStorefront
@@ -273,9 +274,21 @@ namespace AspDotNetStorefront
             return returnMessage;
         }
 
-        public string ConsumeGTIN(List<FeedConsumerGTINItem> items)
+        public FeedConsumerResponse ConsumeGTIN(string apiKey, List<FeedConsumerGTINItem> items)
         {
-            return string.Empty;
+            string sentApiKey = apiKey;
+            if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
+            {
+                return new FeedConsumerResponse("Not Authorized");
+            }
+
+            if (null == items || items.Count == 0)
+            {
+                return new FeedConsumerResponse("No Items To Process") { ItemsProcessedCount = 0, ItemsReceivedCount = 0 };
+            }
+
+            FeedConsumerProcessor processor = new FeedConsumerProcessor();
+            return processor.ProcessItems(items);
         }
     }
 }
