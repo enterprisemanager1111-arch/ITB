@@ -46,6 +46,6 @@ namespace AspDotNetStorefront
         [OperationContract(
             Action = "http://localhost:1234/ConsumeGTIN",
             ReplyAction = "http://localhost:1234/ConsumeGTIN")]
-        string ConsumeGTIN(List<FeedConsumerGTINItem> items);
+        FeedConsumerResponse ConsumeGTIN(string apiKey, List<FeedConsumerGTINItem> items);
     }
 }
