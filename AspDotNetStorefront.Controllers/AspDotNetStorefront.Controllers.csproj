@@ -265,6 +265,10 @@
       <Project>{C1692A7C-76A6-462C-9815-0B2EFCD145F0}</Project>
       <Name>Hvrx.DataAccess</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HVRX.Models\Hvrx.Models.csproj">
+      <Project>{16FB3B24-F93B-440D-9B80-8E3A6B3714BB}</Project>
+      <Name>Hvrx.Models</Name>
+    </ProjectReference>
     <Reference Include="ASPDNSFApplication">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AssemblyReferences\ASPDNSFApplication.dll</HintPath>

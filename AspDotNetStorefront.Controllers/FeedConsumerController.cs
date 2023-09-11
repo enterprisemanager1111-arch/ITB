@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Web.Mvc;
 using AspDotNetStorefrontCore;
+using HVRX.Models;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -86,25 +87,5 @@ namespace AspDotNetStorefront.Controllers
             string json = Newtonsoft.Json.JsonConvert.SerializeObject(items);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<DataTable>(json);            
         }
-    }
-
-    public class FeedConsumerGTINItem
-    {
-        public string FullSKU { get; set; }
-        public string GTIN { get; set; }
-        public string SKU { get; set; }
-        public string SKUSuffix { get; set; }
-    }
-
-    public class FeedConsumerResponse
-    {
-        public string Message { get; set; }
-        public int ItemsReceivedCount { get; set; }
-        public int ItemsProcessedCount { get; set; }
-
-        public FeedConsumerResponse(string message)
-        {
-            Message = message;
-        }
-    }
+    }    
 }

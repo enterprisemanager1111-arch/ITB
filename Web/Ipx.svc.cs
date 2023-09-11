@@ -15,6 +15,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 using AspDotNetStorefrontWSI;
+using HVRX.Models;
 
 namespace AspDotNetStorefront
 {
@@ -272,6 +273,9 @@ namespace AspDotNetStorefront
             return returnMessage;
         }
 
-
+        public string ConsumeGTIN(List<FeedConsumerGTINItem> items)
+        {
+            return string.Empty;
+        }
     }
 }
