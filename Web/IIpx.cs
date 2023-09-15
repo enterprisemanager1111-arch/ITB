@@ -44,8 +44,8 @@ namespace AspDotNetStorefront
         string ProcessAllRecurringOrder();
 
         [OperationContract(
-            Action = "http://localhost:1234/ConsumeGTIN",
-            ReplyAction = "http://localhost:1234/ConsumeGTIN")]
-        FeedConsumerResponse ConsumeGTIN(string apiKey, List<FeedConsumerGTINItem> items);
+            Action = "http://localhost:1234/ConsumeCost",
+            ReplyAction = "http://localhost:1234/ConsumeCost")]
+        FeedConsumerResponse ConsumeCost(string apiKey, List<FeedConsumerCostItem> items);
     }
 }

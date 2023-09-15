@@ -274,7 +274,7 @@ namespace AspDotNetStorefront
             return returnMessage;
         }
 
-        public FeedConsumerResponse ConsumeGTIN(string apiKey, List<FeedConsumerGTINItem> items)
+        public FeedConsumerResponse ConsumeCost(string apiKey, List<FeedConsumerCostItem> items)
         {
             string sentApiKey = apiKey;
             if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
@@ -288,7 +288,7 @@ namespace AspDotNetStorefront
             }
 
             FeedConsumerProcessor processor = new FeedConsumerProcessor();
-            return processor.ProcessItems(items);
+            return processor.ProcessCostItems(items);
         }
     }
 }
