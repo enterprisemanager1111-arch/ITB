@@ -3,12 +3,12 @@ using System.Runtime.Serialization;
 
 namespace HVRX.Models
 {
-    public class FeedConsumerGTINItem
+    public class FeedConsumerCostItem
     {
         public string FullSKU { get; set; }
-        public string GTIN { get; set; }
         public string SKU { get; set; }
         public string SKUSuffix { get; set; }
+        public decimal Cost { get; set; }
     }
 
     [DataContract]

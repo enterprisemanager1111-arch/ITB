@@ -1,10 +1,10 @@
 
 
-create table FeedConsumerGTIN(
+create table FeedConsumerCost(
 	FullSKU nvarchar(100), 
 	SKU nvarchar(50), 
 	SKUSuffix nvarchar(50), 
-	GTIN nvarchar(40)
+	Cost decimal(18,2)
 )
 
 
