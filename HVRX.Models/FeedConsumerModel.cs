@@ -3,12 +3,13 @@ using System.Runtime.Serialization;
 
 namespace HVRX.Models
 {
+    [DataContract]
     public class FeedConsumerCostItem
     {
-        public string FullSKU { get; set; }
-        public string SKU { get; set; }
-        public string SKUSuffix { get; set; }
-        public decimal Cost { get; set; }
+        [DataMember] public string FullSKU { get; set; }
+        [DataMember] public string SKU { get; set; }
+        [DataMember] public string SKUSuffix { get; set; }
+        [DataMember] public decimal Cost { get; set; }
     }
 
     [DataContract]
@@ -25,6 +26,13 @@ namespace HVRX.Models
             Status = "OK";
             StatusCode = 200;
             Message = message;
+        }
+
+        public FeedConsumerResponse(string message, string status, int statusCode)
+        {
+            Status = status;
+            Message = message;
+            StatusCode = statusCode;
         }
     }
 }
