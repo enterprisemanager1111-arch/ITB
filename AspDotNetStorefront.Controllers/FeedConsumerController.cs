@@ -15,6 +15,7 @@ namespace AspDotNetStorefront.Controllers
         public JsonResult ConsumeCost(List<FeedConsumerCostItem> items)
         {
             string apiKey = Request.Headers["X-HVRX-Feed-ApiKey"];
+            LOGIT(apiKey, items);
             if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
             {
                 Response.StatusCode = 403;
@@ -31,5 +32,20 @@ namespace AspDotNetStorefront.Controllers
             return new JsonResult() { Data = processor.ProcessCostItems(items) };
         }
 
+        void LOGIT(string apiKey, List<FeedConsumerCostItem> items)
+        {
+            try
+            {
+                if (null != items)
+                {
+                    string itemsJson = Newtonsoft.Json.JsonConvert.SerializeObject(items);
+                    SysLog.LogMessage("ConsumeCost", "ApiKey:" + apiKey + " <br/>" + itemsJson, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                }
+            }
+            catch (Exception)
+            {
+
+            }
+        }
     }
 }
