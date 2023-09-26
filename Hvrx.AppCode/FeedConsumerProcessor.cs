@@ -43,14 +43,22 @@ namespace Hvrx.AppCode
                     from #tempSku t
                     inner join FeedConsumerCost f on t.FullSKU = f.FullSKU
 
+					declare @processCount int = (
+						select count(*)
+						from ProductVariant pv
+						inner join #tempSku t on pv.VariantID = t.VariantID
+						where isnull(pv.cost,0) <> t.Cost
+					)
+
                     update ProductVariant
                     set ProductVariant.Cost = t.Cost
                     from ProductVariant pv
                     inner join #tempSku t on pv.VariantID = t.VariantID
+					where isnull(pv.cost,0) <> t.Cost					
 
                     drop table #tempSku
 
-                    select @@ROWCOUNT as N
+                    select @processCount as N
                 ");
             }
             catch (Exception e)
