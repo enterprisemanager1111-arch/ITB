@@ -15,8 +15,6 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 using AspDotNetStorefrontWSI;
-using Hvrx.AppCode;
-using HVRX.Models;
 
 namespace AspDotNetStorefront
 {
@@ -272,39 +270,6 @@ namespace AspDotNetStorefront
             }
 
             return returnMessage;
-        }
-
-        public FeedConsumerResponse ConsumeCost(string apiKey, List<FeedConsumerCostItem> items)
-        {
-            LOGIT(items);
-            if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
-            {
-                return new FeedConsumerResponse("Not Authorized");
-            }
-
-            if (null == items || items.Count == 0)
-            {
-                return new FeedConsumerResponse("No Items To Process") { ItemsProcessedCount = 0, ItemsReceivedCount = 0 };
-            }
-
-            FeedConsumerProcessor processor = new FeedConsumerProcessor();
-            return processor.ProcessCostItems(items);
-        }
-
-        void LOGIT(List<FeedConsumerCostItem> items)
-        {
-            try
-            {
-                if (null != items)
-                {
-                    string itemsJson = Newtonsoft.Json.JsonConvert.SerializeObject(items);
-                    SysLog.LogMessage("ConsumeCost", itemsJson, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
-                }
-            }
-            catch (Exception)
-            {
-
-            }
         }
     }
 }

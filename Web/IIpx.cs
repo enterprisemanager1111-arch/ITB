@@ -43,9 +43,5 @@ namespace AspDotNetStorefront
             ReplyAction = "http://localhost:1234/ProcessAllRecurringOrder")]
         string ProcessAllRecurringOrder();
 
-        [OperationContract(
-            Action = "http://localhost:1234/ConsumeCost",
-            ReplyAction = "http://localhost:1234/ConsumeCost")]
-        FeedConsumerResponse ConsumeCost(string apiKey, List<FeedConsumerCostItem> items);
     }
 }
