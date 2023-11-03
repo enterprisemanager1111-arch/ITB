@@ -15,6 +15,8 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
 using AspDotNetStorefrontWSI;
+using Hvrx.AppCode;
+using HVRX.Models;
 
 namespace AspDotNetStorefront
 {
@@ -30,53 +32,53 @@ namespace AspDotNetStorefront
 
         public string DoItUsernamePwd(string email, string password, string document)
         {
-			bool isDebug = AppLogic.AppConfigBool("moco.wsi.debug.enabled");
+            bool isDebug = AppLogic.AppConfigBool("moco.wsi.debug.enabled");
             var wsi = new WSI();
             if (!wsi.AuthenticateRequest(email, password))
-			{
-				if(isDebug)
-					SysLog.LogMessage("Authentication Failed: " + email, document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            {
+                if (isDebug)
+                    SysLog.LogMessage("Authentication Failed: " + email, document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 
                 throw new ArgumentException("Authentication Failed");
-			}
+            }
 
             try
             {
-				if(isDebug)
-					SysLog.LogMessage("Start WSI Call", document, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                if (isDebug)
+                    SysLog.LogMessage("Start WSI Call", document, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
                 wsi.LoadFromString(document);
                 wsi.DoIt();
 
-				string responseXml = wsi
+                string responseXml = wsi
                     .GetResults()
                     .InnerXml;
 
-				if(isDebug)
-					SysLog.LogMessage("End WSI Call", responseXml, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                if (isDebug)
+                    SysLog.LogMessage("End WSI Call", responseXml, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
                 return responseXml;
             }
-			catch(XmlException x)
+            catch (XmlException x)
             {
-				if(isDebug)
-					SysLog.LogException(x, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                if (isDebug)
+                    SysLog.LogException(x, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 
                 throw new ArgumentException("Invalid Import XmlDocument");
             }
-			catch(Exception e)
+            catch (Exception e)
             {
                 string result = wsi.GetResultsAsString();
-				if(isDebug)
-				{
-					SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
-					SysLog.LogMessage(result, string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
-				}
-				return result;
-			}
-            
+                if (isDebug)
+                {
+                    SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                    SysLog.LogMessage(result, string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                }
+                return result;
+            }
+
         }
-        
+
         //There is an exe on the server that calls this method
         //The checkout sets up the recurring cart after the original order is created
         //so all we need is the original order number and customer id
@@ -261,7 +263,7 @@ namespace AspDotNetStorefront
                     SysLog.LogMessage("[WSI::ProcessAllRecurringOrder]", returnMessage, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 if (isDebug)
                     SysLog.LogMessage("[WSI::ProcessAllRecurringOrder]", returnMessage, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
@@ -272,6 +274,37 @@ namespace AspDotNetStorefront
             return returnMessage;
         }
 
+        public FeedConsumerResponse ConsumeCost(string apiKey, List<FeedConsumerCostItem> items)
+        {
+            LOGIT(items);
+            if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
+            {
+                return new FeedConsumerResponse("Not Authorized");
+            }
 
+            if (null == items || items.Count == 0)
+            {
+                return new FeedConsumerResponse("No Items To Process") { ItemsProcessedCount = 0, ItemsReceivedCount = 0 };
+            }
+
+            FeedConsumerProcessor processor = new FeedConsumerProcessor();
+            return processor.ProcessCostItems(items);
+        }
+
+        void LOGIT(List<FeedConsumerCostItem> items)
+        {
+            try
+            {
+                if (null != items)
+                {
+                    string itemsJson = Newtonsoft.Json.JsonConvert.SerializeObject(items);
+                    SysLog.LogMessage("ConsumeCost", itemsJson, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                }
+            }
+            catch (Exception)
+            {
+
+            }
+        }
     }
 }
