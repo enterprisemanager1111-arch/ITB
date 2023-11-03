@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
 using System.Web.Mvc;
 using AspDotNetStorefrontCore;
 using Hvrx.AppCode;
@@ -15,7 +13,10 @@ namespace AspDotNetStorefront.Controllers
         public JsonResult ConsumeCost(List<FeedConsumerCostItem> items)
         {
             string apiKey = Request.Headers["X-HVRX-Feed-ApiKey"];
-            LOGIT(apiKey, items);
+            if (AppLogic.AppConfigBool("hvrx.feedconsumer.debug.enabled"))
+            {
+                LOGIT(apiKey, items);
+            }
             if (!AppLogic.AppConfig("hvrx.feedconsumer.apikey").Equals(apiKey))
             {
                 Response.StatusCode = 403;
