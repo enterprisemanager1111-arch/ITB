@@ -4438,6 +4438,7 @@
     <Content Include="XmlPackages\rss.godatafeed.xml.config" />
     <Content Include="XmlPackages\VortxRPG.xml.config" />
     <Content Include="XmlPackages\feed.gpfullsku.xml.config" />
+    <Content Include="XmlPackages\feed.p3products.xml.config" />
     <None Include="XmlPackages\xmlpackage.xsd">
       <SubType>Designer</SubType>
     </None>
