@@ -623,8 +623,15 @@ namespace AspDotNetStorefrontAdmin
 							rptSizes.DataBind();
 
 							trColorSizeSummary.Visible = true;
-						}
-					}
+                        }
+
+                        //EXTENSION DATA
+                        txtExtensionData1.Text = Server.HtmlDecode(DB.RSField(rs, "ExtensionData"));
+                        txtExtensionData2.Text = Server.HtmlDecode(DB.RSField(rs, "ExtensionData2"));
+                        txtExtensionData3.Text = Server.HtmlDecode(DB.RSField(rs, "ExtensionData3"));
+                        txtExtensionData4.Text = Server.HtmlDecode(DB.RSField(rs, "ExtensionData4"));
+                        txtExtensionData5.Text = Server.HtmlDecode(DB.RSField(rs, "ExtensionData5"));
+                    }
 					else
 					{
 						btnDeleteVariant.Visible = btnDeleteVariantBottom.Visible = false;
@@ -657,7 +664,14 @@ namespace AspDotNetStorefrontAdmin
 						ddRecurringIntervalType.SelectedIndex = 2;
 						rblShipSeparately.SelectedIndex = 0;
 						rblTaxable.SelectedIndex = 1;
-					}
+
+                        //EXTENSION DATA
+                        txtExtensionData1.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ExtensionData"), "");
+                        txtExtensionData2.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ExtensionData2"), "");
+                        txtExtensionData3.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ExtensionData3"), "");
+                        txtExtensionData4.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ExtensionData4"), "");
+                        txtExtensionData5.Text = CommonLogic.IIF(Editing, DB.RSField(rs, "ExtensionData5"), "");
+                    }
 
 				}
 			}
@@ -796,7 +810,7 @@ namespace AspDotNetStorefrontAdmin
                     // ok to ADD them:
                     String NewGUID = DB.GetNewGUID();
                     //sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
-                    sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MemberPrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition) values(");
+                    sql.Append("insert into productvariant(VariantGUID,ProductID,Name,ImageFilenameOverride,SEAltText,IsDefault,Description,RestrictedQuantities,FroogleDescription,Price,SalePrice,MemberPrice,MSRP,Cost,Points,MinimumQuantity,SKUSuffix,ManufacturerPartNumber,GTIN,Weight,Dimensions,Inventory,Published,IsImport,CustomerEntersPrice,CustomerEntersPricePrompt,IsRecurring,RecurringInterval,RecurringIntervalType,Colors,ColorSKUModifiers,Sizes,SizeSKUModifiers,IsTaxable,IsShipSeparately,IsDownload,FreeShipping,DownloadLocation,DownloadValidDays,Condition,ExtensionData,ExtensionData2,ExtensionData3,ExtensionData4,ExtensionData5) values(");
                     sql.Append(DB.SQuote(NewGUID) + ",");
                     sql.Append(productId.ToString() + ",");
                     sql.Append(DB.SQuote(AppLogic.FormLocaleXmlVariant("Name", txtName.Text, Locale, variantId)) + ",");
@@ -918,7 +932,12 @@ namespace AspDotNetStorefrontAdmin
 
                     int validDays = 0;
                     sql.Append((int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL") + ",");
-                    sql.Append(rblCondition.SelectedValue);
+                    sql.Append(rblCondition.SelectedValue + ",");
+                    sql.Append(DB.SQuote(txtExtensionData1.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData2.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData3.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData4.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData5.Text));
                     sql.Append(")");
                     try
                     {
@@ -1060,7 +1079,12 @@ namespace AspDotNetStorefrontAdmin
                     int validDays = 0;
                     sql.Append(string.Format("DownloadValidDays={0},", (int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL")));
 
-                    sql.Append("Condition=" + rblCondition.SelectedValue);
+                    sql.Append("Condition=" + rblCondition.SelectedValue + ",");
+                    sql.Append("ExtensionData=" + txtExtensionData1.Text + ",");
+                    sql.Append("ExtensionData2=" + txtExtensionData2.Text + ",");
+                    sql.Append("ExtensionData3=" + txtExtensionData3.Text + ",");
+                    sql.Append("ExtensionData4=" + txtExtensionData4.Text + ",");
+                    sql.Append("ExtensionData5=" + txtExtensionData5.Text);
                     sql.Append(" where VariantID=" + variantId.ToString());
                     try
                     {
