@@ -67,3 +67,5 @@
 <script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
 @Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
+<script type="text/javascript">function saLoadScript(src) { var js = window.document.createElement('script'); js.src = src; js.type = 'text/javascript'; document.getElementsByTagName("head")[0].appendChild(js); } saLoadScript("https://www.shopperapproved.com/widgets/group2.0/15832.js");</script>

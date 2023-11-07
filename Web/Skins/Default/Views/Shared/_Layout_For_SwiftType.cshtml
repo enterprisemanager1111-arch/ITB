@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link rel="shortcut icon" href="/Skins/Default/Images/icons/logo-icon.gif" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
+    @Html.Partial("_Head")
+</head>
+
+<body>
+    <script type="text/javascript">
+        (function (w, d, t, u, n, s, e) {
+            w['SwiftypeObject'] = n; w[n] = w[n] || function () {
+                (w[n].q = w[n].q || []).push(arguments);
+            }; s = d.createElement(t);
+            e = d.getElementsByTagName(t)[0]; s.async = 1; s.src = u; e.parentNode.insertBefore(s, e);
+        })(window, document, 'script', '//s.swiftypecdn.com/install/v2/st.js', '_st');
+
+        _st('install', 'cJN_r4jaqi9N1N_vjbNL', '2.0.0');
+    </script>
+    <!-- Google Tag Manager 8/25/2015 -->
+    @*<noscript>
+            <iframe src="//www.googletagmanager.com/ns.html?id=GTM-MZGTG3"
+                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-MZGTG3');
+        </script>*@
+
+    <!-- End Google Tag Manager -->
+    <!-- Google Tracking Code -->
+    @*<script type="text/javascript">
+
+            var _gaq = _gaq || [];
+            _gaq.push(['_setAccount', 'UA-1114271-1']);
+            _gaq.push(['_trackPageview']);
+
+            (function () {
+                var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+                ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+            })();
+
+        </script>*@
+
+    <!-- Facebook Root (not diplayed)
+    =============================================================== -->
+    <div id="fb-root"></div>
+    <script>
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
+
+
+
+    @Html.Partial("_BodyOpen")
+    <div class="background">
+        <div class="body-background ">
+            <div style="background-color: #932729;">
+                <div class="container navwrap-container">
+                    <div class="row header-row">
+                        <div class="header-top">
+
+                            <div class="col-md-4 col-sm-4 col-xs-12" style="padding-top: 10px;">
+                                @Html.Topic("Template.Logo")
+                            </div>
+
+                            <div id="logo-2" class="col-md-3 col-sm-3" style="padding-top: 10px;">
+                                @Html.Topic("Template.helpdesk")
+                            </div>
+
+                            <div class="col-md-3 col-sm-3 col-xs-12 account-sec" style="padding-top: 10px;">
+                                @Html.Action(ActionNames.Index, ControllerNames.UserLinks)
+                                <div style="clear: both;"></div>
+                                @Html.Topic("Template.Freeshipping")
+                            </div>
+
+                            @{
+                                @Html.Topic("Template.TrustGuard")
+
+                                @*if (CommonLogic.GetThisPageName(false) == "default.aspx" || CommonLogic.GetThisPageName(false) == "")
+                                    {
+                                         @Html.Topic("Template.TrustGuard")
+                                    }
+                                    elseHT
+                                    {
+                                          @Html.Topic("Template.AccreditedBusiness")
+                                    }*@
+                            }
+                            <div class="clearfix"></div>
+                        </div>
+
+                        @Html.Topic("Template_Swiftype_Search")
+
+                        @*<div class="col-md-12 top-search">
+                                @Html.Partial(ViewNames.SearchPartial)
+                            </div>*@
+
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+
+            </div>
+
+
+            <div id="navWrap">
+                <div class="container">
+                    @Html.Topic("Top_vertical_menu")
+                    @*<div class="navbar navbar-default topnav" role="navigation">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                                <a class="navbar-brand visible-xs menu-label" data-toggle="collapse" data-target="#top-nav-collapse" href="#">
+                                    @Html.StringResource("responsiveskin.menulabel")
+                                </a>
+                            </div>
+
+                            @Html.Topic("Top_vertical_menu")
+
+
+
+
+                            @*<div class="navbar-collapse collapse" id="top-nav-collapse">
+                                    <ul class="nav navbar-nav">
+                                        <li class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                                @Html.StringResource("responsiveskin.categorymenulabel")
+                                                <span class="caret"></span>
+                                            </a>
+                                            @Html.XmlPackage("entitymenu", new { entitytype = "category" })
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                                @Html.StringResource("responsiveskin.manufacturermenulabel")
+                                                <span class="caret"></span>
+                                            </a>
+                                            @Html.XmlPackage("entitymenu", new { entitytype = "manufacturer" })
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                                @Html.StringResource("responsiveskin.accountmenulabel")
+                                                <span class="caret"></span>
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a href="@Url.Action(ActionNames.Index, ControllerNames.Account)">
+                                                        @Html.StringResource("responsiveskin.accountlabel")
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="@Url.Action(ActionNames.Index, ControllerNames.Account)#OrderHistory">
+                                                        @Html.StringResource("responsiveskin.orderhistorylabel")
+                                                    </a>
+                                                </li>
+                                                @if (AppLogic.AppConfigBool("ShowWishButtons"))
+                                            {
+                                                    <li>
+                                                        <a href="#miniwish-modal" data-toggle="modal">
+                                                            @Html.StringResource("responsiveskin.wishlistlabel")
+                                                        </a>
+                                                    </li>
+                                            }
+                                                <li class="divider"></li>
+                                                <li>
+                                                    @Html.Action(ActionNames.LoginLinks, ControllerNames.UserLinks)
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+
+
+                                    <div class="nav navbar-nav navbar-right navbar-form search-wrap">
+
+                                           <ul class="nav navbar-nav navbar-right">
+                                            <li class="dropdown">
+                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Customer Service  <b class="caret"></b></a>
+                                                <ul class="dropdown-menu">
+                                                    <li><a rel="nofollow" href="account.aspx"><span class="glyphicon glyphicon-plane"></span> Track My Order</a></li>
+                                                    <li class="divider"></li>
+                                                    <li><a rel="nofollow" href="mailto:info@heartlandvetsupply.com"><span class="glyphicon glyphicon-envelope"></span> E-mail</a></li>
+                                                    <li class="divider"></li>
+                                                    <li><p><span class="glyphicon glyphicon-earphone"></span> 800.934.9398</p></li>
+                                                    <li class="divider"></li>
+                                                    <li><p><span class="glyphicon glyphicon-print"></span> 888.424.0484</p></li>
+                                                    <li class="divider"></li>
+                                                    <li><a rel="nofollow" href="t-contact.aspx"><span class="glyphicon glyphicon-question-sign"></span> Contact us Page</a></li>
+                                                </ul>
+                                            </li>
+                                            </ul>
+
+
+                                    </div>
+
+
+                                </div>
+                        </div>*@
+                </div>
+            </div>
+
+            @*NEW SLIDER*@
+            
+            <!-- PROMOTION -->
+            <div id="announcement-bar" class="breadcrumb" style="padding-top: 5px; background-color: #f8f8f8; margin-bottom: -4px; height: 40px">
+                <div id="promoMessage" style="width: 25%; margin: auto; font-weight: 1000; font-size: 18px; text-shadow: 0px 0.5px, 0.5px 0px, 0.5px 0.5px; display: none">
+                    FREE SHIPPING OVER $75
+                </div>
+            </div>
+            <!-- END PROMOTION -->
+
+            @if (Request.Url.AbsolutePath.Equals("/") || Request.Url.AbsolutePath.Equals("/default.aspx"))
+            {
+                Html.RenderPartial("_Slider");
+            }
+
+            @*END NEW SLIDER*@
+
+            <div class="container">
+
+                <div class="notices">
+                    @Html.Action(ActionNames.Index, ControllerNames.Notice)
+                </div>
+                @Html.Action(
+                    actionName: "Detail",
+                    controllerName: "Breadcrumb",
+                    routeValues: new
+                    {
+                        PageTitle = ViewBag.PageTitle,
+                        PathInfo = ViewBag.PathInfo
+                    })
+
+                <div class="body-wrapper">
+                    <!-- Contents start -->
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            @RenderBody()
+                        </div>
+                        <!-- Contents end -->
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="container">
+                @if (CommonLogic.GetThisPageName(false) != "shoppingcart.aspx")
+                {
+                    @Html.Topic("Template.footer")
+                }
+                <div class="clearfix"></div>
+            </div>
+            <div class="sub-footer">
+                @Html.Topic("Template.SubFooter")
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Minicart modal -->
+    @Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.ShoppingCart })
+
+    <!-- Miniwish modal -->
+    @Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.WishCart })
+
+    <!-- Minicart and miniwish resources (javascript and overlay html) -->
+    @Html.Action(ActionNames.MinicartResources, ControllerNames.Minicart)
+
+    @Html.Partial("_BodyClose")
+
+
+    @*<script type="text/javascript">
+        $('.search-box').click(function () {
+            $('.search-box').toggleClass('expanded');
+        });
+
+        </script>*@
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.navbar a.dropdown-toggle').on('click', function (e) {
+                var $el = $(this);
+                var $parent = $(this).offsetParent(".dropdown-menu");
+                $(this).parent("li").toggleClass('open');
+
+                if (!$parent.parent().hasClass('nav')) {
+                    $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
+                }
+
+                $('.nav li.open').not($(this).parents("li")).removeClass("open");
+
+                return false;
+            });
+        });
+
+
+    </script>
+
+    
+    <script type="text/javascript">window.dojoRequire(["mojo/signup-forms/Loader"], function (L) { L.start({ "baseUrl": "mc.us8.list-manage.com", "uuid": "ba57f38a0124a8222ae070209", "lid": "53a2fd97af", "uniqueMethods": true }) })</script>
+
+    <script>
+        $(document).ready(function () {
+            $.get("https://www.pet-tools.co/api/mkbanner/hvrx/global").done(function (result) {
+                if (result && result.messages && result.messages.length && result.messages[0].message) {
+                    $('#announcement-bar').html(result.messages[0].message);
+                }
+            }).fail(function () {
+                $('#promoMessage').show();
+            });
+        });
+    </script>
+</body>
+</html>
