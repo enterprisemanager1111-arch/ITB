@@ -933,11 +933,11 @@ namespace AspDotNetStorefrontAdmin
                     int validDays = 0;
                     sql.Append((int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL") + ",");
                     sql.Append(rblCondition.SelectedValue + ",");
-                    sql.Append(txtExtensionData1.Text + ",");
-                    sql.Append(txtExtensionData2.Text + ",");
-                    sql.Append(txtExtensionData3.Text + ",");
-                    sql.Append(txtExtensionData4.Text + ",");
-                    sql.Append(txtExtensionData5.Text);
+                    sql.Append(DB.SQuote(txtExtensionData1.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData2.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData3.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData4.Text) + ",");
+                    sql.Append(DB.SQuote(txtExtensionData5.Text));
                     sql.Append(")");
                     try
                     {
