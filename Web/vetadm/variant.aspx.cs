@@ -1080,11 +1080,11 @@ namespace AspDotNetStorefrontAdmin
                     sql.Append(string.Format("DownloadValidDays={0},", (int.TryParse(txtValidForDays.Text, out validDays) ? validDays.ToString() : "NULL")));
 
                     sql.Append("Condition=" + rblCondition.SelectedValue + ",");
-                    sql.Append("ExtensionData=" + txtExtensionData1.Text + ",");
-                    sql.Append("ExtensionData2=" + txtExtensionData2.Text + ",");
-                    sql.Append("ExtensionData3=" + txtExtensionData3.Text + ",");
-                    sql.Append("ExtensionData4=" + txtExtensionData4.Text + ",");
-                    sql.Append("ExtensionData5=" + txtExtensionData5.Text);
+                    sql.Append("ExtensionData=" + DB.SQuote(txtExtensionData1.Text) + ",");
+                    sql.Append("ExtensionData2=" + DB.SQuote(txtExtensionData2.Text) + ",");
+                    sql.Append("ExtensionData3=" + DB.SQuote(txtExtensionData3.Text) + ",");
+                    sql.Append("ExtensionData4=" + DB.SQuote(txtExtensionData4.Text) + ",");
+                    sql.Append("ExtensionData5=" + DB.SQuote(txtExtensionData5.Text));
                     sql.Append(" where VariantID=" + variantId.ToString());
                     try
                     {
