@@ -63,6 +63,7 @@
                         <asp:Literal runat="server" ID="ltTabAttributes" Text='<%$ Tokens:StringResource, admin.tabs.Attributes %>' /></a></li>
                     <li runat="server" id="liRecurringTab"><a href="#recurring-tab" role="tab">
                         <asp:Literal runat="server" ID="ltTabRecurring" Text='<%$ Tokens:StringResource, admin.tabs.Recurring %>' /></a></li>
+                    <li runat="server" id="ltTabExtensionData"><a href="#extensiondata-tab" role="tab">Extension Data</a></li>
                 </ul>
                 <!-- Tab panes -->
                 <div class="tab-content white-ui-box">
@@ -647,6 +648,61 @@
                         </div>
 
                     </div>
+                    <div class="tab-pane" id="extensiondata-tab">
+						<div class="form-group">
+							<div class="admin-row">
+								<div class="col-sm-2">
+									<asp:Label ID="lblExtensionData1" runat="server" AssociatedControlID="txtExtensionData1">Custom Field 1:</asp:Label>
+								</div>
+								<div class="col-sm-10">
+									<div class="col-sm-7">
+										<asp:TextBox ID="txtExtensionData1" runat="Server" CssClass="form-control multiExtension" TextMode="multiLine" CausesValidation="false" />
+									</div>
+								</div>
+							</div>
+							<div class="admin-row">
+								<div class="col-sm-2">
+									<asp:Label ID="lblExtensionData2" runat="server" AssociatedControlID="txtExtensionData2">Custom Field 2:</asp:Label>
+								</div>
+								<div class="col-sm-10">
+									<div class="col-sm-7">
+										<asp:TextBox ID="txtExtensionData2" runat="Server" CssClass="form-control multiExtension" TextMode="multiLine" CausesValidation="false" />
+									</div>
+								</div>
+							</div>
+							<div class="admin-row">
+								<div class="col-sm-2">
+									<asp:Label ID="lblExtensionData3" runat="server" AssociatedControlID="txtExtensionData3">Custom Field 3:</asp:Label>
+								</div>
+								<div class="col-sm-10">
+									<div class="col-sm-7">
+										<asp:TextBox ID="txtExtensionData3" runat="Server" CssClass="form-control multiExtension" TextMode="multiLine" CausesValidation="false" />
+									</div>
+								</div>
+							</div>
+							<div class="admin-row">
+								<div class="col-sm-2">
+									<asp:Label ID="lblExtensionData4" runat="server" AssociatedControlID="txtExtensionData4">Custom Field 4:</asp:Label>
+								</div>
+								<div class="col-sm-10">
+									<div class="col-sm-7">
+										<asp:TextBox ID="txtExtensionData4" runat="Server" CssClass="form-control multiExtension" TextMode="multiLine" CausesValidation="false" />
+									</div>
+								</div>
+							</div>
+							<div class="admin-row">
+								<div class="col-sm-2">
+									<asp:Label ID="lblExtensionData5" runat="server" AssociatedControlID="txtExtensionData5">Custom Field 5:</asp:Label>
+								</div>
+								<div class="col-sm-10">
+									<div class="col-sm-7">
+										<asp:TextBox ID="txtExtensionData5" runat="Server" CssClass="form-control multiExtension" TextMode="multiLine" CausesValidation="false" />
+									</div>
+								</div>
+							</div>
+						</div>
+						<div style="clear: both;"></div>
+					</div>
                     <asp:ValidationSummary ID="validationSummary" runat="Server" ValidationGroup="Main" CssClass="text-danger" DisplayMode="BulletList" ShowMessageBox="true" ShowSummary="false" />
                     <div style="clear: both;"></div>
                 </div>
