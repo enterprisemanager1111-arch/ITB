@@ -169,8 +169,8 @@ publish/
 *.azurePubxml
 # Note: Comment the next line if you want to checkin your web deploy settings,
 # but database connection strings (with potential passwords) will be unencrypted
-*.pubxml
-*.publishproj
+#*.pubxml
+#*.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to
 # checkin your Azure Web App publish settings, but sensitive information contained
@@ -340,12 +340,6 @@ ASALocalRun/
 
 # AspDotNetstorefront files
 debug-log.xml
-#/Web/bin/Web.dll.config
 *.licensecache
 /#publish#/
 *.bak
-/Images/*.jpg
-/Images/*.zip
-/web/images/product
-/web/images/variant
-/Web/images/product images.zip
