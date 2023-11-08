@@ -5,6 +5,7 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT.
 // --------------------------------------------------------------------------------
 using AspDotNetStorefront.Models;
+using HVRX.Models;
 using System.Collections.Generic;
 using System.ServiceModel;
 
@@ -41,5 +42,6 @@ namespace AspDotNetStorefront
             Action = "http://localhost:1234/ProcessAllRecurringOrder",
             ReplyAction = "http://localhost:1234/ProcessAllRecurringOrder")]
         string ProcessAllRecurringOrder();
+
     }
 }

@@ -182,6 +182,7 @@
     <Compile Include="API Requests Responses\PurgeDataResponse.cs" />
     <Compile Include="API Requests Responses\Slider.cs" />
     <Compile Include="API Requests Responses\Sliders.cs" />
+    <Compile Include="FeedConsumerController.cs" />
     <Compile Include="RecurringOrderProcessorController.cs" />
     <Compile Include="SRFaxTestController.cs" />
     <Compile Include="UpsellProductsController.cs" />
@@ -260,9 +261,17 @@
       <Project>{6d4b79bd-a41f-4691-940a-6a0d8a8ecb74}</Project>
       <Name>AspDotNetStorefront.Models</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Hvrx.AppCode\Hvrx.AppCode.csproj">
+      <Project>{2358E8D8-07A3-47D4-8F09-387E363CBF19}</Project>
+      <Name>Hvrx.AppCode</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
       <Project>{C1692A7C-76A6-462C-9815-0B2EFCD145F0}</Project>
       <Name>Hvrx.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HVRX.Models\Hvrx.Models.csproj">
+      <Project>{16FB3B24-F93B-440D-9B80-8E3A6B3714BB}</Project>
+      <Name>Hvrx.Models</Name>
     </ProjectReference>
     <Reference Include="ASPDNSFApplication">
       <SpecificVersion>False</SpecificVersion>
