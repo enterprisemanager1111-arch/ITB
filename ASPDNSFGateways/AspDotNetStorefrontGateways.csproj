@@ -108,6 +108,9 @@
     <Reference Include="ASPDNSFEncrypt">
       <HintPath>..\AssemblyReferences\ASPDNSFEncrypt.dll</HintPath>
     </Reference>
+    <Reference Include="CompunixCommon">
+      <HintPath>..\Web\bin\CompunixCommon.dll</HintPath>
+    </Reference>
     <Reference Include="ExcelWrapper">
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
     </Reference>
@@ -181,6 +184,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Gateway.cs" />
     <Compile Include="PayFlowProController.cs" />
     <Compile Include="PayPalAPIInterfaceService.cs" />
     <Compile Include="GatewayLoader.cs" />
@@ -196,9 +200,6 @@
     </Compile>
     <Compile Include="AuthorizeNetRecurringAPI.cs" />
     <Compile Include="RecurringOrderMgr.cs" />
-    <Compile Include="Gateway.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>

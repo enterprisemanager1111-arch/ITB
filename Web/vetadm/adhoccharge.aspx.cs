@@ -9,6 +9,8 @@ using System.Data.SqlClient;
 using System.Text;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways;
+using Compunix.Integrations;// Compunix - TaxJar Integration:
+using Compunix.Integrations.TaxJarAPI;
 
 namespace AspDotNetStorefrontAdmin
 {
@@ -75,7 +77,10 @@ namespace AspDotNetStorefrontAdmin
 					{
 						Decimal OrderTotal = CommonLogic.FormNativeDecimal("OrderTotal");
 						String OrderDescription = CommonLogic.FormCanBeDangerousContent("Description");
+                        Decimal OrderSubTotal = CommonLogic.FormNativeDecimal("OrderSubTotal");// Compunix - TaxJar Integration:
+                        Decimal OrderTaxRate = CommonLogic.FormNativeDecimal("OrderTax");// Compunix - TaxJar Integration:
 						AppLogic.TransactionTypeEnum OrderType = (AppLogic.TransactionTypeEnum)Enum.Parse(typeof(AppLogic.TransactionTypeEnum), CommonLogic.FormCanBeDangerousContent("OrderType"), true);
+                        Compunix.Integrations.TaxJarAPI.DTO.TaxJarAdHoc taxJarAdHoc = new Compunix.Integrations.TaxJarAPI.DTO.TaxJarAdHoc(OrderSubTotal, OrderTaxRate);// Compunix - TaxJar Integration:						
 						int NewOrderNumber = 0;
 						if(OrderType == AppLogic.TransactionTypeEnum.CHARGE)
 						{
@@ -101,6 +106,11 @@ namespace AspDotNetStorefrontAdmin
 						BillingAddress.CardIssueNumber = CommonLogic.FormCanBeDangerousContent("CardIssueNumber");
 						String CardExtraCode = CommonLogic.FormCanBeDangerousContent("CardExtraCode");
 
+						// Compunix - TaxJar Integration: begin
+                        			string cacheName = "MakeAdHocOrder-" + ONX.ToString();
+
+                        			System.Web.HttpContext.Current.Cache.Insert(cacheName, taxJarAdHoc, null, DateTime.Now.AddSeconds(300), System.Web.Caching.Cache.NoSlidingExpiration);
+                        			// Compunix - TaxJar Integration: End
 						String Status = Gateway.MakeAdHocOrder(AppLogic.ActivePaymentGatewayCleaned(), ONX, OriginalTransactionID, OrderCustomer, BillingAddress, CardExtraCode, OrderTotal, OrderType, OrderDescription, out NewOrderNumber);
 
 						//PABP Required cleanup of in-memory objects
@@ -311,6 +321,29 @@ namespace AspDotNetStorefrontAdmin
 							writer.Append("<input onClick=\"AdHocOrderTypeChanged()\" type=\"radio\" value=\"" + AppLogic.TransactionTypeEnum.CHARGE.ToString() + "\" id=\"ChargeOrderType\" name=\"OrderType\">" + AppLogic.GetString("adhoccharge.aspx.17", ThisCustomer.SkinID, ThisCustomer.LocaleSetting));
 							writer.Append("&nbsp;&nbsp;&nbsp;&nbsp;");
 							writer.Append("<input onClick=\"AdHocOrderTypeChanged()\" type=\"radio\" value=\"" + AppLogic.TransactionTypeEnum.CREDIT.ToString() + "\" id=\"RefundOrderType\" name=\"OrderType\" checked>" + AppLogic.GetString("adhoccharge.aspx.18", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + "</td></tr>");
+                            				// Compunix - TaxJar Integration: begin
+                            				decimal OrderTax = DB.GetSqlNDecimal(string.Format(@"
+                                				select top 1 orders_shoppingcart.TaxRate as N 
+                                				from orders with(nolock)
+                                				left join orders_shoppingcart on orders.ordernumber = Orders_ShoppingCart.ordernumber
+                                				where orders.ordernumber = {0}", ONX));
+                           				 OrderTax = Prices.TaxRate(OrderCustomer, 1);
+                            				if (!(OrderTax > decimal.Zero))
+                            				{
+                                				// try to pull it from order record:
+                                				using (var dbconn = new SqlConnection(DB.GetDBConn()))
+                                				{
+                                    					dbconn.Open();
+                                    					using (var rs3 = DB.GetRS(String.Format("SELECT OrderSubtotal, OrderTax FROM Orders with (NOLOCK) WHERE OrderNumber = {0}", ONX), dbconn))
+                                    					{
+                                        					if (rs3.Read())
+                                        					{
+                                            						decimal OrderSubtotal = DB.RSFieldDecimal(rs3, "OrderSubtotal");
+                                            						OrderTax = DB.RSFieldDecimal(rs3, "OrderTax") * 100.0m / OrderSubtotal;                                           
+                                        					}
+                                    					}
+                                				}
+                            				}// Compunix - TaxJar Integration: end
 							writer.Append("<tr><td>" + AppLogic.GetString("adhoccharge.aspx.19", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + " </td><td><input type=\"text\" name=\"OrderTotal\" size=\"7\"><input type=\"hidden\" name=\"OrderTotal_vldt\" value=\"[req][number][blankalert=" + AppLogic.GetString("adhoccharge.aspx.26", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + "][invalidalert=" + AppLogic.GetString("admin.common.ValidDollarAmountPrompt", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + "]\"> (xx.xx format)</td></tr>");
 							writer.Append("<tr><td colspan=\"2\">");
 							writer.Append("<div id=\"CCDiv\" name=\"CCDiv\" style=\"display:" + CommonLogic.IIF(GatewayRequiresCC, "block", "none") + ";\">");
