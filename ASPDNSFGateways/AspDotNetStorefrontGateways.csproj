@@ -109,7 +109,7 @@
       <HintPath>..\AssemblyReferences\ASPDNSFEncrypt.dll</HintPath>
     </Reference>
     <Reference Include="CompunixCommon">
-      <HintPath>..\Web\bin\CompunixCommon.dll</HintPath>
+      <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
     </Reference>
     <Reference Include="ExcelWrapper">
       <HintPath>..\AssemblyReferences\ExcelWrapper.dll</HintPath>
