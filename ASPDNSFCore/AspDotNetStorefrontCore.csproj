@@ -82,6 +82,9 @@
     <Reference Include="CMPCDotNet">
       <HintPath>..\AssemblyReferences\CMPCDotNet.dll</HintPath>
     </Reference>
+    <Reference Include="CompunixCommon">
+      <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
+    </Reference>
     <Reference Include="eWorld.UI">
       <HintPath>..\AssemblyReferences\eWorld.UI.dll</HintPath>
     </Reference>
