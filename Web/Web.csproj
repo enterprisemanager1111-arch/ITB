@@ -86,7 +86,7 @@
     <Reference Include="Braintree-2.46.0">
       <HintPath>..\AssemblyReferences\Braintree-2.46.0.dll</HintPath>
     </Reference>
-    <Reference Include="CompunixCommon, Version=10.0.6850.27166, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="CompunixCommon, Version=10002.0.8714.25260, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
     </Reference>
