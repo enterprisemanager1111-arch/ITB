@@ -12,9 +12,11 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web;
+using System.Web.Mvc;//compunix 11072023
 using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Promotions;
+using Compunix.Integrations;
 using static AspDotNetStorefront.Promotions.PromotionDiscountBase;
 
 namespace AspDotNetStorefrontCore
@@ -286,6 +288,21 @@ namespace AspDotNetStorefrontCore
                     AvaTax avaTax = new AvaTax();
                     return avaTax.GetTaxRate(thisCustomer, cartItems, orderOptions);
                 }
+                // Apply TaxJar if enabled Compunix - TaxJar Integration
+                if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                {
+                    TaxJar taxJar = new TaxJar();
+                    return taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                }
+                else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
+                        thisCustomer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                {
+                    TaxJar taxJar = new TaxJar();
+                    decimal rate = taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                    SysLog.LogMessage("[TaxJar]::[GetTaxRate]", rate.ToString("C"), MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                    return rate;
+                }
+                // Apply TaxJar if enabled Compunix - TaxJar Integration
             }
             catch (Exception Ex)
             {

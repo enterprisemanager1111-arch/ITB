@@ -1,0 +1,13 @@
+TaxJar implementation - marked by "Compunix - TaxJar Integration": example files are from V.10.0.1
+_____________________________________________
+
+	- Copy CompunixCommon.dll to the Bin directory
+	- Add reference for CompunixCommon.dll to ASPDNSFCore, ASPDNSF.Controllers and ASPDNSFGateways projects
+	- Modify ASPDNSFCore/Prices.cs, ASPDNSFGateways/Gateway.cs, merge the code marked by "Compunix - TaxJar Integration" from the exaple files.
+	- Modify ASPDNSF.Controllers/CheckoutConfirmationController.cs, merge the code marked by "Compunix - TaxJar Integration" from the exaple files.
+	- Add Button for resend in admin/order.aspx/cs, merge the code marked by "Compunix - TaxJar Integration" from the exaple files.
+	- For Adhoc partial refunds change admin/adhoccharge.aspx.cs, merge the code marked by "Compunix - TaxJar Integration" only from the exaple files. 
+	- Run sql TaxJar.sql to create New - AppconfigBool Compunix.TaxJar.Enabled, Compunix.TaxJar.Orders.Enabled, Compunix.TaxJar.EnableLogging, Compunix.TaxJar.BlockAdminCalls, 
+	  and AppConfig strings Compunix.TaxJar.ApiKey, Compunix.TaxJar.OrdersUrl, Compunix.TaxJar.TaxesUrl, Compunix.TaxJar.RefundsUrl. 
+	  Update the Compunix.TaxJar.ApiKey as per the one received from TaxJAr.
+	- As it is integrated to CompunixCommon for V.10, so CompunixCommon.dll, license for 'taxjar' is required.
