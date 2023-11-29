@@ -17,6 +17,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways;
+using Compunix.Integrations;
 using Hvrx.DataAccess;
 
 namespace AspDotNetStorefront.Controllers
@@ -188,7 +189,19 @@ namespace AspDotNetStorefront.Controllers
                     customer.ThisCustomerSession.ClearVal(AppLogic.BraintreePaymentMethod);
                 }
 
-                //Make sure we don't do this again
+				//Compunix - TaxJar Integration
+                if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled"))
+                {
+                    TaxJar taxJar = new TaxJar();
+                    taxJar.CreateTaxJarOrder(order);
+                }
+                else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
+                    order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                {
+                    TaxJar taxJar = new TaxJar();
+                    taxJar.CreateTaxJarOrder(order);
+                }
+                //Compunix - TaxJar Integration				//Make sure we don't do this again
                 DB.ExecuteSQL("UPDATE Orders SET AlreadyConfirmed = 1 WHERE OrderNumber = @OrderNumber", new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
             }
 

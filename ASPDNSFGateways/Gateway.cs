@@ -17,6 +17,7 @@ using System.Web.Mvc;
 using System.Xml.Serialization;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways.Processors;
+using Compunix.Integrations;
 using Hvrx.DataAccess;
 
 namespace AspDotNetStorefrontGateways
@@ -1017,7 +1018,78 @@ namespace AspDotNetStorefrontGateways
                 }
             }
             #endregion
+            // Compunix - TaxJar Integration (20190307) - begin
+            //TaxJar - Fail order if tax can't be calculated
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled") && AppLogic.AppConfigBool("Compunix.TaxJar.PreventOrderIfAddressValidationFails"))
+            {
+                TaxJar taxJar = new TaxJar();
+                try
+                {
+                    //Address Validation isn't enough to be sure tax can't be calculated
+                    //So we have to check this again to ensure all is well.  Yet another call to GetTaxRate :(
+                    //Exception means something is very wrong, anything else is ok
+                    taxJar.GetTaxRate(customer, cart.CartItems, cart.OrderOptions);
+                }
+                catch (Exception ex)
+                {
+                    status = String.Format(AppLogic.GetString("Avalara.AddressValidate.FixAddressBeforeCheckout", customer.LocaleSetting));
+                    SysLog.LogMessage(
+                        status,
+                        ex.Message,
+                        MessageTypeEnum.GeneralException,
+                        MessageSeverityEnum.Error);
+                    //log as failed transaction
+                    DB.ExecuteSQL(@"insert into FailedTransaction(CustomerID,OrderNumber,IPAddress,OrderDate,PaymentGateway,PaymentMethod,TransactionCommand,TransactionResult)
+                            values(@CustomerID,@OrderNumber,@IPAddress,@OrderDate,@PaymentGateway,@PaymentMethod,@TransactionCommand,@TransactionResult)", new SqlParameter[] {
+                                new SqlParameter("@CustomerID", customer.CustomerID.ToString()),
+                                new SqlParameter("@OrderNumber", OrderNumber.ToString()),
+                                new SqlParameter("@IPAddress", customer.LastIPAddress),
+                                new SqlParameter("@OrderDate", DateTime.Now),
+                                new SqlParameter("@PaymentGateway", GW),
+                                new SqlParameter("@PaymentMethod", PM),
+                                new SqlParameter("@TransactionCommand", "AppConfig AvalaraTax.PreventOrderIfAddressValidationFails Stopped Order Processing"),
+                                new SqlParameter("@TransactionResult",ex.Message)});
+                    //bail immediately
+                    return status;
+                }
+            }
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled")
+                    && customer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email"))
+                    && AppLogic.AppConfigBool("Compunix.TaxJar.PreventOrderIfAddressValidationFails"))
+            {
+                TaxJar taxJar = new TaxJar();
+                try
+                {
+                    //Address Validation isn't enough to be sure tax can't be calculated
+                    //So we have to check this again to ensure all is well.  Yet another call to GetTaxRate :(
+                    //Exception means something is very wrong, anything else is ok
+                    taxJar.GetTaxRate(customer, cart.CartItems, cart.OrderOptions);
+                }
+                catch (Exception ex)
+                {
+                    status = String.Format(AppLogic.GetString("Avalara.AddressValidate.FixAddressBeforeCheckout", customer.LocaleSetting));
+                    SysLog.LogMessage(
+                        status,
+                        ex.Message,
+                        MessageTypeEnum.GeneralException,
+                        MessageSeverityEnum.Error);
+                    //log as failed transaction
+                    DB.ExecuteSQL(@"insert into FailedTransaction(CustomerID,OrderNumber,IPAddress,OrderDate,PaymentGateway,PaymentMethod,TransactionCommand,TransactionResult)
+                            values(@CustomerID,@OrderNumber,@IPAddress,@OrderDate,@PaymentGateway,@PaymentMethod,@TransactionCommand,@TransactionResult)", new SqlParameter[] {
+                                new SqlParameter("@CustomerID", customer.CustomerID.ToString()),
+                                new SqlParameter("@OrderNumber", OrderNumber.ToString()),
+                                new SqlParameter("@IPAddress", customer.LastIPAddress),
+                                new SqlParameter("@OrderDate", DateTime.Now),
+                                new SqlParameter("@PaymentGateway", GW),
+                                new SqlParameter("@PaymentMethod", PM),
+                                new SqlParameter("@TransactionCommand", "AppConfig AvalaraTax.PreventOrderIfAddressValidationFails Stopped Order Processing"),
+                                new SqlParameter("@TransactionResult",ex.Message)});
+                    //bail immediately
+                    return status;
+                }
+            }
 
+            // Compunix - TaxJar Integration (20190307) - End
             if (OrderTotal == System.Decimal.Zero)
             {
                 AuthorizationTransID = "ZeroCostOrder";
@@ -3420,6 +3492,51 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         AvaTax avaTax = new AvaTax();
                         avaTax.IssueRefund(new Order(OriginalOrderNumber), originAddress, 0);
                     }
+                    // Compunix - TaxJar Integration (20190307) - begin
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                    {
+                        Address originAddress = new Address
+                        {
+                            Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                            Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                            City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                            Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                            State = AppLogic.AppConfig("RTShipping.OriginState"),
+                            Suite = String.Empty,
+                            Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                            //pass in the ShippingTaxClassID
+                            NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                        };
+
+                        TaxJar taxJar = new TaxJar();
+                        Order order = new Order(OriginalOrderNumber);
+                        taxJar.RefundTaxJarOrder(OriginalOrderNumber, new Order(OriginalOrderNumber));
+                    }
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled")) 
+                    {
+                        Order order = new Order(OriginalOrderNumber);
+                        if (order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email"))) 
+                        {
+                            Address originAddress = new Address
+                            {
+                                Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                                Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                                City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                                Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                                State = AppLogic.AppConfig("RTShipping.OriginState"),
+                                Suite = String.Empty,
+                                Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                                //pass in the ShippingTaxClassID
+                                NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                            };
+
+                            TaxJar taxJar = new TaxJar();
+                            taxJar.RefundTaxJarOrder(OriginalOrderNumber, new Order(OriginalOrderNumber));
+                        }
+                    }
+                    // Compunix - TaxJar Integration (20190307) - end      
                 }
                 else
                 {
@@ -3442,6 +3559,50 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         AvaTax avaTax = new AvaTax();
                         avaTax.IssueRefund(new Order(OriginalOrderNumber), originAddress, RefundAmount);
                     }
+                    // Compunix - TaxJar Integration (20190307) - begin
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                    {
+                        Address originAddress = new Address
+                        {
+                            Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                            Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                            City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                            Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                            State = AppLogic.AppConfig("RTShipping.OriginState"),
+                            Suite = String.Empty,
+                            Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                            //pass in the ShippingTaxClassID
+                            NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                        };
+
+                        TaxJar taxJar = new TaxJar();
+                        taxJar.RefundTaxJarOrder(OriginalOrderNumber, new Order(OriginalOrderNumber), RefundAmount);
+                    }
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled"))
+                    {
+                        Order order = new Order(OriginalOrderNumber);
+                        if (order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                        {
+                            Address originAddress = new Address
+                            {
+                                Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                                Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                                City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                                Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                                State = AppLogic.AppConfig("RTShipping.OriginState"),
+                                Suite = String.Empty,
+                                Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                                //pass in the ShippingTaxClassID
+                                NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                            };
+
+                            TaxJar taxJar = new TaxJar();
+                            taxJar.RefundTaxJarOrder(OriginalOrderNumber, new Order(OriginalOrderNumber), RefundAmount);
+                        }
+                    }
+                    // Compunix - TaxJar Integration (20190307) - end
                 }
             }
 
@@ -3750,7 +3911,19 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 var avaTax = new AvaTax();
                 avaTax.VoidTax(order);
             }
-
+            // Compunix - TaxJar Integration (20190307) - begin
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+            {
+                var taxJar = new TaxJar();
+                taxJar.VoidTaxJarOrder(order);
+            }
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled")
+                && order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+            {
+                var taxJar = new TaxJar();
+                taxJar.VoidTaxJarOrder(order);
+            }
+            // Compunix - TaxJar Integration (20190307) - end
             return status;
         }
 
@@ -3934,6 +4107,49 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 var avaTax = new AvaTax();
                 avaTax.IssueRefund(order, originAddress, 0);
             }
+            // Compunix - TaxJar Integration (20190307) - begin
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+            {
+                var originAddress = new Address
+                {
+                    Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                    Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                    City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                    Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                    State = AppLogic.AppConfig("RTShipping.OriginState"),
+                    Suite = String.Empty,
+                    Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                    //pass in the ShippingTaxClassID
+                    NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                };
+
+                var taxJar = new TaxJar();
+                taxJar.RefundTaxJarOrder(order.OrderNumber, order);
+            }
+            else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled"))
+            {
+                if (order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                {
+                    var originAddress = new Address
+                    {
+                        Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                        Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                        City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                        Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                        State = AppLogic.AppConfig("RTShipping.OriginState"),
+                        Suite = String.Empty,
+                        Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                        //pass in the ShippingTaxClassID
+                        NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                    };
+
+                    var taxJar = new TaxJar();
+                    taxJar.RefundTaxJarOrder(order.OrderNumber, order);
+                }
+            }
+            // Compunix - TaxJar Integration (20190307) - end
 
             return status;
         }
@@ -3980,6 +4196,50 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         AvaTax avaTax = new AvaTax();
                         avaTax.IssueRefund(ord, originAddress, 0);
                     }
+                    // Compunix - TaxJar Integration (20190307) - begin
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                    {
+                        Address originAddress = new Address
+                        {
+                            Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                            Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                            City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                            Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                            State = AppLogic.AppConfig("RTShipping.OriginState"),
+                            Suite = String.Empty,
+                            Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                            //pass in the ShippingTaxClassID
+                            NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                        };
+
+                        TaxJar taxJar = new TaxJar();
+                        taxJar.RefundTaxJarOrder(ord.OrderNumber, ord);
+                    }
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled"))
+                    {
+                        if (ord.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                        {
+                            Address originAddress = new Address
+                            {
+                                Address1 = AppLogic.AppConfig("RTShipping.OriginAddress"),
+                                Address2 = AppLogic.AppConfig("RTShipping.OriginAddress2"),
+                                City = AppLogic.AppConfig("RTShipping.OriginCity"),
+                                Country = AppLogic.AppConfig("RTShipping.OriginCountry"),
+                                State = AppLogic.AppConfig("RTShipping.OriginState"),
+                                Suite = String.Empty,
+                                Zip = AppLogic.AppConfig("RTShipping.OriginZip"),
+
+                                //pass in the ShippingTaxClassID
+                                NickName = AppLogic.AppConfigUSInt("ShippingTaxClassID").ToString(),
+                            };
+
+                            TaxJar taxJar = new TaxJar();
+                            taxJar.RefundTaxJarOrder(ord.OrderNumber, ord);
+                        }
+                    }
+                    // Compunix - TaxJar Integration (20190307)
+
                 }
                 else
                 {
@@ -3988,6 +4248,19 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         AvaTax avaTax = new AvaTax();
                         avaTax.VoidTax(ord);
                     }
+                    // Compunix - TaxJar Integration (20190307) - begin
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                    {
+                        TaxJar taxJar = new TaxJar();
+                        taxJar.VoidTaxJarOrder(ord);
+                    }
+                    else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
+                        ord.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                    {
+                        TaxJar taxJar = new TaxJar();
+                        taxJar.VoidTaxJarOrder(ord);
+                    }
+                    // Compunix - TaxJar Integration (20190307) - end
                 }
             }
 
