@@ -190,13 +190,8 @@ namespace AspDotNetStorefront.Controllers
                 }
 
 				//Compunix - TaxJar Integration
-                if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled"))
-                {
-                    TaxJar taxJar = new TaxJar();
-                    taxJar.CreateTaxJarOrder(order);
-                }
-                else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
-                    order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled")
+                    && order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
                 {
                     TaxJar taxJar = new TaxJar();
                     taxJar.CreateTaxJarOrder(order);
