@@ -298,7 +298,9 @@ namespace AspDotNetStorefrontCore
                         thisCustomer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
                 {
                     TaxJar taxJar = new TaxJar();
-                    return taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                    decimal rate = taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                    SysLog.LogMessage("[TaxJar]::[GetTaxRate]", rate.ToString("C"), MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                    return rate;
                 }
                 // Apply TaxJar if enabled Compunix - TaxJar Integration
             }
