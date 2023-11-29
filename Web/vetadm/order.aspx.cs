@@ -787,6 +787,12 @@ namespace AspDotNetStorefrontAdmin
                 TaxJar taxJar = new TaxJar();
                 taxJar.CreateTaxJarOrder(CurrentOrder);
             }
+            else if(AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
+                CurrentOrder.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+            {
+                TaxJar taxJar = new TaxJar();
+                taxJar.CreateTaxJarOrder(CurrentOrder);
+            }
             //Compunix - TaxJar Integration
 
         }
