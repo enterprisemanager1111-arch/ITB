@@ -782,22 +782,14 @@ namespace AspDotNetStorefrontAdmin
         public void btnReSendToTaxJar_Click(object sender, EventArgs e)
         {
             //Compunix - TaxJar Integration
-            if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled"))
-            {
-                TaxJar taxJar = new TaxJar();
-                taxJar.CreateTaxJarOrder(CurrentOrder);
-            }
-            else if(AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
-                CurrentOrder.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+            if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled") 
+                && CurrentOrder.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
             {
                 TaxJar taxJar = new TaxJar();
                 taxJar.CreateTaxJarOrder(CurrentOrder);
             }
             //Compunix - TaxJar Integration
-
         }
-
-
 
         protected void btnViewFax_OnClick(object sender, EventArgs e)
         {

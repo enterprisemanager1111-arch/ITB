@@ -289,20 +289,12 @@ namespace AspDotNetStorefrontCore
                     return avaTax.GetTaxRate(thisCustomer, cartItems, orderOptions);
                 }
                 // Apply TaxJar if enabled Compunix - TaxJar Integration
-                if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled"))
+                if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled")
+                    && thisCustomer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
                 {
                     TaxJar taxJar = new TaxJar();
                     return taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
                 }
-                else if (AppLogic.AppConfigBool("Compunix.TaxJar.TestMode.Enabled") &&
-                        thisCustomer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
-                {
-                    TaxJar taxJar = new TaxJar();
-                    decimal rate = taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
-                    SysLog.LogMessage("[TaxJar]::[GetTaxRate]", rate.ToString("C"), MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
-                    return rate;
-                }
-                // Apply TaxJar if enabled Compunix - TaxJar Integration
             }
             catch (Exception Ex)
             {
