@@ -292,8 +292,14 @@ namespace AspDotNetStorefrontCore
                 if (AppLogic.AppConfigBool("Compunix.TaxJar.Enabled")
                     && thisCustomer.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
                 {
+                    decimal returnRate = 0;
                     TaxJar taxJar = new TaxJar();
-                    return taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                    returnRate = taxJar.GetTaxRate(thisCustomer, cartItems, orderOptions);
+                    if (AppLogic.AppConfigBool("Compunix.TaxJar.EnableLogging"))
+                    {
+                        SysLog.LogMessage($"[TaxJar]::[GetTaxRate]::[{returnRate.ToString("C")}]", string.Empty, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+                    }
+                    return returnRate;
                 }
             }
             catch (Exception Ex)
