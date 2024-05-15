@@ -276,10 +276,12 @@ namespace AspDotNetStorefront.Controllers
                 string awinId = AppLogic.AppConfig("hvrx.awin.merchantId");
                 bool isTest = AppLogic.AppConfigBool("hvrx.awin.test.enabled");
                 int isTestVal = isTest ? 1 : 0;
+                string channel = null != awCookie ? "aw" : "na";
+                string cksParam = null != awCookie ? awCookie.Value : string.Empty;
 
                 //Build the s2s request URL.
                 //If advertiser uses deduplication (last click), complete request generation must be embedded in If statement, if (awCookie) {var url .... response.Close();}
-                var url = $"https://www.awin1.com/sread.php?tt=ss&tv=2&merchant={awinId}&amount={amount}&ch=aw&cr={currencyCode}&ref={orderId}&parts=DEFAULT:{amount}&vc={voucherCode}&cks={awCookie}&testmode={isTestVal}";
+                var url = $"https://www.awin1.com/sread.php?tt=ss&tv=2&merchant={awinId}&amount={amount}&ch={channel}&cr={currencyCode}&ref={orderId}&parts=DEFAULT:{amount}&vc={voucherCode}&cks={cksParam}&testmode={isTestVal}";
 
                 // Create a request for the URL.
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
