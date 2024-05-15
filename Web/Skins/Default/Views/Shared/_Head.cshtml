@@ -13,12 +13,13 @@
 @* Bundle and minify jQuery. *@
 <script src="~/Scripts/jquery-1.10.2.min.js"></script>
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
-	bundlePath: "~/scripts/jquery",
-	filePaths: new[]
-	{
-		"~/scripts/jquery.js",
-		"~/scripts/jquery.adnsfalias.js"
-	}
+    bundlePath: "~/scripts/jquery",
+    filePaths: new[]
+    {
+        "~/scripts/jquery.js",
+        "~/scripts/jquery.adnsfalias.js",
+        Url.AppRelativeSkinUrl("Scripts/slick.min.js")
+    }
 )
 
 @*@{Response.Redirect("https://www.heartlandvetsupply.com/Maintenance"); }*@
@@ -33,6 +34,8 @@
         Url.AppRelativeSkinUrl("css/base.css"),
         Url.AppRelativeSkinUrl("css/style.css"),
         Url.AppRelativeSkinUrl("css/minicart-style.css"),
+        Url.AppRelativeSkinUrl("css/slick.css"),
+        Url.AppRelativeSkinUrl("css/slick-theme.css"),
     }
 )
 
