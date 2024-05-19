@@ -735,6 +735,8 @@
                                     <asp:Button ID="btnPayPalReauth" CssClass="btn btn-primary" runat="server" Text="<%$Tokens:StringResource, admin.orderframe.Reauthorize %>" OnClick="btnPayPalReauth_Click" />
                                 </div>
                             </div>
+                          				<asp:Button ID="btnReSendToTaxJar" CssClass="btn btn-primary" runat="server" Text="Resend To TaxJar" OnClick="btnReSendToTaxJar_Click" />
+
                         </div>
                     </div>
 

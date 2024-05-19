@@ -7,7 +7,9 @@
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Auth;
@@ -17,6 +19,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways;
+using Compunix.Integrations;
 using Hvrx.DataAccess;
 
 namespace AspDotNetStorefront.Controllers
@@ -188,8 +191,17 @@ namespace AspDotNetStorefront.Controllers
                     customer.ThisCustomerSession.ClearVal(AppLogic.BraintreePaymentMethod);
                 }
 
-                //Make sure we don't do this again
+				//Compunix - TaxJar Integration
+                if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled")
+                    && order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+                {
+                    TaxJar taxJar = new TaxJar();
+                    taxJar.CreateTaxJarOrder(order);
+                }
+                //Compunix - TaxJar Integration				//Make sure we don't do this again
                 DB.ExecuteSQL("UPDATE Orders SET AlreadyConfirmed = 1 WHERE OrderNumber = @OrderNumber", new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+
+                SendDataToAwinServer(order);
             }
 
             //Build the return model
@@ -250,6 +262,48 @@ namespace AspDotNetStorefront.Controllers
         }
 
 
+        private void SendDataToAwinServer(Order order)
+        {
+            try
+            {
+                // Check if _awin_awc cookie is present.
+                var awCookie = Request.Cookies.Get("_awin_awc");
+
+                decimal amount = Math.Round(order.Total(), 2);
+                string currencyCode = AppLogic.AppConfig("Localization.StoreCurrency");
+                int orderId = order.OrderNumber;
+                string voucherCode = order?.GetCoupon()?.CouponCode ?? string.Empty;
+                string awinId = AppLogic.AppConfig("hvrx.awin.merchantId");
+                bool isTest = AppLogic.AppConfigBool("hvrx.awin.test.enabled");
+                int isTestVal = isTest ? 1 : 0;
+                string channel = null != awCookie ? "aw" : "na";
+                string cksParam = null != awCookie ? awCookie.Value : string.Empty;
+
+                //Build the s2s request URL.
+                //If advertiser uses deduplication (last click), complete request generation must be embedded in If statement, if (awCookie) {var url .... response.Close();}
+                var url = $"https://www.awin1.com/sread.php?tt=ss&tv=2&merchant={awinId}&amount={amount}&ch={channel}&cr={currencyCode}&ref={orderId}&parts=DEFAULT:{amount}&vc={voucherCode}&cks={cksParam}&testmode={isTestVal}";
+
+                // Create a request for the URL.
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+                // Add referer
+                request.Referer = "https://www.heartlandvetsupply.com";
+                // Get the response.
+                WebResponse response = request.GetResponse();
+
+                using (Stream dataStream = response.GetResponseStream())
+                {
+                    StreamReader reader = new StreamReader(dataStream);
+                    string responseFromServer = reader.ReadToEnd();
+
+                }
+                response.Close();
+            }
+            catch(Exception e)
+            {
+                SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+            }
+
+        }
 
         //This method is also in Gateway.cs file please update code there as well
         private string SendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)

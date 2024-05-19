@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using System.Web.UI;
@@ -20,6 +21,10 @@ using AspDotNetStorefrontControls;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontGateways;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Net;
+using Compunix.Integrations;
 
 namespace AspDotNetStorefrontAdmin
 {
@@ -772,6 +777,18 @@ namespace AspDotNetStorefrontAdmin
             ShowMessage(status, status != AppLogic.ro_OK);
 
             SetupOrderDisplay();
+        }
+
+        public void btnReSendToTaxJar_Click(object sender, EventArgs e)
+        {
+            //Compunix - TaxJar Integration
+            if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled") 
+                && CurrentOrder.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+            {
+                TaxJar taxJar = new TaxJar();
+                taxJar.CreateTaxJarOrder(CurrentOrder);
+            }
+            //Compunix - TaxJar Integration
         }
 
         protected void btnViewFax_OnClick(object sender, EventArgs e)

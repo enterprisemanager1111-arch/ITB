@@ -79,6 +79,16 @@ namespace AspDotNetStorefrontGateways.Processors
 
         public string ProcessRecurringOrderAllForExe()
         {
+            const string sql = @"
+Select distinct(OriginalRecurringOrderNumber) 
+from ShoppingCart
+where isnull(IsDelete, 0) = 0
+and RecurringSubscriptionID='' 
+and CartType = @cartType 
+and RecurringIntervalType != 1 
+and NextRecurringShipDate = CONVERT(DATE, GETDATE())
+            ";
+
             var output = new StringBuilder();
             var recurringOrderMgr = new RecurringOrderMgr();
             List<int> recurringOrderNumbers = new List<int>();
@@ -86,7 +96,7 @@ namespace AspDotNetStorefrontGateways.Processors
             using (var connection = new SqlConnection(DB.GetDBConn()))
             using (var command = connection.CreateCommand())
             {
-                command.CommandText = "Select distinct(OriginalRecurringOrderNumber) from ShoppingCart where RecurringSubscriptionID='' and CartType = @cartType and RecurringIntervalType != 1 and NextRecurringShipDate = CONVERT(DATE, GETDATE())";
+                command.CommandText = sql;
                 command.Parameters.AddWithValue("@cartType", (int)CartTypeEnum.RecurringCart);
 
                 connection.Open();
@@ -170,8 +180,6 @@ namespace AspDotNetStorefrontGateways.Processors
             NewOrderNumber = 0;
             try
             {
-
-
                 String RecurringSubscriptionID = String.Empty;
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
