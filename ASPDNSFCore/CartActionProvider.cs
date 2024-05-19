@@ -869,7 +869,7 @@ namespace AspDotNetStorefrontCore
 				FROM ShoppingCart sc(NOLOCK)
 				INNER JOIN Product p(NOLOCK) ON p.ProductID = sc.ProductID
 				INNER JOIN ProductVariant pv(NOLOCK) ON pv.VariantID = sc.VariantID
-				WHERE 
+				WHERE sc.CartType <> 2 AND
 					sc.CustomerID = @CustomerId 
 					AND (
 						p.Published = 0 

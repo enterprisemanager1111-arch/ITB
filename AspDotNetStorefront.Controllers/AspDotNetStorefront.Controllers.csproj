@@ -42,9 +42,8 @@
     <Reference Include="AspDotNetStorefront.License.Contract">
       <HintPath>..\AssemblyReferences\AspDotNetStorefront.License.Contract.dll</HintPath>
     </Reference>
-    <Reference Include="CompunixCommon, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\CompunixCommon.dll</HintPath>
+    <Reference Include="CompunixCommon">
+      <HintPath>..\AssemblyReferences\CompunixCommon.dll</HintPath>
     </Reference>
     <Reference Include="itextsharp">
       <HintPath>..\AssemblyReferences\itextsharp.dll</HintPath>

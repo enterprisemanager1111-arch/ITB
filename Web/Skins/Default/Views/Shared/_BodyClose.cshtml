@@ -3,9 +3,9 @@
 @Html.Action(ViewNames.AddTimerPartial, ControllerNames.SessionTimeout)
 
 <script type="text/javascript">
-	window.postalCodeRegexConfiguration = {
-		postalCodeRegexMapUrl: @Html.JavascriptString(Url.Action(ActionNames.PostalCodeRegexMap, ControllerNames.Country)),
-	};
+    window.postalCodeRegexConfiguration = {
+        postalCodeRegexMapUrl: @Html.JavascriptString(Url.Action(ActionNames.PostalCodeRegexMap, ControllerNames.Country)),
+    };
 </script>
 
 @* Bundle and minify JavaScript. *@
@@ -30,35 +30,32 @@
 )
 
 <script type="text/javascript">
-	adnsf$.initializeAddToCartForms(
-	{
-		ajaxAddToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddToCart, ControllerNames.Minicart)),
-		ajaxAddKitToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddKitToCart, ControllerNames.Minicart)),
-		addToCartMessage: @Html.JavascriptString(AppLogic.GetString("minicart.addingtocart")),
-		addToWishMessage: @Html.JavascriptString(AppLogic.GetString("miniwish.addingtocart")),
-		invalidQuatityMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.entervalidquantity")),
-		addToCartFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.error")),
-		addToWishFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtowish.error")),
-		checkoutUrl: @Html.JavascriptString(Url.Action(ActionNames.Index, ControllerNames.Checkout)),
-		loginUrl: @Html.JavascriptString(Url.Action(ActionNames.SignIn, ControllerNames.Account))
-	});
+    adnsf$.initializeAddToCartForms(
+        {
+            ajaxAddToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddToCart, ControllerNames.Minicart)),
+    ajaxAddKitToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddKitToCart, ControllerNames.Minicart)),
+    addToCartMessage: @Html.JavascriptString(AppLogic.GetString("minicart.addingtocart")),
+    addToWishMessage: @Html.JavascriptString(AppLogic.GetString("miniwish.addingtocart")),
+    invalidQuatityMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.entervalidquantity")),
+    addToCartFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.error")),
+    addToWishFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtowish.error")),
+    checkoutUrl: @Html.JavascriptString(Url.Action(ActionNames.Index, ControllerNames.Checkout)),
+    loginUrl: @Html.JavascriptString(Url.Action(ActionNames.SignIn, ControllerNames.Account))
+    });
 
-	adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
+    adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
 </script>
 <script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7"></script>
 <script>
-	$(document).ready(function () {
-		$('#search-box').focus(function () {
-			$('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
-		});
+    $(document).ready(function () {
+        $('#search-box').focus(function () {
+            $('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
+        });
 
-		$('#search-box').blur(function () {
-			//if ($("#search-box").val() != "") { window.location.href = "t-search-results.aspx\#stq=" + $('#search-box').val() + "&stp=1"; }
-			//if ($("#search-box").val() !== "") { window.location.href = "/search/InstaSearchResult?q=" + $('#search-box').val(); }
-			if ($("#search-box").val() !== "") { window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val(); }
-			$('#search-box').closest('div.form-group').removeClass('col-md-10').addClass('col-md-4');
-		});
-	});
+        $('#search-box').blur(function () {
+            $('#search-box').closest('div.form-group').removeClass('col-md-10').addClass('col-md-4');
+        });
+    });
 </script>
 
 <script async>(function (w, d, t, r, u) { var f, n, i; w[u] = w[u] || [], f = function () { var o = { ti: "25016218" }; o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad") }, n = d.createElement(t), n.src = r, n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && s !== "loaded" && s !== "complete" || (f(), n.onload = n.onreadystatechange = null) }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i) })(window, document, "script", "//bat.bing.com/bat.js", "uetq");</script>
