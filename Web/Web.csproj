@@ -1863,6 +1863,11 @@
     <Content Include="Skins\Default\banners\OraVetGiveawayBannerNEW.jpg" />
     <Content Include="Skins\Default\banners\OsurniaBannerNew.jpg" />
     <Content Include="Skins\Default\banners\PetAgBanner-New.jpg" />
+    <Content Include="Skins\Default\Css\ajax-loader.gif" />
+    <Content Include="Skins\Default\Css\fonts\slick.svg" />
+    <Content Include="Skins\Default\Css\slick-theme.css" />
+    <Content Include="Skins\Default\Css\slick.css" />
+    <Content Include="Skins\Default\Scripts\slick.min.js" />
     <Content Include="Skins\Skin_1\2Quick5.jpg" />
     <Content Include="Skins\Skin_1\affiliate_email_invite_html.htm" />
     <Content Include="Skins\Skin_1\affiliate_linking.htm" />
@@ -3962,6 +3967,9 @@
     <Content Include="Skins\Skin_1\XmlPackages\rev.manu.tabs.xml.config" />
     <Content Include="Skins\Skin_1\XmlPackages\rev.manufacturers.xml.config" />
     <Content Include="Skins\Skin_1\XmlPackages\rev.product.xml.config" />
+    <Content Include="Skins\Default\Css\fonts\slick.eot" />
+    <Content Include="Skins\Default\Css\fonts\slick.ttf" />
+    <Content Include="Skins\Default\Css\fonts\slick.woff" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
