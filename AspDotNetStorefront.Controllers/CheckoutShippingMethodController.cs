@@ -60,6 +60,49 @@ namespace AspDotNetStorefront.Controllers
                     rateDisplay: GetShippingMethodRateDisplay(shippingMethod, customer, cart),
                     imageFileName: shippingMethod.ImageFileName));
 
+            var selectedShippingMethodModel = shippingMethodModels
+                .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
+                .FirstOrDefault();
+
+            var vaccineItemsCount = 0;
+            foreach (var cartItem in cart.CartItems)
+            {
+                vaccineItemsCount += Convert.ToInt32(Prescription.VaccineShipping(cartItem.VariantID));
+            }
+
+            var model = new SelectShippingMethodViewModel
+            {
+                RenderModel = new SelectShippingMethodRenderModel(
+                    shippingMethods: shippingMethodModels,
+                    selectedShippingMethod: selectedShippingMethodModel,
+                    showShippingIcons: AppLogic.AppConfigBool("ShowShippingIcons"),
+                    cartIsAllFreeShipping: !AppLogic.AppConfigBool("FreeShippingAllowsRateSelection") && cart.IsAllFreeShippingComponents(),
+                    numberOfMethodsToShow: AppLogic.AppConfigNativeInt("NumberOfShippingMethodsToDisplay")),
+                SelectedShippingMethodId = checkoutContext.SelectedShippingMethodId,
+                VaccineCount = vaccineItemsCount
+            };
+
+            return PartialView(ViewNames.ShippingMethodPartial, model);
+        }
+
+        /*
+        [HttpGet, ImportModelStateFromTempData]
+        public ActionResult ShippingMethod()
+        {
+            var customer = HttpContext.GetCustomer();
+            var storeId = AppLogic.StoreID();
+            var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, storeId);
+            var shippingAddress = EffectiveShippingAddressProvider.GetEffectiveShippingAddress(customer);
+            var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
+
+            var shippingMethodModels = CachedShippingMethodCollectionProvider
+                .Get(customer, shippingAddress, cart.CartItems, storeId)
+                .Select(shippingMethod => new ShippingMethodRenderModel(
+                    id: shippingMethod.Id,
+                    name: shippingMethod.GetNameForDisplay(),
+                    rateDisplay: GetShippingMethodRateDisplay(shippingMethod, customer, cart),
+                    imageFileName: shippingMethod.ImageFileName));
+
             //JWL - Set Shipping Method
             ShippingMethodRenderModel selectedShippingMethodModel;
             var vaccineItemsCount = 0;
@@ -78,6 +121,7 @@ namespace AspDotNetStorefront.Controllers
                 selectedShippingMethodModel = shippingMethodModels
                    .Where(shippingMethod => shippingMethod.Id == 13)
                    .FirstOrDefault();
+
                 selectedShippingMethod = shippingMethods
                 .Where(shippingMethod => shippingMethod.Id == 13)
                 .FirstOrDefault();
@@ -89,6 +133,7 @@ namespace AspDotNetStorefront.Controllers
                 selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
                     .FirstOrDefault();
+
                 selectedShippingMethod = shippingMethods
                     .Where(shippingMethod => shippingMethod.Id == checkoutContext.SelectedShippingMethodId)
                     .FirstOrDefault();
@@ -100,6 +145,7 @@ namespace AspDotNetStorefront.Controllers
                     selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == 15)
                     .FirstOrDefault();
+
                     selectedShippingMethod = shippingMethods
                     .Where(shippingMethod => shippingMethod.Id == 15)
                     .FirstOrDefault();
@@ -109,6 +155,7 @@ namespace AspDotNetStorefront.Controllers
                     selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == 13)
                     .FirstOrDefault();
+
                     selectedShippingMethod = shippingMethods
                     .Where(shippingMethod => shippingMethod.Id == 13)
                     .FirstOrDefault();
@@ -120,6 +167,7 @@ namespace AspDotNetStorefront.Controllers
                 selectedShippingMethodModel = shippingMethodModels
                     .Where(shippingMethod => shippingMethod.Id == 9)
                     .FirstOrDefault();
+
                 selectedShippingMethod = shippingMethods
                     .Where(shippingMethod => shippingMethod.Id == 9)
                     .FirstOrDefault();
@@ -133,7 +181,8 @@ namespace AspDotNetStorefront.Controllers
                     showShippingIcons: AppLogic.AppConfigBool("ShowShippingIcons"),
                     cartIsAllFreeShipping: !AppLogic.AppConfigBool("FreeShippingAllowsRateSelection") && cart.IsAllFreeShippingComponents(),
                     numberOfMethodsToShow: AppLogic.AppConfigNativeInt("NumberOfShippingMethodsToDisplay")),
-                SelectedShippingMethodId = checkoutContext.SelectedShippingMethodId
+                SelectedShippingMethodId = checkoutContext.SelectedShippingMethodId, 
+                VaccineCount = vaccineItemsCount
             };
             
             if (selectedShippingMethod != null)
@@ -144,6 +193,7 @@ namespace AspDotNetStorefront.Controllers
             //JWL - END
             return PartialView(ViewNames.ShippingMethodPartial, model);
         }
+        */
 
         [HttpPost]
         public ActionResult ShippingMethod(SelectShippingMethodViewModel model)
