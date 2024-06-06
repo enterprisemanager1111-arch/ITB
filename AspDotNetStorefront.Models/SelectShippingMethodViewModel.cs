@@ -16,6 +16,8 @@ namespace AspDotNetStorefront.Models
 
 		public int? SelectedShippingMethodId
 		{ get; set; }
+
+        public int VaccineCount { get; set; }
 	}
 
 	public class SelectShippingMethodRenderModel
