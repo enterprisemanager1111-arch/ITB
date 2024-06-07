@@ -68,9 +68,10 @@
             controllerName: ControllerNames.CheckoutShippingMethod,
             method: FormMethod.Post))
         {
-            if (Model.VaccineCount > 0)
+            int overnightShippingMethodId = AppLogic.AppConfigNativeInt("hvrx.shippingmethod.overnight.id");
+            if (Model.RequiresOvernightShipping)
             {
-                foreach (var shippingMethod in visibleShippingMethods.Where(x => x.Id == 15))
+                foreach (var shippingMethod in visibleShippingMethods.Where(x => x.Id == overnightShippingMethodId))
                 {
                     <div class="shipping-method radio">
                         <label>
@@ -92,7 +93,7 @@
             }
             else
             {
-                foreach (var shippingMethod in visibleShippingMethods)
+                foreach (var shippingMethod in visibleShippingMethods.Where(x => x.Id != overnightShippingMethodId))
                 {
                     <div class="shipping-method radio">
                         <label>

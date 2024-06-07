@@ -79,7 +79,7 @@ namespace AspDotNetStorefront.Controllers
                     cartIsAllFreeShipping: !AppLogic.AppConfigBool("FreeShippingAllowsRateSelection") && cart.IsAllFreeShippingComponents(),
                     numberOfMethodsToShow: AppLogic.AppConfigNativeInt("NumberOfShippingMethodsToDisplay")),
                 SelectedShippingMethodId = checkoutContext.SelectedShippingMethodId,
-                VaccineCount = vaccineItemsCount
+                RequiresOvernightShipping = vaccineItemsCount > 0
             };
 
             return PartialView(ViewNames.ShippingMethodPartial, model);
