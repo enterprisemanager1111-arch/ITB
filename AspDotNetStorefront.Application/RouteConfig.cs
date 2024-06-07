@@ -27,6 +27,11 @@ namespace AspDotNetStorefront.Application
 
 			routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 			routes.IgnoreRoute("{resource}.asmx/{*pathInfo}");
+
+            // Ignore all routes starting with 'insights' for reverse proxy
+            // and ending with any amount of characters
+            routes.IgnoreRoute("{*insights}", new { insights = @"^insights.*" });
+
             //TEST JWL
             //routes.IgnoreRoute("vdAPI567/vdWS.asmx/{*pathInfo}");
             //END
