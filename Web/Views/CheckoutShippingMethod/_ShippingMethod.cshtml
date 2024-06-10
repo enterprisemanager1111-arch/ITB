@@ -1,8 +1,9 @@
 ﻿@model SelectShippingMethodViewModel
 
 @{ var visibleShippingMethods = Model.RenderModel.NumberOfMethodsToShow > 0
-                                   ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
-                                   : Model.RenderModel.ShippingMethods;
+                                    ? Model.RenderModel.ShippingMethods.Take(Model.RenderModel.NumberOfMethodsToShow)
+                                    : Model.RenderModel.ShippingMethods;
+
 }
 
 @if (Model.RenderModel.SelectedShippingMethod != null)
@@ -67,24 +68,50 @@
             controllerName: ControllerNames.CheckoutShippingMethod,
             method: FormMethod.Post))
         {
-            foreach (var shippingMethod in visibleShippingMethods)
+            int overnightShippingMethodId = AppLogic.AppConfigNativeInt("hvrx.shippingmethod.overnight.id");
+            if (Model.RequiresOvernightShipping)
             {
-                <div class="shipping-method radio">
-                    <label>
-                        @Html.RadioButton(
-                            name: "SelectedShippingMethodId",
-                            value: shippingMethod.Id,
-                            isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
-                            htmlAttributes: new { @id = string.Format("{0}-{1}", "SelectedShippingMethodId", shippingMethod.Id), @class = "js-shipping-option" })
+                foreach (var shippingMethod in visibleShippingMethods.Where(x => x.Id == overnightShippingMethodId))
+                {
+                    <div class="shipping-method radio">
+                        <label>
+                            @Html.RadioButton(
+                                 name: "SelectedShippingMethodId",
+                                 value: shippingMethod.Id,
+                                 isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
+                                 htmlAttributes: new { @id = string.Format("{0}-{1}", "SelectedShippingMethodId", shippingMethod.Id), @class = "js-shipping-option" })
 
-                        @if (!string.IsNullOrEmpty(shippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
-                        {
-                            <img class="shipping-method-icon" src="~/images/shipping/@shippingMethod.ImageFileName" />
-                        }
+                            @if (!string.IsNullOrEmpty(shippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
+                            {
+                                <img class="shipping-method-icon" src="~/images/shipping/@shippingMethod.ImageFileName" />
+                            }
 
-                        @shippingMethod.Name @shippingMethod.RateDisplay
-                    </label>
-                </div>
+                            @shippingMethod.Name @shippingMethod.RateDisplay
+                        </label>
+                    </div>
+                }
+            }
+            else
+            {
+                foreach (var shippingMethod in visibleShippingMethods.Where(x => x.Id != overnightShippingMethodId))
+                {
+                    <div class="shipping-method radio">
+                        <label>
+                            @Html.RadioButton(
+                                 name: "SelectedShippingMethodId",
+                                 value: shippingMethod.Id,
+                                 isChecked: shippingMethod.Id == Model.SelectedShippingMethodId,
+                                 htmlAttributes: new { @id = string.Format("{0}-{1}", "SelectedShippingMethodId", shippingMethod.Id), @class = "js-shipping-option" })
+
+                            @if (!string.IsNullOrEmpty(shippingMethod.ImageFileName) && Model.RenderModel.ShowShippingIcons)
+                            {
+                                <img class="shipping-method-icon" src="~/images/shipping/@shippingMethod.ImageFileName" />
+                            }
+
+                            @shippingMethod.Name @shippingMethod.RateDisplay
+                        </label>
+                    </div>
+                }
             }
 
             if (Model.RenderModel.ShippingMethods.Count() > visibleShippingMethods.Count())
