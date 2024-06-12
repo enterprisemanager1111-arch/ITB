@@ -3190,6 +3190,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 
             if (Status != AppLogic.ro_OK && Status != AppLogic.ro_3DSecure)
             {
+                string level = "A";
+
                 // record failed TX:
                 try
                 {
@@ -3197,38 +3199,52 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     String txresponse = TransactionResponse;
                     if (UseBillingAddress.CardNumber != null && UseBillingAddress.CardNumber.Length != 0)
                     {
+                        level += "B";
                         String tmp = AppLogic.SafeDisplayCardNumber(UseBillingAddress.CardNumber, "Address", UseBillingAddress.AddressID);
                         if (!string.IsNullOrEmpty(txout) && txout.Length != 0)
                         {
                             txout = txout.Replace(UseBillingAddress.CardNumber, tmp);
                         }
+                        level += "C";
                         if (!string.IsNullOrEmpty(txresponse) && txresponse.Length != 0)
                         {
                             txresponse = txresponse.Replace(UseBillingAddress.CardNumber, tmp);
                         }
                     }
+                    level += "D";
                     if (CardExtraCode != null && CardExtraCode.Length != 0)
                     {
+                        level += "E";
                         String tmp = AppLogic.SafeDisplayCardExtraCode(CardExtraCode);
                         if (!string.IsNullOrEmpty(txout) && txout.Length != 0)
                         {
                             txout = txout.Replace(CardExtraCode, tmp);
                         }
+                        level += "F";
                         if (!string.IsNullOrEmpty(txresponse) && txresponse.Length != 0)
                         {
                             txresponse = txresponse.Replace(CardExtraCode, tmp);
                         }
                     }
+                    level += "H";
                     String IP = "";
                     if (cart != null)
                     {
                         IP = cart.ThisCustomer.LastIPAddress;
                     }
+                    level += "I";
                     String sql = "insert into FailedTransaction(CustomerID,OrderNumber,IPAddress,OrderDate,PaymentGateway,PaymentMethod,TransactionCommand,TransactionResult) values(" + CustomerID.ToString() + "," + OrderNumber.ToString() + "," + DB.SQuote(IP) + ",getdate()," + DB.SQuote(GW) + "," + DB.SQuote(AppLogic.ro_PMCreditCard) + "," + DB.SQuote(txout) + "," + DB.SQuote(txresponse) + ")";
                     DB.ExecuteSQL(sql);
                 }
-                catch
+                catch(Exception ex)
                 {
+                    Exception ex2 = new Exception("FailedTransaction: "+ ex.Message, ex);
+                    ex2.Source += string.Format("\r\n OrderNumber: {0}", OrderNumber);
+                    ex2.Source += string.Format("\r\n CustomerID: {0}", CustomerID);
+                    ex2.Source += string.Format("\r\n Level: {0}", level);
+                    ex2.Source += "\r\n\r\n" + ex.Source;
+
+                    SysLog.LogException(ex2, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                     //throw new Exception(AppLogic.GetString("gateway.ConfigurationIssue", cart.ThisCustomer.LocaleSetting));
                 }
             }
