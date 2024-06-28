@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Data.SqlTypes;
 using System.IO;
+using System.Text;
 using System.Threading;
 using System.Web;
 using System.Web.UI;
@@ -26,6 +27,7 @@ namespace AspDotNetStorefrontAdmin
         protected Customer Customer;
         protected List<SqlParameter> Parameters = new List<SqlParameter>();
         protected bool IsMultiStore = false;
+        protected bool ShowReportPreview = true;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -34,6 +36,12 @@ namespace AspDotNetStorefrontAdmin
             IsMultiStore = storeList.Count > 1;
             //lblTesting.Text = "**Testing**";
             Customer = Context.GetCustomer();
+            string qsShowPreview = CommonLogic.QueryStringCanBeDangerousContent("preview");
+            bool qsShowP = true;
+            if(!string.IsNullOrWhiteSpace(qsShowPreview) && bool.TryParse(qsShowPreview, out qsShowP))
+            {
+                ShowReportPreview = qsShowP;
+            }
 
             if (!IsPostBack)
             {
@@ -282,7 +290,7 @@ namespace AspDotNetStorefrontAdmin
                             if (!string.IsNullOrEmpty(cellText) && reader.GetFieldType(i) == typeof(decimal))
                                 cellText = decimal.Parse(cellText).ToString("0.00");
 
-                            cell.InnerText = cellText;
+                            cell.InnerText = RemoveInvalidXmlChars(cellText);
 
                             if (i % 2 == 0)
                                 cell.Attributes["class"] = "td-alt";
@@ -296,6 +304,33 @@ namespace AspDotNetStorefrontAdmin
             phReportResults.Controls.Add(rTable);
             phReportResults.Visible = true;
             btnSaveReport.Visible = true;
+        }
+
+        public static string RemoveInvalidXmlChars(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                return input;
+            }
+
+            StringBuilder output = new StringBuilder();
+            foreach (char ch in input)
+            {
+                if (IsValidXmlChar(ch))
+                {
+                    output.Append(ch);
+                }
+            }
+
+            return output.ToString();
+        }
+
+        private static bool IsValidXmlChar(int ch)
+        {
+            return (ch == 0x9 || ch == 0xA || ch == 0xD ||
+                    (ch >= 0x20 && ch <= 0xD7FF) ||
+                    (ch >= 0xE000 && ch <= 0xFFFD) ||
+                    (ch >= 0x10000 && ch <= 0x10FFFF));
         }
 
         void ToggleStoreFilter()
@@ -557,12 +592,20 @@ namespace AspDotNetStorefrontAdmin
         protected void BtnReport_Click(object sender, EventArgs e)
         {
             BuildReport();
+            if(!ShowReportPreview)
+            {
+                SaveReport();
+            }
         }
 
         protected void BtnSaveReport_click(object sender, EventArgs e)
         {
             BuildReport();
+            SaveReport();            
+        }
 
+        void SaveReport()
+        {
             try
             {
                 var tableStream = new MemoryStream();
@@ -609,10 +652,12 @@ namespace AspDotNetStorefrontAdmin
             }
             catch (ThreadAbortException)
             {
+                phReportResults.Visible = false;
                 throw;
             }
             catch (Exception exception)
             {
+                phReportResults.Visible = false;
                 ctrlAlertMessage.PushAlertMessage(exception.Message, AlertMessage.AlertType.Error);
             }
         }
