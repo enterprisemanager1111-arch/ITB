@@ -1,0 +1,713 @@
+﻿
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>PageNotFound</title>
+<meta name="description" content="Heartland Vet Supply, Vet-VIPPS accredited pharmacy, offers pet supplies, dog supplies, horse supplies and prescription products for cats, dogs and horses. Free shipping on Qualifying Orders. Find discount pricing on Vetmedin, Frontline, Heartgard, Ulcergard, Gastrogard, Adequan, Legend and many more." />
+<meta name="keywords" content="vet supplies, discount vet supplies, horse supplies, pet supplies, dog supplies, prescription products, free shipping" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="facebook-domain-verification" content="r1mdm8txhbaqzmbd5q5piijrbflykv" />
+<link rel="icon" href="/Skins/Default/Images/icons/logo-icon.gif" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://use.fontawesome.com">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<script src="/Scripts/jquery-1.10.2.min.js"></script>
+<script src="/scripts/jquery.js"></script>
+<script src="/scripts/jquery.adnsfalias.js"></script>
+<script src="/skins/Default/Scripts/slick.min.js"></script>
+<link href="/skins/Default/css/bootstrap.css" rel="stylesheet" />
+<link href="/skins/Default/css/font-awesome.css" rel="stylesheet" />
+<link href="/skins/Default/css/base.css" rel="stylesheet" />
+<link href="/skins/Default/css/style.css" rel="stylesheet" />
+<link href="/skins/Default/css/slick.css" rel="stylesheet" />
+<link href="/skins/Default/css/slick-theme.css" rel="stylesheet" />
+
+<script>
+						window.dataLayer = window.dataLayer || [];
+
+						
+						window.addEventListener('load', function() {
+							
+							$('.js-add-to-cart-button').click(function(e){
+								
+					let results = '';
+					let target = $(e.target); 
+					let clickID = e.target.id; 
+					let productID = target.parent().siblings('input[name="ProductId"]').attr('value');
+					let variantID = target.parent().siblings('input[name="VariantId"]').attr('value');
+					let itemID = productID + '_' + variantID;
+					let intervalType = target.closest('.add-to-cart-wrap').siblings('.variant-price').find('#ddlintervaltype option:selected').text().replace(/[^a-z0-9 -%#\[\]]/gi, '').trim();
+					let quantity = parseInt(target.siblings('.add-to-cart-quantity').children('input.quantity-field').val());
+
+					for(let i = 0;i < window.dataLayer.length;i++) {
+						if(window.dataLayer[i].hasOwnProperty('ecommerce') && window.dataLayer[i].ecommerce !== null) {
+							for(let j = 0;j < window.dataLayer[i].ecommerce.items.length;j++) {
+								//console.log(window.dataLayer[i].ecommerce.items[j]);
+								if(Object.keys(window.dataLayer[i].ecommerce.items[j]).find(key => window.dataLayer[i].ecommerce.items[j][key] === itemID)) {
+									results = window.dataLayer[i].ecommerce.items[j];
+									//console.log(results);
+								}
+							}
+						}
+					};
+
+					window.dataLayer.push({ ecommerce : null }); 
+					window.dataLayer.push({
+						'event' : 'add_to_cart',
+						'ecommerce' : {
+							items: [
+								{
+									'item_id' : results.item_id,
+									'item_name' : results.item_name,
+									'currency' : results.currency,
+									'discount' : results.discount,
+									'item_brand' : results.item_brand,
+									'item_category' : results.item_category,
+									'item_variant' : results.item_variant + ' (' + intervalType + ')',
+									'price' : results.price,
+									'quantity' : quantity
+								}
+							]
+						}
+					});
+				
+							});
+
+						
+				$(function() {
+					
+					let storage = window.localStorage;
+					let start_url = storage.getItem('start_url');
+					let return_from_url = storage.getItem('return_from_url');
+					let return_to_url = storage.getItem('return_to_url');
+
+					
+					storage.setItem('start_url', return_from_url);
+					storage.setItem('return_from_url', return_to_url);
+					storage.setItem('return_to_url', window.location.href);
+
+					
+					start_url = storage.getItem('start_url');
+					return_from_url = storage.getItem('return_from_url');
+					return_to_url = storage.getItem('return_to_url');
+					
+					
+					if(start_url.includes('www.heartlandvetsupply.com') && return_to_url.includes('www.heartlandvetsupply.com') && return_from_url.includes('www.heartlandvetsupply.com') && start_url === return_to_url && return_to_url != return_from_url) {
+						window.dataLayer.push({
+							'event' : 'pogo_sticking',
+							'urls' : {
+								start_url : start_url,
+								return_to_url : return_to_url,
+								return_from_url : return_from_url,
+							}
+						});
+					}
+					
+				});
+			
+
+					});
+					
+				</script>
+
+
+<script type="text/javascript">
+              dataLayer.push({
+              page: {
+              id: '',
+              type: '',
+              name: 'NotFound',
+              },
+              user: {
+              id: '',
+              email: '',
+              name: '',
+              },
+              });
+            </script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MZGTG3');</script>
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+<![endif]-->
+
+<div class="background">
+<div class="body-background ">
+<div style="background-color: #932729;">
+<div class="container navwrap-container">
+<div class="row header-row">
+<div class="col-xs-6 col-sm-4 " style="padding-top: 10px;">
+<a id="logo" class="logo" href="/default.aspx" title="Heartland Veterinary Supply &amp; Pharmacy">
+<img src="/images/logo.png" alt="www.heartlandvetsupply.com/" />
+</a>
+<div class="rx-bug">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M440.1 448.4l-96.28-96.21l95.87-95.95c9.373-9.381 9.373-24.59 0-33.97l-22.62-22.64c-9.373-9.381-24.57-9.381-33.94 0L288.1 295.6L220.5 228c46.86-22.92 76.74-75.46 64.95-133.1C273.9 38.74 221.8 0 164.6 0H31.1C14.33 0 0 14.34 0 32.03v264.1c0 13.26 10.75 24.01 23.1 24.01l31.1 .085c13.25 0 23.1-10.75 23.1-24.02V240.2H119.4l112.1 112L135.4 448.4c-9.373 9.381-9.373 24.59 0 33.97l22.62 22.64c9.373 9.38 24.57 9.38 33.94 0l96.13-96.21l96.28 96.21c9.373 9.381 24.57 9.381 33.94 0l22.62-22.64C450.3 472.9 450.3 457.7 440.1 448.4zM79.1 80.06h87.1c22.06 0 39.1 17.95 39.1 40.03s-17.94 40.03-39.1 40.03H79.1V80.06z" /></svg>
+<span>Licensed U.S. Pharmacy</span>
+</div>
+</div>
+<div id="logo-2" class="col-xs-6 col-sm-5">
+<table style="width:100%">
+<tr>
+<td>
+<input class="form-control" style="height: 40px !important;" id="search-box" name="search-box" type="text" value />
+</td>
+<td>
+<button class="btn btn-default search-button" onclick="onSearchButtonClicked(); return false;" style="height: 40px !important;"><span class="glyphicon glyphicon-search pull-right"></span> </button>
+</td>
+</tr>
+</table>
+</div>
+<div class="col-xs-12 col-sm-3 account-sec" style="padding-top: 10px;">
+<ul class="user-links">
+<a href="/signin.aspx" class="user-link log-in-link bdr">
+<i class="fa fa-user"></i>
+Login
+</a>
+<span style="color:white">|</span>
+<a href="/account.aspx" title="Your account" style="color:white"><i class="fa fa-sign-in"></i> My Account</a>
+<li> </li>
+<li>
+<a id="js-show-cart" disabled="disabled" href="#" data-toggle="modal" data-target="#minicart-modal" class="user-link">
+<div class="item-count">
+<span class="minicart-count js-minicart-count"> 0</span>
+<span id="MinicartViewCartStrings">
+Item
+</span>
+<br/>
+<span class="minicart-count js-minicart-total"><strong> $0.00 </strong></span>
+</div>
+</a>
+</li>
+<li>
+<a id="js-header-checkout-link" href="javascript:void(0)" class="user-link checkout-link" disabled="disabled">
+<i class="fa fa-shopping-cart"></i>
+View Cart
+</a>
+</li>
+</ul>
+<div style="clear: both;"></div>
+<div style="display: none;">
+<p id="shipping-message-main" style="margin: 20px 0px 0px 25px; font-size: 16px; font-weight: bold; color: #484848; cursor: pointer; font-style: italic; text-transform: uppercase;" onclick="location.href='/t-shipping.aspx'">
+<span style="color: #e98000;">Free</span> shipping over $75!
+</p>
+</div>
+<a href="https://safe.pharmacy/buy-safely/?url=www.heartlandvetsupply.com" style="text-align: right; padding-bottom: 2px;"><img alt src="/images/logo-pharmacy.png" style="max-width: 120px;" /></a>
+<div id="trust-guard-container">
+<a name="trustlink" href="https://secure.trust-guard.com/security/8989" rel="nofollow" target="_blank" onclick="var nonwin=navigator.appName!='Microsoft Internet Explorer'?'yes':'no'; window.open(this.href.replace(/https?/, 'https'),'welcome','location='+nonwin+',scrollbars=yes,width=517,height='+screen.availHeight+',menubar=no,toolbar=no'); return false;" oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by trust-guard \251 '+d.getFullYear()+'.'); return false;">
+<img class="center-block" name="trustseal" alt="Security Seals" style="border: 0px;" src="//dw26xg4lubooo.cloudfront.net/seals/logo/8989-lg.gif" />
+</a>
+
+</div>
+</div>
+</div>
+<div class="clearfix"></div>
+</div>
+</div>
+<div id="navWrap">
+<div class="container">
+<div class="navbar navbar-default" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+
+</div>
+<div class="collapse navbar-collapse">
+
+<ul class="nav navbar-nav">
+<li>
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">Shop by Animal<strong class="caret"></strong></a>
+<ul class="dropdown-menu multi-level">
+<li class="dropdown-submenu">
+<a href="/c-12-horse-pharmacy-a-z.aspx" class="dropdown-toggle" data-toggle="dropdown">Horse</a>
+<ul class="dropdown-menu">
+<li><a href="/c-11-horses.aspx">All Horse Products</a></li>
+<li><a href="/c-31-joint-pain-meds-rx.aspx">Joint &amp; Pain Meds</a></li>
+<li><a href="/c-101-joint-supplements.aspx">Joint Supplements</a></li>
+<li><a href="/c-39-vaccines.aspx">Vaccines</a></li>
+<li><a href="/c-38-ulcer-treatment-prevention.aspx">Ulcer Treatment &amp; Prevention</a></li>
+<li><a href="/c-13-antibiotics.aspx">Antibiotics</a></li>
+<li><a href="/c-14-anti-fungal-anti-itch.aspx">Anti-Fungal / Itch</a></li>
+<li><a href="/c-23-epm-meds.aspx">EPM Meds</a></li>
+<li><a href="/c-41-antiseptics-wound-treatment.aspx">Antiseptics &amp; Wound Care</a></li>
+<li><a href="/c-32-needles-syringes.aspx">Needles &amp; Syringes</a></li>
+<li><a href="/c-11-horses.aspx">more</a></li>
+</ul>
+</li>
+<li class="dropdown-submenu">
+<a href="/c-43-dog-pharmacy-a-z.aspx" class="dropdown-toggle" data-toggle="dropdown">Dog</a>
+<ul class="dropdown-menu">
+<li><a href="/c-42-dogs.aspx">All Dog Products</a></li>
+<li><a href="/c-54-flea-tick.aspx">Flea &amp; Tick</a></li>
+<li><a href="/c-170-heartworm.aspx">Heartworm</a></li>
+<li><a href="/c-57-heart-meds.aspx">Heart Meds</a></li>
+<li><a href="/c-59-hip-joint-pain-meds-rx.aspx">Hip, Joint, &amp; Pain Meds</a></li>
+<li><a href="/c-106-hip-joint-supplements.aspx">Hip &amp; Joint Supplements</a></li>
+<li><a href="/c-46-antibiotics-rx.aspx">Antibiotics</a></li>
+<li><a href="/c-45-allergic-atopic-dermatitis.aspx">Allergic (Atopic) Dermatitis</a></li>
+<li><a href="/c-48-bladder-urinary-tract-kidney.aspx">Bladder, Urinary Tract, &amp; Kidney</a></li>
+<li><a href="/c-52-ear-care.aspx">Ear Care</a></li>
+<li><a href="/c-53-eye-care.aspx">Eye Care</a></li>
+<li><a href="/c-50-dental-health-chews.aspx">Dental Health &amp; Chews</a></li>
+<li><a href="/c-42-dogs.aspx">more...</a></li>
+</ul>
+</li>
+<li class="dropdown-submenu">
+<a href="/c-71-cat-pharmacy-a-z.aspx" class="dropdown-toggle" data-toggle="dropdown">Cat</a>
+<ul class="dropdown-menu">
+<li><a href="/c-70-cats.aspx">All Cat Products</a></li>
+<li><a href="/c-82-flea-tick.aspx">Flea &amp; Tick</a></li>
+<li><a href="/c-171-heartworm.aspx">Heartworm</a></li>
+<li><a href="/c-117-joint-pain-meds-rx.aspx">Joint &amp; Pain Meds</a></li>
+<li><a href="/c-107-joint-supplements.aspx">Joint Supplements</a></li>
+<li><a href="/c-74-antibiotics-non-rx.aspx">Non-Rx Antibiotics</a></li>
+<li><a href="/c-73-antibiotics-rx.aspx">Antibiotics</a></li>
+<li><a href="/c-72-allergic-atopic-dermatitis.aspx">Allergic (Atopic) Dermatitis</a></li>
+<li><a href="/c-76-bladder-urinary-tract-kidney.aspx">Bladder, Urinary Tract, &amp; Kidney</a></li>
+<li><a href="/c-80-ear-care.aspx">Ear Care</a></li>
+<li><a href="/c-81-eye-care.aspx">Eye Care</a></li>
+<li><a href="/c-78-dental-health-chews.aspx">Dental Health &amp; Chews</a></li>
+<li><a href="/c-86-heart-meds.aspx">Heart Meds</a></li>
+<li><a href="/c-70-cats.aspx">more...</a></li>
+</ul>
+</li>
+<li class="dropdown-submenu">
+<a href="/c-131-cattle.aspx" class="dropdown-toggle" data-toggle="dropdown">Cattle</a>
+<ul class="dropdown-menu">
+<li><a href="/c-131-cattle.aspx">All Cattle Products</a></li>
+<li><a href="/c-133-prescriptions.aspx">Prescriptions</a></li>
+<li><a href="/c-135-supplements.aspx">Supplements</a></li>
+<li><a href="/c-134-vaccines.aspx">Vaccines</a></li>
+<li><a href="/c-132-wormers.aspx">Wormers</a></li>
+<li><a href="/c-131-cattle.aspx">more</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">Shop by Brand<strong class="caret"></strong></a>
+<ul class="dropdown-menu">
+<li><a href="/m-48-adequan.aspx">American Regent</a></li>
+<li><a href="/m-75-boehringer.aspx">Boehringer-Ingelheim</a></li>
+<li><a href="/m-452-ceva.aspx">Ceva</a></li>
+<li><a href="/m-465-dechra.aspx">Dechra</a></li>
+<li><a href="/m-71-elancobayer.aspx">Elanco</a></li>
+<li><a href="/m-386-kentucky-performance-products.aspx">Kentucky Performance Products</a></li>
+<li><a href="/m-493-MERCK.aspx">Merck</a></li>
+<li><a href="/m-384-merial.aspx">Merial</a></li>
+<li><a href="/m-403-nutramax.aspx">Nutramax</a></li>
+<li><a href="/m-450-phs.aspx">PHS</a></li>
+<li><a href="/m-57-PRN.aspx">PRN</a></li>
+<li><a href="/m-582-zoetis.aspx">Zoetis</a></li>
+<li><a href="/manufacturers.aspx">more</a></li>
+</ul>
+</li>
+<li>
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">Pharmacy<strong class="caret"></strong></a>
+<ul class="dropdown-menu">
+
+<li><a href="/c-12-horse-pharmacy-a-z.aspx">Horse Pharmacy A-Z</a></li>
+<li><a href="/c-43-dog-pharmacy-a-z.aspx">Dog Pharmacy A-Z</a></li>
+<li><a href="/c-71-cat-pharmacy-a-z.aspx">Cat Pharmacy A-Z</a></li>
+<li><a href="/c-176-compounding.aspx">Compounding</a></li>
+</ul>
+</li>
+<li>
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" style="padding: 5px 0px 0px 5px;"><img alt src="/Images/media/compoundingresizenew2.png" /><strong class="caret"></strong></a>
+<ul class="dropdown-menu">
+<li><a href="/c-176-compounding.aspx">more</a></li>
+</ul>
+</li>
+<li>
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">Customer Service<strong class="caret"></strong></a>
+<ul class="dropdown-menu">
+<li style="background-color: #d9534f; color: white;"><a rel="nofollow" href="/account.aspx#OrderHistory"><span class="glyphicon glyphicon-refresh"></span> Re-Order</a></li>
+<li><a rel="nofollow" href="/account.aspx"><span class="glyphicon glyphicon-plane"></span> Track My Order</a></li>
+<li><a rel="nofollow" href="/t-returns.aspx"><span class="glyphicon glyphicon-pencil"></span> Returns Policy</a></li>
+<li><a rel="nofollow" href="/cdn-cgi/l/email-protection#b797d4c2c4c3d8dad2c5c4d2c5c1ded4d2f7dfc1c5cf99d4d8da97"><span class="glyphicon glyphicon-envelope"></span> E-mail</a></li>
+<li>
+<p><span class="glyphicon glyphicon-earphone"></span> 800.934.9398</p>
+</li>
+<li>
+<p><span class="glyphicon glyphicon-print"></span> 844.334.5653</p>
+</li>
+</ul>
+</li>
+<li> <a href="/t-promotion.exclusions.aspx">Promotion Exclusions</a></li>
+<li> <a href="tel:800-934-9398"><em class="fa fa-phone"></em> 800.934.9398</a></li>
+</ul>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="notices">
+</div>
+<div class="body-wrapper">
+
+<div id="pnlTopic">
+<a href="https://www.heartlandvetsupply.com"><img alt src="/images/Oops.jpg" height="400" width="600" style="border-width: 0px; border-style: solid;" /></a>
+<p>&nbsp;</p>
+</div>
+<h3>Are you looking for:</h3>
+<div class="not-found-suggestions-wrap">
+</div>
+
+</div>
+<div class="clearfix"></div>
+</div>
+</div>
+<div class="footer">
+<div class="container">
+<div class="container marketing">
+<div class="row" style="padding: 10px;">
+<div class="information-st">
+<div class="col-xs-12 col-sm-4" style="text-align: left;">
+<p class="h3">Low Price Guarantee</p>
+<p class="lead ppp">We will gladly match any competitors’ current advertised price.</p>
+<p class="lead ppp">Competitor must be based in the United States, sorry we cannot honor foreign country prices or sites that are membership priced.</p>
+<p><a rel="nofollow" href="t-pricematch.aspx" class="text-danger">Learn more</a></p>
+</div>
+<div class="col-xs-12 col-sm-4" style="text-align: left;">
+<p class="h3">Fast &amp; Free Shipping</p>
+<p class="lead ppp">Orders Over $75 Qualify for FREE Ground Shipping (Excludes Items that Require Cooler or Express Delivery).</p>
+<p>
+<br/>
+<a rel="nofollow" href="t-shipping.aspx" class="text-danger">Learn more</a>
+</p>
+</div>
+<div class="col-xs-12 col-sm-4" style="text-align: left;">
+<p class="h3">Satisfaction Guarantee</p>
+<p class="lead ppp">Every purchase you make at HeartlandVetSupply.com is covered by our satisfaction guarantee.</p>
+<p class="lead ppp"> If you are not completely satisfied, please contact us within 30 days.</p>
+<p><a rel="nofollow" href="t-satisfaction.aspx" class="text-danger">Learn more</a></p>
+</div>
+</div>
+</div>
+<div class="row featurette bottom-info" style="border-top: 1px solid silver;">
+<div class="col-xs-12 col-sm-7">
+<h3>.Pharmacy</h3>
+<p class="ppp">Heartland Veterinary Supply &amp; Pharmacy is a .Pharmacy Accredited Pharmacy</p>
+</div>
+<br/>
+</div>
+<div class="row featurette policy-info" style="margin-top: 15px;">
+<br/>
+<div class="col-xs-8">
+<p class="lead ppp">
+Located in Hastings, Nebraska, Heartland Veterinary Supply &amp; Pharmacy started as a Veterinary Clinic in 1981, specializing in the health and wellness of the equine, canine and feline species. We have a licensed Veterinarian and Pharmacist on site, as well as a helpful team with the knowledge and products you need to keep your horse, dog or cat healthy and happy. The Heartland Staff is dedicated to fast, courteous service.
+</p>
+<p class="lead ppp" style="margin-bottom: 5px;"><em>"Because buying prescription drugs from the Internet is easy, finding a safe source for those medicines is not."</em></p>
+<p>
+<a rel="nofollow" href="t-customerreveiws.aspx" class="text-danger">See what our customers are saying.</a>
+</p>
+</div>
+</div>
+<div class="row bg-white">
+<div class="col-xs-4 col-md-4" style="padding-top: 10px;">
+<a rel="nofollow" href="t-shipping.aspx"><img class="center-block" src="/images/shipping-icon.gif" style="width: 130px;" alt="Shipping Policy" loading="lazy" /></a>
+</div>
+<div class="col-xs-4 col-md-4" style="padding-top: 10px;">
+<a rel="nofollow" href="https://www.heartlandvetsupply.com/t-mailinglistform.aspx"><img class="center-block" src="/images/Join-Our-Mailing-List.jpg" style="width: 130px;" alt="Mailing List" loading="lazy" /></a>
+</div>
+<div class="col-xs-4 col-md-4" style="padding-top: 10px;">
+<a rel="nofollow" href="t-returns.aspx"><img class="center-block" src="/images/30-day-return-icon.gif" style="width: 130px;" alt="Return Policy" loading="lazy" /></a>
+</div>
+
+</div>
+<div class="row bg-white contact-info">
+<div class="col-xs-12 col-sm-4" style="padding-top: 10px;">
+<p class="ppp" style="font-weight: 600;">Connect</p>
+<div style="margin-top: 20px;">
+<a href="https://www.facebook.com/HeartlandVet/" target="_blank">
+<em class="fa fa-facebook fa-2x" style="background-color: #efefef; width: 42px; height: 42px; border-radius: 100%; text-align: center; line-height: 1.5;"></em>
+</a>
+<a href="https://twitter.com/HeartlandVet/" target="_blank">
+<em class="fa fa-twitter fa-2x" style="background-color: #efefef; width: 42px; height: 42px; border-radius: 100%; text-align: center; line-height: 1.5;"></em>
+</a>
+<a href="https://instagram.com/heartlandvet?ref=badge" target="_blank">
+<em class="fa fa-instagram fa-2x" style="background-color: #efefef; width: 42px; height: 42px; border-radius: 100%; text-align: center; line-height: 1.5;"></em>
+</a>
+</div>
+</div>
+<div class="col-xs-12 col-sm-4" style="padding-top: 10px;">
+<p class="ppp" style="font-weight: 600;">Contact us</p>
+<ul class="customer-service">
+<li>Phone: 800-934-9398</li>
+<li>Fax: 844-334-5653</li>
+<li>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="30534543445f5d55424355424659535570584642481e535f5d">[email&#160;protected]</a>&nbsp;</li>
+<li>HeartlandVetSupply</li>
+<li>401 W. 33rd Street</li>
+<li>Hastings, NE 68901</li>
+</ul>
+</div>
+<div class="col-xs-12 col-sm-4" style="padding-top: 10px;">
+<p class="ppp" style="font-weight: 600;">Customer Service</p>
+<ul class="customer-service">
+<li><a rel="nofollow" href="account.aspx?" class="text-danger">My Account</a></li>
+<li><a rel="nofollow" href="account.aspx?" class="text-danger">Order Status/History</a></li>
+<li><a rel="nofollow" href="p-4416-gift-card.aspx" class="text-danger">Gift Cards</a></li>
+<li><a rel="nofollow" href="t-howtoorder.aspx" class="text-danger">How to Order Prescription Medications</a></li>
+<li><a rel="nofollow" href="t-WelcomeToHVS.aspx" class="text-danger">Welcome</a></li>
+</ul>
+<p class="ppp" style="font-weight: 600;">Topics</p>
+<ul class="customer-service">
+<li><a rel="nofollow" href="t-about.aspx" class="text-danger">About Us</a></li>
+
+</ul>
+</div>
+</div>
+<div class="row bg-white">
+<div class="col-xs-12 col-sm-12" style="padding-top: 10px;">
+<p class="footer-topic ppp" style="font-size: 12px;">* The following states require a veterinarian's prescription to purchase syringes and/or syringe/needle combinations</p>
+<p>
+<span style="font-size: 12px;">
+Connecticut, Delaware, New Hampshire, New Jersey, New York, Illinois<br/>
+<br/>
+</span>
+</p>
+</div>
+<p>&nbsp;</p>
+</div>
+</div>
+<div class="container">
+<div class="row sub-info bg-white">
+<div class="col-xs-12 col-sm-2" style="padding-top: 10px;">
+<a id="bbblink" class="ruhzbum" href="https://www.bbb.org/us/ne/hastings/profile/pet-supplies/heartland-veterinary-supplypharmacy-0714-300000969#bbbseal" title="Heartland Veterinary Supply and Pharmacy, Pet Supplies, Hastings, NE" style="display: block; position: relative; overflow: hidden; width: 150px; height: 68px; margin: 0px; padding: 0px;">
+<img style="padding: 0px; border: none;" id="bbblinkimg" src="https://nebraskasouthdakotasouthwestiowa.app.bbb.org/logo/ruhzbum/heartland-veterinary-supply-and-pharmacy-300000969.png" width="300" height="68" alt="Heartland Veterinary Supply and Pharmacy, Pet Supplies, Hastings, NE" />
+</a>
+</div>
+<div class="col-xs-6 col-sm-2" style="padding-top: 10px; text-align: center;">
+<a href="https://www.shopperapproved.com/reviews/heartlandvetsupply.com/" class="shopperlink" style="background-color: #ffffff;">
+<img src="//www.shopperapproved.com/newseals/15832/white-mini-icon.gif" style="border-style: none;" alt="Customer Reviews" loading="lazy" />
+</a>
+</div>
+<div class="col-xs-6 col-sm-2" style="padding-top: 10px; text-align: center;">
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://static.legitscript.com/seals/237.js"></script>
+</div>
+<div class="col-xs-6 col-sm-2" style="padding-top: 10px; text-align: center;">
+<img src="images/paypal-credit.jpg" loading="lazy" alt="PayPal Credit" class="img-responsive" />
+</div>
+</div>
+</div> <div class="clearfix"></div>
+</div>
+<div class="sub-footer">
+<div class="container marketing">
+<style>
+    .footer-uls { padding-left: 0px; }
+    .footer-uls li { margin-left:20px; float:left; list-style-type:none }
+</style>
+<ul class="footer-uls">
+<li style="margin-left: 0px;"><a rel="nofollow" href="t-about.aspx" class="text-danger">About Us</a></li>
+<li><a rel="nofollow" href="t-returns.aspx" class="text-danger">Return Policy</a></li>
+<li><a rel="nofollow" href="t-shipping.aspx" class="text-danger">Shipping Policy</a></li>
+<li><a rel="nofollow" href="t-privacy.aspx" class="text-danger">Privacy Policy</a></li>
+<li><a rel="nofollow" href="t-security.aspx" class="text-danger">Security Policy</a></li>
+<li><a rel="nofollow" href="t-termsandconditions.aspx" class="text-danger">Terms and Conditions</a></li>
+<li><a rel="nofollow" href="sitemap.aspx" class="text-danger">Site map</a></li>
+<li><a rel="nofollow" href="t-copyright.aspx" class="text-danger">Copyright Notice</a></li>
+<li><a rel="nofollow" href="t-WelcomeToHVS.aspx" class="text-danger">Welcome</a></li>
+<li><a rel="nofollow" href="/descriptions/productspecs/hvsRxForms.pdf" class="text-danger" target="_blank">
+Printable order form</a></li>
+</ul>
+<div style="clear: both;"></div>
+<p style="margin-top: 10px;">© HeartlandVetSupply.com 2024. All Rights Reserved</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="minicart-wrap">
+<div id="minicart-modal" class="modal  minicart-modal" data-keyboard="true" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<i class="fa fa-times-circle-o"></i>
+</button>
+<h4 class="minicart-title modal-title">
+Shopping Cart:
+<span class="minicart-title-count js-cart-title-count">0</span>
+<span class="minicart-items-label js-cart-count-label">
+Items </span>
+</h4>
+</div>
+<div class="modal-body">
+<div class="minicart-content-wrap">
+<div class="minicart-message-area js-minicart-message-area">
+</div>
+<div class="minicart-contents js-minicart-contents">
+<div class="empty-mini-cart-text">
+<strong>Your shopping cart is currently empty.</strong>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-footer minicart-footer">
+<div class="row">
+<div class="col-sm-6 text-left-sm">
+<div class="minicart-discount off">
+Discounts:
+<span class="minicart-discount js-minicart-discount"></span>
+</div>
+<div class="minicart-total-area">
+<div class="minicart-total-wrap">
+Total:
+<span class="minicart-total js-minicart-total">$0.00</span>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<button type="button" id="minicart-close-button" class="btn btn-default close-minicart-button">Close</button>
+<button type="button" id="minicart-checkout-button" class="btn btn-primary minicart-checkout-button">Checkout</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="minicart-loading-overlay js-minicart-loading-overlay off">
+<div class="minicart-overlay"></div>
+<div class="minicart-loading">
+<div class="minicart-loading-message js-minicart-loading-message">Loading...</div>
+<div class="loading-animation loading-style-dark"></div>
+</div>
+</div>
+<script type="text/javascript" src="/scripts/minicart.js?v1.0.1"></script>
+<script type="text/javascript">
+		adnsf$.minicart.initialize(
+		{
+			minicart_DeleteWaitMessage: "Deleting...",
+			miniwish_MoveSingleMessage: "Moving item to cart.",
+			miniwish_MoveAllMessage: "Moving all items to cart.",
+			minicart_UpdateFailureMessage: "Sorry, there was an error updating your cart.",
+			miniwish_UpdateFailureMessage: "Sorry, there was an error updating your wishlist.",
+			minicart_CountLabel: "Items",
+			minicart_CountLabelSingular: "Item",
+			checkoutUrl: "/shoppingcart.aspx",
+			loginUrl: "/signin.aspx"
+		});
+		adnsf$.minicart.cartEnabled = true;
+		adnsf$.minicart.wishEnabled = false;
+		adnsf$.minicart.onCheckoutPage = false;
+	</script>
+
+
+<script type="text/javascript">
+	window.postalCodeRegexConfiguration = {
+		postalCodeRegexMapUrl: "/country/postalcoderegexmap",
+	};
+</script>
+<script src="/skins/Default/scripts/bootstrap.js"></script>
+<script src="/scripts/addtocart.js"></script>
+<script src="/scripts/jquery.validate.js"></script>
+<script src="/scripts/additional-methods.js"></script>
+<script src="/scripts/validationoptions.js"></script>
+<script src="/scripts/jquery.validate.unobtrusive.js"></script>
+<script src="/scripts/jquery.validate.bootstrap.js"></script>
+<script src="/scripts/validate.postalCodeRegexLookup.js"></script>
+<script src="/scripts/validate.creditCardFormat.js"></script>
+<script src="/scripts/validate.creditCardFutureExpirationDate.js"></script>
+<script src="/scripts/validate.requireChecked.js"></script>
+<script src="/scripts/whatsthis.js"></script>
+<script src="/scripts/modalEvent.js"></script>
+<script type="text/javascript">
+	adnsf$.initializeAddToCartForms(
+	{
+		ajaxAddToCartUrl: "/minicart/ajaxaddtocart",
+		ajaxAddKitToCartUrl: "/minicart/ajaxaddkittocart",
+		addToCartMessage: "Adding to cart",
+		addToWishMessage: "Adding to wishlist",
+		invalidQuatityMessage: "Please enter a valid quantity",
+		addToCartFailureMessage: "Your item was not added to the cart because of an error",
+		addToWishFailureMessage: "Your item was not added to the wishlist because of an error",
+		checkoutUrl: "/shoppingcart.aspx",
+		loginUrl: "/signin.aspx"
+	});
+
+	adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
+</script>
+<script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7"></script>
+<script>
+	$(document).ready(function () {
+		$('#search-box').focus(function () {
+			$('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
+		});
+
+		$('#search-box').blur(function () {
+			$('#search-box').closest('div.form-group').removeClass('col-md-10').addClass('col-md-4');
+		});
+	});
+</script>
+<script async>(function (w, d, t, r, u) { var f, n, i; w[u] = w[u] || [], f = function () { var o = { ti: "25016218" }; o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad") }, n = d.createElement(t), n.src = r, n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && s !== "loaded" && s !== "complete" || (f(), n.onload = n.onreadystatechange = null) }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i) })(window, document, "script", "//bat.bing.com/bat.js", "uetq");</script>
+<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
+
+<script type="text/javascript">
+    (function(e,t,o,n,p,r,i){e.visitorGlobalObjectAlias=n;e[e.visitorGlobalObjectAlias]=e[e.visitorGlobalObjectAlias]||function(){(e[e.visitorGlobalObjectAlias].q=e[e.visitorGlobalObjectAlias].q||[]).push(arguments)};e[e.visitorGlobalObjectAlias].l=(new Date).getTime();r=t.createElement("script");r.src=o;r.async=true;i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(r,i)})(window,document,"https://diffuser-cdn.app-us1.com/diffuser/diffuser.js","vgo");
+    vgo('setAccount', '1000414708');
+    vgo('setTrackByDefault', true); vgo('setEmail', '');
+
+    vgo('process');
+</script>
+
+<script type="text/javascript">function saLoadScript(src) { var js = window.document.createElement('script'); js.src = src; js.type = 'text/javascript'; document.getElementsByTagName("head")[0].appendChild(js); } saLoadScript("https://www.shopperapproved.com/widgets/group2.0/15832.js");</script>
+<script type="text/javascript">
+		function onSearchButtonClicked() {
+			if ($("#search-box").val() !== "")
+				window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val();
+		}
+
+		$(document).ready(function () {
+			$(".footer-uls li").each(function () {
+				$("a", this).attr("href", window.location.origin + "/" + $("a", this).attr('href'));
+			});
+			$('.navbar a.dropdown-toggle').on('click',
+				function (e) {
+					var $el = $(this);
+					var $parent = $(this).offsetParent(".dropdown-menu");
+					$(this).parent("li").toggleClass('open');
+
+					if (!$parent.parent().hasClass('nav')) {
+						$el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
+					}
+
+					$('.nav li.open').not($(this).parents("li")).removeClass("open");
+					return false;
+				});
+		});
+	</script>
+<script>
+		$(document).ready(function () {
+			$.get("https://www.pet-tools.co/api/mkbanner/hvrx/global").done(function (result) {
+				if (result && result.messages && result.messages.length && result.messages[0].message) {
+					$('#announcement-bar').html(result.messages[0].message);
+				}
+			}).fail(function () {
+				$('#promoMessage').show();
+			});
+		});
+	</script>
+</body>
+</html>
