@@ -27,9 +27,9 @@ ELSE
 
 IF NOT EXISTS (SELECT NULL FROM dbo.AppConfig WHERE Name ='hvrx.tax.promo.id') 
 	INSERT INTO dbo.AppConfig (StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn, UpdatedOn) VALUES 
-	(0, 'hvrx.tax.promo.id', 'The promo code ID that will be used to insert a ''dynamic'' promotion for sales tax purpoes in GP.', '0', 'integer', NULL, 'CHECKOUT', 0, 0, GETDATE(), GETDATE()) ;
+	(0, 'hvrx.tax.promo.id', 'The promo code ID that will be used to insert a ''dynamic'' promotion for sales tax purpoes in GP.', '1163', 'integer', NULL, 'CHECKOUT', 0, 0, GETDATE(), GETDATE()) ;
 ELSE
-	UPDATE dbo.AppConfig SET ConfigValue = '0' WHERE name = 'hvrx.tax.promo.id'; 
+	UPDATE dbo.AppConfig SET ConfigValue = '1163' WHERE name = 'hvrx.tax.promo.id'; 
 
 
 -- set tax rate for 39 US states
