@@ -1057,6 +1057,25 @@ namespace AspDotNetStorefrontGateways
             }
 
             // Compunix - TaxJar Integration (20190307) - End
+
+            // MoCo - apply tax as a promo usage so their GP integration can pick it up
+            var taxTotal = cart.TaxTotal();
+            if(AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0)
+            {
+                DB.ExecuteSQL(@"INSERT INTO PromotionUsage(PromotionId,CustomerId,OrderId,DateApplied,DiscountAmount,Complete)
+                VALUES(@PromotionId,@CustomerId,@OrderId,@DateApplied,@DiscountAmount,@Complete)", 
+                new SqlParameter[] {
+                    new SqlParameter("@PromotionId", AppLogic.AppConfigNativeInt("hvrx.tax.promo.id")),
+                    new SqlParameter("@CustomerId", customer.CustomerID.ToString()),
+                    new SqlParameter("@OrderId", OrderNumber.ToString()),
+                    new SqlParameter("@DateApplied", DateTime.Now),
+                    new SqlParameter("@DiscountAmount", cart.TaxTotal()),
+                    new SqlParameter("@Complete", 1),
+                    new SqlParameter("@TransactionCommand", "AppConfig AvalaraTax.PreventOrderIfAddressValidationFails Stopped Order Processing"),
+                });
+            }
+            // MoCo - end
+
             if (OrderTotal == System.Decimal.Zero)
             {
                 AuthorizationTransID = "ZeroCostOrder";
