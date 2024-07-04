@@ -7,5 +7,4 @@
 @Html.Action(ActionNames.PreviewBar, ControllerNames.Preview)
 
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run just after the opening body tag*@
-@*@Html.XmlPackage("script.bodyopen", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })*@
-@*@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })*@
+@Html.XmlPackage("script.bodyopen", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
