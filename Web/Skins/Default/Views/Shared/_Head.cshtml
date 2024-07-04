@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://use.fontawesome.com">
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
+@* Run before GTM *@
+@Html.XmlPackage("ga4.events", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
+@*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run at the top of the head tag*@
+@Html.XmlPackage("script.head", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
 @* Bundle and minify jQuery. *@
 <script src="~/Scripts/jquery-1.10.2.min.js"></script>
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
@@ -38,12 +44,5 @@
         Url.AppRelativeSkinUrl("css/slick-theme.css"),
     }
 )
-
-@* Run before GTM *@
-@Html.XmlPackage("ga4.events", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
-
-@*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run at the top of the head tag*@
-@Html.XmlPackage("script.head", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
-
 
 

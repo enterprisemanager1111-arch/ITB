@@ -4,6 +4,10 @@
 
 <asp:Content ContentPlaceHolderID="bodyContentPlaceholder" runat="server">
     <aspdnsf:ReturnUrlTracker runat="server" ID="ReturnUrlTracker" DefaultReturnUrl="orders.aspx" />
+	
+	<!-- Google Tag Manager -->
+	<asp:Literal runat="server" Text="<%$Tokens:Topic, Script.Google.TagManager %>" />
+	<!-- End Google Tag Manager -->
     <h1>
         <i class="fa fa-list"></i>
         <asp:Literal ID="litHeader" runat="server" Text="<%$Tokens:StringResource, admin.orderdetails.OrderInfo %>" />
