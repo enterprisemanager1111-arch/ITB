@@ -21,9 +21,6 @@ namespace AspDotNetStorefront.Models
 		public override string PasswordConfirmation
 		{ get; set; }
 
-		[RequiredIfAppConfigTrue(appConfigName: "SecurityCodeRequiredOnCreateAccount", ErrorMessage = "account.captcha.required")]
-		public override string CaptchaCode
-		{ get; set; }
 	}
 
 	public class AccountCreatePostModel

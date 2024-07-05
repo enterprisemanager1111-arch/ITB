@@ -88,9 +88,7 @@
 			if(Model.ShowCaptcha)
 			{
 				<div class="captcha-wrap js-captcha-wrap">
-					@Html.CaptchaEntryFor(
-						expression: m => m.Captcha,
-						scope: string.Concat(ControllerNames.Account, ActionNames.SignIn))
+						@Html.Action(ActionNames.Index, ControllerNames.Captcha)
 
 					<div class="text-right">
 						<button type="submit" class="btn btn-default login-button">
