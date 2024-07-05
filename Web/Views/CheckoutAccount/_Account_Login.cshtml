@@ -49,7 +49,7 @@
 						{
 							htmlAttributes = new
 							{
-								@class = "form-control js-toggles-captcha",
+								@class = "form-control",
 								autocomplete = "current-password"
 							}
 						})
@@ -90,7 +90,7 @@
 				<div class="captcha-wrap js-captcha-wrap">
 						@Html.Action(ActionNames.Index, ControllerNames.Captcha)
 
-					<div class="text-right">
+					<div style="margin-top:20px;">
 						<button type="submit" class="btn btn-default login-button">
 							@Html.StringResource("checkout.signin")
 						</button>
