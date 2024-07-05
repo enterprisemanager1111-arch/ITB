@@ -4,3 +4,17 @@ INSERT INTO [dbo].[AppConfig] ([StoreID], [Name], [Description], [ConfigValue], 
 INSERT INTO [dbo].[AppConfig] ([StoreID], [Name], [Description], [ConfigValue], [ValueType], [AllowableValues], [GroupName], [SuperOnly], [Hidden], [CreatedOn], [UpdatedOn]) VALUES (0, N'reCAPTCHA.SiteKey', 'The ''Site Key'' value from your Google reCAPTCHA account.', '', N'string', NULL, N'SECURITY', 0, 0, GETDATE(), GETDATE())
 INSERT INTO [dbo].[AppConfig] ([StoreID], [Name], [Description], [ConfigValue], [ValueType], [AllowableValues], [GroupName], [SuperOnly], [Hidden], [CreatedOn], [UpdatedOn]) VALUES (0, N'reCAPTCHA.SecretKey', 'The ''Secret Key'' value from your Google reCAPTCHA account.', '', N'string', NULL, N'SECURITY', 0, 0, GETDATE(), GETDATE())
 INSERT INTO [dbo].[AppConfig] ([StoreID], [Name], [Description], [ConfigValue], [ValueType], [AllowableValues], [GroupName], [SuperOnly], [Hidden], [CreatedOn], [UpdatedOn]) VALUES (0, N'reCAPTCHA.VerifyURL', 'Do not change this unless instructed to by support.', 'https://www.google.com/recaptcha/api/siteverify', N'string', NULL, N'SECURITY', 0, 0, GETDATE(), GETDATE())
+
+
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'Global.CaptchaInvalid')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'Global.CaptchaInvalid', 'en-US', 'Confirm You Are Not A Robot', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'Confirm You Are Not A Robot'
+	WHERE Name = 'Global.CaptchaInvalid'
+END
