@@ -21,29 +21,31 @@ namespace AspDotNetStorefront.Controllers
 	public class CheckoutAccountController : Controller
 	{
 		readonly AccountControllerHelper AccountControllerHelper;
-		readonly CaptchaStorageService CaptchaStorageService;
 		readonly ICheckoutAccountStatusProvider CheckoutAccountStatusProvider;
 		readonly IClaimsIdentityProvider ClaimsIdentityProvider;
 		readonly NoticeProvider NoticeProvider;
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly SendWelcomeEmailProvider SendWelcomeEmailProvider;
+		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
+		readonly CaptchaSettings CaptchaSettings;
 
 		public CheckoutAccountController(
 			AccountControllerHelper accountControllerHelper,
-			CaptchaStorageService captchaStorageService,
 			ICheckoutAccountStatusProvider checkoutAccountStatusProvider,
 			IClaimsIdentityProvider claimsIdentityProvider,
 			NoticeProvider noticeProvider,
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider,
-			SendWelcomeEmailProvider sendWelcomeEmailProvider)
+			SendWelcomeEmailProvider sendWelcomeEmailProvider,
+			CaptchaVerificationProvider captchaVerificationProvider)
 		{
 			AccountControllerHelper = accountControllerHelper;
-			CaptchaStorageService = captchaStorageService;
 			CheckoutAccountStatusProvider = checkoutAccountStatusProvider;
 			ClaimsIdentityProvider = claimsIdentityProvider;
 			NoticeProvider = noticeProvider;
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			SendWelcomeEmailProvider = sendWelcomeEmailProvider;
+			CaptchaVerificationProvider = captchaVerificationProvider;
+			CaptchaSettings = new CaptchaSettings();
 		}
 
 		[HttpGet, ImportModelStateFromTempData]
@@ -60,7 +62,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var model = new CheckoutAccountViewModel(
 				passwordRequired: checkoutAccountStatus.RequireRegisteredCustomer,
-				showCaptcha: AppLogic.AppConfigBool("SecurityCodeRequiredOnCheckout"),
+				showCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnCheckout,
 				passwordResetAvailable: !string.IsNullOrEmpty(AppLogic.MailServer()) && AppLogic.MailServer() != AppLogic.ro_TBD)
 			{ Email = checkoutAccountStatus.Email };
 
@@ -114,17 +116,14 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 			}
 
-			var showCaptchaOnLogin = AppLogic.AppConfigBool("SecurityCodeRequiredOnCheckout");
-			if(showCaptchaOnLogin)
+			if(CaptchaSettings.CaptchaIsConfigured()
+				&& CaptchaSettings.RequireCaptchaOnCheckout)
 			{
-				var securityCode = CaptchaStorageService.RetrieveSecurityCode(HttpContext, string.Concat(ControllerNames.Account, ActionNames.SignIn));
-				if(!AccountControllerHelper.IsCaptchaValid(securityCode, model.Captcha))
-				{
-					CaptchaStorageService.ClearSecurityCode(HttpContext);
+				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], signedInCustomer.LastIPAddress);
 
-					ModelState.AddModelError(
-						key: "Captcha",
-						errorMessage: AppLogic.GetString("Global.CaptchaFailed"));
+				if(!captchaResult.Success)
+				{
+					NoticeProvider.PushNotice(captchaResult.Error.Message, NoticeType.Failure);
 
 					return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 				}
@@ -180,9 +179,6 @@ namespace AspDotNetStorefront.Controllers
 			if(!string.IsNullOrEmpty(result.Message))
 				NoticeProvider.PushNotice(result.Message, NoticeType.Info);
 
-			// Clear the captcha so additional requests use a different security code.
-			CaptchaStorageService.ClearSecurityCode(HttpContext);
-
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 		}
 
@@ -195,17 +191,14 @@ namespace AspDotNetStorefront.Controllers
 			if(customer.IsRegistered)
 				return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 
-			var showCaptchaOnCreateAccount = AppLogic.AppConfigBool("SecurityCodeRequiredOnCreateAccount");
-			if(showCaptchaOnCreateAccount)
+			if(CaptchaSettings.CaptchaIsConfigured()
+				&& CaptchaSettings.RequireCaptchaOnCheckout)
 			{
-				var securityCode = CaptchaStorageService.RetrieveSecurityCode(HttpContext, string.Concat(ControllerNames.Account, ActionNames.Create));
-				if(!AccountControllerHelper.IsCaptchaValid(securityCode, model.Captcha))
-				{
-					CaptchaStorageService.ClearSecurityCode(HttpContext);
+				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
 
-					ModelState.AddModelError(
-						key: "Captcha",
-						errorMessage: AppLogic.GetString("Global.CaptchaFailed"));
+				if(!captchaResult.Success)
+				{
+					NoticeProvider.PushNotice(captchaResult.Error.Message, NoticeType.Failure);
 
 					return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 				}
@@ -313,9 +306,6 @@ namespace AspDotNetStorefront.Controllers
 
 			if(AppLogic.AppConfigBool("SendWelcomeEmail"))
 				SendWelcomeEmailProvider.SendWelcomeEmail(targetCustomer);
-
-			// Clear the captcha so additional requests use a different security code.
-			CaptchaStorageService.ClearSecurityCode(HttpContext);
 
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 		}

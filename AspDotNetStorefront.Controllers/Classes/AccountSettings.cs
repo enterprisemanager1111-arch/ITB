@@ -12,9 +12,6 @@ namespace AspDotNetStorefront.Classes
 	{
 		public readonly bool StoreCreditCards;
 		public readonly bool VatEnabled;
-		public readonly bool RequireCaptchaOnLogin;
-		public readonly bool RequireCaptchaOnCreateAccount;
-		public readonly bool SecurityCodeCaseSensitive;
 		public readonly bool DynamicRelatedProductsEnabled;
 		public readonly bool UseStrongPasswords;
 		public readonly bool ShowWishlistButtons;
@@ -37,9 +34,6 @@ namespace AspDotNetStorefront.Classes
 		{
 			StoreCreditCards = AppLogic.AppConfigBool("StoreCCInDB");
 			VatEnabled = AppLogic.AppConfigBool("VAT.Enabled");
-			RequireCaptchaOnLogin = AppLogic.AppConfigBool("SecurityCodeRequiredOnStoreLogin");
-			RequireCaptchaOnCreateAccount = AppLogic.AppConfigBool("SecurityCodeRequiredOnCreateAccount");
-			SecurityCodeCaseSensitive = AppLogic.AppConfigBool("Captcha.CaseSensitive");
 			DynamicRelatedProductsEnabled = AppLogic.AppConfigBool("DynamicRelatedProducts.Enabled");
 			UseStrongPasswords = AppLogic.AppConfigBool("UseStrongPwd");
 			UseGatewayInternalBilling = AppLogic.AppConfigBool("Recurring.UseGatewayInternalBilling");
