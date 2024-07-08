@@ -28,9 +28,7 @@
 
                 if (Model.DisplayCaptcha)
                 {
-                    @Html.CaptchaEntryFor(
-                        expression: m => m.CaptchaCode,
-                        scope: string.Concat(ControllerNames.Account, ActionNames.SignIn))
+						@Html.Action(ActionNames.Index, ControllerNames.Captcha)
                 }
 
                 @Html.EditorEntryFor(

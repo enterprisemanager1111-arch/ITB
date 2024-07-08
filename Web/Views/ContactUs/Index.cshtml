@@ -22,9 +22,7 @@
 
 					@if(Model.UseCaptcha)
 				{
-						@Html.CaptchaEntryFor(
-						expression: m => m.CaptchaCode,
-						scope: string.Concat(ControllerNames.ContactUs, ActionNames.Index))
+							@Html.Action(ActionNames.Index, ControllerNames.Captcha)
 				}
 
 					<div class="page-action-bar contact-us-actions">

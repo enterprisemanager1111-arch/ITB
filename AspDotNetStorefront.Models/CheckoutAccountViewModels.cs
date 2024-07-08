@@ -27,10 +27,6 @@ namespace AspDotNetStorefront.Models
 		public string Password
 		{ get; set; }
 
-		[Display(Name = "account.captcha.label")]
-		[RequiredIfAppConfigTrue(appConfigName: "SecurityCodeRequiredOnCheckout", ErrorMessage = "account.captcha.required")]
-		public string Captcha
-		{ get; set; }
 	}
 
 	public class CheckoutAccountViewModel : CheckoutAccountPostModel

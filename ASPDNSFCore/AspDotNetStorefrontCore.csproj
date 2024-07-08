@@ -211,7 +211,6 @@
     </Compile>
     <Compile Include="AssetServer.cs" />
     <Compile Include="AvaTax.cs" />
-    <Compile Include="Captcha.cs" />
     <Compile Include="CardType.cs" />
     <Compile Include="CreditCardTypeProvider.cs" />
     <Compile Include="CartItem.cs" />
@@ -227,6 +226,7 @@
     <Compile Include="Payment\Wallet\IWalletProvider.cs" />
     <Compile Include="Prescription.cs" />
     <Compile Include="ReceiptXsltExtension.cs" />
+    <Compile Include="Result.cs" />
     <Compile Include="Routing\IRoutingConfigurationProvider.cs" />
     <Compile Include="Routing\ViewNames.cs" />
     <Compile Include="Routing\ActionNames.cs" />

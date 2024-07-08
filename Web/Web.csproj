@@ -3971,6 +3971,7 @@
     <Content Include="Skins\Default\Css\fonts\slick.eot" />
     <Content Include="Skins\Default\Css\fonts\slick.ttf" />
     <Content Include="Skins\Default\Css\fonts\slick.woff" />
+    <Content Include="Views\Shared\_Captcha.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">

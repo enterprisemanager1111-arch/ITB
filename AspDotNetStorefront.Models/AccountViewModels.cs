@@ -31,10 +31,6 @@ namespace AspDotNetStorefront.Models
 		public string Password
 		{ get; set; }
 
-		[Display(Name = "signin.captcha.label")]
-		[RequiredIfAppConfigTrue(appConfigName: "SecurityCodeRequiredOnStoreLogin", ErrorMessage = "account.captcha.required")]
-		public string CaptchaCode
-		{ get; set; }
 
 		[Display(Name = "signin.rememberpassword.label")]
 		[WhatsThis("account.rememberpassword.whats-this.content")]
@@ -56,11 +52,10 @@ namespace AspDotNetStorefront.Models
 			PersistLogin = true;
 		}
 
-		public AccountSignInViewModel(AccountSignInViewModel source, string email = null, string password = null, string captchaCode = null, bool? persistLogin = null, string returnUrl = null, bool? displayCaptcha = null, bool? passwordResetAvailable = null)
+		public AccountSignInViewModel(AccountSignInViewModel source, string email = null, string password = null, bool? persistLogin = null, string returnUrl = null, bool? displayCaptcha = null, bool? passwordResetAvailable = null)
 		{
 			Email = email ?? source.Email;
 			Password = password ?? source.Password;
-			CaptchaCode = captchaCode ?? source.CaptchaCode;
 			PersistLogin = persistLogin ?? source.PersistLogin;
 			ReturnUrl = returnUrl ?? source.ReturnUrl;
 			DisplayCaptcha = displayCaptcha ?? source.DisplayCaptcha;
@@ -179,9 +174,7 @@ namespace AspDotNetStorefront.Models
 		public readonly bool DisplayOver13Selector;
 
 		public AccountViewModel Account
-		{ get; set; }
 
-		public string CaptchaError
 		{ get; set; }
 
 		public AccountIndexViewModel(
@@ -312,11 +305,7 @@ namespace AspDotNetStorefront.Models
 		[Display(Name = "account.vatid.label")]
 		[StringLength(100, ErrorMessage = "account.vatid.length")]
 		public string VatRegistrationId
-		{ get; set; }
 
-		[Display(Name = "signin.captcha.label")]
-		[StringLength(6, ErrorMessage = "signin.captcha.length", MinimumLength = 6)]
-		public virtual string CaptchaCode
 		{ get; set; }
 	}
 
