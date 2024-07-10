@@ -24,23 +24,25 @@ namespace AspDotNetStorefront.Controllers
 		readonly AccountControllerHelper ControllerHelper;
 		readonly NoticeProvider NoticeProvider;
 		readonly IClaimsIdentityProvider ClaimsIdentityProvider;
-		readonly CaptchaStorageService CaptchaStorageService;
 		readonly SendWelcomeEmailProvider SendWelcomeEmailProvider;
 		readonly AppConfigProvider AppConfigProvider;
+		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
+		readonly CaptchaSettings CaptchaSettings;
 
 		public AccountController(NoticeProvider noticeProvider, 
 			IClaimsIdentityProvider claimsIdentityProvider, 
-			CaptchaStorageService captchaStorageService,
 			SendWelcomeEmailProvider sendWelcomeEmailProvider,
-			AppConfigProvider appConfigProvider)
+			AppConfigProvider appConfigProvider,
+			CaptchaVerificationProvider captchaVerificationProvider)
 		{
 			Settings = new AccountSettings();
+			CaptchaSettings = new CaptchaSettings();
 			ControllerHelper = new AccountControllerHelper(Settings);
 			NoticeProvider = noticeProvider;
 			ClaimsIdentityProvider = claimsIdentityProvider;
-			CaptchaStorageService = captchaStorageService;
 			SendWelcomeEmailProvider = sendWelcomeEmailProvider;
 			AppConfigProvider = appConfigProvider;
+			CaptchaVerificationProvider = captchaVerificationProvider;
 		}
 
 		[HttpGet]
@@ -153,7 +155,7 @@ namespace AspDotNetStorefront.Controllers
 				: new AccountCreateViewModel();
 
 			return View(new AccountCreateIndexViewModel(
-				displayCaptcha: Settings.RequireCaptchaOnCreateAccount,
+				displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnCreateAccount,
 				requireEmailConfirmation: AppConfigProvider.GetAppConfigValue<bool>("RequireEmailConfirmation"),
 				displayOver13Selector: AppConfigProvider.GetAppConfigValue<bool>("RequireOver13Checked"))
 			{
@@ -212,15 +214,19 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Create);
 			}
 
-			if(Settings.RequireCaptchaOnCreateAccount)
+			if(CaptchaSettings.CaptchaIsConfigured()
+				&& CaptchaSettings.RequireCaptchaOnCreateAccount)
 			{
-				var securityCode = CaptchaStorageService.RetrieveSecurityCode(HttpContext, string.Concat(ControllerNames.Account, ActionNames.Create));
-				if(!ControllerHelper.IsCaptchaValid(securityCode, model.Account.CaptchaCode))
+				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
+
+				if(!captchaResult.Success)
 				{
-					CaptchaStorageService.ClearSecurityCode(HttpContext);
+					NoticeProvider.PushNotice(captchaResult.Error.Message, NoticeType.Failure);
+
+					// This error isn't actually displayed; it is just used to trigger the persisting of form data for the next page load
 					ModelState.AddModelError(
-						key: "Account.CaptchaCode",
-						errorMessage: AppLogic.GetString("Global.CaptchaFailed"));
+						key: CaptchaVerificationProvider.RecaptchaFormKey,
+						errorMessage: "Captcha Failed");
 
 					return RedirectToAction(ActionNames.Create);
 				}
@@ -255,9 +261,6 @@ namespace AspDotNetStorefront.Controllers
 					identities: ClaimsIdentityProvider
 						.CreateClaimsIdentity(registeredCustomer));
 
-			// Clear the captcha so additional requests use a different security code.
-			CaptchaStorageService.ClearSecurityCode(HttpContext);
-
 			if(AppConfigProvider.GetAppConfigValue<bool>("SendWelcomeEmail"))
 				SendWelcomeEmailProvider.SendWelcomeEmail(registeredCustomer);
 
@@ -275,7 +278,7 @@ namespace AspDotNetStorefront.Controllers
 
 			return View(new AccountSignInViewModel(
 				returnUrl: returnUrl,
-				displayCaptcha: Settings.RequireCaptchaOnLogin,
+				displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
 				passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 		}
 
@@ -288,31 +291,28 @@ namespace AspDotNetStorefront.Controllers
 			{
 				return View(new AccountSignInViewModel(
 					source: model,
-					captchaCode: string.Empty,
 					returnUrl: returnUrl,
-					displayCaptcha: Settings.RequireCaptchaOnLogin,
+					displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
 					passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 			}
 
 			var signedInCustomer = HttpContext.GetCustomer();
 
-			if(Settings.RequireCaptchaOnLogin
-				&& !ControllerHelper.IsCaptchaValid(
-					requiredSecurityCode: CaptchaStorageService.RetrieveSecurityCode(HttpContext, string.Concat(ControllerNames.Account, ActionNames.SignIn)),
-					securityCode: model.CaptchaCode))
+			if(CaptchaSettings.CaptchaIsConfigured()
+				&& CaptchaSettings.RequireCaptchaOnLogin)
 			{
-				CaptchaStorageService.ClearSecurityCode(HttpContext);
+				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], signedInCustomer.LastIPAddress);
 
-				ModelState.AddModelError(
-					key: "CaptchaCode",
-					errorMessage: AppLogic.GetString("Global.CaptchaFailed"));
+				if(!captchaResult.Success)
+				{
+					NoticeProvider.PushNotice(captchaResult.Error.Message, NoticeType.Failure);
 
-				return View(new AccountSignInViewModel(
-					source: model,
-					captchaCode: string.Empty,
-					returnUrl: returnUrl,
-					displayCaptcha: Settings.RequireCaptchaOnLogin,
-					passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
+					return View(new AccountSignInViewModel(
+						source: model,
+						returnUrl: returnUrl,
+						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
+				}
 			}
 
 			// Login
@@ -329,9 +329,8 @@ namespace AspDotNetStorefront.Controllers
 
 				return View(new AccountSignInViewModel(
 					source: model,
-					captchaCode: string.Empty,
 					returnUrl: returnUrl,
-					displayCaptcha: Settings.RequireCaptchaOnLogin,
+					displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
 					passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 			}
 			else if(result.State == AccountControllerHelper.ResultState.PasswordChangeRequired)
@@ -361,9 +360,6 @@ namespace AspDotNetStorefront.Controllers
 
 			if(!String.IsNullOrEmpty(result.Message))
 				NoticeProvider.PushNotice(result.Message, NoticeType.Info);
-
-			// Clear the captcha so additional requests use a different security code.
-			CaptchaStorageService.ClearSecurityCode(HttpContext);
 
 			var safeReturnUrl = Url.MakeSafeReturnUrl(returnUrl);
 
@@ -452,7 +448,7 @@ namespace AspDotNetStorefront.Controllers
 					viewName: "signIn",
 					model: new AccountSignInViewModel(
 						returnUrl: returnUrl,
-						displayCaptcha: Settings.RequireCaptchaOnLogin,
+						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
 						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 
 			var signedInCustomer = HttpContext.GetCustomer();
@@ -471,7 +467,7 @@ namespace AspDotNetStorefront.Controllers
 				viewName: "signIn",
 				model: new AccountSignInViewModel(
 					returnUrl: returnUrl,
-						displayCaptcha: Settings.RequireCaptchaOnLogin,
+						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
 						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 		}
 
