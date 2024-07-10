@@ -90,6 +90,7 @@
     <Compile Include="AmazonPaymentsViewModel.cs" />
     <Compile Include="BrainTreeViewModel.cs" />
     <Compile Include="BreadcrumbViewModels.cs" />
+    <Compile Include="CaptchaViewModel.cs" />
     <Compile Include="CheckoutAccountViewModels.cs" />
     <Compile Include="CheckoutViewModels.cs" />
     <Compile Include="ContactUsViewModels.cs" />

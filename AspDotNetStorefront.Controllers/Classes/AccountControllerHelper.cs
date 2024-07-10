@@ -23,18 +23,9 @@ namespace AspDotNetStorefront.Classes
 		public AccountControllerHelper(AccountSettings settings)
 		{
 			Settings = settings;
-		}
 
-		public bool IsCaptchaValid(string requiredSecurityCode, string securityCode)
-		{
-			if(string.IsNullOrEmpty(securityCode))
-				return false;
 
-			var comparisonType = Settings.SecurityCodeCaseSensitive
-					? StringComparison.Ordinal
-					: StringComparison.OrdinalIgnoreCase;
 
-			return securityCode.Equals(requiredSecurityCode, comparisonType);
 		}
 
 		public string GetQueryStringErrorMessage(int? errorMsgQueryStringValue)

@@ -170,6 +170,8 @@
     <Compile Include="Classes\AddressControllerHelper.cs" />
     <Compile Include="Classes\AddressSelectListBuilder.cs" />
     <Compile Include="Classes\BulkAddToCartModelBinder.cs" />
+    <Compile Include="Classes\CaptchaSettings.cs" />
+    <Compile Include="Classes\CaptchaVerificationProvider.cs" />
     <Compile Include="Classes\CreditCardSelectListBuilder.cs" />
     <Compile Include="Classes\DisplayTools.cs" />
     <Compile Include="Classes\RestrictedQuantityProvider.cs" />
