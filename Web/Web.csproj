@@ -2998,6 +2998,7 @@
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM.xml.config_BACKUP_022012.txt" />
     <Content Include="Skins\Skin_1\XmlPackages\product.configurable-tabbedvariantradiobuttonsPM99.xml" />
     <Content Include="Skins\Skin_1\XmlPackages\spacer.gif" />
+    <Content Include="StaticErrorPages\NotFound.html" />
     <Content Include="test.html" />
     <Content Include="testlive.html" />
     <Content Include="Topics\descriptions\productspecs\293620.jpg" />
@@ -3970,6 +3971,7 @@
     <Content Include="Skins\Default\Css\fonts\slick.eot" />
     <Content Include="Skins\Default\Css\fonts\slick.ttf" />
     <Content Include="Skins\Default\Css\fonts\slick.woff" />
+    <Content Include="Views\Shared\_Captcha.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">

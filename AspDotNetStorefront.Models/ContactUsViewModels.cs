@@ -39,9 +39,6 @@ namespace AspDotNetStorefront.Models
 		[DataType(DataType.MultilineText)]
 		public string Message { get; set; }
 
-		[Display(Name = "ContactUs.Captcha.Label")]
-		[RequiredIfAppConfigTrue("ContactUs.UseCaptcha", ErrorMessage = "ContactUs.Captcha.Required")]
-		public string CaptchaCode { get; set; }
 	}
 
 	public class ContactUsRenderModel : ContactUsViewModel

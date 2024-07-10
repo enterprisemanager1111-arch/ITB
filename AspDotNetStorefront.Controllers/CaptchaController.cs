@@ -4,40 +4,27 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
-using System.Drawing.Imaging;
-using System.IO;
 using System.Web.Mvc;
+using AspDotNetStorefront.Models;
+using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Controllers
 {
 	public class CaptchaController : Controller
 	{
-		readonly CaptchaStorageService CaptchaStorageService;
+		readonly AppConfigProvider AppConfigProvider;
 
-		public CaptchaController(CaptchaStorageService captchaStorageService)
+		public CaptchaController(AppConfigProvider appConfigProvider)
 		{
-			CaptchaStorageService = captchaStorageService;
+			AppConfigProvider = appConfigProvider;
 		}
 
-		[HttpGet]
-		public ActionResult Index(string scope)
+		[ChildActionOnly]
+		public ActionResult Index()
 		{
-			var existingSecurityCode = CaptchaStorageService
-				.RetrieveSecurityCode(ControllerContext.HttpContext, scope);
-
-			var captchaService = new Captcha(existingSecurityCode, 120, 31);
-			CaptchaStorageService
-				.StoreSecurityCode(ControllerContext.HttpContext, captchaService.SecurityCode, scope);
-
-			using(var stream = new MemoryStream())
-			{
-				captchaService
-					.Image
-					.Save(stream, ImageFormat.Jpeg);
-
-				return File(stream.ToArray(), "image/jpeg");
-			}
+			return PartialView(ViewNames.Captcha,
+				new CaptchaViewModel(AppConfigProvider.GetAppConfigValue("reCAPTCHA.SiteKey")));
 		}
 	}
 }
