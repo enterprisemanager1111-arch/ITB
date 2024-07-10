@@ -323,7 +323,8 @@ namespace AspDotNetStorefront.Application
 				.As<IShippingMethodCollectionProvider>();
 
 			builder
-				.Register(c => new CaptchaStorageService())
+				.Register(c => new CaptchaVerificationProvider(
+					appConfigProvider: c.Resolve<AppConfigProvider>()))
 				.AsSelf();
 
 			builder

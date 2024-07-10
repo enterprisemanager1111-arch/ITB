@@ -10,19 +10,23 @@ using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
+using AspDotNetStorefront.Controllers.Classes;
+using AspDotNetStorefront.Classes;
 
 namespace AspDotNetStorefront.Controllers
 {
 	[SecureAccessFilter(forceHttps: true)]
 	public class ContactUsController : Controller
 	{
-		readonly CaptchaStorageService CaptchaStorageService;
 		readonly NoticeProvider NoticeProvider;
+		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
+		readonly CaptchaSettings CaptchaSettings;
 
-		public ContactUsController(CaptchaStorageService captchaStorageService, NoticeProvider noticeProvider)
+		public ContactUsController(NoticeProvider noticeProvider,CaptchaVerificationProvider captchaVerificationProvider)
 		{
-			CaptchaStorageService = captchaStorageService;
 			NoticeProvider = noticeProvider;
+			CaptchaVerificationProvider = captchaVerificationProvider;
+			CaptchaSettings = new CaptchaSettings();
 		}
 
 		[HttpGet]
@@ -36,7 +40,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var model = new ContactUsRenderModel(
 				pageHeader: AppLogic.GetString("ContactUs.Page.Header"),
-				useCaptcha: AppLogic.AppConfigBool("ContactUs.UseCaptcha"));
+				useCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnContactForm);
 
 			return View(model);
 		}
@@ -45,10 +49,23 @@ namespace AspDotNetStorefront.Controllers
 		[ExportModelStateToTempData]
 		public ActionResult Index(ContactUsViewModel model)
 		{
-			if(!IsCaptchaValid(model.CaptchaCode))
+			var customer = HttpContext.GetCustomer();
+			if(CaptchaSettings.CaptchaIsConfigured()
+				&& CaptchaSettings.RequireCaptchaOnContactForm)
 			{
-				CaptchaStorageService.ClearSecurityCode(HttpContext);
-				ModelState.AddModelError("CaptchaCode", AppLogic.GetString("Global.CaptchaFailed"));
+				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
+
+				if(!captchaResult.Success)
+				{
+					NoticeProvider.PushNotice(captchaResult.Error.Message, NoticeType.Failure);
+
+					// This error isn't actually displayed; it is just used to trigger the persisting of form data for the next page load
+					ModelState.AddModelError(
+						key: CaptchaVerificationProvider.RecaptchaFormKey,
+						errorMessage: "Captcha Failed");
+
+					return RedirectToAction(ActionNames.Index);
+				}
 			}
 
 			if(!ModelState.IsValid)
@@ -64,27 +81,9 @@ namespace AspDotNetStorefront.Controllers
 				bccAddresses: string.Empty,
 				server: AppLogic.MailServer());
 
-			// Clear the captcha so additional requests use a different security code.
-			CaptchaStorageService.ClearSecurityCode(HttpContext);
 
 			return RedirectToAction(ActionNames.Detail, ControllerNames.Topic, new { name = "ContactUsSuccessful" });
-		}
-
-		bool IsCaptchaValid(string enteredCaptchaCode)
-		{
-			if(!AppLogic.AppConfigBool("ContactUs.UseCaptcha"))
-				return true;
-
-			var securityCode = CaptchaStorageService.RetrieveSecurityCode(ControllerContext.HttpContext, string.Concat(ControllerNames.ContactUs, ActionNames.Index));
-			if(string.IsNullOrEmpty(securityCode))
-				return false;
-
-			var comparisonType = AppLogic.AppConfigBool("Captcha.CaseSensitive")
-				? StringComparison.Ordinal
-				: StringComparison.OrdinalIgnoreCase;
-
-			return securityCode.Equals(enteredCaptchaCode, comparisonType);
-		}
+		}		
 
 		string GetContactTopic(ContactUsViewModel model)
 		{
