@@ -3971,6 +3971,8 @@
     <Content Include="Skins\Default\Css\fonts\slick.eot" />
     <Content Include="Skins\Default\Css\fonts\slick.ttf" />
     <Content Include="Skins\Default\Css\fonts\slick.woff" />
+    <Content Include="Skins\Default\Views\CheckoutOrderSummary\_OrderSummary.cshtml" />
+    <Content Include="Skins\Default\Views\Account\Index.cshtml" />
     <Content Include="Views\Shared\_Captcha.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
