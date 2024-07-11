@@ -2401,3 +2401,30 @@ color:#fff;
 background-color:#ee3d2c;
 border-color:#932729;
 }
+
+.custom-info-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    text-align: center;
+    border: 1px solid black;
+    border-radius: 50%;
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.custom-tooltip .tooltip-inner {
+    background-color: black !important;
+    color: white !important;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.custom-tooltip .tooltip-arrow::before {
+    border-top-color: black !important;
+}
