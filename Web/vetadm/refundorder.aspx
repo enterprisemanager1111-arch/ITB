@@ -6,6 +6,10 @@
 	<script src="Scripts/jquery.min.js" type="text/javascript"></script>
 	<script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
 	<title></title>
+	
+	<!-- Google Tag Manager -->
+	<asp:Literal runat="server" Text="<%$Tokens:Topic, Script.Google.TagManager %>" />
+	<!-- End Google Tag Manager -->
 </head>
 
 <body class="body-tag main-content-wrapper">

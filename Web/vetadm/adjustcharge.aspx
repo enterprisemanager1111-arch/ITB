@@ -2,7 +2,10 @@
 
 <asp:Content runat="server" ContentPlaceHolderID="bodyContentPlaceholder">
 	<aspdnsf:ReturnUrlTracker runat="server" ID="ReturnUrlTracker" DefaultReturnUrl="Orders.aspx" />
-
+	
+	<!-- Google Tag Manager -->
+	<asp:Literal runat="server" Text="<%$Tokens:Topic, Script.Google.TagManager %>" />
+	<!-- End Google Tag Manager -->
 	<h1>
 		<i class="fa fa-cubes f-x3"></i>
 		<asp:Literal ID="ltAdjustOrderTitle" runat="server" Text="<%$Tokens:StringResource, admin.adjustcharge.AdjustChargeForOrder %>" />
