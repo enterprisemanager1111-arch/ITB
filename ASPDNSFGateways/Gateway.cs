@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Web;
 using System.Web.Mvc;
@@ -374,6 +375,16 @@ namespace AspDotNetStorefrontGateways
                     Decimal dSubTotal = cart.SubTotal(true, false, true, true);
                     Decimal RecurringDiscount = cart.RecurringDiscount();
                     Decimal dTaxTotal = cart.TaxTotal();
+
+                    // MoCo - apply tax as a promo usage so their GP integration can pick it up
+                    var customer = cart.ThisCustomer;
+                    var taxState =  customer.PrimaryShippingAddress.State;
+                    var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
+                    if(AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && dTaxTotal > 0 && !excludeStates.Contains(taxState))
+                    {
+                        dTaxTotal = 0;
+                    }
+
                     Decimal NetTotal = CartTotal - CommonLogic.IIF(cart.Coupon.CouponType == CouponTypeEnum.GiftCard, CommonLogic.IIF(CartTotal < cart.Coupon.DiscountAmount, CartTotal, cart.Coupon.DiscountAmount), 0);
 
                     if (NetTotal > System.Decimal.Zero || !AppLogic.AppConfigBool("SkipPaymentEntryOnZeroDollarCheckout"))
@@ -1057,6 +1068,27 @@ namespace AspDotNetStorefrontGateways
             }
 
             // Compunix - TaxJar Integration (20190307) - End
+
+            // MoCo - apply tax as a promo usage so their GP integration can pick it up
+            var taxTotal = cart.TaxTotal();
+            var taxState = customer.PrimaryShippingAddress.State;
+            var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
+
+            if(AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState))
+            {
+                DB.ExecuteSQL(@"INSERT INTO PromotionUsage(PromotionId,CustomerId,OrderId,DateApplied,DiscountAmount,Complete)
+                VALUES(@PromotionId,@CustomerId,@OrderId,@DateApplied,@DiscountAmount,@Complete)", 
+                new SqlParameter[] {
+                    new SqlParameter("@PromotionId", AppLogic.AppConfigNativeInt("hvrx.tax.promo.id")),
+                    new SqlParameter("@CustomerId", customer.CustomerID.ToString()),
+                    new SqlParameter("@OrderId", OrderNumber.ToString()),
+                    new SqlParameter("@DateApplied", DateTime.Now),
+                    new SqlParameter("@DiscountAmount", cart.TaxTotal()),
+                    new SqlParameter("@Complete", 1)
+                });
+            }
+            // MoCo - end
+
             if (OrderTotal == System.Decimal.Zero)
             {
                 AuthorizationTransID = "ZeroCostOrder";
