@@ -31,6 +31,12 @@ IF NOT EXISTS (SELECT NULL FROM dbo.AppConfig WHERE Name ='hvrx.tax.promo.id')
 ELSE
 	UPDATE dbo.AppConfig SET ConfigValue = '1163' WHERE name = 'hvrx.tax.promo.id'; 
 
+IF NOT EXISTS (SELECT NULL FROM dbo.AppConfig WHERE Name ='hvrx.tax.exclude.states') 
+	INSERT INTO dbo.AppConfig (StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn, UpdatedOn) VALUES 
+	(0, 'hvrx.tax.exclude.states', 'States listing (by abbreviation) seperated by commas that will pass tax information to GP if listed here.', 'NE', 'string', NULL, 'CHECKOUT', 0, 0, GETDATE(), GETDATE()) ;
+ELSE
+	UPDATE dbo.AppConfig SET ConfigValue = 'NE' WHERE name = 'hvrx.tax.exclude.states'; 
+
 
 -- set tax rate for 39 US states
 MERGE INTO StateTaxRate AS target
