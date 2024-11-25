@@ -7,19 +7,18 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using AspDotNetStorefront.Classes;
 using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Controllers.Classes
 {
 	public class CaptchaVerificationProvider
 	{
-		readonly CaptchaSettings CaptchaSettings;
+		readonly AppConfigProvider AppConfigProvider;
 		public readonly string RecaptchaFormKey = "g-recaptcha-response";
 
-		public CaptchaVerificationProvider(CaptchaSettings captchaSettings)
+		public CaptchaVerificationProvider(AppConfigProvider appConfigProvider)
 		{
-			CaptchaSettings = captchaSettings;
+			AppConfigProvider = appConfigProvider;
 		}
 
 		public Result ValidateCaptchaResponse(string token, string customerIpAddress)
@@ -33,12 +32,12 @@ namespace AspDotNetStorefront.Controllers.Classes
 				{
 					var content = new FormUrlEncodedContent(new Dictionary<string, string>
 					{
-						{ "secret", CaptchaSettings.ReCaptchaSecretKey },
+						{ "secret", AppConfigProvider.GetAppConfigValue("reCAPTCHA.SecretKey") },
 						{ "response", token },
 						{ "remoteip", customerIpAddress }
 					});
 
-					var response = client.PostAsync(CaptchaSettings.ReCaptchaVerifyURL, content).Result;
+					var response = client.PostAsync(AppConfigProvider.GetAppConfigValue("reCAPTCHA.VerifyURL"), content).Result;
 
 					if(!response.IsSuccessStatusCode)
 					{
