@@ -8,29 +8,47 @@ using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Classes
 {
-	public class CaptchaSettings
-	{
-		public readonly string ReCaptchaSiteKey;
-		public readonly string ReCaptchaSecretKey;
-		public readonly bool RequireCaptchaOnLogin;
-		public readonly bool RequireCaptchaOnCreateAccount;
-		public readonly bool RequireCaptchaOnCheckout;
-		public readonly bool RequireCaptchaOnContactForm;
+    public class CaptchaSettings
+    {
+        public readonly string ReCaptchaVerifyURL;
+        public readonly string ReCaptchaSiteKey;
+        public readonly string ReCaptchaSecretKey;
 
-		public CaptchaSettings()
-		{
-			ReCaptchaSiteKey = AppLogic.AppConfig("reCAPTCHA.SiteKey");
-			ReCaptchaSecretKey = AppLogic.AppConfig("reCAPTCHA.SecretKey");
-			RequireCaptchaOnLogin = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnStoreLogin");
-			RequireCaptchaOnCreateAccount = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnCreateAccount");
-			RequireCaptchaOnCheckout = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnCheckout");
-			RequireCaptchaOnContactForm = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnContactForm");
-		}
+        public readonly bool RequireCaptchaOnLogin;
+        public readonly string RequireCaptchaOnLoginIpFilter;
 
-		public bool CaptchaIsConfigured()
-		{
-			return !string.IsNullOrEmpty(ReCaptchaSiteKey)
-				&& !string.IsNullOrEmpty(ReCaptchaSecretKey);
-		}
-	}
+        public readonly bool RequireCaptchaOnCreateAccount;
+        public readonly string RequireCaptchaOnCreateAccountIpFilter;
+
+        public readonly bool RequireCaptchaOnCheckout;
+        public readonly string RequireCaptchaOnCheckoutIpFilter;
+
+        public readonly bool RequireCaptchaOnContactForm;
+        public readonly string RequireCaptchaOnContactFormIpFilter;
+
+        public CaptchaSettings()
+        {
+            ReCaptchaVerifyURL = AppLogic.AppConfig("reCAPTCHA.VerifyURL");
+            ReCaptchaSiteKey = AppLogic.AppConfig("reCAPTCHA.SiteKey");
+            ReCaptchaSecretKey = AppLogic.AppConfig("reCAPTCHA.SecretKey");
+
+            RequireCaptchaOnLogin = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnStoreLogin");
+            RequireCaptchaOnLoginIpFilter = AppLogic.AppConfig("reCAPTCHA.RequiredOnStoreLoginIpFilter");
+
+            RequireCaptchaOnCreateAccount = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnCreateAccount");
+            RequireCaptchaOnCreateAccountIpFilter = AppLogic.AppConfig("reCAPTCHA.RequiredOnCreateAccountIpFilter");
+
+            RequireCaptchaOnCheckout = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnCheckout");
+            RequireCaptchaOnCheckoutIpFilter = AppLogic.AppConfig("reCAPTCHA.RequiredOnCheckoutIpFilter");
+
+            RequireCaptchaOnContactForm = AppLogic.AppConfigBool("reCAPTCHA.RequiredOnContactForm");
+            RequireCaptchaOnContactFormIpFilter = AppLogic.AppConfig("reCAPTCHA.RequiredOnContactFormIpFilter");
+        }
+
+        public bool CaptchaIsConfigured()
+        {
+            return !string.IsNullOrEmpty(ReCaptchaSiteKey)
+                && !string.IsNullOrEmpty(ReCaptchaSecretKey);
+        }
+    }
 }
