@@ -9,11 +9,11 @@ using System.Web.Mvc;
 using AspDotNetStorefront.Auth;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Classes;
+using AspDotNetStorefront.Controllers.Classes;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
-using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
-using AspDotNetStorefront.Controllers.Classes;
+using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -62,7 +62,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var model = new CheckoutAccountViewModel(
 				passwordRequired: checkoutAccountStatus.RequireRegisteredCustomer,
-				showCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnCheckout,
+				showCaptcha: CaptchaSettings.RequiresCaptchaOnCheckout(Request),
 				passwordResetAvailable: !string.IsNullOrEmpty(AppLogic.MailServer()) && AppLogic.MailServer() != AppLogic.ro_TBD)
 			{ Email = checkoutAccountStatus.Email };
 
@@ -116,8 +116,7 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 			}
 
-			if(CaptchaSettings.CaptchaIsConfigured()
-				&& CaptchaSettings.RequireCaptchaOnCheckout)
+			if(CaptchaSettings.RequiresCaptchaOnCheckout(Request))
 			{
 				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], signedInCustomer.LastIPAddress);
 
@@ -191,8 +190,7 @@ namespace AspDotNetStorefront.Controllers
 			if(customer.IsRegistered)
 				return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 
-			if(CaptchaSettings.CaptchaIsConfigured()
-				&& CaptchaSettings.RequireCaptchaOnCheckout)
+			if(CaptchaSettings.RequiresCaptchaOnCheckout(Request))
 			{
 				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
 
