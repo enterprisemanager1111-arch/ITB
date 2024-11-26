@@ -4,14 +4,13 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
-using System;
 using System.Web.Mvc;
+using AspDotNetStorefront.Classes;
+using AspDotNetStorefront.Controllers.Classes;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
-using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
-using AspDotNetStorefront.Controllers.Classes;
-using AspDotNetStorefront.Classes;
+using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -22,7 +21,7 @@ namespace AspDotNetStorefront.Controllers
 		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
 		readonly CaptchaSettings CaptchaSettings;
 
-		public ContactUsController(NoticeProvider noticeProvider,CaptchaVerificationProvider captchaVerificationProvider)
+		public ContactUsController(NoticeProvider noticeProvider, CaptchaVerificationProvider captchaVerificationProvider)
 		{
 			NoticeProvider = noticeProvider;
 			CaptchaVerificationProvider = captchaVerificationProvider;
@@ -40,7 +39,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var model = new ContactUsRenderModel(
 				pageHeader: AppLogic.GetString("ContactUs.Page.Header"),
-				useCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnContactForm);
+				useCaptcha: CaptchaSettings.RequiresCaptchaOnContactForm(Request));
 
 			return View(model);
 		}
@@ -50,8 +49,7 @@ namespace AspDotNetStorefront.Controllers
 		public ActionResult Index(ContactUsViewModel model)
 		{
 			var customer = HttpContext.GetCustomer();
-			if(CaptchaSettings.CaptchaIsConfigured()
-				&& CaptchaSettings.RequireCaptchaOnContactForm)
+			if(CaptchaSettings.RequiresCaptchaOnContactForm(Request))
 			{
 				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
 
@@ -83,7 +81,7 @@ namespace AspDotNetStorefront.Controllers
 
 
 			return RedirectToAction(ActionNames.Detail, ControllerNames.Topic, new { name = "ContactUsSuccessful" });
-		}		
+		}
 
 		string GetContactTopic(ContactUsViewModel model)
 		{
