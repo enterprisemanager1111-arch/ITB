@@ -93,15 +93,23 @@ namespace AspDotNetStorefront.Classes
 
 		private string GetClientIpAddress(HttpRequestBase request)
 		{
-			string ip = request.ServerVariables["HTTP_X_FORWARDED_FOR"];
+			// Check for the Cloudflare header first
+			string ip = request.Headers["CF-Connecting-IP"];
 
 			if(!string.IsNullOrEmpty(ip))
 			{
-				// Take the first IP address from X-Forwarded-For if multiple are present
+				return ip;
+			}
+
+			// Fall back to X-Forwarded-For if Cloudflare header is missing
+			ip = request.ServerVariables["HTTP_X_FORWARDED_FOR"];
+			if(!string.IsNullOrEmpty(ip))
+			{
 				string[] addresses = ip.Split(',');
 				return addresses.Length > 0 ? addresses[0].Trim() : request.ServerVariables["REMOTE_ADDR"];
 			}
 
+			// Finally, fall back to REMOTE_ADDR
 			return request.ServerVariables["REMOTE_ADDR"];
 		}
 
