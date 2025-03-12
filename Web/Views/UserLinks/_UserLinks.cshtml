@@ -1,52 +1,46 @@
 ﻿@model UserLinksViewModel
 
-<ul class="user-links">
+<div class="cart-user-links">
+	<div class="account-user-links">
+		<div>
+			<svg xmlns="http://www.w3.org/2000/svg" height="32px" viewBox="0 -960 960 960" width="32px" fill="#932729"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z" /></svg>
+		</div>
+		<div>
+			<a href="/account.aspx"><strong>My Account</strong></a>
+			<a href="@Html.Token("SIGNINOUT_LINK")">@Html.Token("SIGNINOUT_TEXT")</a>
+		</div>
+	</div>
+
+	@*@if(Model.UserIsRegistered)
+		{
+			<li class="hidden-xs hidden-sm">
+				<a href="@Url.Action(ActionNames.Index, ControllerNames.Account)" class="user-link">
+					<i class="fa fa-user"></i>
+					@Html.StringResourceFormat("userlinks.welcometext", string.IsNullOrEmpty(Model.UserFirstName) ? Model.Email : Model.UserFirstName)
+				</a>
+			</li>
+		}*@
+
+	@*@Html.Action(ActionNames.LoginLinks, ControllerNames.UserLinks)*@
+
+	@if (Model.MinicartEnabled && !Model.CheckoutInProgress)
+	{
+		<div class="cart-user-link">
+			@Html.Action(ActionNames.MinicartLink, ControllerNames.Minicart, new { cartType = CartTypeEnum.ShoppingCart })
+		</div>
+	}
+
+	@*@if(Model.MiniwishlistEnabled)
+		{
+			<li class="hidden-xs">
+				@Html.Action(ActionNames.MinicartLink, ControllerNames.Minicart, new { cartType = CartTypeEnum.WishCart })
+			</li>
+		}*@
+
+	@if (!Model.CheckoutInProgress)
+	{
 
 
-    @*@if(Model.UserIsRegistered)
-        {
-            <li class="hidden-xs hidden-sm">
-                <a href="@Url.Action(ActionNames.Index, ControllerNames.Account)" class="user-link">
-                    <i class="fa fa-user"></i>
-                    @Html.StringResourceFormat("userlinks.welcometext", string.IsNullOrEmpty(Model.UserFirstName) ? Model.Email : Model.UserFirstName)
-                </a>
-            </li>
-        }*@
+	}
 
-
-   
-        @Html.Action(ActionNames.LoginLinks, ControllerNames.UserLinks) 
-   
-
-    <li>@*<hr class="clearfix" />*@ </li> 
-
-    @if (Model.MinicartEnabled && !Model.CheckoutInProgress)
-    {
-        <li>
-            @Html.Action(ActionNames.MinicartLink, ControllerNames.Minicart, new { cartType = CartTypeEnum.ShoppingCart })
-        </li>
-    }
-
-    @*@if(Model.MiniwishlistEnabled)
-        {
-            <li class="hidden-xs">
-                @Html.Action(ActionNames.MinicartLink, ControllerNames.Minicart, new { cartType = CartTypeEnum.WishCart })
-            </li>
-        }*@
-
-    @if (!Model.CheckoutInProgress)
-    {
-        <li>
-            <a id="js-header-checkout-link"
-               @*href="@Html.AttributeBool(Model.CartHasItems, Url.Action(ActionNames.Index, ControllerNames.Checkout))"*@
-               href="javascript:void(0)"
-               class="user-link checkout-link"
-               disabled="@Html.AttributeBool(!Model.CartHasItems, "disabled")">
-
-                @*<i class="fa @Html.AttributeBool(Model.MinicartEnabled, "fa-check-square-o", "fa-shopping-cart")"></i>*@
-                <i class="fa fa-shopping-cart"></i>
-                @Html.StringResource("userlinks.checkout")
-            </a>
-        </li>
-    }
-</ul>
+</div>
