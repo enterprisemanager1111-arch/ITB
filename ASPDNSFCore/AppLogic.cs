@@ -188,6 +188,7 @@ namespace AspDotNetStorefrontCore
         public const string ro_3DSecure = "3Denrollee";
         public const string ro_PMMicropay = "MICROPAY";
         public const string ro_PMCreditCard = "CREDITCARD";
+		public const string ro_PMECheck = "ECHECK";
         public const string ro_PMRequestQuote = "REQUESTQUOTE";
         public const string ro_PMCOD = "COD";
         public const string ro_PMPurchaseOrder = "PURCHASEORDER";
@@ -234,6 +235,8 @@ namespace AspDotNetStorefrontCore
 
         static readonly SkinProvider SkinProvider;
         public const string ImpersonationSessionKey = "ImpersonatingAdminId";
+		public const string AcceptJsDataValue = "AcceptJs.DataValue";
+		public const string AcceptJsDataDescriptor = "AcceptJs.DataDescriptor";
         public const string Braintree3dSecureKey = "Braintree.3DSApproved";
         public const string BraintreeNonceKey = "Braintree.Nonce";
         public const string BraintreePaymentMethod = "Braintree.PaymentMethod";

@@ -11,6 +11,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string Account = "Account";
 		public static readonly string Address = "Address";
 		public static readonly string BestSellers = "BestSellers";
+		public static readonly string AcceptJs = nameof(AcceptJs);
 		public static readonly string Braintree = "Braintree";
 		public static readonly string Captcha = "Captcha";
 		public static readonly string Checkout = "Checkout";

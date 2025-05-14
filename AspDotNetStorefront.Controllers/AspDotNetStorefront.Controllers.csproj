@@ -137,6 +137,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AcceptJsController.cs" />
     <Compile Include="AccountController.cs" />
     <Compile Include="AddressController.cs" />
     <Compile Include="API Requests Responses\AutomatedFaxesRequest.cs" />

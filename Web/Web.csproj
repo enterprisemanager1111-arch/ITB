@@ -3974,6 +3974,7 @@
     <Content Include="Skins\Default\Views\CheckoutOrderSummary\_OrderSummary.cshtml" />
     <Content Include="Skins\Default\Views\Account\Index.cshtml" />
     <Content Include="Views\Shared\_Captcha.cshtml" />
+    <Content Include="Views\CheckoutCreditCard\AcceptJsCreditCard.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
@@ -4480,6 +4481,10 @@
       <Project>{06ed156e-ca02-4a2b-80c4-eeed5a84e9f9}</Project>
       <Name>AspDotNetStorefrontCore</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAcceptJs\GatewayAcceptJs.csproj">
+      <Project>{0ab33d49-0745-4fb7-a2ba-cd930e5416a6}</Project>
+      <Name>GatewayAcceptJs</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAmazonPayments\GatewayAmazonPayments.csproj">
       <Project>{ec30ac00-5cb0-4391-b20e-d61794914a13}</Project>
       <Name>GatewayAmazonPayments</Name>
@@ -4619,6 +4624,10 @@
     <ProjectReference Include="..\Hvrx.AppCode\Hvrx.AppCode.csproj">
       <Project>{2358E8D8-07A3-47D4-8F09-387E363CBF19}</Project>
       <Name>Hvrx.AppCode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
+      <Project>{c1692a7c-76a6-462c-9815-0b2efcd145f0}</Project>
+      <Name>Hvrx.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\HVRX.Models\Hvrx.Models.csproj">
       <Project>{16FB3B24-F93B-440D-9B80-8E3A6B3714BB}</Project>
