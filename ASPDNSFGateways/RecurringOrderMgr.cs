@@ -143,9 +143,12 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             var encryptedCheckoutContext = customer.ThisCustomerSession.Session(CheckoutContextSessionKey);
             if (string.IsNullOrEmpty(encryptedCheckoutContext))
                 return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
                     payPalExpress: null,
                     purchaseOrder: null,
-                    braintree: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
+					braintree: null,
                     amazonPayments: null,
                     termsAndConditionsAccepted: false,
                     over13Checked: false,
@@ -158,8 +161,11 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             var serializedCheckoutContext = Security.UnmungeString(encryptedCheckoutContext);
             if (string.IsNullOrEmpty(serializedCheckoutContext))
                 return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
                     payPalExpress: null,
                     purchaseOrder: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
                     braintree: null,
                     amazonPayments: null,
                     termsAndConditionsAccepted: false,

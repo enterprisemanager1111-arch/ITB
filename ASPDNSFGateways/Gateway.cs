@@ -36,6 +36,7 @@ namespace AspDotNetStorefrontGateways
         public const string ro_GWAMAZONPAYMENTS = "AMAZONPAYMENTS";
         public const string ro_GWPAYPALEMBEDDEDCHECKOUT = AppLogic.ro_PMPayPalEmbeddedCheckout;
         public const string ro_GWTWOCHECKOUT = "TWOCHECKOUT";
+		public const string ro_GWACCEPTJS = "ACCEPTJS";
         public const string ro_GWBRAINTREE = "BRAINTREE";
 
         //Used for determining how the customer chose to pay through Braintree
@@ -3585,7 +3586,53 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             return Status;
         }
 
-        public static String DispatchVoid(String GW, int OrderNumber)
+		static string ProcessECheck(
+			ShoppingCart cart,
+			int customerId,
+			int orderNumber,
+			bool useLiveTransactions,
+			TransactionModeEnum transactionMode,
+			Address billingAddress,
+			Address shippingAddress,
+			decimal orderTotal,
+			out string avsResult,
+			out string authorizationResult,
+			out string authorizationCode,
+			out string authorizationTransId,
+			out string transactionCommand,
+			out string transactionResponse)
+		{
+			var gateway = AppLogic.ActivePaymentGatewayCleaned();
+			var status = string.Empty;
+
+			avsResult = string.Empty;
+			authorizationResult = string.Empty;
+			authorizationCode = string.Empty;
+			authorizationTransId = string.Empty;
+			transactionCommand = string.Empty;
+			transactionResponse = string.Empty;
+
+			// dynamically load the gateway processor class via the name
+			var processor = GatewayLoader.GetProcessor(gateway);
+			if(processor != null)
+				status = processor.ProcessECheck(orderNumber, customerId, orderTotal, useLiveTransactions, transactionMode, billingAddress, shippingAddress, out avsResult, out authorizationResult, out authorizationCode, out authorizationTransId, out transactionCommand, out transactionResponse);
+			else
+				status = $"NO GATEWAY SET OR A ECHECKS NOT IMPLEMENTED FOR THAT GATEWAY (GATEWAY={gateway})";
+
+			//Accept.js transaction values can only be attempted once.  If something fails, the customer needs to re-enter their info
+			if(status != AppLogic.ro_OK
+				&& gateway == Gateway.ro_GWACCEPTJS
+				&& cart != null)
+			{
+				cart.ThisCustomer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
+				cart.ThisCustomer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
+
+			}			
+			
+			return status;
+		}
+
+		public static String DispatchVoid(String GW, int OrderNumber)
         {
             int CouponType = 0;
             string CouponCode = "";

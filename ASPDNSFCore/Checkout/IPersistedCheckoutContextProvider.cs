@@ -21,8 +21,11 @@ namespace AspDotNetStorefront.Checkout
 	public class PersistedCheckoutContext
 	{
 		public readonly CreditCardDetails CreditCard;
+		public readonly ECheckDetails ECheck;
 		public readonly PayPalExpressDetails PayPalExpress;
 		public readonly PurchaseOrderDetails PurchaseOrder;
+		public readonly AcceptJsDetailsCreditCard AcceptJsDetailsCreditCard;
+		public readonly AcceptJsDetailsECheck AcceptJsDetailsECheck;
 		public readonly BraintreeDetails Braintree;
 		public readonly AmazonPaymentsDetails AmazonPayments;
 		public readonly bool TermsAndConditionsAccepted;
@@ -34,8 +37,11 @@ namespace AspDotNetStorefront.Checkout
 		public readonly int? SelectedShippingMethodId;
 
 		public PersistedCheckoutContext(CreditCardDetails creditCard,
+			ECheckDetails eCheck,
 			PayPalExpressDetails payPalExpress,
 			PurchaseOrderDetails purchaseOrder,
+			AcceptJsDetailsCreditCard acceptJsDetailsCreditCard,
+			AcceptJsDetailsECheck acceptJsDetailsECheck,
 			BraintreeDetails braintree,
 			AmazonPaymentsDetails amazonPayments,
 			bool termsAndConditionsAccepted,
@@ -47,8 +53,11 @@ namespace AspDotNetStorefront.Checkout
 			int? selectedShippingMethodId)
 		{
 			CreditCard = creditCard;
+			ECheck = eCheck;
 			PayPalExpress = payPalExpress;
 			PurchaseOrder = purchaseOrder;
+			AcceptJsDetailsCreditCard = acceptJsDetailsCreditCard;
+			AcceptJsDetailsECheck = acceptJsDetailsECheck;
 			Braintree = braintree;
 			AmazonPayments = amazonPayments;
 			TermsAndConditionsAccepted = termsAndConditionsAccepted;
@@ -83,6 +92,25 @@ namespace AspDotNetStorefront.Checkout
 		}
 	}
 
+	public class ECheckDetails
+	{
+		public string AccountNumber { get; }
+		public string RoutingNumber { get; }
+		public string NameOnAccount { get; }
+		public string AccountType { get; }
+
+		public ECheckDetails(
+			string accountNumber,
+			string routingNumber,
+			string nameOnAccount,
+			string accountType)
+		{
+			AccountNumber = accountNumber;
+			RoutingNumber = routingNumber;
+			NameOnAccount = nameOnAccount;
+			AccountType = accountType;
+		}
+	}
 	public class PayPalExpressDetails
 	{
 		public readonly string Token;
@@ -118,6 +146,49 @@ namespace AspDotNetStorefront.Checkout
 			Token = token;
 			PaymentMethod = paymentMethod;
 			ThreeDSecureApproved = threeDSecureApproved;
+		}
+	}
+	
+	public class AcceptJsDetailsCreditCard
+	{
+		public string DataValue { get; }
+		public string DataDescriptor { get; }
+		public string LastFour { get; }
+		public string ExpirationMonth { get; }
+		public string ExpirationYear { get; }
+
+		public AcceptJsDetailsCreditCard(
+			string dataValue,
+			string dataDescriptor,
+			string lastFour,
+			string expirationMonth,
+			string expirationYear)
+		{
+			DataValue = dataValue;
+			DataDescriptor = dataDescriptor;
+			LastFour = lastFour;
+			ExpirationMonth = expirationMonth;
+			ExpirationYear = expirationYear;
+		}
+	}
+
+	public class AcceptJsDetailsECheck
+	{
+		public string DataValue { get; }
+		public string DataDescriptor { get; }
+		public string ECheckDisplayAccountNumberLastFour { get; }
+		public string ECheckDisplayAccountType { get; }
+
+		public AcceptJsDetailsECheck(
+			string dataValue,
+			string dataDescriptor,
+			string eCheckDisplayAccountNumberLastFour,
+			string eCheckDisplayAccountType)
+		{
+			DataValue = dataValue;
+			DataDescriptor = dataDescriptor;
+			ECheckDisplayAccountNumberLastFour = eCheckDisplayAccountNumberLastFour;
+			ECheckDisplayAccountType = eCheckDisplayAccountType;
 		}
 	}
 

@@ -60,6 +60,8 @@ namespace AspDotNetStorefront.Routing
 
 		//Full views
 		public static readonly string AmazonPayments = "AmazonPayments";
+		public static readonly string AcceptJsCreditCard = nameof(AcceptJsCreditCard);
+		public static readonly string AcceptJsECheck = nameof(AcceptJsECheck);
 		public static readonly string BraintreeCreditCard = "BraintreeCreditCard";
 		public static readonly string BraintreeThreeDSecureForm = "BraintreeThreeDSecureForm";
 		public static readonly string Captcha = "_Captcha";

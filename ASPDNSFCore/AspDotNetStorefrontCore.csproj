@@ -190,6 +190,7 @@
     <Compile Include="CachelessStore.cs" />
     <Compile Include="Checkout\IPersistedCheckoutContextProvider.cs" />
     <Compile Include="ControllerContextExtensions.cs" />
+    <Compile Include="ECheckAccountTypeProvider.cs" />
     <Compile Include="EntrySize.cs" />
     <Compile Include="Fax\AESCrypto.cs" />
     <Compile Include="Fax\SfaxApiHelper.cs" />

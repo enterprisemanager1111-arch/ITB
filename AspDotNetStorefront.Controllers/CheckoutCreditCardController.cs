@@ -82,6 +82,27 @@ namespace AspDotNetStorefront.Controllers
 
 				return View(ViewNames.BraintreeCreditCard, braintreeModel);
 			}
+			else if(AppLogic.ActivePaymentGatewayCleaned() == Gateway.ro_GWACCEPTJS)
+			{
+				var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
+
+				var acceptJsModel = new AcceptJsViewModel(
+					clientKey: liveMode
+						? AppLogic.AppConfig("AcceptJs.Live.ClientKey")
+						: AppLogic.AppConfig("AcceptJs.Test.ClientKey"),
+					apiLoginId: liveMode
+						? AppLogic.AppConfig("AcceptJs.Live.ApiLoginId")
+						: AppLogic.AppConfig("AcceptJs.Test.ApiLoginId"),
+					scriptUrlHostedForm: liveMode
+						? AppLogic.AppConfig("AcceptJs.Form.Hosted.Live.Url")
+						: AppLogic.AppConfig("AcceptJs.Form.Hosted.Test.Url"),
+					scriptUrlOwnForm: liveMode
+						? AppLogic.AppConfig("AcceptJs.Form.Own.Live.Url")
+						: AppLogic.AppConfig("AcceptJs.Form.Own.Test.Url"));
+
+
+				return View(ViewNames.AcceptJsCreditCard, acceptJsModel);
+			}
 			else
 			{
 				var ccModel = BuildCheckoutCreditCardViewModel(customer);
@@ -146,8 +167,11 @@ namespace AspDotNetStorefront.Controllers
 					expirationDate: expirationDate,
 					startDate: startDate,
 					cvv: cvv),
+				eCheck: checkoutContext.ECheck,
 				payPalExpress: checkoutContext.PayPalExpress,
 				purchaseOrder: checkoutContext.PurchaseOrder,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: null,
 				termsAndConditionsAccepted: checkoutContext.TermsAndConditionsAccepted,
