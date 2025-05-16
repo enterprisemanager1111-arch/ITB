@@ -27,6 +27,7 @@
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.abandonedcartlabel %>" Value="AbandonedCart" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.inventorylevelslabel %>" Value="InventoryLevels" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.customerslabel %>" Value="Customers" />
+						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.customerslifetimevaluelabel %>" Value="CustomerLifetimeValue" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.promotionsusagelabel %>" Value="Promotions" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.emptyentitieslabel %>" Value="EmptyEntities" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.unmappedproductslabel %>" Value="UnmappedProducts" />
@@ -306,6 +307,14 @@
 									</td>
 									<td>
 										<asp:Literal ID="litAnonymousCustomers" Text="" runat="server" />
+									</td>
+								</tr>
+								<tr>
+									<td class="td-alt">
+										<asp:Literal runat="server" Text="<%$Tokens:StringResource, admin.reports.customerlifetimevalue %>" />
+									</td>
+									<td>
+										<asp:Literal ID="litCustomerLifetimeValue" Text="" runat="server" />
 									</td>
 								</tr>
 								<tr>

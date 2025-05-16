@@ -11,7 +11,6 @@ using System.Data.SqlTypes;
 using System.IO;
 using System.Text;
 using System.Threading;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
@@ -121,7 +120,11 @@ namespace AspDotNetStorefrontAdmin
                     litReportDescription.Text = AppLogic.GetString("admin.reports.customersdescription", ThisCustomer.LocaleSetting);
                     pnlStores.Visible = false;
                     break;
-                case "affiliates":
+				case "customerlifetimevalue":
+					litReportDescription.Text = AppLogic.GetString("admin.reports.customerlifetimevaluedescription", ThisCustomer.LocaleSetting);
+					pnlDateSpecs.Visible = true;
+					break;
+				case "affiliates":
                     litReportDescription.Text = AppLogic.GetString("admin.reports.affiliatesdescription", ThisCustomer.LocaleSetting);
                     pnlDateSpecs.Visible = true;
                     pnlAffiliates.Visible = true;
@@ -217,7 +220,10 @@ namespace AspDotNetStorefrontAdmin
                 case "customers":
                     BuildCustomerReport();
                     break;
-                case "affiliates":
+				case "customerlifetimevalue":
+					BuildCustomerLifetimeValueReport();
+					break;
+				case "affiliates":
                     BuildAffiliatesReport();
                     break;
                 case "customersbyproduct":
@@ -817,7 +823,35 @@ namespace AspDotNetStorefrontAdmin
             BuildReportFromSql(sql);
         }
 
-        void BuildPromotionReport()
+		void BuildCustomerLifetimeValueReport()
+		{
+			const string customerLifetimeValueSql = @"
+				SELECT TOP 10
+					c.Email,
+					c.FirstName,
+					c.LastName,
+					SUM(o.OrderTotal) as LifetimeOrderTotal,
+					STUFF((
+						SELECT ',' + CAST(o2.OrderNumber AS VARCHAR(MAX))
+						FROM Orders o2
+						WHERE o2.Email = c.Email
+						FOR XML PATH(''), TYPE
+					).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS LifetimeOrderNumbers,
+					SUM(o.OrderSubtotal) as LifetimeOrderSubTotal,	
+					SUM(o.OrderTax) as LifetimeOrderTaxTotal,
+					SUM(o.OrderShippingCosts) as LifetimeOrderShippingTotal	
+				FROM Customer c
+				INNER JOIN Orders o ON c.Email = o.Email
+				WHERE c.CreatedOn BETWEEN @StartDate AND @EndDate
+				GROUP BY c.Email, c.FirstName, c.LastName
+				ORDER BY c.Email
+			";
+
+			PopulateDateParameters();
+			BuildReportFromSql(customerLifetimeValueSql);
+		}
+
+		void BuildPromotionReport()
         {
             var sql = "SELECT p.Name, SUM(CAST(pu.Complete AS Integer)) AS 'Times Used', "
                 + "-SUM(pu.ShippingDiscountAmount) AS 'Shipping Discounts Given', "
@@ -1056,8 +1090,6 @@ namespace AspDotNetStorefrontAdmin
 
         void BuildRecurringEmailHistory()
         {
-
-
             var sql = "SELECT HER.OrderNumber AS 'Order number', HER.CustomerName AS 'Customer Name', HER.CustomerEmail AS 'Customer Email', CONVERT(varchar, HER.Date, 101) AS 'Date', HER.Status AS 'Status', HER.DetailMessage AS 'Detail Message' "
                     + "FROM HistoryEmailReminder HER "
                     + "WHERE HER.Date>=@StartDate and HER.Date<=@EndDate";
@@ -1078,43 +1110,15 @@ namespace AspDotNetStorefrontAdmin
                     + "AND (ps.StoreID = @StoreId OR 0 = @StoreId)";
 
             BuildReportFromSql(sql);
-        }
-        //JWL 
-        //void BuildOrdersByDateRangeReport()
-        //{
-        //	var sql = "SELECT DISTINCT o.OrderNumber,  "
-        //					+ "o.OrderDate,  "
-        //					+ "o.OrderSubTotal, "
-        //					+ "o.OrderTax,  "
-        //					+ "o.OrderShippingCosts,  "
-        //					+ "o.OrderTotal, "
-        //					+ "SUM(os.Quantity) AS '# Items', "
-        //					+ "o.BillingFirstName + ' ' + o.BillingLastName AS Name, "
-        //					+ "o.PaymentMethod, "
-        //					+ "o.TransactionState, "
-        //					+ "s.Name AS 'Store' "
-        //				+ "FROM Orders o "
-        //					+ "LEFT JOIN Orders_ShoppingCart os ON o.OrderNumber = os.OrderNumber "
-        //					+ "LEFT JOIN Store s ON o.StoreID = s.StoreID "
-        //				+ "WHERE o.OrderDate >= @StartDate "
-        //					+ "AND o.OrderDate <= @EndDate "
-        //					+ "AND (o.StoreID = @StoreId OR 0 = @StoreId) "
-        //				+ "GROUP BY o.OrderNumber, o.OrderDate, o.OrderSubTotal, o.OrderTax, "
-        //					+ "o.OrderShippingCosts, o.BillingFirstName + ' ' + o.BillingLastName, "
-        //					+ "o.OrderTotal, o.PaymentMethod, o.TransactionState, s.Name "
-        //				+ "ORDER BY o.OrderNumber ASC";
-
-        //	PopulateDateParameters();
-        //	BuildReportFromSql(sql);
-        //}
+        }       
 
         void BuildOrdersByDateRangeReport()
         {
-            var sql = "SELECT DISTINCT o.OrderNumber,  "
+            var sql = "SELECT DISTINCT o.OrderNumber,Â  "
             + "o.OrderDate, "
            + "o.OrderSubTotal, "
-            + "o.OrderTax,  "
-            + "o.OrderShippingCosts,  "
+            + "o.OrderTax,Â  "
+            + "o.OrderShippingCosts,Â  "
             + "o.OrderTotal, "
             + "SUM(os.Quantity) AS '# Items', "
             + "o.Email, "
