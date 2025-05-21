@@ -376,11 +376,11 @@ namespace AspDotNetStorefrontGateways
                     Decimal RecurringDiscount = cart.RecurringDiscount();
                     Decimal dTaxTotal = cart.TaxTotal();
 
-                    // MoCo - apply tax as a promo usage so their GP integration can pick it up
+                    // MoCo - set tax total to 0 for states not set up in GP tax config so it doesn't break GP
                     var customer = cart.ThisCustomer;
-                    var taxState =  customer.PrimaryShippingAddress.State;
-                    var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
-                    if(AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && dTaxTotal > 0 && !excludeStates.Contains(taxState))
+                    var taxState = customer?.PrimaryShippingAddress?.State ?? string.Empty;
+
+                    if (IsOkToCreateTaxCredit(dTaxTotal, taxState))
                     {
                         dTaxTotal = 0;
                     }
@@ -1071,10 +1071,9 @@ namespace AspDotNetStorefrontGateways
 
             // MoCo - apply tax as a promo usage so their GP integration can pick it up
             var taxTotal = cart.TaxTotal();
-            var taxState = customer.PrimaryShippingAddress.State;
-            var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
+            var taxState = customer?.PrimaryShippingAddress?.State ?? string.Empty;
 
-            if(AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState))
+            if(IsOkToCreateTaxCredit(taxTotal, taxState))
             {
                 DB.ExecuteSQL(@"INSERT INTO PromotionUsage(PromotionId,CustomerId,OrderId,DateApplied,DiscountAmount,Complete)
                 VALUES(@PromotionId,@CustomerId,@OrderId,@DateApplied,@DiscountAmount,@Complete)", 
@@ -1083,7 +1082,7 @@ namespace AspDotNetStorefrontGateways
                     new SqlParameter("@CustomerId", customer.CustomerID.ToString()),
                     new SqlParameter("@OrderId", OrderNumber.ToString()),
                     new SqlParameter("@DateApplied", DateTime.Now),
-                    new SqlParameter("@DiscountAmount", cart.TaxTotal()),
+                    new SqlParameter("@DiscountAmount", taxTotal),
                     new SqlParameter("@Complete", 1)
                 });
             }
@@ -4630,6 +4629,10 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 
         //END
 
-
+        static bool IsOkToCreateTaxCredit(decimal taxTotal, string taxState)
+        {
+            var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
+            return AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState);
+        }
     }
 }

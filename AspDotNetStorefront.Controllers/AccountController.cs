@@ -9,11 +9,11 @@ using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Auth;
 using AspDotNetStorefront.Classes;
+using AspDotNetStorefront.Controllers.Classes;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
-using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
-using AspDotNetStorefront.Controllers.Classes;
+using AspDotNetStorefrontCore;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -29,8 +29,8 @@ namespace AspDotNetStorefront.Controllers
 		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
 		readonly CaptchaSettings CaptchaSettings;
 
-		public AccountController(NoticeProvider noticeProvider, 
-			IClaimsIdentityProvider claimsIdentityProvider, 
+		public AccountController(NoticeProvider noticeProvider,
+			IClaimsIdentityProvider claimsIdentityProvider,
 			SendWelcomeEmailProvider sendWelcomeEmailProvider,
 			AppConfigProvider appConfigProvider,
 			CaptchaVerificationProvider captchaVerificationProvider)
@@ -155,7 +155,7 @@ namespace AspDotNetStorefront.Controllers
 				: new AccountCreateViewModel();
 
 			return View(new AccountCreateIndexViewModel(
-				displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnCreateAccount,
+				displayCaptcha: CaptchaSettings.RequiresCaptchaOnCreateAccount(Request),
 				requireEmailConfirmation: AppConfigProvider.GetAppConfigValue<bool>("RequireEmailConfirmation"),
 				displayOver13Selector: AppConfigProvider.GetAppConfigValue<bool>("RequireOver13Checked"))
 			{
@@ -214,8 +214,7 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Create);
 			}
 
-			if(CaptchaSettings.CaptchaIsConfigured()
-				&& CaptchaSettings.RequireCaptchaOnCreateAccount)
+			if(CaptchaSettings.RequiresCaptchaOnCreateAccount(Request))
 			{
 				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], customer.LastIPAddress);
 
@@ -234,10 +233,10 @@ namespace AspDotNetStorefront.Controllers
 
 			var registeredCustomer = ControllerHelper.CreateAccount(model.Account, customer);
 
-            //If a customer has stuff in the shopping cart, makes sure it gets transfered to the newly created account
-            ShoppingCart.TransferCartToRegisteredCustomer(customer.CustomerID, registeredCustomer.CustomerID);
+			//If a customer has stuff in the shopping cart, makes sure it gets transfered to the newly created account
+			ShoppingCart.TransferCartToRegisteredCustomer(customer.CustomerID, registeredCustomer.CustomerID);
 
-            ControllerHelper.Login(
+			ControllerHelper.Login(
 				signedInCustomer: registeredCustomer,
 				profile: HttpContext.Profile,
 				username: model.Account.Email,
@@ -278,7 +277,7 @@ namespace AspDotNetStorefront.Controllers
 
 			return View(new AccountSignInViewModel(
 				returnUrl: returnUrl,
-				displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+				displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 				passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 		}
 
@@ -292,14 +291,13 @@ namespace AspDotNetStorefront.Controllers
 				return View(new AccountSignInViewModel(
 					source: model,
 					returnUrl: returnUrl,
-					displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+					displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 					passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 			}
 
 			var signedInCustomer = HttpContext.GetCustomer();
 
-			if(CaptchaSettings.CaptchaIsConfigured()
-				&& CaptchaSettings.RequireCaptchaOnLogin)
+			if(CaptchaSettings.RequiresCaptchaOnStoreLogin(Request))
 			{
 				var captchaResult = CaptchaVerificationProvider.ValidateCaptchaResponse(Request.Form[CaptchaVerificationProvider.RecaptchaFormKey], signedInCustomer.LastIPAddress);
 
@@ -310,7 +308,7 @@ namespace AspDotNetStorefront.Controllers
 					return View(new AccountSignInViewModel(
 						source: model,
 						returnUrl: returnUrl,
-						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+						displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 				}
 			}
@@ -330,7 +328,7 @@ namespace AspDotNetStorefront.Controllers
 				return View(new AccountSignInViewModel(
 					source: model,
 					returnUrl: returnUrl,
-					displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+					displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 					passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 			}
 			else if(result.State == AccountControllerHelper.ResultState.PasswordChangeRequired)
@@ -448,7 +446,7 @@ namespace AspDotNetStorefront.Controllers
 					viewName: "signIn",
 					model: new AccountSignInViewModel(
 						returnUrl: returnUrl,
-						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+						displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 
 			var signedInCustomer = HttpContext.GetCustomer();
@@ -467,7 +465,7 @@ namespace AspDotNetStorefront.Controllers
 				viewName: "signIn",
 				model: new AccountSignInViewModel(
 					returnUrl: returnUrl,
-						displayCaptcha: CaptchaSettings.CaptchaIsConfigured() && CaptchaSettings.RequireCaptchaOnLogin,
+						displayCaptcha: CaptchaSettings.RequiresCaptchaOnStoreLogin(Request),
 						passwordResetAvailable: ControllerHelper.IsPasswordResetAvailable()));
 		}
 

@@ -5,14 +5,10 @@
 		@Model.PageHeader
 	</h1>
 
-	@*<div class="page-row">
-		@Html.Topic("contact")
-	</div>*@
 	<div class="row">
 		<div class="col-md-6">
-			@using(Html.BeginForm("index","ContactUs"))
+			@using(Html.BeginForm(ActionNames.Index,ControllerNames.ContactUs, FormMethod.Post, new { @class="hvrx-form-contact" }))
 			{
-               
 				<div class="form contact-form">
 					@Html.EditorEntryFor(m => m.From)
 					@Html.EditorEntryFor(m => m.Phone)
@@ -21,9 +17,9 @@
 					@Html.EditorEntryFor(m => m.Message)
 
 					@if(Model.UseCaptcha)
-				{
-							@Html.Action(ActionNames.Index, ControllerNames.Captcha)
-				}
+					{
+						@Html.Action(ActionNames.Index, ControllerNames.Captcha)
+					}
 
 					<div class="page-action-bar contact-us-actions">
 						<input type="submit" class="btn btn-primary submit-contact-button" value="@Html.StringResource("common.cs.61")" />
