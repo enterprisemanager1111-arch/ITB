@@ -826,7 +826,7 @@ namespace AspDotNetStorefrontAdmin
 		void BuildCustomerLifetimeValueReport()
 		{
 			const string customerLifetimeValueSql = @"
-				SELECT TOP 10
+				SELECT
 					c.Email,
 					c.FirstName,
 					c.LastName,
@@ -843,6 +843,7 @@ namespace AspDotNetStorefrontAdmin
 				FROM Customer c
 				INNER JOIN Orders o ON c.Email = o.Email
 				WHERE c.CreatedOn BETWEEN @StartDate AND @EndDate
+				AND LEN(ISNULL(c.Email,'')) > 0
 				GROUP BY c.Email, c.FirstName, c.LastName
 				ORDER BY c.Email
 			";
