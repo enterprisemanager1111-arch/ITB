@@ -60,9 +60,8 @@
 	</div>
 }
 
-		@Html.RegisterScriptReference(Model.AcceptJsViewModel.ScriptUrlOwnForm)
-		@Html.RegisterInlineScript(
-@<script>
+<script src="@Model.AcceptJsViewModel.ScriptUrlOwnForm"></script>		
+<script>
 		//clear errors
 		$(document).ready(function () {
 			$('#AcceptJsErrors').hide();
@@ -112,9 +111,4 @@
 				$('#acceptjs-echeck-form').submit();
 			}
 		}
-</script>,
-dependencies: new[]
-{
-	Model.AcceptJsViewModel.ScriptUrlOwnForm,
-	ScriptPaths.JQuery.AdnsfAlias,
-})
+</script>

@@ -31,26 +31,20 @@
 	</div>
 }
 
-@Html.RegisterScriptReference(Model.ScriptUrlHostedForm)
-@Html.RegisterInlineScript(
-	@<script>
-		function HandleAcceptJsResponse(response) {
-			if (response.messages.resultCode === "Error") {
-				for (var i = 0; i < response.messages.message.length; i++) {
-					console.log(response.messages.message[i].code + ":" + response.messages.message[i].text);
-				}
-			}
-			else {
-				$('#dataValue').val(response.opaqueData.dataValue);
-				$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
-				$('#lastFour').val(response.encryptedCardData.cardNumber);
-				$('#expirationDate').val(response.encryptedCardData.expDate);
-				$('#acceptjs-card-form').submit();
+<script src="@Model.ScriptUrlHostedForm"></script>
+<script>
+	function HandleAcceptJsResponse(response) {
+		if (response.messages.resultCode === "Error") {
+			for (var i = 0; i < response.messages.message.length; i++) {
+				console.log(response.messages.message[i].code + ":" + response.messages.message[i].text);
 			}
 		}
-	</script>,
-	dependencies: new[]
-	{
-		Model.ScriptUrlHostedForm,
-		ScriptPaths.JQuery.AdnsfAlias,
-	})
+		else {
+			$('#dataValue').val(response.opaqueData.dataValue);
+			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
+			$('#lastFour').val(response.encryptedCardData.cardNumber);
+			$('#expirationDate').val(response.encryptedCardData.expDate);
+			$('#acceptjs-card-form').submit();
+		}
+	}
+</script>
