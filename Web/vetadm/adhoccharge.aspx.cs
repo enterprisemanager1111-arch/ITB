@@ -347,6 +347,11 @@ namespace AspDotNetStorefrontAdmin
                                     					}
                                 				}
                             				}// Compunix - TaxJar Integration: end
+							if(GW == Gateway.ro_GWACCEPTJS)
+							{
+								writer.Append("&nbsp;&nbsp;&nbsp;&nbsp;");
+								writer.Append(AppLogic.GetString("adhoccharge.aspx.30", ThisCustomer.SkinID, ThisCustomer.LocaleSetting));
+							}
 							writer.Append("<tr><td>" + AppLogic.GetString("adhoccharge.aspx.19", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + " </td><td><input type=\"text\" name=\"OrderTotal\" size=\"7\"><input type=\"hidden\" name=\"OrderTotal_vldt\" value=\"[req][number][blankalert=" + AppLogic.GetString("adhoccharge.aspx.26", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + "][invalidalert=" + AppLogic.GetString("admin.common.ValidDollarAmountPrompt", ThisCustomer.SkinID, ThisCustomer.LocaleSetting) + "]\"> (xx.xx format)</td></tr>");
 							writer.Append("<tr><td colspan=\"2\">");
 							writer.Append("<div id=\"CCDiv\" name=\"CCDiv\" style=\"display:" + CommonLogic.IIF(GatewayRequiresCC, "block", "none") + ";\">");
