@@ -129,6 +129,18 @@ BEGIN
 END
 
 
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'acceptjs.creditcard.header')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'acceptjs.creditcard.header', 'en-US', 'Credit Card', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'Credit Card'
+	WHERE Name = 'acceptjs.creditcard.header'
+END
+
 IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'acceptjs.submit')
 BEGIN
 	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)

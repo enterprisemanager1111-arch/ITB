@@ -42,6 +42,8 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string CreateAccount = "CreateAccount";
 		public static readonly string CreditCard = "CreditCard";
 		public static readonly string CreditCardDetail = "CreditCardDetail";
+		public static readonly string ECheck = nameof(ECheck);
+		public static readonly string ECheckDetail = nameof(ECheckDetail);
 		public static readonly string DebugRealTimeShipping = "DebugRealTimeShipping";
 		public static readonly string Decline = "Decline";
 		public static readonly string Delete = "Delete";

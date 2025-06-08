@@ -24,6 +24,7 @@ namespace AspDotNetStorefront.Controllers
 
 		[HttpPost]
 		[ExportModelStateToTempData]
+		[ValidateAntiForgeryToken]
 		public ActionResult AcceptJsCreditCard(AcceptJsCreditCardViewModel model)
 		{
 			var customer = HttpContext.GetCustomer();

@@ -27,6 +27,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string CallToOrderPartial = "_CallToOrder";
 		public static readonly string CheckoutCartPartial = "_CheckoutCart";
 		public static readonly string CreditCardDetailPartial = "_CreditCardDetail";
+		public static readonly string ECheckDetailPartial = "_ECheckDetail";
 		public static readonly string DetailPartial = "_Detail";
 		public static readonly string EditAddressPartial = "_EditAddress";
 		public static readonly string GoogleTrustedStoresPartial = "_GoogleTrustedStores";
