@@ -49,7 +49,7 @@ namespace AspDotNetStorefront.Controllers
 			WalletProvider = walletProvider;
 		}
 
-		[PageTypeFilter(PageTypes.Checkout)]
+		[PageTypeFilter(PageTypes.CheckoutCreditCard)]
 		[HttpGet]
 		[ImportModelStateFromTempData]
 		public ActionResult CreditCard()

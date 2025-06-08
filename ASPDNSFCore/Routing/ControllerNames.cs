@@ -22,6 +22,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string CheckoutConfirmation = "CheckoutConfirmation";
 		public static readonly string CheckoutCreditCard = "CheckoutCreditCard";
 		public static readonly string CheckoutDebugRealTimeShipping = "CheckoutDebugRealTimeShipping";
+		public static readonly string CheckoutECheck = nameof(CheckoutECheck);
 		public static readonly string CheckoutGiftCardEntry = "CheckoutGiftCardEntry";
 		public static readonly string CheckoutGiftCardSetup = "CheckoutGiftCardSetup";
 		public static readonly string CheckoutMicroPay = "CheckoutMicroPay";
