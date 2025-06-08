@@ -29,6 +29,9 @@
             case AppLogic.ro_PMMicropay:
                 <i class="fa fa-user"></i>
                 break;
+				case AppLogic.ro_PMECheck:
+					<i class="fa fa-bank"></i>
+					break;
         }
 
         <span id="@name">
@@ -52,6 +55,9 @@
                     {
                         case AppLogic.ro_PMCreditCard:
                             @Html.Action(ActionNames.CreditCardDetail, ControllerNames.CheckoutCreditCard)
+							break;
+						case AppLogic.ro_PMECheck:
+							@Html.Action(ActionNames.ECheckDetail, ControllerNames.CheckoutECheck)
                             break;
 
                         case AppLogic.ro_PMPurchaseOrder:

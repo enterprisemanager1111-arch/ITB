@@ -274,6 +274,7 @@ namespace AspDotNetStorefrontAdmin
 			cbxPurchaseOrder.Checked = paymentMethods.Contains("Purchase Order".ToLowerInvariant());
 			cbxCheckByMail.Checked = paymentMethods.Contains("Check By Mail".ToLowerInvariant());
 			cbxCOD.Checked = paymentMethods.Contains("C.O.D.".ToLowerInvariant());
+			cbxECheck.Checked = paymentMethods.Contains("ECHECK", StringComparer.InvariantCultureIgnoreCase);
 			cbxMicroPay.Checked = paymentMethods.Contains("MICROPAY".ToLowerInvariant()) || ("MICROPAY".Equals(AppLogic.ro_PMMicropay, StringComparison.InvariantCultureIgnoreCase) && AppLogic.MicropayIsEnabled());
 		}
 
@@ -574,6 +575,8 @@ namespace AspDotNetStorefrontAdmin
 				temp += ", Check By Mail";
 			if(cbxCOD.Checked)
 				temp += ", C.O.D.";
+			if(cbxECheck.Checked)
+				temp += ", eCheck";
 			if(cbxMicroPay.Checked)
 				temp += ", MICROPAY";
 
