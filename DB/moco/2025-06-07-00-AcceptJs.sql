@@ -438,3 +438,15 @@ BEGIN
 	SET Description = 'By clicking the button below, I authorize (!AppConfig Name=''storename''!) to charge this account for the checkout amount.'
 	WHERE Name = 'AcceptJsECheckFormAuthorizationText'
 END
+
+IF NOT EXISTS(SELECT NULL FROM Topic WHERE Name = 'AcceptJsCCFormInfo')
+BEGIN
+	INSERT INTO Topic(Name, Title, SETitle, SEDescription, SEKeywords, ShowInSiteMap, SkinID, HTMLOk, StoreID, CreatedOn, Published, IsFrequent, Description)
+	VALUES('AcceptJsCCFormInfo', 'AcceptJsCCFormInfo', NULL, NULL, NULL, 0, 0, 1, 0, GETDATE(), 1, 1, '  Clicking the button below will open a payment form for you to securely add your credit card details.  ')
+END
+ELSE
+BEGIN
+    UPDATE Topic
+	SET Description = '  Clicking the button below will open a payment form for you to securely add your credit card details.  '
+	WHERE Name = 'AcceptJsCCFormInfo'
+END
