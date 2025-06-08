@@ -223,6 +223,7 @@
     <Compile Include="fts.cs" />
     <Compile Include="Caching\ObjectCaching\ObjectProvider\ICachedShippingMethodCollectionProvider.cs" />
     <Compile Include="Caching\ObjectCaching\ObjectProvider\ICachedShoppingCartProvider.cs" />
+    <Compile Include="PageTypeAttribute.cs" />
     <Compile Include="PageTypes.cs" />
     <Compile Include="Payment\Wallet\IWalletProvider.cs" />
     <Compile Include="Prescription.cs" />
