@@ -31,6 +31,17 @@ namespace AspDotNetStorefrontGateways.Processors
 			CachedShoppingCartProvider = DependencyResolver.Current.GetService<ICachedShoppingCartProvider>();
 		}
 
+		public Boolean IsCimEnabled
+		{
+			get
+			{
+				return AppLogic.AppConfig("PaymentGateway").ToLower() == Gateway.ro_GWACCEPTJS.ToLower()
+					&& AppLogic.AppConfigBool("AUTHORIZENET_Cim_Enabled")
+					&& !String.IsNullOrEmpty(AppLogic.AppConfig("AUTHORIZENET_X_Login"))
+					&& !String.IsNullOrEmpty(AppLogic.AppConfig("AUTHORIZENET_X_Tran_Key"));
+			}
+		}
+
 		public override string ProcessECheck(
 			int orderNumber,
 			int customerId,

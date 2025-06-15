@@ -290,7 +290,7 @@ namespace AspDotNetStorefront.Application
 				.As<IPaymentMethodInfoProvider>();
 
 			builder
-				.Register(c => new AuthorizeNetWalletProvider())
+				.Register(c => new AcceptJsWalletProvider())
 				.As<IWalletProvider>();
 
 			builder

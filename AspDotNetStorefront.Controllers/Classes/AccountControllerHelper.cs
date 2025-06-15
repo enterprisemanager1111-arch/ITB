@@ -23,9 +23,6 @@ namespace AspDotNetStorefront.Classes
 		public AccountControllerHelper(AccountSettings settings)
 		{
 			Settings = settings;
-
-
-
 		}
 
 		public string GetQueryStringErrorMessage(int? errorMsgQueryStringValue)
@@ -328,7 +325,7 @@ namespace AspDotNetStorefront.Classes
 						? AppLogic.GetString("account.aspx.70")
 						: null,
 				showRecurringOrders: ShoppingCart.NumItems(customer.CustomerID, CartTypeEnum.RecurringCart) > 0,
-				showWallets: new AspDotNetStorefrontGateways.Processors.AuthorizeNet().IsCimEnabled,
+				showWallets: DependencyResolver.Current.GetService<AspDotNetStorefront.Payment.Wallet.IWalletProvider>().WalletsAreEnabled(),
 				customerLevel: customer.CustomerLevelID != 0
 					? customer.CustomerLevelName
 					: string.Empty,
