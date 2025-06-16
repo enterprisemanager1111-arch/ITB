@@ -2,7 +2,8 @@
 
 <h2>@Html.StringResource("acceptjs.creditcard.header")</h2>
 
-@using(Html.BeginForm(
+
+@using (Html.BeginForm(
 	actionName: ActionNames.AcceptJsCreditCard,
 	controllerName: ControllerNames.AcceptJs,
 	method: FormMethod.Post,
@@ -14,22 +15,59 @@
 	<input type="hidden" name="dataDescriptor" id="dataDescriptor" />
 	<input type="hidden" name="lastFour" id="lastFour" />
 	<input type="hidden" name="expirationDate" id="expirationDate" />
+	<input type="hidden" name="bin" id="bin" />
 
 	<div class="form-text">
 		@Html.Topic("AcceptJsCCFormInfo")
 	</div>
 
+	<div style="margin-top:10px; margin-bottom:10px;">
+		@if (Model.IsRecurringFound)
+		{
+			@Html.LabelFor(m => m.IsRecurringFound, new { @style = "font-weight: normal" })
+		}
+	</div>
+
 	<div>
-		<button 
-			type="button" 
-			data-billingAddressOptions='{"show":false, "required":false}' 
-			data-apiLoginId="@Model.ApiLoginId" 
-			data-clientKey="@Model.ClientKey"
-			data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")" 
-			data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")" 
-			data-responseHandler="HandleAcceptJsResponse"
-			class="btn btn-primary AcceptUI">@Html.StringResource("acceptjs.enterpaymentdetails")</button>
+		@if (Model.WalletsAreEnabled)
+		{
+			<div class="form-group">
+
+				@Html.CheckBoxFor(m => m.SaveToWallet, new
+				{
+					@class = "card-save-to-wallet",
+				})
+
+				@Html.LabelFor(m => m.SaveToWallet)
+
+				<span>
+					@Html.ValidationMessageFor(m => m.SaveToWallet)
+				</span>
+			</div>
+		}
+	</div>
+
+	<div>
+		<button type="button"
+				data-billingAddressOptions='{"show":false, "required":false}'
+				data-apiLoginId="@Model.ApiLoginId"
+				data-clientKey="@Model.ClientKey"
+				data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")"
+				data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")"
+				data-responseHandler="HandleAcceptJsResponse"
+				class="btn btn-primary AcceptUI">
+			@Html.StringResource("acceptjs.enterpaymentdetails")
+		</button>
 		<a href="@Url.Action(ActionNames.Index, ControllerNames.Checkout)" class="btn btn-default acceptjs-cancel">@Html.StringResource("Global.CancelButtonText")</a>
+	</div>
+
+
+}
+
+@if (Model.DisplayWalletCards)
+{
+	<div class="page-row">
+		@Html.Action(ActionNames.SelectWallet, ControllerNames.Wallet)
 	</div>
 }
 
@@ -46,6 +84,7 @@
 			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
 			$('#lastFour').val(response.encryptedCardData.cardNumber);
 			$('#expirationDate').val(response.encryptedCardData.expDate);
+			$("#bin").val(response.encryptedCardData.bin);
 			$('#acceptjs-card-form').submit();
 		}
 	}

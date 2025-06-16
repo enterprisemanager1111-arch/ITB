@@ -124,5 +124,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 			profileManager.DeletePaymentProfile(paymentProfileId);
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
 		}
+
+		public void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

@@ -4,6 +4,7 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
 namespace AspDotNetStorefront.Models
@@ -14,6 +15,20 @@ namespace AspDotNetStorefront.Models
 		public string ApiLoginId { get; }
 		public string ScriptUrlHostedForm { get; }
 		public string ScriptUrlOwnForm { get; }
+
+		public bool WalletsAreEnabled
+		{ get; set; }
+
+		public bool DisplayWalletCards
+		{ get; set; }
+
+		[Display(Name = "checkout.wallet.save")]
+		public bool SaveToWallet
+		{ get; set; }
+
+		[Display(Name = "You have recurring orders that require your credit card info to be kept on file. If you uncheck this box, we will be unable to continue processing your recurring orders without contacting you for payment information.")]
+		public bool IsRecurringFound
+		{ get; set; }
 
 		public AcceptJsViewModel(
 			string clientKey,
@@ -30,10 +45,15 @@ namespace AspDotNetStorefront.Models
 
 	public class AcceptJsCreditCardViewModel
 	{
+		public string Bin { get; set; }
 		public string LastFour { get; set; }
 		public string DataValue { get; set; }
 		public string DataDescriptor { get; set; }
 		public string ExpirationDate { get; set; }
+
+		[Display(Name = "checkout.wallet.save")]
+		public bool SaveToWallet
+		{ get; set; }
 	}
 
 	public class AcceptJsEcheckViewModel
