@@ -77,7 +77,6 @@ namespace AspDotNetStorefront.Controllers
 			{
 				if(WalletProvider.WalletsAreEnabled() && model.SaveToWallet)
 				{
-					//todo: create customer and payment profiles from token
 					WalletProvider.CreatePaymentProfileFromOpaqueData(
 						customer:customer,
 						billingAddress: customer.PrimaryBillingAddress,

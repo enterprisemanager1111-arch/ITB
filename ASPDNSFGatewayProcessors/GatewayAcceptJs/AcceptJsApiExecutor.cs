@@ -1,10 +1,32 @@
+using AspDotNetStorefrontGateways.Processors;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
+using AuthorizeNet.Api.Controllers.Bases;
 
 namespace GatewayAcceptJs
 {
 	public static class AcceptJsApiExecutor
 	{
+		static AcceptJsApiExecutor()
+		{
+			var config = new AcceptJsConfigurationProvider();
+
+			// Set up API credentials once
+			ApiOperationBase<ANetApiRequest, ANetApiResponse>.MerchantAuthentication =
+				new merchantAuthenticationType()
+				{
+					name = config.ActiveApiLoginId,
+					ItemElementName = ItemChoiceType.transactionKey,
+					Item = config.ActiveTransactionKey
+				};
+
+			// Specify whether we are in SANDBOX or PRODUCTION
+			ApiOperationBase<ANetApiRequest, ANetApiResponse>.RunEnvironment =
+				config.CimSandboxEnabled ?
+				AuthorizeNet.Environment.SANDBOX :
+				AuthorizeNet.Environment.PRODUCTION;
+		}
+
 		public static createCustomerProfileResponse CreateCustomerProfile(int customerId, string email, string profileDescription)
 		{
 			var customerProfile = AcceptJsServiceTools.CreateCustomerProfileType(customerId, email, profileDescription);
@@ -47,7 +69,7 @@ namespace GatewayAcceptJs
 
 			var request = new createCustomerPaymentProfileRequest
 			{
-				customerProfileId = profileId, 
+				customerProfileId = profileId,
 				paymentProfile = paymentProfile,
 				validationMode = validationModeEnum.none
 			};
@@ -87,3 +109,4 @@ namespace GatewayAcceptJs
 		}
 	}
 }
+

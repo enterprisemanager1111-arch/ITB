@@ -12,6 +12,26 @@ namespace AspDotNetStorefrontGateways.Processors
 		public readonly string SandboxApiTransactionKey;
 		public readonly string ActiveTransactionKey;
 		public readonly bool CimEnabled;
+		public readonly bool CimSandboxEnabled;
+
+		public AcceptJsConfigurationProvider()
+		{
+			ProductionApiLoginId = AppLogic.AppConfig("AcceptJs.Live.ApiLoginId");
+			SandboxApiLoginId = AppLogic.AppConfig("AcceptJs.Test.ApiLoginId");
+			ProductionTransactionKey = AppLogic.AppConfig("AcceptJs.Live.TransactionKey");
+			SandboxApiTransactionKey = AppLogic.AppConfig("AcceptJs.Test.TransactionKey");
+			CimEnabled = AppLogic.AppConfigBool("AcceptJs.CIM.Enabled");
+			CimSandboxEnabled = AppLogic.AppConfigBool("AcceptJs.CIM.UseSandbox");
+
+			ActiveApiLoginId = SandboxApiLoginId;
+			ActiveTransactionKey = SandboxApiTransactionKey;
+
+			if(AppLogic.AppConfigBool("UseLiveTransactions"))
+			{
+				ActiveApiLoginId = ProductionApiLoginId;
+				ActiveTransactionKey = ProductionTransactionKey;
+			}
+		}
 
 		public AcceptJsConfigurationProvider(AppConfigProvider appConfigProvider)
 		{
@@ -20,6 +40,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			ProductionTransactionKey = appConfigProvider.GetAppConfigValue("AcceptJs.Live.TransactionKey");
 			SandboxApiTransactionKey = appConfigProvider.GetAppConfigValue("AcceptJs.Test.TransactionKey");
 			CimEnabled = appConfigProvider.GetAppConfigValue<bool>("AcceptJs.CIM.Enabled");
+			CimSandboxEnabled = appConfigProvider.GetAppConfigValue<bool>("AcceptJs.CIM.UseSandbox");
 
 			ActiveApiLoginId = SandboxApiLoginId;
 			ActiveTransactionKey = SandboxApiTransactionKey;

@@ -438,6 +438,11 @@ BEGIN
 	WHERE Name = 'echeck.accounttype.required'
 END
 
+update StringResource
+set ConfigValue = 
+'<div style="font-size:18px;font-weight:bold;margin-top:20px;margin-bottom:10px">Or select a payment type from your wallet.</div>'
+where Name = 'checkout.wallet.instruction'
+
 
 IF NOT EXISTS(SELECT NULL FROM Topic WHERE Name = 'AcceptJsECheckFormInfo')
 BEGIN
