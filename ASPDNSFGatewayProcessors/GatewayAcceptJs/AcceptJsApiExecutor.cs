@@ -1,3 +1,5 @@
+using System;
+using AspDotNetStorefrontGateways;
 using AspDotNetStorefrontGateways.Processors;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
@@ -105,6 +107,30 @@ namespace GatewayAcceptJs
 			var controller = new deleteCustomerPaymentProfileController(request);
 			controller.Execute();
 
+			return controller.GetApiResponse();
+		}
+
+		public static createTransactionResponse ChargePaymentProfile(int orderNumber, int customerId, decimal orderTotal, string customerProfileId, string paymentProfileId, transactionTypeEnum transactionMode)
+		{
+			//create a customer payment profile
+			customerProfilePaymentType profileToCharge = new customerProfilePaymentType();
+			profileToCharge.customerProfileId = customerProfileId;
+			profileToCharge.paymentProfile = new paymentProfile { paymentProfileId = paymentProfileId };
+
+			var transactionRequest = new transactionRequestType
+			{
+				transactionType = transactionMode.ToString(),
+				amount = orderTotal,
+				profile = profileToCharge
+			};
+
+			var request = new createTransactionRequest { transactionRequest = transactionRequest };
+
+			// instantiate the collector that will call the service
+			var controller = new createTransactionController(request);
+			controller.Execute();
+
+			// get the response from the service (errors contained if any)
 			return controller.GetApiResponse();
 		}
 	}

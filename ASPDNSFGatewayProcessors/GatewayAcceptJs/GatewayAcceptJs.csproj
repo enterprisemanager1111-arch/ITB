@@ -89,6 +89,7 @@
     <Compile Include="AcceptJsApiExecutor.cs" />
     <Compile Include="AcceptJsCimResponse.cs" />
     <Compile Include="AcceptJsConfigurationProvider.cs" />
+    <Compile Include="AcceptJsDataUtility.cs" />
     <Compile Include="AcceptJsProfileManager.cs" />
     <Compile Include="AcceptJsServiceTools.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

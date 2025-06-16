@@ -14,6 +14,7 @@ using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefrontCore;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
+using GatewayAcceptJs;
 using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontGateways.Processors
@@ -49,6 +50,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			out string transactionResponse)
 		{
 			return AcceptJsProcessCardOrECheck(
+				orderNumber,
 				customerId,
 				orderTotal,
 				useLiveTransactions,
@@ -81,6 +83,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			out string transactionResponse)
 		{
 			return AcceptJsProcessCardOrECheck(
+				orderNumber,
 				customerId,
 				orderTotal,
 				useLiveTransactions,
@@ -94,6 +97,7 @@ namespace AspDotNetStorefrontGateways.Processors
 		}
 
 		string AcceptJsProcessCardOrECheck(
+			int orderNumber,
 			int customerId,
 			decimal orderTotal,
 			bool useLiveTransactions,
@@ -116,6 +120,56 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			//We don't display the address form in the lightbox, so use the billing address the customer entered onsite
 			var customer = new AspDotNetStorefrontCore.Customer(customerId);
+
+			var config = new AcceptJsConfigurationProvider();
+
+			// Switch to CIM if enabled
+			if(config.IsCimEnabled && !String.IsNullOrEmpty(customer.ThisCustomerSession["ActivePaymentProfileId"]))
+			{
+				string result = "ERROR";
+				Int64 profileId = Int64.Parse(customer.ThisCustomerSession["ActivePaymentProfileId"]);
+				string customerProfileId = AcceptJsDataUtility.GetProfileId(customerId).ToString();
+
+				var profileChargeResponse = GatewayAcceptJs.AcceptJsApiExecutor.ChargePaymentProfile(
+						orderNumber, 
+						customerId, 
+						orderTotal,
+						customerProfileId,
+						profileId.ToString(),
+						transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction
+				);
+
+				if(profileChargeResponse.messages.resultCode == messageTypeEnum.Ok)
+				{
+					customer.ThisCustomerSession["ActivePaymentProfileId"] = string.Empty;
+
+					if(profileChargeResponse.transactionResponse.messages != null)
+					{
+						authorizationTransId = profileChargeResponse.transactionResponse.transId;
+						avsResult = profileChargeResponse.transactionResponse.avsResultCode;
+						authorizationResult = profileChargeResponse.transactionResponse.messages[0].description;
+						authorizationCode = profileChargeResponse.transactionResponse.authCode;
+						transactionCommandOut = string.Empty;
+						transactionResponse = string.Empty;
+						result = AppLogic.ro_OK;
+					}
+					else
+					{
+						result = "ERROR";
+						if(profileChargeResponse.transactionResponse.errors != null)
+						{
+							result = profileChargeResponse.transactionResponse.errors[0].errorText;
+						}
+
+						if(string.IsNullOrEmpty(result))
+							result = "There was an error processing your payment. Please try again, choose a different payment method, or contact customer support.";
+					}
+				}
+				
+				return result;
+			}
+
+
 			var acceptJsBillingAddress = new customerAddressType
 			{
 				firstName = customer.FirstName
