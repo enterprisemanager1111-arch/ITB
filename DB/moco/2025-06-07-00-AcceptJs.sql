@@ -129,6 +129,31 @@ BEGIN
 END
 
 
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'AcceptJs.CIM.Enabled')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'AcceptJs.CIM.Enabled', 'if true then enables customers to create wallets', 'true', 'boolean', NULL, 'Gateway', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = 'true'
+	WHERE Name = 'AcceptJs.CIM.Enabled'
+END
+
+
+IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'AcceptJs.CIM.UseSandbox')
+BEGIN
+	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
+	VALUES(0, 'AcceptJs.CIM.UseSandbox', '', 'true', 'boolean', NULL, 'Gateway', 0, 0, GETDATE())
+END
+ELSE
+BEGIN
+	UPDATE AppConfig
+	SET ConfigValue = 'true'
+	WHERE Name = 'AcceptJs.CIM.UseSandbox'
+END
+
 IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'acceptjs.creditcard.header')
 BEGIN
 	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)

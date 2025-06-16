@@ -24,22 +24,13 @@ namespace AspDotNetStorefrontGateways.Processors
 
 		readonly AppConfigProvider AppConfigProvider;
 		readonly ICachedShoppingCartProvider CachedShoppingCartProvider;
+		readonly AcceptJsConfigurationProvider AcceptJsConfigurationProvider;
 
 		public AcceptJs()
 		{
 			AppConfigProvider = DependencyResolver.Current.GetService<AppConfigProvider>();
 			CachedShoppingCartProvider = DependencyResolver.Current.GetService<ICachedShoppingCartProvider>();
-		}
-
-		public Boolean IsCimEnabled
-		{
-			get
-			{
-				return AppLogic.AppConfig("PaymentGateway").ToLower() == Gateway.ro_GWACCEPTJS.ToLower()
-					&& AppLogic.AppConfigBool("AUTHORIZENET_Cim_Enabled")
-					&& !String.IsNullOrEmpty(AppLogic.AppConfig("AUTHORIZENET_X_Login"))
-					&& !String.IsNullOrEmpty(AppLogic.AppConfig("AUTHORIZENET_X_Tran_Key"));
-			}
+			AcceptJsConfigurationProvider = new AcceptJsConfigurationProvider(AppConfigProvider);
 		}
 
 		public override string ProcessECheck(
@@ -194,7 +185,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var request = new createTransactionRequest
 			{
 				transactionRequest = transactionRequest,
-				merchantAuthentication = GetMerchantAuthentication(useLiveTransactions)
+				merchantAuthentication = GetMerchantAuthentication()
 			};
 
 			transactionCommandOut = JsonConvert.SerializeObject(request);
@@ -250,7 +241,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var request = new createTransactionRequest
 			{
 				transactionRequest = transactionRequest,
-				merchantAuthentication = GetMerchantAuthentication(useLiveTransactions)
+				merchantAuthentication = GetMerchantAuthentication()
 			};
 
 			//Save the command we're sending
@@ -301,7 +292,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var request = new createTransactionRequest
 			{
 				transactionRequest = transactionRequest,
-				merchantAuthentication = GetMerchantAuthentication(useLiveTransactions)
+				merchantAuthentication = GetMerchantAuthentication()
 			};
 
 			//Save the command we're sending
@@ -365,7 +356,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var request = new createTransactionRequest
 			{
 				transactionRequest = transactionRequest,
-				merchantAuthentication = GetMerchantAuthentication(useLiveTransactions)
+				merchantAuthentication = GetMerchantAuthentication()
 			};
 
 			//Save the command we're sending
@@ -418,17 +409,13 @@ namespace AspDotNetStorefrontGateways.Processors
 				: AuthorizeNet.Environment.SANDBOX;
 		}
 
-		merchantAuthenticationType GetMerchantAuthentication(bool liveMode)
+		merchantAuthenticationType GetMerchantAuthentication()
 		{
 			return new merchantAuthenticationType()
 			{
-				name = liveMode
-					? AppConfigProvider.GetAppConfigValue("AcceptJs.Live.ApiLoginId")
-					: AppConfigProvider.GetAppConfigValue("AcceptJs.Test.ApiLoginId"),
+				name = AcceptJsConfigurationProvider.ActiveApiLoginId,
 				ItemElementName = ItemChoiceType.transactionKey,
-				Item = liveMode
-					? AppConfigProvider.GetAppConfigValue("AcceptJs.Live.TransactionKey")
-					: AppConfigProvider.GetAppConfigValue("AcceptJs.Test.TransactionKey"),
+				Item = AcceptJsConfigurationProvider.ActiveTransactionKey
 			};
 		}
 	}

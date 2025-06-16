@@ -86,6 +86,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AcceptJs.cs" />
+    <Compile Include="AcceptJsApiExecutor.cs" />
+    <Compile Include="AcceptJsCimResponse.cs" />
+    <Compile Include="AcceptJsConfigurationProvider.cs" />
+    <Compile Include="AcceptJsProfileManager.cs" />
+    <Compile Include="AcceptJsServiceTools.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

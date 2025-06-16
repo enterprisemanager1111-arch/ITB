@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web.Mvc;
 using AspDotNetStorefrontCore;
+using GatewayAcceptJs;
 using GatewayAuthorizeNet;
-using GatewayAuthorizeNet.AuthorizeNetApi;
 
 namespace AspDotNetStorefront.Payment.Wallet
 {
@@ -11,7 +12,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 	{
 		public bool WalletsAreEnabled()
 		{
-			return new AspDotNetStorefrontGateways.Processors.AcceptJs().IsCimEnabled;
+			var AppConfigProvider = DependencyResolver.Current.GetService<AppConfigProvider>();
+			return new AspDotNetStorefrontGateways.Processors.AcceptJsConfigurationProvider(AppConfigProvider).IsCimEnabled;
 		}
 
 		public long GetProfileId(Customer customer)
@@ -45,7 +47,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 		public long CreateProfile(Customer customer)
 		{
 			string errorMessage;
-			var profileManager = ProfileManager.CreateProfile(
+			var profileManager = AcceptJsProfileManager.CreateProfile(
 					customerId: customer.CustomerID,
 					email: customer.EMail,
 					errorMessage: out errorMessage);
@@ -53,9 +55,16 @@ namespace AspDotNetStorefront.Payment.Wallet
 			if(!string.IsNullOrEmpty(errorMessage))
 				throw new WalletException(errorMessage);
 
-			DataUtility.SaveProfileId(customer.CustomerID, profileManager.ProfileId);
+			//profile ids are actually strings, but aspdnsf is using longs
+			long profileId = 0;
+			if(!long.TryParse(profileManager.ProfileId, out profileId))
+			{
+				throw new WalletException($"Could Not Save ProfileId: [{profileManager.ProfileId}]");
+			}
 
-			return profileManager.ProfileId;
+			DataUtility.SaveProfileId(customer.CustomerID, profileId);
+
+			return profileId;
 		}
 
 		public void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
@@ -64,27 +73,13 @@ namespace AspDotNetStorefront.Payment.Wallet
 			if(profileId == 0)
 				profileId = CreateProfile(customer);
 
-			var profileManager = new ProfileManager(
+			var profileManager = new AcceptJsProfileManager(
 				customerId: customer.CustomerID,
 				email: customer.EMail,
-				profileId: profileId);
-
-			var address = new CustomerAddressType
-			{
-				address = billingAddress.Address1,
-				city = billingAddress.City,
-				company = billingAddress.Company,
-				country = billingAddress.Country,
-				faxNumber = billingAddress.Fax,
-				firstName = billingAddress.FirstName,
-				lastName = billingAddress.LastName,
-				phoneNumber = billingAddress.Phone,
-				state = billingAddress.State,
-				zip = billingAddress.Zip
-			};
+				profileId: profileId.ToString());			
 
 			var paymentProfile = profileManager.CreatePaymentProfile(
-				address: address, 
+				address: billingAddress, 
 				dataDescriptor: dataDescriptor, 
 				dataValue: dataValue
 			);
@@ -98,7 +93,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
 				addressId: billingAddress.AddressID,
-				paymentProfileId: paymentProfile.PaymentProfileId,
+				paymentProfileId: paymentProfile.PaymentProfileIdLong,
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
 				cardType: string.IsNullOrWhiteSpace(cardTypeDetected) ? string.Empty : cardTypeDetected);
@@ -106,61 +101,22 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		public void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate)
 		{
-			var profileId = GetProfileId(customer);
-			if(profileId == 0)
-				profileId = CreateProfile(customer);
-
-			var profileManager = new ProfileManager(
-				customerId: customer.CustomerID,
-				email: customer.EMail,
-				profileId: profileId);
-
-			var address = new CustomerAddressType
-			{
-				address = billingAddress.Address1,
-				city = billingAddress.City,
-				company = billingAddress.Company,
-				country = billingAddress.Country,
-				faxNumber = billingAddress.Fax,
-				firstName = billingAddress.FirstName,
-				lastName = billingAddress.LastName,
-				phoneNumber = billingAddress.Phone,
-				state = billingAddress.State,
-				zip = billingAddress.Zip
-			};
-
-			var paymentProfile = profileManager.CreatePaymentProfile(
-				address: address,
-				creditCardNumber: number,
-				cardCode: cvv,
-				expMonth: expirationDate.Month,
-				expYear: expirationDate.Year);
-
-			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
-				throw new WalletException(paymentProfile.ErrorMessage);
-
-			DataUtility.SavePaymentProfile(
-				customerid: customer.CustomerID,
-				addressId: billingAddress.AddressID,
-				paymentProfileId: paymentProfile.PaymentProfileId,
-				expirationMonth: expirationDate.Month.ToString(),
-				expirationYear: expirationDate.Year.ToString(),
-				cardType: cardType);
+			throw new NotImplementedException();
 		}
 
 		public void DeletePaymentProfile(Customer customer, long paymentProfileId)
 		{
 			var profileId = GetProfileId(customer);
 
-			var profileManager = new ProfileManager(
+			var profileManager = new AcceptJsProfileManager(
 				customerId: customer.CustomerID,
 				email: customer.EMail,
-				profileId: profileId);
+				profileId: profileId.ToString());
 
 			if(profileManager == null)
 				return;
 
-			profileManager.DeletePaymentProfile(paymentProfileId);
+			profileManager.DeletePaymentProfile(paymentProfileId.ToString());
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
 		}
 	}
