@@ -106,7 +106,12 @@ namespace AspDotNetStorefront.Controllers
 					eCheck: checkoutContext.ECheck,
 					payPalExpress: checkoutContext.PayPalExpress,
 					purchaseOrder: checkoutContext.PurchaseOrder,
-					acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+					acceptJsDetailsCreditCard: new AcceptJsDetailsCreditCard(
+					dataValue: string.Empty,
+					dataDescriptor: string.Empty,
+					lastFour: string.Empty,
+					expirationMonth: paymentProfile.ExpirationMonth,
+					expirationYear: paymentProfile.ExpirationYear),
 					acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 					braintree: checkoutContext.Braintree,
 					amazonPayments: null,
