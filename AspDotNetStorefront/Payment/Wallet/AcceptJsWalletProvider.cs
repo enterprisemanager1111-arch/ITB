@@ -55,16 +55,9 @@ namespace AspDotNetStorefront.Payment.Wallet
 			if(!string.IsNullOrEmpty(errorMessage))
 				throw new WalletException(errorMessage);
 
-			//profile ids are actually strings, but aspdnsf is using longs
-			long profileId = 0;
-			if(!long.TryParse(profileManager.ProfileId, out profileId))
-			{
-				throw new WalletException($"Could Not Save ProfileId: [{profileManager.ProfileId}]");
-			}
+			DataUtility.SaveProfileId(customer.CustomerID, profileManager.ProfileIdLong);
 
-			DataUtility.SaveProfileId(customer.CustomerID, profileId);
-
-			return profileId;
+			return profileManager.ProfileIdLong;
 		}
 
 		public void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
