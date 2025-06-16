@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AspDotNetStorefrontCore;
-using AspDotNetStorefrontGateways.Processors;
 using GatewayAuthorizeNet;
 using GatewayAuthorizeNet.AuthorizeNetApi;
 
@@ -12,7 +11,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 	{
 		public bool WalletsAreEnabled()
 		{
-			return new AuthorizeNet().IsCimEnabled;
+			return new AspDotNetStorefrontGateways.Processors.AcceptJs().IsCimEnabled;
 		}
 
 		public long GetProfileId(Customer customer)
@@ -38,7 +37,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		public IEnumerable<PaymentProfile> GetPaymentProfiles(Customer customer)
 		{
-			return GatewayAuthorizeNet.DataUtility
+			return DataUtility
 				.GetPaymentProfiles(customer.CustomerID, customer.EMail)
 				.Select(paymentProfileWrapper => GetPaymentProfile(customer, paymentProfileWrapper.ProfileId));
 		}
@@ -57,6 +56,52 @@ namespace AspDotNetStorefront.Payment.Wallet
 			DataUtility.SaveProfileId(customer.CustomerID, profileManager.ProfileId);
 
 			return profileManager.ProfileId;
+		}
+
+		public void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
+		{
+			var profileId = GetProfileId(customer);
+			if(profileId == 0)
+				profileId = CreateProfile(customer);
+
+			var profileManager = new ProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId);
+
+			var address = new CustomerAddressType
+			{
+				address = billingAddress.Address1,
+				city = billingAddress.City,
+				company = billingAddress.Company,
+				country = billingAddress.Country,
+				faxNumber = billingAddress.Fax,
+				firstName = billingAddress.FirstName,
+				lastName = billingAddress.LastName,
+				phoneNumber = billingAddress.Phone,
+				state = billingAddress.State,
+				zip = billingAddress.Zip
+			};
+
+			var paymentProfile = profileManager.CreatePaymentProfile(
+				address: address, 
+				dataDescriptor: dataDescriptor, 
+				dataValue: dataValue
+			);
+
+			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
+				throw new WalletException(paymentProfile.ErrorMessage);
+
+			//cardType is the first 6 digits of bin which is enough to get type
+			string cardTypeDetected = ProcessTools.DetectCreditCardType(cardType);
+			
+			DataUtility.SavePaymentProfile(
+				customerid: customer.CustomerID,
+				addressId: billingAddress.AddressID,
+				paymentProfileId: paymentProfile.PaymentProfileId,
+				expirationMonth: expirationDate.Month.ToString(),
+				expirationYear: expirationDate.Year.ToString(),
+				cardType: string.IsNullOrWhiteSpace(cardTypeDetected) ? string.Empty : cardTypeDetected);
 		}
 
 		public void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate)

@@ -98,6 +98,25 @@ namespace GatewayAuthorizeNet
 			return response.resultCode == MessageTypeEnum.Ok;
 		}
 
+		public CIMResponse CreatePaymentProfile(CustomerAddressType address, string dataDescriptor, string dataValue)
+		{
+			var serviceCtx = new ServiceProcessContext();
+			var paymentType = ServiceTools.CreatePaymentType(dataDescriptor, dataValue);
+			var paymentProfileType = ServiceTools.CreatePaymentProfileType(address, paymentType);
+
+			var response = serviceCtx.Service.CreateCustomerPaymentProfile(serviceCtx.MerchantAuthenticationType, this.ProfileId, paymentProfileType, ValidationModeEnum.none);
+
+			var retResponse = ServiceTools.ParseDirectResponse(response.validationDirectResponse);
+			if(response.resultCode == MessageTypeEnum.Error)
+			{
+				retResponse.ErrorMessage = response.messages[0].text;
+				retResponse.ErrorCode = response.messages[0].code;
+				retResponse.Success = false;
+			}
+			retResponse.PaymentProfileId = response.customerPaymentProfileId;
+			return retResponse;
+		}
+
 		public CIMResponse CreatePaymentProfile(CustomerAddressType address, string creditCardNumber, string cardCode, Int32 expMonth, Int32 expYear)
 		{
 			var serviceCtx = new ServiceProcessContext();

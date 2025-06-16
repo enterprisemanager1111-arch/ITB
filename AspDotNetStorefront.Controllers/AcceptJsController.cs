@@ -4,10 +4,13 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
+using System;
+using System.Linq;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
+using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 
@@ -16,10 +19,14 @@ namespace AspDotNetStorefront.Controllers
 	public class AcceptJsController : Controller
 	{
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
+		readonly IWalletProvider WalletProvider;
 
-		public AcceptJsController(IPersistedCheckoutContextProvider persistedCheckoutContextProvider)
+		public AcceptJsController(
+			IPersistedCheckoutContextProvider persistedCheckoutContextProvider, 
+			IWalletProvider walletProvider)
 		{
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
+			WalletProvider = walletProvider;
 		}
 
 		[HttpPost]
@@ -66,8 +73,30 @@ namespace AspDotNetStorefront.Controllers
 
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMCreditCard);
 
+			try
+			{
+				if(WalletProvider.WalletsAreEnabled() && model.SaveToWallet)
+				{
+					//todo: create customer and payment profiles from token
+					WalletProvider.CreatePaymentProfileFromOpaqueData(
+						customer:customer,
+						billingAddress: customer.PrimaryBillingAddress,
+						dataDescriptor: model.DataDescriptor,
+						dataValue: model.DataValue,
+						cardType: model.Bin,
+						expirationDate: ParseMonthYearString(model.ExpirationDate).Value
+					);
+				}
+					
+			}
+			catch(WalletException walletException)
+			{
+				ModelState.AddModelError("SaveToWallet", walletException.Message);
+				return RedirectToAction(ActionNames.CreditCard, ControllerNames.CheckoutCreditCard);
+			}
+
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
-		}
+		}		
 
 		[HttpPost]
 		[ExportModelStateToTempData]
@@ -110,6 +139,50 @@ namespace AspDotNetStorefront.Controllers
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMECheck);
 
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
+		}
+
+		/// <summary>
+		/// Converts a mm/yy formatted string to a DateTime?
+		/// </summary>
+		/// <param name="monthYear">A string formatted as mm/yy or mm/yyyy</param>
+		/// <returns>A DateTime if the value could be parsed, or null otherwise</returns>
+		DateTime? ParseMonthYearString(string monthYear)
+		{
+			if(string.IsNullOrEmpty(monthYear))
+				return null;
+
+			var splitValues = monthYear
+				.Split(
+					new[] { '/', '-' },
+					StringSplitOptions.RemoveEmptyEntries)
+				.Select(value => value.Trim())
+				.ToArray();
+
+			if(splitValues.Length != 2)
+				return null;
+
+			int month;
+			if(!int.TryParse(splitValues[0], out month))
+				return null;
+
+			int year;
+			if(!int.TryParse(splitValues[1], out year))
+				return null;
+
+			// If it's a two digit year, assume it's this century.
+			// Probable Y2.1K bug.
+			var yearOffset = year < 100
+				? 2000
+				: 0;
+
+			try
+			{
+				return new DateTime(yearOffset + year, month, 1);
+			}
+			catch
+			{
+				return null;
+			}
 		}
 	}
 }

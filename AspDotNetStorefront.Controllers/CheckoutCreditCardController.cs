@@ -100,6 +100,36 @@ namespace AspDotNetStorefront.Controllers
 						? AppLogic.AppConfig("AcceptJs.Form.Own.Live.Url")
 						: AppLogic.AppConfig("AcceptJs.Form.Own.Test.Url"));
 
+				var walletsAreEnabled = customer.IsRegistered && WalletProvider.WalletsAreEnabled();
+				var displayWalletCards = walletsAreEnabled && WalletProvider.GetPaymentProfiles(customer).Any();
+
+				var qualifies = false;
+				var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+				foreach(var item in cart.CartItems)
+				{
+					if(item.VariantID != 0)
+					{
+						var RecurringIntervalType = DB.GetSqlN(@"
+                        SELECT RecurringIntervalType as N
+                        FROM ShoppingCart
+                        WHERE ShoppingCartRecID = @ShoppingCartRecID",
+							  new SqlParameter("ShoppingCartRecID", item.ShoppingCartRecordID));
+						var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+							 new SqlParameter("VariantId", item.VariantID));
+						if(RecurringCount != 0 && RecurringIntervalType > 1)
+						{
+							qualifies = true;
+						}
+					}
+				}
+
+				acceptJsModel.WalletsAreEnabled = walletsAreEnabled;
+				acceptJsModel.DisplayWalletCards = displayWalletCards;
+				acceptJsModel.IsRecurringFound = qualifies;
+				acceptJsModel.SaveToWallet = qualifies;
 
 				return View(ViewNames.AcceptJsCreditCard, acceptJsModel);
 			}
@@ -358,7 +388,9 @@ namespace AspDotNetStorefront.Controllers
 				expirationDate = null,
 				startDate = null,
 				cvv = null;
+
 			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+			
 			var qualifies = false;
 			foreach (var item in cart.CartItems)
             {
@@ -380,6 +412,7 @@ namespace AspDotNetStorefront.Controllers
 					}
 				}
 			}
+
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 			if(checkoutContext.CreditCard != null)
 			{
