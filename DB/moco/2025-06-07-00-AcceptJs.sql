@@ -16,12 +16,12 @@ END
 IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'AcceptJs.Test.ApiLoginId')
 BEGIN
 	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
-	VALUES(0, 'AcceptJs.Test.ApiLoginId', 'Test Accept.js API login ID provided by A.Net', '', 'string', NULL, 'Gateway', 0, 0, GETDATE())
+	VALUES(0, 'AcceptJs.Test.ApiLoginId', 'Test Accept.js API login ID provided by A.Net', '5EH3UMTd5jT', 'string', NULL, 'Gateway', 0, 0, GETDATE())
 END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = '5EH3UMTd5jT'
 	WHERE Name = 'AcceptJs.Test.ApiLoginId'
 END
 
@@ -42,12 +42,12 @@ END
 IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'AcceptJs.Test.TransactionKey')
 BEGIN
 	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
-	VALUES(0, 'AcceptJs.Test.TransactionKey', 'Test Accept.js transaction key provided by A.Net', '', 'string', NULL, 'Gateway', 0, 0, GETDATE())
+	VALUES(0, 'AcceptJs.Test.TransactionKey', 'Test Accept.js transaction key provided by A.Net', '2t9j5DkMD35N4Q2c', 'string', NULL, 'Gateway', 0, 0, GETDATE())
 END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = '2t9j5DkMD35N4Q2c'
 	WHERE Name = 'AcceptJs.Test.TransactionKey'
 END
 
@@ -68,12 +68,12 @@ END
 IF NOT EXISTS(SELECT NULL FROM AppConfig WHERE NAME = 'AcceptJs.Test.ClientKey')
 BEGIN
 	INSERT INTO AppConfig(StoreID, Name, Description, ConfigValue, ValueType, AllowableValues, GroupName, SuperOnly, Hidden, CreatedOn)
-	VALUES(0, 'AcceptJs.Test.ClientKey', 'Test Accept.js client key provided by A.Net', '', 'string', NULL, 'Gateway', 0, 0, GETDATE())
+	VALUES(0, 'AcceptJs.Test.ClientKey', 'Test Accept.js client key provided by A.Net', '5uJw8vB665upG626Td7vzby735KAPjV7rMGck3sdTe6x9ZpZ7vM6P8qGHfgRBJTL', 'string', NULL, 'Gateway', 0, 0, GETDATE())
 END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = '5uJw8vB665upG626Td7vzby735KAPjV7rMGck3sdTe6x9ZpZ7vM6P8qGHfgRBJTL'
 	WHERE Name = 'AcceptJs.Test.ClientKey'
 END
 
@@ -86,7 +86,7 @@ END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = 'https://js.authorize.net/v3/AcceptUI.js'
 	WHERE Name = 'AcceptJs.Form.Hosted.Live.Url'
 END
 
@@ -98,7 +98,7 @@ END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = 'https://jstest.authorize.net/v3/AcceptUI.js'
 	WHERE Name = 'AcceptJs.Form.Hosted.Test.Url'
 END
 
@@ -111,7 +111,7 @@ END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = 'https://js.authorize.net/v1/Accept.js'
 	WHERE Name = 'AcceptJs.Form.Own.Live.Url'
 END
 
@@ -124,7 +124,7 @@ END
 ELSE
 BEGIN
 	UPDATE AppConfig
-	SET ConfigValue = ''
+	SET ConfigValue = 'https://jstest.authorize.net/v1/Accept.js'
 	WHERE Name = 'AcceptJs.Form.Own.Test.Url'
 END
 

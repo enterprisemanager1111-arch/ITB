@@ -233,6 +233,11 @@ namespace AspDotNetStorefront.Application
 					persistedCheckoutContextProvider: c.Resolve<IPersistedCheckoutContextProvider>()))
 				.As<IAppliedPaymentMethodCleanup>();
 
+			builder
+				.Register(c => new AcceptJsAppliedPaymentMethodCleanup(
+					persistedCheckoutContextProvider: c.Resolve<IPersistedCheckoutContextProvider>()))
+				.As<IAppliedPaymentMethodCleanup>();
+
 			#endregion
 
 			builder

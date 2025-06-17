@@ -60,7 +60,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			return profileManager.ProfileIdLong;
 		}
 
-		public void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
+		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
 		{
 			var profileId = GetProfileId(customer);
 			if(profileId == 0)
@@ -90,6 +90,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
 				cardType: string.IsNullOrWhiteSpace(cardTypeDetected) ? string.Empty : cardTypeDetected);
+
+			return paymentProfile.PaymentProfileId;
 		}
 
 		public void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate)
@@ -111,6 +113,21 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 			profileManager.DeletePaymentProfile(paymentProfileId.ToString());
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
+		}
+
+		public string CreateHostedPaymentPageToken(Customer customer)
+		{
+			var profileId = GetProfileId(customer);
+
+			var profileManager = new AcceptJsProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId.ToString());
+
+			if(profileManager == null)
+				return string.Empty;
+
+			return profileManager.GetHostedProfilePageToken(profileId.ToString());
 		}
 	}
 }

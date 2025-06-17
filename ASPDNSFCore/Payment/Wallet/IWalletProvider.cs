@@ -24,9 +24,11 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate);
 
-		void CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate);
+		string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate);
 
 		void DeletePaymentProfile(Customer customer, long paymentProfileId);
+
+		string CreateHostedPaymentPageToken(Customer customer);
 
 	}
 

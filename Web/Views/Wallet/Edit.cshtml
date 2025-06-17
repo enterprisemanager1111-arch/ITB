@@ -1,6 +1,6 @@
 ﻿@model WalletEditViewModel
 
-@using(Html.BeginForm())
+@using (Html.BeginForm())
 {
 	@Html.HiddenFor(m => m.PaymentProfileId)
 
@@ -33,3 +33,9 @@
 		</div>
 	</div>
 }
+
+
+<iframe src='@(Model.HostedPageUrl)'
+		width='100%'
+		height='650px'
+		frameborder='0'></iframe>

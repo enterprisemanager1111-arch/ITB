@@ -124,10 +124,13 @@ namespace AspDotNetStorefrontGateways.Processors
 			var config = new AcceptJsConfigurationProvider();
 
 			// Switch to CIM if enabled
-			if(config.IsCimEnabled && !String.IsNullOrEmpty(customer.ThisCustomerSession["ActivePaymentProfileId"]))
+			if(config.IsCimEnabled && !String.IsNullOrEmpty(customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId]))
 			{
+				string app = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
+				SysLog.LogMessage("ChargeCIM", $"[ActivePaymentProfileID::[{app}]]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
 				string result = "ERROR";
-				Int64 profileId = Int64.Parse(customer.ThisCustomerSession["ActivePaymentProfileId"]);
+				string paymentProfileId = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
 				string customerProfileId = AcceptJsDataUtility.GetProfileId(customerId).ToString();
 
 				var profileChargeResponse = GatewayAcceptJs.AcceptJsApiExecutor.ChargePaymentProfile(
@@ -135,13 +138,15 @@ namespace AspDotNetStorefrontGateways.Processors
 						customerId, 
 						orderTotal,
 						customerProfileId,
-						profileId.ToString(),
+						paymentProfileId,
 						transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction
 				);
 
 				if(profileChargeResponse.messages.resultCode == messageTypeEnum.Ok)
 				{
-					customer.ThisCustomerSession["ActivePaymentProfileId"] = string.Empty;
+					customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
+					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
+					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
 
 					if(profileChargeResponse.transactionResponse.messages != null)
 					{
@@ -158,6 +163,8 @@ namespace AspDotNetStorefrontGateways.Processors
 						result = "ERROR";
 						if(profileChargeResponse.transactionResponse.errors != null)
 						{
+							string rawResponse = JsonConvert.SerializeObject(profileChargeResponse);
+							SysLog.LogMessage("RawProfileChargeResponse", rawResponse, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 							result = profileChargeResponse.transactionResponse.errors[0].errorText;
 						}
 
@@ -244,6 +251,8 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			transactionCommandOut = JsonConvert.SerializeObject(request);
 
+			SysLog.LogMessage("TransactionCommandOut", transactionCommandOut, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
 			var controller = new createTransactionController(request);
 			controller.Execute(
 				GetRunEnvironment(useLiveTransactions));
@@ -254,6 +263,8 @@ namespace AspDotNetStorefrontGateways.Processors
 				return "NO RESPONSE FROM GATEWAY!";
 
 			transactionResponse = JsonConvert.SerializeObject(response);
+
+			SysLog.LogMessage("TransactionCommandIn", transactionResponse, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
 			if(response.messages.resultCode != messageTypeEnum.Ok)
 				return response.transactionResponse?.errors?[0].errorText
@@ -267,6 +278,10 @@ namespace AspDotNetStorefrontGateways.Processors
 			authorizationResult = response.transactionResponse.messages[0].description;
 			authorizationTransId = response.transactionResponse.transId;
 			avsResult = response.transactionResponse.avsResultCode;
+
+			customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
+			customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
+			customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
 
 			return AppLogic.ro_OK;
 		}

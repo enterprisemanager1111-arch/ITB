@@ -86,6 +86,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AddressHeaderProvider.cs" />
+    <Compile Include="AppliedPaymentMethodCleanup\AcceptJsAppliedPaymentMethodCleanup.cs" />
     <Compile Include="AppliedPaymentMethodCleanup\AmazonAppliedPaymentMethodCleanup.cs" />
     <Compile Include="AppliedPaymentMethodCleanup\PayPalExpressAppliedPaymentMethodCleanup.cs" />
     <Compile Include="CartContextProvider.cs" />

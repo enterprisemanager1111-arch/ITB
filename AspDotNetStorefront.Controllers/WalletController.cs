@@ -82,7 +82,7 @@ namespace AspDotNetStorefront.Controllers
 				throw new HttpException(403, "Forbidden");
 
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMCreditCard);
-			customer.ThisCustomerSession["ActivePaymentProfileId"] = model.SelectedPaymentProfileId.ToString();
+			customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = model.SelectedPaymentProfileId.ToString();
 
 			var paymentProfile = WalletProvider.GetPaymentProfile(customer, model.SelectedPaymentProfileId);
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
@@ -196,14 +196,20 @@ namespace AspDotNetStorefront.Controllers
 			if(paymentProfile == null)
 				return View(BuildWalletEditViewModel(customer));
 
-			return View(BuildWalletEditViewModel(customer, new WalletPaymentType
-				{
-					PaymentProfileId = id.Value,
-					BillingAddressId = paymentProfile.AddressId,
-					CardNumber = paymentProfile.CreditCardNumberMasked,
-					ExpirationMonth = paymentProfile.ExpirationMonth,
-					ExpirationYear = paymentProfile.ExpirationYear
-				}));
+			var hostedPageUrl = WalletProvider.CreateHostedPaymentPageToken(customer);
+
+			var viewModel = BuildWalletEditViewModel(customer, new WalletPaymentType
+			{
+				PaymentProfileId = id.Value,
+				BillingAddressId = paymentProfile.AddressId,
+				CardNumber = paymentProfile.CreditCardNumberMasked,
+				ExpirationMonth = paymentProfile.ExpirationMonth,
+				ExpirationYear = paymentProfile.ExpirationYear
+			});
+
+			viewModel.HostedPageUrl = hostedPageUrl;
+
+			return View(viewModel);
 		}
 		
 		[HttpPost]
