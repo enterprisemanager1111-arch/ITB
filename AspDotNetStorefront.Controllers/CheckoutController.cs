@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using AspDotNetStorefront.Caching.ObjectCaching;
@@ -450,6 +449,7 @@ namespace AspDotNetStorefront.Controllers
 				//Set up some special info for Accept.js
 				if(gatewayToUse == Gateway.ro_GWACCEPTJS && !giftCardOrder)
 				{
+					SysLog.LogMessage("PlaceOrder::[AcceptJs::Token]", $"[Descriptor::[{persistedCheckoutContext.AcceptJsDetailsCreditCard.DataDescriptor}]] [Value::[{persistedCheckoutContext.AcceptJsDetailsCreditCard.DataValue}]]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 					customer.ThisCustomerSession[AppLogic.AcceptJsDataValue] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataValue;
 					customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataDescriptor;
 

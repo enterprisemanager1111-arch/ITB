@@ -38,6 +38,8 @@ namespace AspDotNetStorefront.Controllers
 
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 
+			SysLog.LogMessage("[AcceptJs::Token]", $"[Descriptor:{model.DataDescriptor}] [Value:{model.DataValue}]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+
 			// Save the validated credit card details into the persisted checkout state
 			var updatedPersistedCheckoutContext = new PersistedCheckoutContext(							
 				creditCard: new CreditCardDetails(
@@ -75,9 +77,11 @@ namespace AspDotNetStorefront.Controllers
 
 			try
 			{
+				//if wallets are disabled or the customer chose not to create a cim profile
+				//then we will use the one time token in the DataDescriptor to create the charge
 				if(WalletProvider.WalletsAreEnabled() && model.SaveToWallet)
 				{
-					WalletProvider.CreatePaymentProfileFromOpaqueData(
+					string paymentProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(
 						customer:customer,
 						billingAddress: customer.PrimaryBillingAddress,
 						dataDescriptor: model.DataDescriptor,
@@ -85,11 +89,17 @@ namespace AspDotNetStorefront.Controllers
 						cardType: model.Bin,
 						expirationDate: ParseMonthYearString(model.ExpirationDate).Value
 					);
+
+					//since we used the token in the DataValue above to create the CIM profile.
+					//the token is no longer valid to use again.  Therefore we need to charge the 
+					//profile id that was just created instead of trying to use the token again.					
+					customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = paymentProfileId;
 				}
 					
 			}
 			catch(WalletException walletException)
 			{
+				SysLog.LogException(walletException, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 				ModelState.AddModelError("SaveToWallet", walletException.Message);
 				return RedirectToAction(ActionNames.CreditCard, ControllerNames.CheckoutCreditCard);
 			}

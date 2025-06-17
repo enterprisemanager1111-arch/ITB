@@ -469,16 +469,16 @@ namespace AspDotNetStorefrontGateways.Processors
 			Customer thisCustomer = Customer.Current;
 
 			// Switch to CIM if enabled
-			if (IsCimEnabled && !String.IsNullOrEmpty(thisCustomer.ThisCustomerSession["ActivePaymentProfileId"]))
+			if (IsCimEnabled && !String.IsNullOrEmpty(thisCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId]))
 			{
-				Int64 profileId = Int64.Parse(thisCustomer.ThisCustomerSession["ActivePaymentProfileId"]);
+				Int64 profileId = Int64.Parse(thisCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId]);
 				
 				result = GatewayAuthorizeNet.ProcessTools.ProcessCard(OrderNumber, CustomerID, OrderTotal, profileId,
 					TransactionMode.ToString(), useLiveTransactions, out  AVSResult, out  AuthorizationResult,
 					out  AuthorizationCode, out  AuthorizationTransID, out TransactionCommandOut, out TransactionResponse);
 				
 				if(result == AppLogic.ro_OK)
-					thisCustomer.ThisCustomerSession["ActivePaymentProfileId"] = string.Empty;
+					thisCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = string.Empty;
 				
 				return result;
 			}

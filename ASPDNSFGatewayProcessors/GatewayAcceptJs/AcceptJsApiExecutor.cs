@@ -1,5 +1,3 @@
-using System;
-using AspDotNetStorefrontGateways;
 using AspDotNetStorefrontGateways.Processors;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
@@ -60,13 +58,12 @@ namespace GatewayAcceptJs
 		public static createCustomerPaymentProfileResponse CreateCustomerPaymentProfile(string profileId, string dataDescriptor, string dataValue, customerAddressType address)
 		{
 			var paymentType = AcceptJsServiceTools.CreatePaymentType(dataDescriptor, dataValue);
-			var paymentProfileType = AcceptJsServiceTools.CreatePaymentProfileType(address, paymentType);
 
 			var paymentProfile = new customerPaymentProfileType
 			{
 				customerType = customerTypeEnum.individual,
-				billTo = paymentProfileType.billTo,
-				payment = paymentProfileType.payment
+				billTo = address,
+				payment = paymentType
 			};
 
 			var request = new createCustomerPaymentProfileRequest
@@ -133,6 +130,31 @@ namespace GatewayAcceptJs
 			// get the response from the service (errors contained if any)
 			return controller.GetApiResponse();
 		}
+
+		public static getHostedProfilePageResponse GetHostedProfilePage(string customerProfileId)
+		{
+			// Define the settings you want for your hosted profile page
+			var settings = new[]
+			{
+				new settingType
+				{
+					settingName = "hostedProfileIFrameCommunicatorUrl",
+					settingValue = "https://aspdotnetstorefront.hvrx.mcdev.us/IFrameCommunicator"
+				}
+			};
+
+			var request = new getHostedProfilePageRequest
+			{
+				customerProfileId = customerProfileId,
+				hostedProfileSettings = settings,
+			};
+
+			var controller = new getHostedProfilePageController(request);
+			controller.Execute();
+
+			return controller.GetApiResponse();
+		}
+
 	}
 }
 

@@ -45,6 +45,7 @@ namespace AspDotNetStorefront.Models
 		public readonly SelectList DateExpirationMonthOptions;
 		public readonly SelectList DateExpirationYearOptions;
 		public readonly SelectList BillingAddressOptions;
+		public string HostedPageUrl { get; set; }
 
 		public WalletEditViewModel(
 			SelectList dateExpirationMonthOptions,

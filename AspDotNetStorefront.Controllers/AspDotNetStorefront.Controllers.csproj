@@ -185,6 +185,7 @@
     <Compile Include="API Requests Responses\Slider.cs" />
     <Compile Include="API Requests Responses\Sliders.cs" />
     <Compile Include="FeedConsumerController.cs" />
+    <Compile Include="IFrameCommunicatorController.cs" />
     <Compile Include="RecurringOrderProcessorController.cs" />
     <Compile Include="SRFaxTestController.cs" />
     <Compile Include="UpsellProductsController.cs" />

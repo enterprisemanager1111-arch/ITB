@@ -127,6 +127,18 @@ namespace GatewayAcceptJs
 			return String.Format("{0} CIM Profile", storeName);
 		}
 
+		public string GetHostedProfilePageToken(string customerProfileId)
+		{
+			var response = AcceptJsApiExecutor.GetHostedProfilePage(customerProfileId);
+
+			if(response != null && response.messages.resultCode == messageTypeEnum.Ok)
+			{
+				return string.Format("https://accept.authorize.net/customer/manage?token={0}", response.token);
+			}
+			
+			return string.Empty;
+		}
+
 		private customerAddressType ConvertAspAddress(Address address)
 		{
 			return new customerAddressType()
