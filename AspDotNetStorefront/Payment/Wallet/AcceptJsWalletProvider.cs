@@ -114,20 +114,5 @@ namespace AspDotNetStorefront.Payment.Wallet
 			profileManager.DeletePaymentProfile(paymentProfileId.ToString());
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
 		}
-
-		public string CreateHostedPaymentPageToken(Customer customer)
-		{
-			var profileId = GetProfileId(customer);
-
-			var profileManager = new AcceptJsProfileManager(
-				customerId: customer.CustomerID,
-				email: customer.EMail,
-				profileId: profileId.ToString());
-
-			if(profileManager == null)
-				return string.Empty;
-
-			return profileManager.GetHostedProfilePageToken(profileId.ToString());
-		}
 	}
 }

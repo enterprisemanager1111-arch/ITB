@@ -131,30 +131,6 @@ namespace GatewayAcceptJs
 			return controller.GetApiResponse();
 		}
 
-		public static getHostedProfilePageResponse GetHostedProfilePage(string customerProfileId)
-		{
-			// Define the settings you want for your hosted profile page
-			var settings = new[]
-			{
-				new settingType
-				{
-					settingName = "hostedProfileIFrameCommunicatorUrl",
-					settingValue = "https://aspdotnetstorefront.hvrx.mcdev.us/IFrameCommunicator"
-				}
-			};
-
-			var request = new getHostedProfilePageRequest
-			{
-				customerProfileId = customerProfileId,
-				hostedProfileSettings = settings,
-			};
-
-			var controller = new getHostedProfilePageController(request);
-			controller.Execute();
-
-			return controller.GetApiResponse();
-		}
-
 	}
 }
 

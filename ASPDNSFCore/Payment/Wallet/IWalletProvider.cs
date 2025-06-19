@@ -28,8 +28,6 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		void DeletePaymentProfile(Customer customer, long paymentProfileId);
 
-		string CreateHostedPaymentPageToken(Customer customer);
-
 	}
 
 	public class PaymentProfile
