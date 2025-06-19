@@ -130,9 +130,5 @@ namespace AspDotNetStorefront.Payment.Wallet
 			throw new NotImplementedException();
 		}
 
-		public string CreateHostedPaymentPageToken(Customer customer)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

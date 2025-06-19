@@ -194,9 +194,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var paymentProfile = WalletProvider.GetPaymentProfile(customer, id.Value);
 			if(paymentProfile == null)
-				return View(BuildWalletEditViewModel(customer));
-
-			var hostedPageUrl = WalletProvider.CreateHostedPaymentPageToken(customer);
+				return View(BuildWalletEditViewModel(customer));			
 
 			var viewModel = BuildWalletEditViewModel(customer, new WalletPaymentType
 			{
@@ -206,8 +204,6 @@ namespace AspDotNetStorefront.Controllers
 				ExpirationMonth = paymentProfile.ExpirationMonth,
 				ExpirationYear = paymentProfile.ExpirationYear
 			});
-
-			viewModel.HostedPageUrl = hostedPageUrl;
 
 			return View(viewModel);
 		}
