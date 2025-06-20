@@ -25,6 +25,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string AmazonPaymentsDetail = "AmazonPaymentsDetail";
 		public static readonly string AcceptJsCreditCard = nameof(AcceptJsCreditCard);
 		public static readonly string AcceptJsECheck = nameof(AcceptJsECheck);
+		public static readonly string AcceptJsRecurringOrderEdit = nameof(AcceptJsRecurringOrderEdit);
 		public static readonly string AuthorizeNetSilentPost = "AuthorizeNetSilentPost";
 		public static readonly string BraintreeCreditCard = "BraintreeCreditCard";
 		public static readonly string BraintreeThreeDSecureFail = "BraintreeThreeDSecureFail";

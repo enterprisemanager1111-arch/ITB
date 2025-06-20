@@ -9,12 +9,27 @@ using System.Web.Mvc;
 
 namespace AspDotNetStorefront.Models
 {
+	public class AcceptJsRecurringViewModel : AcceptJsViewModel
+	{
+		public int RecurringOrderId { get; set; }
+		public AddressDetailViewModel Address { get; set; }
+
+		public AcceptJsRecurringViewModel(
+			string clientKey,
+			string apiLoginId,
+			string scriptUrlHostedForm,
+			string scriptUrlOwnForm) :base(clientKey, apiLoginId, scriptUrlHostedForm, scriptUrlOwnForm)
+		{
+			
+		}		
+	}
+
 	public class AcceptJsViewModel
 	{
 		public string ClientKey { get; }
 		public string ApiLoginId { get; }
 		public string ScriptUrlHostedForm { get; }
-		public string ScriptUrlOwnForm { get; }
+		public string ScriptUrlOwnForm { get; }		
 
 		public bool WalletsAreEnabled
 		{ get; set; }

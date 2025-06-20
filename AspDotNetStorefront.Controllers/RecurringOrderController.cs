@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Classes;
+using AspDotNetStorefront.Controllers.HostedForms;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Models.Converter;
@@ -128,7 +129,36 @@ namespace AspDotNetStorefront.Controllers
             //            new SqlParameter("@OrderTotal", Total));
             #endregion
             return RedirectToAction(ActionNames.Index);
-        }
+        }		
+
+		[HttpGet]
+		public ActionResult HfEdit(int recurringOrderId)
+		{
+			var customer = HttpContext.GetCustomer();	
+
+			var billingAddress = AddressViewModelConverter.ConvertToAddressViewModel(
+				customer.PrimaryBillingAddress,
+				customer);
+
+			var address = new AddressDetailViewModel(
+				address: billingAddress,
+				residenceTypeOptions: AddressSelectListBuilder.BuildResidenceTypeSelectList(billingAddress.ResidenceType.ToString()),
+				stateOptions: AddressSelectListBuilder.BuildStateSelectList(billingAddress.Country, billingAddress.State),
+				countryOptions: AddressSelectListBuilder.BuildCountrySelectList(billingAddress.Country),
+				showCompanyField: ShowCompanyField,
+				showNickName: ShowNickName,
+				showResidenceTypeField: true,
+				showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
+				returnUrl: string.Empty,
+				header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));
+
+
+			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
+			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
+			var view = gatewayForm.GetRecurringOrderEditView();
+
+			return View(view, viewModel);
+		}
 
         public ActionResult Edit(int recurringOrderId)
         {
