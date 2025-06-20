@@ -24,7 +24,7 @@
             <div class="recurring-buttons">
                 @if (item.AllowUpdate)
                 {
-                    <a href="@Url.Action(ActionNames.Edit, new { recurringOrderId = item.RecurringOrderId })"
+                    <a href="@Url.Action("HfEdit", new { recurringOrderId = item.RecurringOrderId })"
                        class="btn btn-primary update-recurring-button">
                         @Html.StringResource("recurringorder.updateinfo")
                     </a>
