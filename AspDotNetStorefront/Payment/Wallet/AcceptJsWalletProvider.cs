@@ -60,7 +60,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			return profileManager.ProfileIdLong;
 		}
 
-		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string cardType, DateTime expirationDate)
+		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate)
 		{
 			var profileId = GetProfileId(customer);
 			if(profileId == 0)
@@ -81,7 +81,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 				throw new WalletException(paymentProfile.ErrorMessage);
 
 			//cardType is the first 6 digits of bin which is enough to get type
-			string cardTypeDetected = ProcessTools.DetectCreditCardType(cardType);
+			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin);
 			
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
@@ -89,7 +89,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 				paymentProfileId: paymentProfile.PaymentProfileIdLong,
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
-				cardType: string.IsNullOrWhiteSpace(cardTypeDetected) ? string.Empty : cardTypeDetected);
+				cardType: cardTypeDetected);
 
 			return paymentProfile.PaymentProfileId;
 		}
@@ -101,7 +101,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		public void DeletePaymentProfile(Customer customer, long paymentProfileId)
 		{
-			var profileId = GetProfileId(customer);
+			var profileId = GetProfileId(customer);			
 
 			var profileManager = new AcceptJsProfileManager(
 				customerId: customer.CustomerID,
@@ -113,6 +113,32 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 			profileManager.DeletePaymentProfile(paymentProfileId.ToString());
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			errorMessage = string.Empty;
+			var profileId = GetProfileId(customer);
+			
+			var paymentProfile = DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+			if(null == paymentProfile || paymentProfile.AuthorizeNetProfileId <= 0)
+			{
+				errorMessage = "Payment Profile Not Found";
+				return false;
+			}
+
+			var profileManager = new AcceptJsProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId.ToString());
+
+			if(profileManager == null)
+			{
+				errorMessage = "Profile Manage Could Not Be Found";
+				return false;
+			}				
+			
+			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), dataDescriptor, dataValue, out errorMessage);
 		}
 	}
 }

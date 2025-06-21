@@ -21,7 +21,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			WalletProvider = DependencyResolver.Current.GetService<IWalletProvider>();
 		}		
 
-		public string GetRecurringOrderEditView()
+		public string GetRecurringOrderEditViewName()
 		{
 			const string AcceptJsHostedForm = nameof(AcceptJsHostedForm);
 			return AcceptJsHostedForm;
@@ -42,6 +42,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			var model = BuildAcceptJsViewModel(customer);
 			model.RecurringOrderId = orderId;
 			model.Address = addressDetailViewModel;
+			
 			return model;
 		}
 

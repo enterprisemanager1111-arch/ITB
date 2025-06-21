@@ -155,7 +155,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
 			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
-			var view = gatewayForm.GetRecurringOrderEditView();
+			var view = gatewayForm.GetRecurringOrderEditViewName();
 
 			return View(view, viewModel);
 		}

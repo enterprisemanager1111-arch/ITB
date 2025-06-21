@@ -5,7 +5,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 {
 	public interface IPaymentGatewayHostedForm
 	{
-		string GetRecurringOrderEditView();		
+		string GetRecurringOrderEditViewName();		
 		object GetCheckoutViewModel(Customer customer);
 		object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressDetailViewModel);
 	}

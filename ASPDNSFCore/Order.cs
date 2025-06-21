@@ -167,7 +167,7 @@ namespace AspDotNetStorefrontCore
         private DateTime m_ShippedOn;
         private DateTime m_DownloadEMailSentOn;
         private DateTime m_DistributorEMailSentOn;
-        private String m_CustomerServiceNotes;
+		private String m_CustomerServiceNotes;
         private int m_ParentOrderNumber;
         private int m_RelatedOrderNumber;
         private String m_ChildOrderNumbers;
@@ -221,7 +221,24 @@ namespace AspDotNetStorefrontCore
             LoadFromDB();
         }
 
-        public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
+		public static long GetPaymentProfileId(int OrderNumber)
+		{
+			long paymentProfileId = 0;
+			using(var con = new SqlConnection(DB.GetDBConn()))
+			{
+				con.Open();
+				using(var rs = DB.GetRS("SELECT ISNULL(AuthorizeNetProfileId,0) as AuthorizeNetProfileId FROM Orders with (NOLOCK) WHERE OrderNumber ='" + OrderNumber.ToString() + "';", con))
+				{
+					if(rs.Read())
+					{
+						paymentProfileId = DB.RSFieldLong(rs, "AuthorizeNetProfileId");
+					}
+				}
+			}
+			return paymentProfileId;
+		}
+
+		public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
         {
 			var err = string.Empty;
 

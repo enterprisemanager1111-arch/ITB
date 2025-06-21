@@ -121,7 +121,7 @@ namespace GatewayAuthorizeNet
 						{
 							new SqlParameter("@customerId", customerid),
 							new SqlParameter("@authorizeNetProfileId", paymentProfileId),
-							new SqlParameter("@cardType", cardType),
+							new SqlParameter("@cardType", string.IsNullOrWhiteSpace(cardType) ? string.Empty : cardType),
 							new SqlParameter("@addressId", addressId),
 							new SqlParameter("@expirationMonth", expirationMonth),
 							new SqlParameter("@expirationYear", expirationYear),
