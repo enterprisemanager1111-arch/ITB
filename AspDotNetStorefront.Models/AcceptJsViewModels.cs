@@ -4,6 +4,7 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
@@ -12,6 +13,11 @@ namespace AspDotNetStorefront.Models
 	public class AcceptJsRecurringViewModel : AcceptJsViewModel
 	{
 		public int RecurringOrderId { get; set; }
+		public string DataDescriptor { get; set; }
+		public string DataValue { get; set; }
+		public string Bin { get; set; }
+		public string ExpirationDate { get; set; }
+
 		public AddressDetailViewModel Address { get; set; }
 
 		public AcceptJsRecurringViewModel(

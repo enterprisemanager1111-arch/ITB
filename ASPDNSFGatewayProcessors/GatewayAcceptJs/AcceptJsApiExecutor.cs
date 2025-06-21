@@ -1,7 +1,7 @@
-using AspDotNetStorefrontGateways.Processors;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
 using AuthorizeNet.Api.Controllers.Bases;
+using AspDotNetStorefrontGateways.Processors;
 
 namespace GatewayAcceptJs
 {
@@ -131,6 +131,31 @@ namespace GatewayAcceptJs
 			return controller.GetApiResponse();
 		}
 
+		public static updateCustomerPaymentProfileResponse UpdatePaymentProfile(string customerProfileId, string paymentProfileId, string dataDescriptor, string dataValue)
+		{
+			var request = new updateCustomerPaymentProfileRequest
+			{
+				customerProfileId = customerProfileId,
+				paymentProfile = new customerPaymentProfileExType
+				{
+					customerPaymentProfileId = paymentProfileId,
+					payment = new paymentType
+					{
+						Item = new opaqueDataType
+						{
+							dataDescriptor = dataDescriptor,
+							dataValue = dataValue
+						}
+					}
+				},
+				validationMode = validationModeEnum.none
+			};
+
+			var controller = new updateCustomerPaymentProfileController(request);
+			controller.Execute();
+
+			return controller.GetApiResponse();
+		}
 	}
 }
 

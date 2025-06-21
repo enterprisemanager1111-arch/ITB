@@ -112,6 +112,21 @@ namespace GatewayAcceptJs
 			return response.paymentProfile;
 		}
 
+		public bool UpdatePaymentProfile(string paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			errorMessage = string.Empty;
+
+			var response = AcceptJsApiExecutor.UpdatePaymentProfile(this.ProfileId, paymentProfileId, dataDescriptor, dataValue);
+
+			if(response.messages.resultCode == messageTypeEnum.Error)
+			{
+				errorMessage = response.messages.message[0].text;
+				return false;
+			}				
+
+			return true;
+		}
+
 		public bool DeletePaymentProfile(string paymentProfileId)
 		{
 			var response = AcceptJsApiExecutor.DeleteCustomerPaymentProfile(this.ProfileId, paymentProfileId);

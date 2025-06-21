@@ -1,7 +1,7 @@
 @model AcceptJsRecurringViewModel
 
-<div class="group-header account-header recurring-header">
-	@Html.StringResource("account.aspx.35")
+<div class="group-header account-header recurring-header" style="margin-top:40px;">
+	Add New Payment Details For Recurring Order: @Model.RecurringOrderId
 </div>
 
 @using (Html.BeginForm(
@@ -22,7 +22,7 @@
 
 	<div class="addressWrapper">
 		<div class="form-text">
-			<h2>Address Edit</h2>
+			<h2>Add New Billing Address</h2>
 		</div>
 
 		<div class="recurring-address-control">
@@ -31,7 +31,7 @@
 	</div>
 
 	<div id="ccWrapper">
-		<h2>@Html.StringResource("acceptjs.creditcard.header")</h2>
+		<h2>Add New Credit Card</h2>
 
 		<div class="form-text">
 			@Html.Topic("AcceptJsCCFormInfo")
@@ -45,7 +45,7 @@
 					data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")"
 					data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")"
 					data-responseHandler="HandleAcceptJsResponse"
-					class="btn btn-primary AcceptUI">
+					class="btn btn-default AcceptUI">
 				@Html.StringResource("acceptjs.enterpaymentdetails")
 			</button>
 		</div>
@@ -60,8 +60,9 @@
 	<div id="cardSummary" class="alert alert-info" style="margin-top: 20px;display:none;"></div>
 
 
-	<div>
-		<input type="submit" class="btn btn-default update-recurring-button" value="@Html.StringResource("recurringorder.updateinfo")" />
+
+	<div style="margin-top:40px;">
+		<input type="submit" class="btn btn-primary update-recurring-button" value="@Html.StringResource("recurringorder.updateinfo")" />
 		<a href="@Url.Action(ActionNames.Index)" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
 	</div>
 }
@@ -69,6 +70,11 @@
 
 <script src="@Model.ScriptUrlHostedForm"></script>
 <script>
+
+	$(".update-recurring-button").on("click", function (e) {
+		return confirm("This will overwrite your current payment details with the new ones you just entered.  Are you sure?")
+	})
+
 	function HandleAcceptJsResponse(response) {
 		if (response.messages.resultCode === "Error") {
 			for (var i = 0; i < response.messages.message.length; i++) {

@@ -6,10 +6,12 @@
 // --------------------------------------------------------------------------------
 using System;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
+using AspDotNetStorefront.Models.Converter;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
@@ -20,13 +22,19 @@ namespace AspDotNetStorefront.Controllers
 	{
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly IWalletProvider WalletProvider;
+		readonly NoticeProvider NoticeProvider;
+		readonly AddressViewModelConverter AddressViewModelConverter;
 
 		public AcceptJsController(
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider, 
-			IWalletProvider walletProvider)
+			IWalletProvider walletProvider,
+			NoticeProvider noticeProvider,
+			AddressViewModelConverter addressViewModelConverter)
 		{
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			WalletProvider = walletProvider;
+			NoticeProvider = noticeProvider;
+			AddressViewModelConverter = addressViewModelConverter;
 		}
 
 		[HttpPost]
@@ -86,7 +94,7 @@ namespace AspDotNetStorefront.Controllers
 						billingAddress: customer.PrimaryBillingAddress,
 						dataDescriptor: model.DataDescriptor,
 						dataValue: model.DataValue,
-						cardType: model.Bin,
+						bin: model.Bin,
 						expirationDate: ParseMonthYearString(model.ExpirationDate).Value
 					);
 
@@ -148,6 +156,53 @@ namespace AspDotNetStorefront.Controllers
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMECheck);
 
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
+		}
+
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public ActionResult AcceptJsRecurringOrderEdit(AcceptJsRecurringViewModel model)
+		{
+			var customer = HttpContext.GetCustomer();
+
+			if(!customer.Owns.RecurringOrder(model.RecurringOrderId))
+				throw new HttpException(403, "Forbidden");
+
+			if(!WalletProvider.WalletsAreEnabled())
+			{
+				NoticeProvider.PushNotice(new Notice("Wallets Are Not Enabled", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			var address = AddressViewModelConverter.ConvertToAddress(model.Address.Address, customer);
+
+			//find paymentprofileid on order
+			long paymentProfileId = Order.GetPaymentProfileId(model.RecurringOrderId);			
+			if(0 == paymentProfileId)
+			{
+				DateTime? expDate = ParseMonthYearString(model.ExpirationDate);
+				if(null == expDate)
+				{
+					expDate = DateTime.MinValue;
+				}
+				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, address, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
+				if(!long.TryParse(newProfileId, out paymentProfileId))
+				{
+					NoticeProvider.PushNotice(new Notice("Could Not Find Payment Profile", NoticeType.Failure));
+					return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+				}
+			}
+			
+			string errorMessage = string.Empty;
+			if(!WalletProvider.UpdatePaymentProfile(customer, address, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
+			{
+				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			//todo: do we need to save the address?
+
+			NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
+			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 		}
 
 		/// <summary>
