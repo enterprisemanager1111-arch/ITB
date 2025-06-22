@@ -24,8 +24,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string AmazonPaymentsComplete = "AmazonPaymentsComplete";
 		public static readonly string AmazonPaymentsDetail = "AmazonPaymentsDetail";
 		public static readonly string AcceptJsCreditCard = nameof(AcceptJsCreditCard);
-		public static readonly string AcceptJsECheck = nameof(AcceptJsECheck);
-		public static readonly string AcceptJsRecurringOrderEdit = nameof(AcceptJsRecurringOrderEdit);
+		public static readonly string AcceptJsECheck = nameof(AcceptJsECheck);		
 		public static readonly string AuthorizeNetSilentPost = "AuthorizeNetSilentPost";
 		public static readonly string BraintreeCreditCard = "BraintreeCreditCard";
 		public static readonly string BraintreeThreeDSecureFail = "BraintreeThreeDSecureFail";
@@ -89,6 +88,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string RateProduct = "RateProduct";
 		public static readonly string RateComment = "RateComment";
 		public static readonly string Receipt = "Receipt";
+		public static readonly string RecurringOrderEdit = nameof(RecurringOrderEdit);
 		public static readonly string RefreshSession = "RefreshSession";
 		public static readonly string RemovePromo = "RemovePromo";
 		public static readonly string RemoveGiftCard = "RemoveGiftCard";

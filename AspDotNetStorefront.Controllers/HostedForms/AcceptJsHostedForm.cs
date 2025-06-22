@@ -37,7 +37,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return BuildAcceptJsViewModel(customer, orderId, addressViewModel);
 		}
 
-		AcceptJsRecurringViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
+		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
 			var model = BuildAcceptJsViewModel(customer);
 			model.RecurringOrderId = orderId;
@@ -46,11 +46,11 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return model;
 		}
 
-		AcceptJsRecurringViewModel BuildAcceptJsViewModel(Customer customer)
+		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer)
 		{
 			var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
 
-			var acceptJsModel = new AcceptJsRecurringViewModel(
+			var acceptJsModel = new AcceptJsRecurringEditViewModel(
 				clientKey: liveMode
 					? AppConfigProvider.GetAppConfigValue("AcceptJs.Live.ClientKey")
 					: AppConfigProvider.GetAppConfigValue("AcceptJs.Test.ClientKey"),
