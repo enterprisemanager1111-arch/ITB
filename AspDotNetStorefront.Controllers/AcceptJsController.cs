@@ -160,7 +160,7 @@ namespace AspDotNetStorefront.Controllers
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
-		public ActionResult AcceptJsRecurringOrderEdit(AcceptJsRecurringViewModel model)
+		public ActionResult RecurringOrderEdit(AcceptJsRecurringEditPostViewModel model)
 		{
 			if(!ModelState.IsValid)
 			{
@@ -187,7 +187,7 @@ namespace AspDotNetStorefront.Controllers
 
 			//primary billing address is being edited by customer
 			//todo: do we want the primary address to be edited or create new one or do we even care??
-			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address.Address, customer);
+			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
 			primaryBillingAddress.UpdateDB();
 
 			//find paymentprofileid on order
@@ -209,6 +209,10 @@ namespace AspDotNetStorefront.Controllers
 
 				//save new payment profile id on order
 				Order.UpdatePaymentProfileId(model.RecurringOrderId, paymentProfileId);
+
+				//return here because the profile is new, so no need to call update
+				NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 			
 			string errorMessage = string.Empty;

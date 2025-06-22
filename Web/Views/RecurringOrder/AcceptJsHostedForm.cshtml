@@ -1,11 +1,11 @@
-@model AcceptJsRecurringViewModel
+@model AcceptJsRecurringEditViewModel
 
 <div class="group-header account-header recurring-header" style="margin-top:40px;">
 	Add New Payment Details For Recurring Order: @Model.RecurringOrderId
 </div>
 
 @using (Html.BeginForm(
-	actionName: ActionNames.AcceptJsRecurringOrderEdit,
+	actionName: ActionNames.RecurringOrderEdit,
 	controllerName: ControllerNames.AcceptJs,
 	method: FormMethod.Post,
 	htmlAttributes: new { @class = "form credit-card-form", @id = "acceptjs-card-form" }))
