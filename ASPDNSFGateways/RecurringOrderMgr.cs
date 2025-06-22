@@ -315,43 +315,51 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
                     useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
                     useBillingAddress.UpdateDB();
-                    if (useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
-                   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
-                    {
+					if(useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
+				   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
+					{
 
-                        var effectiveBillingAddress = new Address();
-                        effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
-                        effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
-                        effectiveBillingAddress.CardNumber = string.Empty;
-                        effectiveBillingAddress.CardType = string.Empty;
-                        effectiveBillingAddress.CardExpirationMonth = string.Empty;
-                        effectiveBillingAddress.CardExpirationYear = string.Empty;
-                        effectiveBillingAddress.CardName = string.Empty;
-                        effectiveBillingAddress.CardStartDate = string.Empty;
-                        effectiveBillingAddress.CardIssueNumber = string.Empty;
-                        effectiveBillingAddress.UpdateDB();
+						var effectiveBillingAddress = new Address();
+						effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+						effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
+						effectiveBillingAddress.CardNumber = string.Empty;
+						effectiveBillingAddress.CardType = string.Empty;
+						effectiveBillingAddress.CardExpirationMonth = string.Empty;
+						effectiveBillingAddress.CardExpirationYear = string.Empty;
+						effectiveBillingAddress.CardName = string.Empty;
+						effectiveBillingAddress.CardStartDate = string.Empty;
+						effectiveBillingAddress.CardIssueNumber = string.Empty;
+						effectiveBillingAddress.UpdateDB();
 
-                        var transactionContext = new Dictionary<string, string>
-                {
-                    { "TENDER", "P" }
-                };
+						var transactionContext = new Dictionary<string, string>
+						{
+							{ "TENDER", "P" }
+						};
 
-                        gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
-                            ? Gateway.ro_GWPAYFLOWPRO
-                            : string.Empty;
+						gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
+							? Gateway.ro_GWPAYFLOWPRO
+							: string.Empty;
 
-                        status = Gateway.MakeOrder(
-                           gatewayToUse,
-                           AppLogic.TransactionMode(),
-                           cart,
-                           OrderNumber,
-                           persistedCheckoutContext.PayPalExpress.Token,
-                           persistedCheckoutContext.PayPalExpress.PayerId,
-                           persistedCheckoutContext.PayPalExpress.Token,
-                           string.Empty,
-                           transactionContext);
-                    }
-                    status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						status = Gateway.MakeOrder(
+						   gatewayToUse,
+						   AppLogic.TransactionMode(),
+						   cart,
+						   OrderNumber,
+						   persistedCheckoutContext.PayPalExpress.Token,
+						   persistedCheckoutContext.PayPalExpress.PayerId,
+						   persistedCheckoutContext.PayPalExpress.Token,
+						   string.Empty,
+						   transactionContext);
+					}
+					else
+					{
+						//use payment profile if set
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+						}
+						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+					}
 
                     if (status == AppLogic.ro_OK)
                     {

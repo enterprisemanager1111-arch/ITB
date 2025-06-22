@@ -211,8 +211,9 @@ namespace AspDotNetStorefrontCore
         private string m_AuthorizationCode;
         private string m_OrdersCCSaltField;
         private string m_ReceiptHtml = string.Empty;
+		public long AuthorizeNetProfileId { get; private set; }
 
-        public Order(int OrderNumber) : this(OrderNumber, Localization.GetDefaultLocale()) { }
+		public Order(int OrderNumber) : this(OrderNumber, Localization.GetDefaultLocale()) { }
 
         public Order(int OrderNumber, String ViewInLocaleSetting)
         {
@@ -444,7 +445,8 @@ namespace AspDotNetStorefrontCore
                             m_AuthorizationPNREF = DB.RSField(rs, "AuthorizationPNREF");
                             m_AuthorizationCode = DB.RSField(rs, "AuthorizationCode");
                             m_ReceiptHtml = DB.RSField(rs, "ReceiptHtml");
-                        }
+							AuthorizeNetProfileId = DB.RSFieldLong(rs, "AuthorizeNetProfileId");
+						}
 
                         m_IsNew = DB.RSFieldBool(rs, "IsNew");
 						var newItem = new CartItem();
