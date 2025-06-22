@@ -32,16 +32,16 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return BuildAcceptJsViewModel(customer);
 		}
 
-		public object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressDetailViewModel)
+		public object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
-			return BuildAcceptJsViewModel(customer, orderId, addressDetailViewModel);
+			return BuildAcceptJsViewModel(customer, orderId, addressViewModel);
 		}
 
-		AcceptJsRecurringViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressDetailViewModel)
+		AcceptJsRecurringViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
 			var model = BuildAcceptJsViewModel(customer);
 			model.RecurringOrderId = orderId;
-			model.Address = addressDetailViewModel;
+			model.Address = addressViewModel;
 			
 			return model;
 		}

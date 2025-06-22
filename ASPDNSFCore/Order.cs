@@ -205,7 +205,7 @@ namespace AspDotNetStorefrontCore
         private bool m_LevelDiscountsApplyToExtendedPrices;
         private string m_CaptureTXResult;
         private string m_CaptureTXCommand;
-        private string m_RefundTXResult;
+		private string m_RefundTXResult;
         private string m_RefundTXCommand;
         private string m_AuthorizationPNREF;
         private string m_AuthorizationCode;
@@ -236,6 +236,12 @@ namespace AspDotNetStorefrontCore
 				}
 			}
 			return paymentProfileId;
+		}
+
+		public static void UpdatePaymentProfileId(int orderNumber, long paymentProfileId)
+		{
+			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
 		public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
