@@ -7,6 +7,6 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 	{
 		string GetRecurringOrderEditViewName();		
 		object GetCheckoutViewModel(Customer customer);
-		object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressDetailViewModel);
+		object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel);
 	}
 }

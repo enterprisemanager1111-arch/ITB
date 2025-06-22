@@ -120,6 +120,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			errorMessage = string.Empty;
 			var profileId = GetProfileId(customer);
 			
+			//just checking that this profile belongs to the customer
 			var paymentProfile = DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
 			if(null == paymentProfile || paymentProfile.AuthorizeNetProfileId <= 0)
 			{

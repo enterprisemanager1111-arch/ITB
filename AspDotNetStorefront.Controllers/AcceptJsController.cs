@@ -162,6 +162,18 @@ namespace AspDotNetStorefront.Controllers
 		[ValidateAntiForgeryToken]
 		public ActionResult AcceptJsRecurringOrderEdit(AcceptJsRecurringViewModel model)
 		{
+			if(!ModelState.IsValid)
+			{
+				NoticeProvider.PushNotice(new Notice("An Error Occurred", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			if(string.IsNullOrWhiteSpace(model.DataDescriptor) || string.IsNullOrWhiteSpace(model.DataValue))
+			{
+				NoticeProvider.PushNotice(new Notice("Payment Token Not Found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
 			var customer = HttpContext.GetCustomer();
 
 			if(!customer.Owns.RecurringOrder(model.RecurringOrderId))
@@ -173,9 +185,13 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			var address = AddressViewModelConverter.ConvertToAddress(model.Address.Address, customer);
+			//primary billing address is being edited by customer
+			//todo: do we want the primary address to be edited or create new one or do we even care??
+			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address.Address, customer);
+			primaryBillingAddress.UpdateDB();
 
 			//find paymentprofileid on order
+			//if there isn't one then we create a new payment profile and save to order
 			long paymentProfileId = Order.GetPaymentProfileId(model.RecurringOrderId);			
 			if(0 == paymentProfileId)
 			{
@@ -184,22 +200,24 @@ namespace AspDotNetStorefront.Controllers
 				{
 					expDate = DateTime.MinValue;
 				}
-				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, address, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
+				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, primaryBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
 				if(!long.TryParse(newProfileId, out paymentProfileId))
 				{
-					NoticeProvider.PushNotice(new Notice("Could Not Find Payment Profile", NoticeType.Failure));
+					NoticeProvider.PushNotice(new Notice("Could Not Create Payment Profile", NoticeType.Failure));
 					return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 				}
+
+				//save new payment profile id on order
+				Order.UpdatePaymentProfileId(model.RecurringOrderId, paymentProfileId);
 			}
 			
 			string errorMessage = string.Empty;
-			if(!WalletProvider.UpdatePaymentProfile(customer, address, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
+			if(!WalletProvider.UpdatePaymentProfile(customer, primaryBillingAddress, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
 			{
 				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			//todo: do we need to save the address?
 
 			NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
