@@ -282,6 +282,8 @@ namespace AspDotNetStorefront.Controllers
 
                 default:
                 case RecurringOrderActionStatus.Success:
+					//remove the profile id on order just in case
+					Order.UpdatePaymentProfileId(recurringOrderId, 0);
                     break;
             }
 
