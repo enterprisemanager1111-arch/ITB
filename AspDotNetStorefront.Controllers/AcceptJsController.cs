@@ -51,6 +51,9 @@ namespace AspDotNetStorefront.Controllers
 
 			var customer = HttpContext.GetCustomer();
 
+			//clear this out incase they picked a payment profile first and then came back and put in a new card
+			customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = string.Empty;
+
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 
 			SysLog.LogMessage("[AcceptJs::Token]", $"[Descriptor:{model.DataDescriptor}] [Value:{model.DataValue}]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
