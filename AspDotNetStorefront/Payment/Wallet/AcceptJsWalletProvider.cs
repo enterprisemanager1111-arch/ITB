@@ -81,7 +81,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 				throw new WalletException(paymentProfile.ErrorMessage);
 
 			//cardType is the first 6 digits of bin which is enough to get type
-			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin);
+			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;
 			
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
