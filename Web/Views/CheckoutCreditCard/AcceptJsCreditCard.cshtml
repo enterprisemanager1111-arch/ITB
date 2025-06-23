@@ -60,8 +60,6 @@
 		</button>
 		<a href="@Url.Action(ActionNames.Index, ControllerNames.Checkout)" class="btn btn-default acceptjs-cancel">@Html.StringResource("Global.CancelButtonText")</a>
 	</div>
-
-
 }
 
 @if (Model.DisplayWalletCards)
@@ -69,6 +67,13 @@
 	<div class="page-row">
 		@Html.Action(ActionNames.SelectWallet, ControllerNames.Wallet)
 	</div>
+	<script>
+		$(".js-apply-profile").hide();
+		$("input[name='SelectedPaymentProfileId']").on("click", function (e) {
+			$.minicart.showLoading("Saving Payment Type...");
+			$(".js-apply-profile").click();
+		});
+	</script>
 }
 
 <script src="@Model.ScriptUrlHostedForm"></script>
