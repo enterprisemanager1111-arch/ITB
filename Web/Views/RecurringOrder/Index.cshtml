@@ -21,6 +21,18 @@
 
             <div class="recurring-created-on">@Html.StringResource("recurringorder.createdon") @Localization.ToThreadCultureShortDateString(item.CreatedOn)</div>
 
+            @if (item.ShowCardDetails)
+			{
+                <div class="recurring-card-details">
+                    Paying With:
+					<label style="font-weight:unset;">
+						<img class="wallet-payment-card-image" src="@item.CardImageUrl">
+						<span class="wallet-payment-card-number">@item.CardLast4</span>
+						<span class="wallet-payment-card-expiration-date">@Html.StringResource("checkout.wallet.expires"): @item.CardExp</span>
+					</label>
+                </div>
+			}
+
             <div class="recurring-buttons">
                 @if (item.AllowUpdate)
                 {

@@ -389,12 +389,14 @@ namespace AspDotNetStorefront.Controllers
         {
             readonly CreditCardSelectListBuilder CreditCardSelectListBuilder;
             readonly UrlHelper Url;
+			readonly ISkinProvider SkinProvider;
 
-            public RecurringOrderControllerHelper(CreditCardSelectListBuilder creditCardSelectListBuilder)
+			public RecurringOrderControllerHelper(CreditCardSelectListBuilder creditCardSelectListBuilder)
             {
                 CreditCardSelectListBuilder = creditCardSelectListBuilder;
                 Url = DependencyResolver.Current.GetService<UrlHelper>();
-            }
+				SkinProvider = DependencyResolver.Current.GetService<ISkinProvider>();
+			}
 
             public RecurringOrderIndexViewModel BuildRecurringOrderIndexViewModel(Customer customer)
             {
@@ -448,7 +450,6 @@ namespace AspDotNetStorefront.Controllers
 
             public RecurringOrderViewModel BuildRecurringOrderViewModel(int recurringOrderId, Customer customer)
             {
-
                 var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false, 0);
                 if (null == shoppingCart.CartItems || shoppingCart.CartItems.Count <= 0)
                     return null;
@@ -488,13 +489,30 @@ namespace AspDotNetStorefront.Controllers
                         , shoppingCarRecId: ci.ShoppingCartRecordID
                         ));
 
-                return new RecurringOrderViewModel(
+				string cardLast4 = string.Empty;
+				string cardExp = string.Empty;
+				string cardImageUrl = string.Empty;
+				bool hasPaymentProfile = recurringOrder.AuthorizeNetProfileId > 0;
+
+				if(hasPaymentProfile)
+				{
+					cardLast4 = recurringOrder.Last4;
+					cardExp = $"{recurringOrder.CardExpirationMonth}/{recurringOrder.CardExpirationYear}";
+					cardImageUrl = Url.Content(string.Format("~/skins/{0}/Images/{1}",
+								SkinProvider.GetSkinNameById(customer.SkinID),
+								DisplayTools.GetCardImage(string.Empty, recurringOrder.CardType)));
+				}
+
+				return new RecurringOrderViewModel(
                     recurringOrderId: recurringOrderId,
                     recurringSubscriptionId: cartItem.RecurringSubscriptionID,
                     recurringIndex: cartItem.RecurringIndex,
                     createdOn: cartItem.CreatedOn,
                     allowUpdate: allowUpdate,
-                    cartItems: cartItems);
+                    cartItems: cartItems,
+					cardImageUr: cardImageUrl,
+					cardLast4: cardLast4,
+					cardExp: cardExp);
             }
 
             public RecurringOrderEditViewModel BuildRecurringOrderEditViewModel(int recurringOrderId, AddressDetailViewModel address, CreditCardViewModel creditCard, Customer customer)
