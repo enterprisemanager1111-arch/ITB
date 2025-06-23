@@ -168,7 +168,9 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			if(string.IsNullOrWhiteSpace(model.DataDescriptor) || string.IsNullOrWhiteSpace(model.DataValue))
+			//missing opaque data and selected profile id
+			if((string.IsNullOrWhiteSpace(model.DataDescriptor) || string.IsNullOrWhiteSpace(model.DataValue))
+					&& model.SelectedPaymentProfileId <= 0)
 			{
 				NoticeProvider.PushNotice(new Notice("Payment Token Not Found", NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
@@ -182,6 +184,16 @@ namespace AspDotNetStorefront.Controllers
 			if(!WalletProvider.WalletsAreEnabled())
 			{
 				NoticeProvider.PushNotice(new Notice("Wallets Are Not Enabled", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			//if they selected from their wallet
+			if(model.SelectedPaymentProfileId > 0 && WalletProvider.CustomerOwnsPaymentProfile(customer, model.SelectedPaymentProfileId))
+			{
+				//just switch the payment profile id on the order
+				Order.UpdatePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
+
+				NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 

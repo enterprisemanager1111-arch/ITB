@@ -52,7 +52,9 @@
 
 		@if (Model.DisplayWalletCards)
 		{
-
+			<div class="page-row">
+				@Html.Action("WalletOptionList", ControllerNames.Wallet)
+			</div>
 		}
 
 	</div>
@@ -75,6 +77,20 @@
 		return confirm("This will overwrite your current payment details with the new ones you just entered.  Are you sure?")
 	})
 
+	$("input[name='SelectedPaymentProfileId']").on("click", function (e) {
+		$("#ccWrapper").hide();
+
+		$('#dataValue').val("");
+		$('#dataDescriptor').val("");
+		$('#lastFour').val("");
+		$('#expirationDate').val("");
+		$("#bin").val("");
+
+		var cardNum = $(this).parent().find(".wallet-payment-card-number").text();
+		var cardType = $(this).data("cardtype");
+		$('#cardSummary').show().html(`To apply ${cardType} ending in ${cardNum} to this order, click 'Update Billing Info' below`);
+	});
+
 	function HandleAcceptJsResponse(response) {
 		if (response.messages.resultCode === "Error") {
 			for (var i = 0; i < response.messages.message.length; i++) {
@@ -82,6 +98,7 @@
 			}
 		}
 		else {
+			$("input[name='SelectedPaymentProfileId']").val("");
 			$('#dataValue').val(response.opaqueData.dataValue);
 			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
 			$('#lastFour').val(response.encryptedCardData.cardNumber);

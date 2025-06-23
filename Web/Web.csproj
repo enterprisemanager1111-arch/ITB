@@ -3996,6 +3996,7 @@
     <Content Include="Skins\Default\Views\Shared\_Head_saved.cshtml" />
     <Content Include="Skins\Default\Views\Shared\_Layout_For_SwiftType.cshtml" />
     <Content Include="Views\RecurringOrder\AcceptJsHostedForm.cshtml" />
+    <Content Include="Views\Wallet\WalletOptionList.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">

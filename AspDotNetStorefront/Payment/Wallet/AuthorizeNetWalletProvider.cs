@@ -134,5 +134,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 		{
 			throw new NotImplementedException();
 		}
+
+		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)
+		{
+			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
+		}
 	}
 }
