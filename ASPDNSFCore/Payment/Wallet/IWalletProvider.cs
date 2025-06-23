@@ -14,6 +14,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 	{
 		bool WalletsAreEnabled();
 
+		bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId);
+
 		long GetProfileId(Customer customer);
 
 		PaymentProfile GetPaymentProfile(Customer customer, long paymentProfileId);

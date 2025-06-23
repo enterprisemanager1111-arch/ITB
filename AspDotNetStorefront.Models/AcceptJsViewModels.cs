@@ -17,7 +17,7 @@ namespace AspDotNetStorefront.Models
 		public string Bin { get; set; }
 		public string ExpirationDate { get; set; }
 		public string LastFour { get; set; }
-
+		public long SelectedPaymentProfileId { get; set; }
 		public AddressViewModel Address { get; set; }
 
 	}

@@ -1,0 +1,31 @@
+﻿@model WalletSelectViewModel
+
+<div class="wallet-selector">
+
+	@if (Model.WalletPaymentTypes.Any())
+	{
+		<div class="form-text">
+			@Html.StringResource("checkout.wallet.instruction")
+		</div>
+
+		<div class="wallet-payment-types form-group">
+			@foreach (var walletPaymentType in Model.WalletPaymentTypes)
+			{
+				<div class="wallet-payment radio">
+					<label>
+						<input type="radio"
+							   name="SelectedPaymentProfileId"
+							   value="@walletPaymentType.PaymentProfileId"
+							   @Html.AttributeBool(walletPaymentType.PaymentProfileId == Model.SelectedPaymentProfileId, "selected") 
+							   data-cardType="@walletPaymentType.CardType">
+						<img class="wallet-payment-card-image" src="@walletPaymentType.CardImage">
+						<span class="wallet-payment-card-number">@walletPaymentType.CardNumber</span>
+						<span class="wallet-payment-card-expiration-date">@Html.StringResource("checkout.wallet.expires"): @walletPaymentType.ExpirationMonth/@walletPaymentType.ExpirationYear</span>
+					</label>
+				</div>
+			}
+		</div>
+	}
+	@Html.ValidationMessageFor(m => m.SelectedPaymentProfileId)
+
+</div>

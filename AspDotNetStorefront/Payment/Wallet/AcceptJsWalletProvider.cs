@@ -141,5 +141,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 			
 			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), dataDescriptor, dataValue, out errorMessage);
 		}
+
+		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)
+		{
+			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
+		}
 	}
 }

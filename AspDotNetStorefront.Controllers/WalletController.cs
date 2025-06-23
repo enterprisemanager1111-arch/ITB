@@ -292,6 +292,28 @@ namespace AspDotNetStorefront.Controllers
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 		}
 
+		[ChildActionOnly]
+		[ImportModelStateFromTempData]
+		public ActionResult WalletOptionList()
+		{
+			var customer = HttpContext.GetCustomer();
+			var paymentProfiles = WalletProvider.GetPaymentProfiles(customer);
+
+			return PartialView(new WalletSelectViewModel(
+				walletPaymentTypes: paymentProfiles
+					.Select(profile => new WalletPaymentType
+					{
+						PaymentProfileId = profile.PaymentProfileId,
+						CardType = profile.CardType,
+						CardNumber = profile.CreditCardNumberMasked,
+						ExpirationMonth = profile.ExpirationMonth,
+						ExpirationYear = profile.ExpirationYear,
+						CardImage = Url.Content(string.Format("~/skins/{0}/Images/{1}",
+								SkinProvider.GetSkinNameById(customer.SkinID),
+								DisplayTools.GetCardImage(string.Empty, profile.CardType)))
+					})));
+		}
+
 		WalletEditViewModel BuildWalletEditViewModel(Customer customer, WalletPaymentType model = null)
 		{
 			var walletEditViewModel = new WalletEditViewModel(
