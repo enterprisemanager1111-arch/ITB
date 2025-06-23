@@ -43,6 +43,12 @@ namespace AspDotNetStorefront.Controllers
 		[ValidateAntiForgeryToken]
 		public ActionResult AcceptJsCreditCard(AcceptJsCreditCardViewModel model)
 		{
+			if(!ModelState.IsValid)
+			{
+				NoticeProvider.PushNotice(new Notice("An Error Occurred", NoticeType.Failure));
+				return RedirectToAction(ActionNames.CreditCard, ControllerNames.CheckoutCreditCard);
+			}
+
 			var customer = HttpContext.GetCustomer();
 
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
