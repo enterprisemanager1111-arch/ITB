@@ -68,7 +68,7 @@ namespace AspDotNetStorefront.Controllers
 					lastFour: model.LastFour,
 					expirationMonth: model.ExpirationDate.Split('/')[0],    //No special handling to check for empty values here.
 					expirationYear: model.ExpirationDate.Split('/')[1],     // Better to explode here because expiration dates are required.
-					cardType: ProcessTools.DetectCreditCardType(model.Bin)),    
+					cardType: ProcessTools.DetectCreditCardType(model.Bin) ?? string.Empty),    
 				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: null,
