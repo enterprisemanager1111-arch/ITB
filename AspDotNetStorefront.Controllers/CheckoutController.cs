@@ -456,6 +456,7 @@ namespace AspDotNetStorefront.Controllers
 					billingAddress.CardNumber = persistedCheckoutContext.AcceptJsDetailsCreditCard.LastFour;
 					billingAddress.CardExpirationMonth = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationMonth;
 					billingAddress.CardExpirationYear = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationYear;
+					billingAddress.CardType = persistedCheckoutContext.AcceptJsDetailsCreditCard.CardType;
 					billingAddress.UpdateDB();
 				}
                 var status = string.Empty;

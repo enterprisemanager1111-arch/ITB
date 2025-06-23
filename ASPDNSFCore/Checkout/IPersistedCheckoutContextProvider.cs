@@ -156,19 +156,22 @@ namespace AspDotNetStorefront.Checkout
 		public string LastFour { get; }
 		public string ExpirationMonth { get; }
 		public string ExpirationYear { get; }
+		public string CardType { get; }
 
 		public AcceptJsDetailsCreditCard(
 			string dataValue,
 			string dataDescriptor,
 			string lastFour,
 			string expirationMonth,
-			string expirationYear)
+			string expirationYear,
+			string cardType)
 		{
 			DataValue = dataValue;
 			DataDescriptor = dataDescriptor;
 			LastFour = lastFour;
 			ExpirationMonth = expirationMonth;
 			ExpirationYear = expirationYear;
+			CardType = cardType;
 		}
 	}
 
