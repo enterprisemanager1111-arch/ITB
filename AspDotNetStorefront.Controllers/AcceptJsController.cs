@@ -15,6 +15,7 @@ using AspDotNetStorefront.Models.Converter;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
+using GatewayAuthorizeNet;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -66,7 +67,8 @@ namespace AspDotNetStorefront.Controllers
 					dataDescriptor: model.DataDescriptor,
 					lastFour: model.LastFour,
 					expirationMonth: model.ExpirationDate.Split('/')[0],    //No special handling to check for empty values here.
-					expirationYear: model.ExpirationDate.Split('/')[1]),    // Better to explode here because expiration dates are required.
+					expirationYear: model.ExpirationDate.Split('/')[1],     // Better to explode here because expiration dates are required.
+					cardType: ProcessTools.DetectCreditCardType(model.Bin)),    
 				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: null,
