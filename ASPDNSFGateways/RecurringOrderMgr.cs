@@ -467,34 +467,33 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                 {
                     // a Gateway AutoBill order, so cancel the gateway billing first:
                     String GW = AppLogic.ActivePaymentGatewayCleaned();
-                    if (RecurringSubscriptionID.Length != 0)
+                    
+                    // dynamically load the gateway processor class via the name
+                    GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
+
+                    IDictionary<string, string> transactionContext = new Dictionary<string, string>();
+
+                    if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
+                        transactionContext.Add("TENDER", "P");
+
+                    if (processor != null)
                     {
-                        // dynamically load the gateway processor class via the name
-                        GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
-
-                        IDictionary<string, string> transactionContext = new Dictionary<string, string>();
-
-                        if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
-                            transactionContext.Add("TENDER", "P");
-
-                        if (processor != null)
+                        Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
+                    }
+                    else
+                    {
+                        if (GW == Gateway.ro_GWPAYFLOWPRO)
                         {
-                            Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
+                            GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
+
+                            Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
                         }
                         else
                         {
-                            if (GW == Gateway.ro_GWPAYFLOWPRO)
-                            {
-                                GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
-
-                                Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
-                            }
-                            else
-                            {
-                                Status = "Invalid Gateway";
-                            }
+                            Status = "Invalid Gateway";
                         }
                     }
+                    
                 }
 
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
