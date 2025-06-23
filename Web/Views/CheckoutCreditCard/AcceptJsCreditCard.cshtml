@@ -90,6 +90,7 @@
 			$('#lastFour').val(response.encryptedCardData.cardNumber);
 			$('#expirationDate').val(response.encryptedCardData.expDate);
 			$("#bin").val(response.encryptedCardData.bin);
+			$.minicart.showLoading("Saving Payment Type...");
 			$('#acceptjs-card-form').submit();
 		}
 	}
