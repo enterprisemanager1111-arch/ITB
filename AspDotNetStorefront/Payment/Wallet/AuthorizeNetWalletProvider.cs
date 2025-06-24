@@ -139,5 +139,15 @@ namespace AspDotNetStorefront.Payment.Wallet
 		{
 			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
 		}
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address primaryBillingAddress, out string errorMessage)
+		{
+			throw new NotImplementedException();
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

@@ -112,11 +112,67 @@ namespace GatewayAcceptJs
 			return response.paymentProfile;
 		}
 
+		/// <summary>
+		/// Update both card and billing info
+		/// </summary>
+		/// <param name="paymentProfileId"></param>
+		/// <param name="billingAddress"></param>
+		/// <param name="dataDescriptor"></param>
+		/// <param name="dataValue"></param>
+		/// <param name="errorMessage"></param>
+		/// <returns></returns>
+		public bool UpdatePaymentProfile(string paymentProfileId, Address billingAddress, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			errorMessage = string.Empty;
+
+			customerAddressType billTo = ConvertAspAddress(billingAddress);
+			var response = AcceptJsApiExecutor.UpdatePaymentProfile(this.ProfileId, paymentProfileId, billTo, dataDescriptor, dataValue);
+
+			if(response.messages.resultCode == messageTypeEnum.Error)
+			{
+				errorMessage = response.messages.message[0].text;
+				return false;
+			}
+
+			return true;
+		}
+
+		/// <summary>
+		/// Update just the billing info
+		/// </summary>
+		/// <param name="paymentProfileId"></param>
+		/// <param name="billingAddress"></param>
+		/// <param name="errorMessage"></param>
+		/// <returns></returns>
+		public bool UpdatePaymentProfile(string paymentProfileId, Address billingAddress, out string errorMessage)
+		{
+			errorMessage = string.Empty;
+
+			customerAddressType billTo = ConvertAspAddress(billingAddress);
+			var response = AcceptJsApiExecutor.UpdatePaymentProfileAddressInfo(this.ProfileId, paymentProfileId, billTo);
+
+			if(response.messages.resultCode == messageTypeEnum.Error)
+			{
+				errorMessage = response.messages.message[0].text;
+				return false;
+			}
+
+			return true;
+		}
+
+		/// <summary>
+		/// Update just the card info
+		/// </summary>
+		/// <param name="paymentProfileId"></param>
+		/// <param name="dataDescriptor"></param>
+		/// <param name="dataValue"></param>
+		/// <param name="errorMessage"></param>
+		/// <returns></returns>
 		public bool UpdatePaymentProfile(string paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
 		{
 			errorMessage = string.Empty;
 
-			var response = AcceptJsApiExecutor.UpdatePaymentProfile(this.ProfileId, paymentProfileId, dataDescriptor, dataValue);
+			var response = AcceptJsApiExecutor.UpdatePaymentProfileCardInfo(this.ProfileId, paymentProfileId, dataDescriptor, dataValue);
 
 			if(response.messages.resultCode == messageTypeEnum.Error)
 			{

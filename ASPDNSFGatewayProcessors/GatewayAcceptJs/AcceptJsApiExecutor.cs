@@ -131,7 +131,7 @@ namespace GatewayAcceptJs
 			return controller.GetApiResponse();
 		}
 
-		public static updateCustomerPaymentProfileResponse UpdatePaymentProfile(string customerProfileId, string paymentProfileId, string dataDescriptor, string dataValue)
+		public static updateCustomerPaymentProfileResponse UpdatePaymentProfileAddressInfo(string customerProfileId, string paymentProfileId, customerAddressType billingAddress)
 		{
 			var request = new updateCustomerPaymentProfileRequest
 			{
@@ -139,6 +139,52 @@ namespace GatewayAcceptJs
 				paymentProfile = new customerPaymentProfileExType
 				{
 					customerPaymentProfileId = paymentProfileId,
+					billTo = billingAddress
+				},
+				validationMode = validationModeEnum.none
+			};
+
+			var controller = new updateCustomerPaymentProfileController(request);
+			controller.Execute();
+
+			return controller.GetApiResponse();
+		}
+
+		public static updateCustomerPaymentProfileResponse UpdatePaymentProfileCardInfo(string customerProfileId, string paymentProfileId, string dataDescriptor, string dataValue)
+		{
+			var request = new updateCustomerPaymentProfileRequest
+			{
+				customerProfileId = customerProfileId,
+				paymentProfile = new customerPaymentProfileExType
+				{
+					customerPaymentProfileId = paymentProfileId,
+					payment = new paymentType
+					{
+						Item = new opaqueDataType
+						{
+							dataDescriptor = dataDescriptor,
+							dataValue = dataValue
+						}
+					}
+				},
+				validationMode = validationModeEnum.none
+			};
+
+			var controller = new updateCustomerPaymentProfileController(request);
+			controller.Execute();
+
+			return controller.GetApiResponse();
+		}
+
+		public static updateCustomerPaymentProfileResponse UpdatePaymentProfile(string customerProfileId, string paymentProfileId, customerAddressType billingAddress, string dataDescriptor, string dataValue)
+		{
+			var request = new updateCustomerPaymentProfileRequest
+			{
+				customerProfileId = customerProfileId,
+				paymentProfile = new customerPaymentProfileExType
+				{
+					customerPaymentProfileId = paymentProfileId,
+					billTo = billingAddress,
 					payment = new paymentType
 					{
 						Item = new opaqueDataType
