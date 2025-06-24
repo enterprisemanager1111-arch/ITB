@@ -237,7 +237,20 @@ namespace AspDotNetStorefrontAdmin
 			//Do we need the CC form?
 			var originalOrder = new Order(OriginalRecurringOrderNumber);
 			if(originalOrder.PaymentMethod == AppLogic.ro_PMCreditCard)
-				litCCForm.Text = theAddress.InputCardHTML(AddressCustomer, false);
+				litCCForm.Text = DisplayCardInfo(originalOrder);
+		}
+
+		string DisplayCardInfo(Order o)
+		{
+			return string.Format(@"
+				<div class='form card-form'>
+					<h3>Card Info</h3>
+					<div class='form-group'><label>Name:</label> {0}</div>
+					<div class='form-group'><label>Last4:</label> {1}</div>
+					<div class='form-group'><label>Type:</label> {2}</div>
+					<div class='form-group'><label>Exp:</label> {3}</div>
+				</div>
+			", $"{o.BillingAddress.m_FirstName} {o.BillingAddress.m_LastName}", o.Last4, o.CardType, $"{o.CardExpirationMonth}/{o.CardExpirationYear}");
 		}
 
 		private void SetStateList(string Country)
