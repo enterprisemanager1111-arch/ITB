@@ -198,20 +198,29 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
+			//primary billing address is being edited by customer
+			//todo: do we want the primary address to be edited or create new one or do we even care??
+			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
+			primaryBillingAddress.UpdateDB();
+
 			//if they selected from their wallet
 			if(model.SelectedPaymentProfileId > 0 && WalletProvider.CustomerOwnsPaymentProfile(customer, model.SelectedPaymentProfileId))
 			{
-				//just switch the payment profile id on the order
+				string message = string.Empty;
+				
+				//update the address on the payment profile in auth.net
+				if(!WalletProvider.UpdatePaymentProfile(customer, model.SelectedPaymentProfileId, primaryBillingAddress, out message))
+				{
+					NoticeProvider.PushNotice(new Notice(message, NoticeType.Failure));
+					return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+				}
+
+				//switch the payment profile id on the order
 				Order.UpdatePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
 
 				NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
-
-			//primary billing address is being edited by customer
-			//todo: do we want the primary address to be edited or create new one or do we even care??
-			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
-			primaryBillingAddress.UpdateDB();
 
 			//find paymentprofileid on order
 			//if there isn't one then we create a new payment profile and save to order
@@ -223,6 +232,8 @@ namespace AspDotNetStorefront.Controllers
 				{
 					expDate = DateTime.MinValue;
 				}
+
+				//this creates the profile along with saving the address
 				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, primaryBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
 				if(!long.TryParse(newProfileId, out paymentProfileId))
 				{
@@ -238,13 +249,13 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 			
+			//update existing profile
 			string errorMessage = string.Empty;
 			if(!WalletProvider.UpdatePaymentProfile(customer, primaryBillingAddress, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
 			{
 				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
-
 
 			NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);

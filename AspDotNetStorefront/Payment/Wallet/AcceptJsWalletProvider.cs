@@ -115,11 +115,16 @@ namespace AspDotNetStorefront.Payment.Wallet
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
 		}
 
+		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)
+		{
+			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
+		}
+
 		public bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
 		{
 			errorMessage = string.Empty;
 			var profileId = GetProfileId(customer);
-			
+
 			//just checking that this profile belongs to the customer
 			var paymentProfile = DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
 			if(null == paymentProfile || paymentProfile.AuthorizeNetProfileId <= 0)
@@ -137,14 +142,64 @@ namespace AspDotNetStorefront.Payment.Wallet
 			{
 				errorMessage = "Profile Manage Could Not Be Found";
 				return false;
-			}				
-			
-			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), dataDescriptor, dataValue, out errorMessage);
+			}
+
+			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), billingAddress, dataDescriptor, dataValue, out errorMessage);
 		}
 
-		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address billingAddress, out string errorMessage)
 		{
-			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
+			errorMessage = string.Empty;
+			var profileId = GetProfileId(customer);
+
+			//just checking that this profile belongs to the customer
+			var paymentProfile = DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+			if(null == paymentProfile || paymentProfile.AuthorizeNetProfileId <= 0)
+			{
+				errorMessage = "Payment Profile Not Found";
+				return false;
+			}
+
+			var profileManager = new AcceptJsProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId.ToString());
+
+			if(profileManager == null)
+			{
+				errorMessage = "Profile Manage Could Not Be Found";
+				return false;
+			}
+
+			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), billingAddress, out errorMessage);
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			errorMessage = string.Empty;
+			var profileId = GetProfileId(customer);
+
+			//just checking that this profile belongs to the customer
+			var paymentProfile = DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+			if(null == paymentProfile || paymentProfile.AuthorizeNetProfileId <= 0)
+			{
+				errorMessage = "Payment Profile Not Found";
+				return false;
+			}
+
+			var profileManager = new AcceptJsProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId.ToString());
+
+			if(profileManager == null)
+			{
+				errorMessage = "Profile Manage Could Not Be Found";
+				return false;
+			}
+
+			return profileManager.UpdatePaymentProfile(paymentProfileId.ToString(), dataDescriptor, dataValue, out errorMessage);
 		}
 	}
 }

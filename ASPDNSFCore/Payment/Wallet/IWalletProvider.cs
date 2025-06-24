@@ -26,12 +26,15 @@ namespace AspDotNetStorefront.Payment.Wallet
 		
 		void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate);
 
-		bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
-
 		string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate);
 
 		void DeletePaymentProfile(Customer customer, long paymentProfileId);
 
+		bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
+
+		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address primaryBillingAddress, out string errorMessage);
+
+		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
 	}
 
 	public class PaymentProfile
