@@ -220,10 +220,12 @@ namespace AspDotNetStorefrontAdmin
                 else
                     result = recurringOrderManager.CancelRecurringOrder(originalOrder.OrderNumber, ShoppingCartRecID);
 
-                if (result == AppLogic.ro_OK)
-                    AlertMessage.PushAlertMessage("admin.recurringorder.OrderCancelSuccess".StringResource(), AspDotNetStorefrontControls.AlertMessage.AlertType.Success);
-                else
-                    AlertMessage.PushAlertMessage(result, AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
+				if(result == AppLogic.ro_OK)
+				{
+					AlertMessage.PushAlertMessage("admin.recurringorder.OrderCancelSuccess".StringResource(), AspDotNetStorefrontControls.AlertMessage.AlertType.Success);					
+				}
+				else
+					AlertMessage.PushAlertMessage(result, AspDotNetStorefrontControls.AlertMessage.AlertType.Error);
             }
             catch (Exception ex)
             {

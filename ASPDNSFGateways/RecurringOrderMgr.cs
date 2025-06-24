@@ -220,9 +220,9 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                         effectiveBillingAddress.UpdateDB();
 
                         var transactionContext = new Dictionary<string, string>
-                {
-                    { "TENDER", "P" }
-                };
+						{
+							{ "TENDER", "P" }
+						};
 
                         gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
                             ? Gateway.ro_GWPAYFLOWPRO
@@ -241,7 +241,12 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     }
                     else
                     {
-                        status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						//use payment profile if set
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+						}
+						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
                     }
 
                     if (status == AppLogic.ro_OK)
@@ -512,8 +517,11 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                         DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
                     }
 
-                    // now notify customer of cancellation:
-                    Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+					//remove the profile id on order just in case
+					Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
+
+					// now notify customer of cancellation:
+					Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
 
                     try
                     {
