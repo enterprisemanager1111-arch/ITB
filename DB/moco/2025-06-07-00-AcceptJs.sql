@@ -443,6 +443,10 @@ set ConfigValue =
 '<div style="font-size:18px;font-weight:bold;margin-top:20px;margin-bottom:10px">Or select a payment type from your wallet.</div>'
 where Name = 'checkout.wallet.instruction'
 
+update StringResource
+set ConfigValue = 'View/Edit Wallet'
+where Name = 'account.aspx.104'
+
 
 IF NOT EXISTS(SELECT NULL FROM Topic WHERE Name = 'AcceptJsECheckFormInfo')
 BEGIN
