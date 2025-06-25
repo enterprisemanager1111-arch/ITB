@@ -238,6 +238,7 @@ namespace AspDotNetStorefrontCore
 		public const string AcceptJsDataValue = "AcceptJs.DataValue";
 		public const string AcceptJsDataDescriptor = "AcceptJs.DataDescriptor";
 		public const string ActivePaymentProfileId = "ActivePaymentProfileId";
+		public const string ProfileChargedId = "ProfileChargedId";
 		public const string Braintree3dSecureKey = "Braintree.3DSApproved";
         public const string BraintreeNonceKey = "Braintree.Nonce";
         public const string BraintreePaymentMethod = "Braintree.PaymentMethod";
