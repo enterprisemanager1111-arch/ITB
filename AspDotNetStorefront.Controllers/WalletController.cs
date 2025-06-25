@@ -18,6 +18,7 @@ using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using GatewayAuthorizeNet;
+using AspDotNetStorefront.Controllers.HostedForms;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -26,8 +27,7 @@ namespace AspDotNetStorefront.Controllers
 	[SecureAccessFilter(forceHttps: true)]
 	public class WalletController : Controller
 	{
-		const string SelectListValueField = "Value";
-		const string SelectListDataField = "Text";
+		
 		
 		readonly IWalletProvider WalletProvider;
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
@@ -166,11 +166,20 @@ namespace AspDotNetStorefront.Controllers
 		[SecureAccessFilter(forceHttps: true)]
 		public ActionResult Edit(long? id)
 		{
+			if(!id.HasValue)
+			{
+				NoticeProvider.PushNotice(
+					message: "Could not find payment method",
+					type: NoticeType.Failure);
+
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
 			if(!WalletProvider.WalletsAreEnabled())
 			{
 				NoticeProvider.PushNotice(
 					message: AppLogic.GetString("checkout.wallet.disabled"),
-					type: NoticeType.Warning);
+					type: NoticeType.Failure);
 
 				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
 			}
@@ -180,96 +189,26 @@ namespace AspDotNetStorefront.Controllers
 			{
 				NoticeProvider.PushNotice(
 					message: AppLogic.GetString("account.aspx.92"),
-					type: NoticeType.Warning);
+					type: NoticeType.Failure);
 
 				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
 			}
 
-			var profileId = WalletProvider.GetProfileId(customer);
-			if(profileId <= 0)
-				return View(BuildWalletEditViewModel(customer));
-
-			if(!id.HasValue)
-				return View(BuildWalletEditViewModel(customer));
-
-			var paymentProfile = WalletProvider.GetPaymentProfile(customer, id.Value);
-			if(paymentProfile == null)
-				return View(BuildWalletEditViewModel(customer));			
-
-			var viewModel = BuildWalletEditViewModel(customer, new WalletPaymentType
-			{
-				PaymentProfileId = id.Value,
-				BillingAddressId = paymentProfile.AddressId,
-				CardNumber = paymentProfile.CreditCardNumberMasked,
-				ExpirationMonth = paymentProfile.ExpirationMonth,
-				ExpirationYear = paymentProfile.ExpirationYear
-			});
-
-			return View(viewModel);
-		}
-		
-		[HttpPost]
-		[SecureAccessFilter(forceHttps: true)]
-		public ActionResult Edit(WalletPaymentType model)
-		{
-			if(!ModelState.IsValid)
-				return View(BuildWalletEditViewModel(HttpContext.GetCustomer()));
-
-			var customer = HttpContext.GetCustomer();
-			if(model.PaymentProfileId < 0
-				&& !customer.Owns.Wallet(model.PaymentProfileId))
-				throw new HttpException(403, "Forbidden");
-
-			if(!WalletProvider.WalletsAreEnabled())
+			if(!WalletProvider.CustomerOwnsPaymentProfile(customer, id.Value))
 			{
 				NoticeProvider.PushNotice(
-					message: AppLogic.GetString("checkout.wallet.disabled"),
-					type: NoticeType.Warning);
+					message: "Could not find payment method",
+					type: NoticeType.Failure);
 
-				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
 
-			string errorMessage, errorCode;
-			var paymentProfileId = ProcessTools
-				.SaveProfileAndPaymentProfile(
-					customerId: customer.CustomerID,
-					email: customer.EMail,
-					storeName: AppLogic.AppConfig("StoreName"),
-					paymentProfileId: model.PaymentProfileId,
-					addressId: model.BillingAddressId,
-					cardNumber: model.CardNumber,
-					cardCode: model.CardSecurityCode,
-					expMonth: model.ExpirationMonth,
-					expYear: model.ExpirationYear,
-					errorMessage: out errorMessage,
-					errorCode: out errorCode);
+			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
+			var viewModel = gatewayForm.GetWalletEditViewModel(customer, id.Value);
+			var view = gatewayForm.GetWalletEditViewName();
 
-			if(paymentProfileId <= 0)
-			{
-				var message = string.Empty;
-
-				if(errorCode == "E00039")
-					message = AppLogic.GetString("AspDotNetStorefrontGateways.AuthorizeNet.Cim.PaymentProfileAlreadyExists");
-				else
-					message = String.Format("{0} {1}",
-						AppLogic.GetString("AspDotNetStorefrontGateways.AuthorizeNet.Cim.ErrorMessage"),
-						errorMessage);
-
-				NoticeProvider.PushNotice(message, NoticeType.Failure);
-
-				return View(BuildWalletEditViewModel(HttpContext.GetCustomer()));
-			}
-
-			if(model.MakePrimary)
-			{
-				var address = new Address();
-				address.LoadFromDB(model.BillingAddressId);
-				address.MakeCustomersPrimaryAddress(AddressTypes.Billing);
-				DataUtility.SetPrimaryPaymentProfile(customer.CustomerID, paymentProfileId);
-			}
-
-			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
-		}
+			return View(view, viewModel);
+		}		
 
 		[HttpGet]
 		public ActionResult Delete(long id)
@@ -352,93 +291,7 @@ namespace AspDotNetStorefront.Controllers
 				new SqlParameter("@customerId", customerId),
 				new SqlParameter("@paymentProfileId", paymentProfileId)
 			}) == 0;
-		}
-
-		WalletEditViewModel BuildWalletEditViewModel(Customer customer, WalletPaymentType model = null)
-		{
-			var walletEditViewModel = new WalletEditViewModel(
-				dateExpirationMonthOptions: BuildMonthOptionsSelectList(),
-				dateExpirationYearOptions: BuildYearOptionsSelectList(),
-				billingAddressOptions: BuildBillingAddressesSelectList(customer.CustomerID));
-
-			if (model != null)
-			{
-				walletEditViewModel.BillingAddressId = model.BillingAddressId;
-				walletEditViewModel.CardImage = model.CardImage;
-				walletEditViewModel.CardNumber = model.CardNumber;
-				walletEditViewModel.CardSecurityCode = model.CardSecurityCode;
-				walletEditViewModel.CardType = model.CardType;
-				walletEditViewModel.ExpirationMonth = model.ExpirationMonth;
-				walletEditViewModel.ExpirationYear = model.ExpirationYear;
-				walletEditViewModel.MakePrimary = model.MakePrimary;
-				walletEditViewModel.PaymentProfileId = model.PaymentProfileId;
-			}
-
-			return walletEditViewModel;
-		}
-
-		SelectList BuildMonthOptionsSelectList(string selectedValue = null)
-		{
-			return new SelectList(
-				items: Enumerable.Range(1, 12)
-					.Select(month => new SelectListItem
-						{
-							Text = month.ToString(),
-							Value = month.ToString()
-						}),
-				dataValueField: SelectListValueField,
-				dataTextField: SelectListDataField,
-				selectedValue: selectedValue);
-		}
-
-		SelectList BuildYearOptionsSelectList(string selectedValue = null)
-		{
-			return new SelectList(
-				items: Enumerable.Range(DateTime.Now.Date.Year, 12)
-					.Select(month => new SelectListItem
-						{
-							Text = month.ToString("D2"),
-							Value = month.ToString("D2")
-						}),
-				dataValueField: SelectListValueField,
-				dataTextField: SelectListDataField,
-				selectedValue: selectedValue);
-		}
-
-		SelectList BuildBillingAddressesSelectList(int customerId, string selectedValue = null)
-		{
-			var selectListItems = new List<SelectListItem>();
-
-			using(var connection = new SqlConnection(DB.GetDBConn()))
-			{
-				connection.Open();
-
-				var query = @"select AddressID, Address1, City, State, Zip, Country
-							from Address
-							where CustomerID = @customerId
-								and (OffsiteSource = '' or OffsiteSource is null)
-								and Deleted = 0";
-
-				using(var reader = DB.GetRS(query, connection, new SqlParameter("@customerId", customerId)))
-					while(reader.Read())
-						selectListItems.Add(new SelectListItem
-							{
-								Value = reader["AddressID"].ToString(),
-								Text = string.Format("{0}, {1}, {2} {3} {4}",
-									reader["Address1"],
-									reader["City"],
-									reader["State"],
-									reader["Zip"],
-									reader["Country"])
-							});
-			}
-
-			return new SelectList(
-				items: selectListItems,
-				dataValueField: SelectListValueField,
-				dataTextField: SelectListDataField,
-				selectedValue: selectedValue);
-		}
+		}			
 
 		bool CustomerHasAvailableAddresses(Customer customer)
 		{
