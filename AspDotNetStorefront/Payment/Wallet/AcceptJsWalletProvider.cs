@@ -99,8 +99,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 			throw new NotImplementedException();
 		}
 
-		public void DeletePaymentProfile(Customer customer, long paymentProfileId)
+		public bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message)
 		{
+			message = string.Empty;
+
 			var profileId = GetProfileId(customer);			
 
 			var profileManager = new AcceptJsProfileManager(
@@ -109,10 +111,19 @@ namespace AspDotNetStorefront.Payment.Wallet
 				profileId: profileId.ToString());
 
 			if(profileManager == null)
-				return;
+			{
+				message = "Could Not Find Profile";
+				return false;
+			}				
 
-			profileManager.DeletePaymentProfile(paymentProfileId.ToString());
+			bool success = profileManager.DeletePaymentProfile(paymentProfileId.ToString(), out message);
+			if(!success)
+			{
+				return false;
+			}
+
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
+			return true;
 		}
 
 		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)

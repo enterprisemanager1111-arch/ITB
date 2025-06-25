@@ -109,8 +109,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 				cardType: cardType);
 		}
 
-		public void DeletePaymentProfile(Customer customer, long paymentProfileId)
+		public bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message)
 		{
+			message = string.Empty;
+
 			var profileId = GetProfileId(customer);
 
 			var profileManager = new ProfileManager(
@@ -119,10 +121,20 @@ namespace AspDotNetStorefront.Payment.Wallet
 				profileId: profileId);
 
 			if(profileManager == null)
-				return;
+			{
+				message = "Could Not Find Profile";
+				return false;
+			}
 
-			profileManager.DeletePaymentProfile(paymentProfileId);
+			bool success = profileManager.DeletePaymentProfile(paymentProfileId);
+			if(!success)
+			{
+				message = "Could Not Delete Profile";
+				return false;
+			}
+
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
+			return true;
 		}
 
 		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate)

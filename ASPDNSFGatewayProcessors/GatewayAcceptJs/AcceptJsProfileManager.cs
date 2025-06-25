@@ -183,10 +183,16 @@ namespace GatewayAcceptJs
 			return true;
 		}
 
-		public bool DeletePaymentProfile(string paymentProfileId)
+		public bool DeletePaymentProfile(string paymentProfileId, out string message)
 		{
+			message = string.Empty;
 			var response = AcceptJsApiExecutor.DeleteCustomerPaymentProfile(this.ProfileId, paymentProfileId);
-			return response.messages.resultCode == messageTypeEnum.Ok;
+			if(response.messages.resultCode != messageTypeEnum.Ok)
+			{
+				message = response.messages.message[0].text;
+				return false;
+			}
+			return true;
 		}
 
 		public static string GetProfileDescription(string storeName)
