@@ -144,6 +144,9 @@ namespace AspDotNetStorefrontGateways.Processors
 
 				if(profileChargeResponse.messages.resultCode == messageTypeEnum.Ok)
 				{
+					//we are going to save the profile id here
+					//and then save it to the final order on the confirmation page
+					customer.ThisCustomerSession[AppLogic.ProfileChargedId] = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
 					customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);

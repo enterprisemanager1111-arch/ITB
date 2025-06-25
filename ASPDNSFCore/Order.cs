@@ -246,6 +246,12 @@ namespace AspDotNetStorefrontCore
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
+		public static void UpdatePaymentProfileId(int orderNumber, string paymentProfileId)
+		{
+			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
+		}
+
 		public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
         {
 			var err = string.Empty;
