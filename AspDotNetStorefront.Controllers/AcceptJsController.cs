@@ -290,7 +290,8 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
 
-			Address billingAddress = new Address(model.BillingAddressId);
+			Address billingAddress = new Address();
+			billingAddress.LoadFromDB(model.BillingAddressId);
 			if(billingAddress.AddressID <= 0)
 			{
 				NoticeProvider.PushNotice(new Notice("Address not found", NoticeType.Failure));
@@ -304,6 +305,9 @@ namespace AspDotNetStorefront.Controllers
 				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
+
+			//todo: update cc info on cim address table
+			//todo: update cc info on all orders using this payment profile
 
 			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
