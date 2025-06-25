@@ -120,5 +120,6 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string UpdateOver13 = "UpdateOver13";
 		public static readonly string UpdateTermsAndConditions = "UpdateTermsAndConditions";
 		public static readonly string UpdateRecurringOrderInterval = "UpdateRecurringOrderInterval";
+		public static readonly string WalletEdit = "WalletEdit";
 	}
 }

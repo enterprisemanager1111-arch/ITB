@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web.Mvc;
@@ -10,6 +11,9 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 {
 	public class AcceptJsHostedForm : IPaymentGatewayHostedForm
 	{
+		const string SelectListValueField = "Value";
+		const string SelectListDataField = "Text";
+
 		AppConfigProvider AppConfigProvider;
 		IWalletProvider WalletProvider;
 		ICachedShoppingCartProvider CachedShoppingCartProvider;
@@ -27,26 +31,51 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return AcceptJsHostedForm;
 		}
 
+		public string GetWalletEditViewName()
+		{
+			const string AcceptJsEditHostedForm = nameof(AcceptJsEditHostedForm);
+			return AcceptJsEditHostedForm;
+		}
+
 		public object GetCheckoutViewModel(Customer customer)
 		{
 			return BuildAcceptJsViewModel(customer);
 		}
+
+		public object GetWalletEditViewModel(Customer customer, long paymentProfileId)
+		{			
+			return BuildAcceptJsWalletEditViewModel(customer, paymentProfileId);
+		}		
 
 		public object GetRecurringOrderViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
 			return BuildAcceptJsViewModel(customer, orderId, addressViewModel);
 		}
 
+		AcceptJsWalletEditViewModel BuildAcceptJsWalletEditViewModel(Customer customer, long paymentProfileId)
+		{
+			var billingAddressList = BuildBillingAddressesSelectList(customer.CustomerID);			
+			var model = BuildAcceptJsViewModel(customer);
+			return new AcceptJsWalletEditViewModel(
+				model.ClientKey,
+				model.ApiLoginId,
+				model.ScriptUrlHostedForm,
+				model.ScriptUrlOwnForm,
+				paymentProfileId,
+				billingAddressList);			
+		}
+
 		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
 			var model = BuildAcceptJsViewModel(customer);
-			model.RecurringOrderId = orderId;
-			model.Address = addressViewModel;
-			
-			return model;
+			return new AcceptJsRecurringEditViewModel(model.ClientKey, model.ApiLoginId, model.ScriptUrlHostedForm, model.ScriptUrlOwnForm)
+			{
+				RecurringOrderId = orderId,
+				Address = addressViewModel
+			};
 		}
 
-		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer)
+		AcceptJsViewModel BuildAcceptJsViewModel(Customer customer)
 		{
 			var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
 
@@ -97,6 +126,44 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 
 			return acceptJsModel;
 		}
-		
+
+		SelectList BuildBillingAddressesSelectList(int customerId, string selectedValue = null)
+		{
+			var selectListItems = new List<SelectListItem>();
+			selectListItems.Add(new SelectListItem()
+			{
+				Text="== Select Billing Address =="
+			});
+
+			using(var connection = new SqlConnection(DB.GetDBConn()))
+			{
+				connection.Open();
+
+				var query = @"select AddressID, Address1, City, State, Zip, Country
+							from Address
+							where CustomerID = @customerId
+								and (OffsiteSource = '' or OffsiteSource is null)
+								and Deleted = 0";
+
+				using(var reader = DB.GetRS(query, connection, new SqlParameter("@customerId", customerId)))
+					while(reader.Read())
+						selectListItems.Add(new SelectListItem
+						{
+							Value = reader["AddressID"].ToString(),
+							Text = string.Format("{0}, {1}, {2} {3} {4}",
+									reader["Address1"],
+									reader["City"],
+									reader["State"],
+									reader["Zip"],
+									reader["Country"])
+						});
+			}
+
+			return new SelectList(
+				items: selectListItems,
+				dataValueField: SelectListValueField,
+				dataTextField: SelectListDataField,
+				selectedValue: selectedValue);
+		}
 	}
 }

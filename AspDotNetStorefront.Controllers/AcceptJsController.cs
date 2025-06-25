@@ -261,6 +261,54 @@ namespace AspDotNetStorefront.Controllers
 			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 		}
 
+		[HttpPost]
+		public ActionResult WalletEdit(AcceptJsWalletEditPostViewModel model)
+		{
+			if(!ModelState.IsValid)
+			{
+				NoticeProvider.PushNotice(new Notice("An Error Occurred", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			//missing opaque data
+			if(string.IsNullOrWhiteSpace(model.DataDescriptor) || string.IsNullOrWhiteSpace(model.DataValue) || model.BillingAddressId <= 0)					
+			{
+				NoticeProvider.PushNotice(new Notice("Invalid data", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}			
+
+			if(!WalletProvider.WalletsAreEnabled())
+			{
+				NoticeProvider.PushNotice(new Notice("Wallets Are Not Enabled", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			var customer = HttpContext.GetCustomer();
+			if(!WalletProvider.CustomerOwnsPaymentProfile(customer, model.PaymentProfileId))
+			{
+				NoticeProvider.PushNotice(new Notice("Payment profile not found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			Address billingAddress = new Address(model.BillingAddressId);
+			if(billingAddress.AddressID <= 0)
+			{
+				NoticeProvider.PushNotice(new Notice("Address not found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			//update profile
+			string errorMessage = string.Empty;
+			if(!WalletProvider.UpdatePaymentProfile(customer, billingAddress, model.PaymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
+			{
+				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
+			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+		}
+
 		/// <summary>
 		/// Converts a mm/yy formatted string to a DateTime?
 		/// </summary>
