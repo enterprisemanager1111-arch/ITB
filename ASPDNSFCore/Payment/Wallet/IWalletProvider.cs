@@ -28,7 +28,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 		string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate);
 
-		void DeletePaymentProfile(Customer customer, long paymentProfileId);
+		bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message);
 
 		bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
 

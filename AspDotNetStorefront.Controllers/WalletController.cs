@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
@@ -288,10 +287,25 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
 			}
 
-			WalletProvider.DeletePaymentProfile(customer, id);
+			if(!CanDeletePaymentProfile(customer.CustomerID, id))
+			{
+				NoticeProvider.PushNotice(
+					message: "Payment method has associated recurring orders.  Stop billing on those orders first.",
+					type: NoticeType.Failure);
+
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			string message = string.Empty;
+			if(!WalletProvider.DeletePaymentProfile(customer, id, out message))
+			{
+				NoticeProvider.PushNotice(
+					message: message,
+					type: NoticeType.Failure);
+			}
 
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
-		}
+		}		
 
 		[ChildActionOnly]
 		[ImportModelStateFromTempData]
@@ -313,6 +327,31 @@ namespace AspDotNetStorefront.Controllers
 								SkinProvider.GetSkinNameById(customer.SkinID),
 								DisplayTools.GetCardImage(string.Empty, profile.CardType)))
 					})));
+		}
+
+		bool CanDeletePaymentProfile(int customerId, long paymentProfileId)
+		{
+			const string sql = @"
+				IF EXISTS (
+					SELECT 1
+					FROM Orders
+					WHERE CustomerID = @customerId
+					  AND ISNULL(AuthorizeNetProfileId, 0) = @paymentProfileId
+				)
+				BEGIN
+					SELECT 1 as N
+				END
+				ELSE
+				BEGIN
+					SELECT 0 as N
+				END
+			";
+
+			return DB.GetSqlN(sql, new SqlParameter[]
+			{
+				new SqlParameter("@customerId", customerId),
+				new SqlParameter("@paymentProfileId", paymentProfileId)
+			}) == 0;
 		}
 
 		WalletEditViewModel BuildWalletEditViewModel(Customer customer, WalletPaymentType model = null)
