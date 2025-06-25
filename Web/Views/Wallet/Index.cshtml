@@ -1,9 +1,12 @@
 ﻿@model WalletIndexViewModel
 
 <div class="page-wrap">
-	@using(Html.BeginForm())
+	<div class="group-header account-header address-header" style="margin-top:20px;">
+		Manage Payment Methods
+	</div>
+	@using (Html.BeginForm())
 	{
-		foreach(var paymentType in Model.PaymentTypes)
+		foreach (var paymentType in Model.PaymentTypes)
 		{
 			<div class="wallet-card">
 				<div class="row">
@@ -46,7 +49,7 @@
 		<div class="page-action-bar wallet-actions">
 			<a class="btn btn-primary add-wallet-button"
 			   href="@Url.Action(ActionNames.Edit, ControllerNames.Wallet)">
-				@Html.StringResource("account.aspx.104")
+				Add Payment Method
 			</a>
 			<a class="btn btn-default cancel-wallet-button"
 			   href="@Url.Action(ActionNames.Index, ControllerNames.Account)">
