@@ -262,6 +262,62 @@ namespace AspDotNetStorefront.Controllers
 		}
 
 		[HttpPost]
+		public ActionResult WalletAdd(AcceptJsWalletAddPostViewModel model)
+		{
+			if(!ModelState.IsValid)
+			{
+				NoticeProvider.PushNotice(new Notice("An Error Occurred", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			//missing opaque data
+			if(string.IsNullOrWhiteSpace(model.DataDescriptor) || string.IsNullOrWhiteSpace(model.DataValue) || model.BillingAddressId <= 0)
+			{
+				NoticeProvider.PushNotice(new Notice("Invalid data", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			if(!WalletProvider.WalletsAreEnabled())
+			{
+				NoticeProvider.PushNotice(new Notice("Wallets Are Not Enabled", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			Address billingAddress = new Address();
+			billingAddress.LoadFromDB(model.BillingAddressId);
+			if(billingAddress.AddressID <= 0)
+			{
+				NoticeProvider.PushNotice(new Notice("Address not found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			var customer = HttpContext.GetCustomer();
+
+			try
+			{
+				//create payment profile
+				WalletProvider.CreatePaymentProfileFromOpaqueData(
+					customer: customer,
+					billingAddress: customer.PrimaryBillingAddress,
+					dataDescriptor: model.DataDescriptor,
+					dataValue: model.DataValue,
+					bin: model.Bin,
+					expirationDate: ParseMonthYearString(model.ExpirationDate).Value
+				);
+			}
+			catch(Exception ex)
+			{
+				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+
+				NoticeProvider.PushNotice(new Notice("An Error Occurred", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
+			NoticeProvider.PushNotice(new Notice("Payment method created successfully!", NoticeType.Success));
+			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+		}
+
+		[HttpPost]
 		public ActionResult WalletEdit(AcceptJsWalletEditPostViewModel model)
 		{
 			if(!ModelState.IsValid)

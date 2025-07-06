@@ -164,6 +164,36 @@ namespace AspDotNetStorefront.Controllers
 
 		[HttpGet]
 		[SecureAccessFilter(forceHttps: true)]
+		public ActionResult Add()
+		{
+			if(!WalletProvider.WalletsAreEnabled())
+			{
+				NoticeProvider.PushNotice(
+					message: AppLogic.GetString("checkout.wallet.disabled"),
+					type: NoticeType.Failure);
+
+				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
+			}
+
+			var customer = HttpContext.GetCustomer();
+			if(!CustomerHasAvailableAddresses(customer))
+			{
+				NoticeProvider.PushNotice(
+					message: AppLogic.GetString("account.aspx.92"),
+					type: NoticeType.Failure);
+
+				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
+			}
+
+			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
+			var viewModel = gatewayForm.GetWalletAddViewModel(customer);
+			var view = gatewayForm.GetWalletAddViewName();
+
+			return View(view, viewModel);
+		}
+
+		[HttpGet]
+		[SecureAccessFilter(forceHttps: true)]
 		public ActionResult Edit(long? id)
 		{
 			if(!id.HasValue)
@@ -205,7 +235,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
 			var viewModel = gatewayForm.GetWalletEditViewModel(customer, id.Value);
-			var view = gatewayForm.GetWalletEditViewName();
+			var view = gatewayForm.GetWalletAddViewName();
 
 			return View(view, viewModel);
 		}		

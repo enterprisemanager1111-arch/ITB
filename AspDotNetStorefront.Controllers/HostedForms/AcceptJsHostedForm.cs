@@ -31,10 +31,22 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return AcceptJsHostedForm;
 		}
 
-		public string GetWalletEditViewName()
+		public string GetWalletAddViewName()
 		{
-			const string AcceptJsEditHostedForm = nameof(AcceptJsEditHostedForm);
-			return AcceptJsEditHostedForm;
+			const string AcceptJsAddHostedForm = nameof(AcceptJsAddHostedForm);
+			return AcceptJsAddHostedForm;
+		}
+
+		public object GetWalletAddViewModel(Customer customer)
+		{
+			var billingAddressList = BuildBillingAddressesSelectList(customer.CustomerID);
+			var model = BuildAcceptJsViewModel(customer);
+			return new AcceptJsWalletAddViewModel(
+				model.ClientKey,
+				model.ApiLoginId,
+				model.ScriptUrlHostedForm,
+				model.ScriptUrlOwnForm,
+				billingAddressList);
 		}
 
 		public object GetCheckoutViewModel(Customer customer)
@@ -60,9 +72,9 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 				model.ClientKey,
 				model.ApiLoginId,
 				model.ScriptUrlHostedForm,
-				model.ScriptUrlOwnForm,
-				paymentProfileId,
-				billingAddressList);			
+				model.ScriptUrlOwnForm,				
+				billingAddressList,
+				paymentProfileId);			
 		}
 
 		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
@@ -165,5 +177,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 				dataTextField: SelectListDataField,
 				selectedValue: selectedValue);
 		}
+
+		
 	}
 }

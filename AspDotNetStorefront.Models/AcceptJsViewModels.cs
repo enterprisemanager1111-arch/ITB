@@ -18,12 +18,19 @@ namespace AspDotNetStorefront.Models
 		public string LastFour { get; set; }
 	}
 
+
 	public class AcceptJsRecurringEditPostViewModel : AcceptJsPostViewModel
 	{
 		public int RecurringOrderId { get; set; }		
 		public long SelectedPaymentProfileId { get; set; }
 		public AddressViewModel Address { get; set; }
 	}
+
+	public class AcceptJsWalletAddPostViewModel : AcceptJsPostViewModel
+	{
+		public int BillingAddressId { get; set; }
+	}
+
 
 	public class AcceptJsWalletEditPostViewModel : AcceptJsPostViewModel
 	{
@@ -46,7 +53,7 @@ namespace AspDotNetStorefront.Models
 		}		
 	}
 
-	public class AcceptJsWalletEditViewModel : AcceptJsViewModel
+	public class AcceptJsWalletAddViewModel : AcceptJsViewModel
 	{
 		[Display(Name = "account.aspx.97")]
 		[Required(ErrorMessage = "Please Select A Billing Address")]
@@ -55,18 +62,30 @@ namespace AspDotNetStorefront.Models
 
 		public readonly SelectList BillingAddressSelectList;
 
+		public AcceptJsWalletAddViewModel(
+			string clientKey,
+			string apiLoginId,
+			string scriptUrlHostedForm,
+			string scriptUrlOwnForm,
+			SelectList billingAddressSelectList) : base(clientKey, apiLoginId, scriptUrlHostedForm, scriptUrlOwnForm)
+		{
+			BillingAddressSelectList = billingAddressSelectList;
+		}
+	}
+
+	public class AcceptJsWalletEditViewModel : AcceptJsWalletAddViewModel
+	{
 		public readonly long PaymentProfileId;
 
 		public AcceptJsWalletEditViewModel(
 			string clientKey,
 			string apiLoginId,
 			string scriptUrlHostedForm,
-			string scriptUrlOwnForm,
-			long paymentProfileId,
-			SelectList billingAddressSelectList) : base(clientKey, apiLoginId, scriptUrlHostedForm, scriptUrlOwnForm)
+			string scriptUrlOwnForm,			
+			SelectList billingAddressSelectList,
+			long paymentProfileId) : base(clientKey, apiLoginId, scriptUrlHostedForm, scriptUrlOwnForm, billingAddressSelectList)
 		{
 			PaymentProfileId = paymentProfileId;
-			BillingAddressSelectList = billingAddressSelectList;
 		}
 	}	
 
