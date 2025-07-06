@@ -10,6 +10,7 @@ namespace AspDotNetStorefront.Routing
 	{
 		public static readonly string Accept = "Accept";
 		public static readonly string Account = "Account";
+		public static readonly string Add = "Add";
 		public static readonly string AddGiftCard = "AddGiftCard";
 		public static readonly string AddPromoCode = "AddPromoCode";
 		public static readonly string AddToCart = "AddToCart";
@@ -120,6 +121,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string UpdateOver13 = "UpdateOver13";
 		public static readonly string UpdateTermsAndConditions = "UpdateTermsAndConditions";
 		public static readonly string UpdateRecurringOrderInterval = "UpdateRecurringOrderInterval";
+		public static readonly string WalletAdd = "WalletAdd";
 		public static readonly string WalletEdit = "WalletEdit";
 	}
 }
