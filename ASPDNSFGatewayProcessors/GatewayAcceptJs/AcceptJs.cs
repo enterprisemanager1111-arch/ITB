@@ -55,6 +55,8 @@ namespace AspDotNetStorefrontGateways.Processors
 				orderTotal,
 				useLiveTransactions,
 				transactionMode,
+				string.Empty,
+				useBillingAddress,
 				out avsResult,
 				out authorizationResult,
 				out authorizationCode,
@@ -88,6 +90,8 @@ namespace AspDotNetStorefrontGateways.Processors
 				orderTotal,
 				useLiveTransactions,
 				transactionMode,
+				cardExtraCode,
+				billingAddress,
 				out avsResult,
 				out authorizationResult,
 				out authorizationCode,
@@ -102,6 +106,8 @@ namespace AspDotNetStorefrontGateways.Processors
 			decimal orderTotal,
 			bool useLiveTransactions,
 			TransactionModeEnum transactionMode,
+			string cardExtraCode,
+			Address billingAddress,
 			out string avsResult,
 			out string authorizationResult,
 			out string authorizationCode,
@@ -178,8 +184,61 @@ namespace AspDotNetStorefrontGateways.Processors
 				
 				return result;
 			}
+			else if(!String.IsNullOrEmpty(customer.ThisCustomerSession["hvrx.payments.cc.uselegacy"]))
+			{
+				string result = "ERROR";
+				string cardNumber = billingAddress.CardNumber;
+				string cardExpDate = string.Format("{0}-{1}", billingAddress.CardExpirationYear, billingAddress.CardExpirationMonth.PadLeft(2, '0'));
 
+				//use the cc info stored in database
+				var ccResponse = AcceptJsApiExecutor.ChargeCreditCardRaw(
+					new creditCardType()
+					{
+						cardNumber = cardNumber,
+						expirationDate = cardExpDate,
+						cardCode = cardExtraCode
+					},
+					orderTotal,
+					orderNumber.ToString(),
+					transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
+					ConvertAspAddress(billingAddress)
+				);
 
+				if(ccResponse != null && ccResponse.messages.resultCode == messageTypeEnum.Ok)
+				{
+					customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
+					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
+					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
+
+					if(ccResponse.transactionResponse.messages != null)
+					{
+						authorizationTransId = ccResponse.transactionResponse.transId;
+						avsResult = ccResponse.transactionResponse.avsResultCode;
+						authorizationResult = ccResponse.transactionResponse.messages[0].description;
+						authorizationCode = ccResponse.transactionResponse.authCode;
+						transactionCommandOut = string.Empty;
+						transactionResponse = string.Empty;
+						result = AppLogic.ro_OK;
+					}
+					else
+					{
+						result = "ERROR";
+						if(ccResponse.transactionResponse.errors != null)
+						{
+							string rawResponse = JsonConvert.SerializeObject(ccResponse);
+							SysLog.LogMessage("RawCCChargeResponse", rawResponse, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+							result = ccResponse.transactionResponse.errors[0].errorText;
+						}
+
+						if(string.IsNullOrEmpty(result))
+							result = "There was an error processing your payment. Please try again, choose a different payment method, or contact customer support.";
+					}
+				}
+
+				return result;
+			}
+
+			//otherwise we use the tokenized cc info from the form
 			var acceptJsBillingAddress = new customerAddressType
 			{
 				firstName = customer.FirstName
@@ -488,6 +547,23 @@ namespace AspDotNetStorefrontGateways.Processors
 				name = AcceptJsConfigurationProvider.ActiveApiLoginId,
 				ItemElementName = ItemChoiceType.transactionKey,
 				Item = AcceptJsConfigurationProvider.ActiveTransactionKey
+			};
+		}
+
+		private customerAddressType ConvertAspAddress(Address address)
+		{
+			return new customerAddressType()
+			{
+				address = address.Address1,
+				city = address.City,
+				company = address.Company,
+				country = address.Country,
+				faxNumber = address.Fax,
+				firstName = address.FirstName,
+				lastName = address.LastName,
+				phoneNumber = address.Phone,
+				state = address.State,
+				zip = address.Zip
 			};
 		}
 	}

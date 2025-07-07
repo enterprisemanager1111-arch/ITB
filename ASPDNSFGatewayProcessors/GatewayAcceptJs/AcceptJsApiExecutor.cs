@@ -202,6 +202,34 @@ namespace GatewayAcceptJs
 
 			return controller.GetApiResponse();
 		}
+
+		public static createTransactionResponse ChargeCreditCardRaw(creditCardType creditCardType, decimal amount, string orderNumber, transactionTypeEnum transactionMode, customerAddressType billingAddress)
+		{
+			var paymentType = new paymentType { Item = creditCardType };
+
+			var transactionRequest = new transactionRequestType
+			{
+				transactionType = transactionMode.ToString(), 
+				amount = amount,
+				payment = paymentType,
+				billTo = billingAddress,
+				order = new orderType
+				{
+					invoiceNumber = orderNumber
+				}
+			};
+
+			var request = new createTransactionRequest
+			{
+				transactionRequest = transactionRequest
+			};
+
+			// Execute request
+			var controller = new createTransactionController(request);
+			controller.Execute();
+
+			return controller.GetApiResponse();
+		}
 	}
 }
 

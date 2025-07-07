@@ -363,6 +363,12 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 						{
 							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
 						}
+						else
+						{
+							//else use cc info in database
+							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+						}
+
 						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
 					}
 
