@@ -2,6 +2,7 @@ using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
 using AuthorizeNet.Api.Controllers.Bases;
 using AspDotNetStorefrontGateways.Processors;
+using Newtonsoft.Json;
 
 namespace GatewayAcceptJs
 {
@@ -107,7 +108,7 @@ namespace GatewayAcceptJs
 			return controller.GetApiResponse();
 		}
 
-		public static createTransactionResponse ChargePaymentProfile(int orderNumber, int customerId, decimal orderTotal, string customerProfileId, string paymentProfileId, transactionTypeEnum transactionMode)
+		public static createTransactionResponse ChargePaymentProfile(int orderNumber, int customerId, decimal orderTotal, string customerProfileId, string paymentProfileId, transactionTypeEnum transactionMode, out string transactionCommand)
 		{
 			//create a customer payment profile
 			customerProfilePaymentType profileToCharge = new customerProfilePaymentType();
@@ -120,6 +121,15 @@ namespace GatewayAcceptJs
 				amount = orderTotal,
 				profile = profileToCharge
 			};
+
+			try
+			{
+				transactionCommand = JsonConvert.SerializeObject(transactionRequest);
+			}
+			catch
+			{
+				transactionCommand = string.Empty;
+			}
 
 			var request = new createTransactionRequest { transactionRequest = transactionRequest };
 
@@ -203,7 +213,7 @@ namespace GatewayAcceptJs
 			return controller.GetApiResponse();
 		}
 
-		public static createTransactionResponse ChargeCreditCardRaw(creditCardType creditCardType, decimal amount, string orderNumber, transactionTypeEnum transactionMode, customerAddressType billingAddress)
+		public static createTransactionResponse ChargeCreditCardRaw(creditCardType creditCardType, decimal amount, string orderNumber, transactionTypeEnum transactionMode, customerAddressType billingAddress, out string transactionCommand)
 		{
 			var paymentType = new paymentType { Item = creditCardType };
 
@@ -218,6 +228,25 @@ namespace GatewayAcceptJs
 					invoiceNumber = orderNumber
 				}
 			};
+
+			try
+			{
+				var t2 = new transactionRequestType
+				{
+					transactionType = transactionMode.ToString(),
+					amount = amount,										
+					order = new orderType
+					{
+						invoiceNumber = orderNumber
+					}
+				};
+
+				transactionCommand = JsonConvert.SerializeObject(t2);
+			}
+			catch
+			{
+				transactionCommand = string.Empty;
+			}
 
 			var request = new createTransactionRequest
 			{

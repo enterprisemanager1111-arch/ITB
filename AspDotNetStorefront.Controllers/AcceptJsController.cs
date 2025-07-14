@@ -56,8 +56,6 @@ namespace AspDotNetStorefront.Controllers
 
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 
-			SysLog.LogMessage("[AcceptJs::Token]", $"[Descriptor:{model.DataDescriptor}] [Value:{model.DataValue}]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
-
 			// Save the validated credit card details into the persisted checkout state
 			var updatedPersistedCheckoutContext = new PersistedCheckoutContext(							
 				creditCard: new CreditCardDetails(
