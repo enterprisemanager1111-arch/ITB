@@ -145,8 +145,18 @@ namespace AspDotNetStorefrontGateways.Processors
 						orderTotal,
 						customerProfileId,
 						paymentProfileId,
-						transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction
+						transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
+						out transactionCommandOut
 				);
+
+				try
+				{
+					transactionResponse = JsonConvert.SerializeObject(profileChargeResponse);
+				}
+				catch
+				{
+					transactionResponse = string.Empty;
+				}				
 
 				if(profileChargeResponse.messages.resultCode == messageTypeEnum.Ok)
 				{
@@ -162,9 +172,7 @@ namespace AspDotNetStorefrontGateways.Processors
 						authorizationTransId = profileChargeResponse.transactionResponse.transId;
 						avsResult = profileChargeResponse.transactionResponse.avsResultCode;
 						authorizationResult = profileChargeResponse.transactionResponse.messages[0].description;
-						authorizationCode = profileChargeResponse.transactionResponse.authCode;
-						transactionCommandOut = string.Empty;
-						transactionResponse = string.Empty;
+						authorizationCode = profileChargeResponse.transactionResponse.authCode;						
 						result = AppLogic.ro_OK;
 					}
 					else
@@ -201,8 +209,18 @@ namespace AspDotNetStorefrontGateways.Processors
 					orderTotal,
 					orderNumber.ToString(),
 					transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
-					ConvertAspAddress(billingAddress)
+					ConvertAspAddress(billingAddress),
+					out transactionCommandOut
 				);
+
+				try
+				{
+					transactionResponse = JsonConvert.SerializeObject(ccResponse);
+				}
+				catch
+				{
+					transactionResponse = string.Empty;
+				}
 
 				if(ccResponse != null && ccResponse.messages.resultCode == messageTypeEnum.Ok)
 				{
@@ -313,8 +331,6 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			transactionCommandOut = JsonConvert.SerializeObject(request);
 
-			SysLog.LogMessage("TransactionCommandOut", transactionCommandOut, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
-
 			var controller = new createTransactionController(request);
 			controller.Execute(
 				GetRunEnvironment(useLiveTransactions));
@@ -325,8 +341,6 @@ namespace AspDotNetStorefrontGateways.Processors
 				return "NO RESPONSE FROM GATEWAY!";
 
 			transactionResponse = JsonConvert.SerializeObject(response);
-
-			SysLog.LogMessage("TransactionCommandIn", transactionResponse, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
 			if(response.messages.resultCode != messageTypeEnum.Ok)
 				return response.transactionResponse?.errors?[0].errorText
