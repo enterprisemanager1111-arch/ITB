@@ -82,14 +82,16 @@ namespace AspDotNetStorefront.Payment.Wallet
 
 			//cardType is the first 6 digits of bin which is enough to get type
 			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;
-			
+			string last4 = AppLogic.SafeDisplayCardNumberLast4(bin, string.Empty, 0);
+
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
 				addressId: billingAddress.AddressID,
 				paymentProfileId: paymentProfile.PaymentProfileIdLong,
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
-				cardType: cardTypeDetected);
+				cardType: cardTypeDetected,
+				last4: last4);
 
 			return paymentProfile.PaymentProfileId;
 		}
