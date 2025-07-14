@@ -100,13 +100,16 @@ namespace AspDotNetStorefront.Payment.Wallet
 			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
 				throw new WalletException(paymentProfile.ErrorMessage);
 
+			string last4 = AppLogic.SafeDisplayCardNumberLast4(number, string.Empty, 0);
+
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
 				addressId: billingAddress.AddressID,
 				paymentProfileId: paymentProfile.PaymentProfileId,
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
-				cardType: cardType);
+				cardType: cardType,
+				last4: last4);
 		}
 
 		public bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message)

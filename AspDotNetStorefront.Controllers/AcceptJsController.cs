@@ -372,7 +372,7 @@ namespace AspDotNetStorefront.Controllers
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 		}
 
-		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string last4, string expirationDate)
+		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string expirationDate)
 		{
 			try
 			{
@@ -380,6 +380,7 @@ namespace AspDotNetStorefront.Controllers
 					update CIM_AddressPaymentProfileMap
 					set ExpirationMonth = @expMonth,
 					ExpirationYear = @expYear,
+					Last4 = @last4,
 					CardType = @cardType,
 					AddressId = @billingAddressId
 					where CustomerId = @customerId 
@@ -387,14 +388,16 @@ namespace AspDotNetStorefront.Controllers
 				";
 
 				DateTime? expData = ParseMonthYearString(expirationDate);
-				string cardType = ProcessTools.DetectCreditCardType(last4) ?? string.Empty;
+				string cardType = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;
+				string last4 = AppLogic.SafeDisplayCardNumberLast4(bin,string.Empty, 0);
 
 				DB.ExecuteSQL(sql, new System.Data.SqlClient.SqlParameter[]
 				{
 					new System.Data.SqlClient.SqlParameter("@customerId", customer.CustomerID),
 					new System.Data.SqlClient.SqlParameter("@paymentProfileId", paymentProfileId),
 					new System.Data.SqlClient.SqlParameter("@billingAddressId", billingAddressId),
-					new System.Data.SqlClient.SqlParameter("@cardType", cardType),				
+					new System.Data.SqlClient.SqlParameter("@cardType", cardType),
+					new System.Data.SqlClient.SqlParameter("@last4", last4),
 					new System.Data.SqlClient.SqlParameter("@expYear", expData.HasValue ? expData.Value.Year.ToString() : string.Empty),
 					new System.Data.SqlClient.SqlParameter("@expMonth", expData.HasValue ? expData.Value.Month.ToString() : string.Empty)
 				});
