@@ -51,7 +51,7 @@ namespace GatewayAuthorizeNet
 				connection.Open();
 
 				using(var command = new SqlCommand(
-					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId
+					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId, Last4
 						from CIM_AddressPaymentProfileMap
 						where CustomerId = @customerId
 							and AuthorizeNetProfileID = @paymentProfileId", connection))
@@ -72,7 +72,8 @@ namespace GatewayAuthorizeNet
 							reader.GetString(reader.GetOrdinal("CardType")),
 							reader.GetString(reader.GetOrdinal("ExpirationMonth")),
 							reader.GetString(reader.GetOrdinal("ExpirationYear")),
-							reader.GetInt32(reader.GetOrdinal("AddressId")));
+							reader.GetInt32(reader.GetOrdinal("AddressId")),
+							reader.GetString(reader.GetOrdinal("Last4")));
 					}
 				}
 			}
