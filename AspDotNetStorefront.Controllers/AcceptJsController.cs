@@ -60,7 +60,7 @@ namespace AspDotNetStorefront.Controllers
 			var updatedPersistedCheckoutContext = new PersistedCheckoutContext(							
 				creditCard: new CreditCardDetails(
 					name: customer.Name,
-					number: model.LastFour,     //Put this here so that it can display in the payment summary section of the checkout page
+					number: model.Bin,     //Put this here so that it can display in the payment summary section of the checkout page
 					issueNumber: null,
 					cardType: null,
 					expirationDate: null,
@@ -72,7 +72,7 @@ namespace AspDotNetStorefront.Controllers
 				acceptJsDetailsCreditCard: new AcceptJsDetailsCreditCard(
 					dataValue: model.DataValue,
 					dataDescriptor: model.DataDescriptor,
-					lastFour: model.LastFour,
+					lastFour: model.Bin,
 					expirationMonth: model.ExpirationDate.Split('/')[0],    //No special handling to check for empty values here.
 					expirationYear: model.ExpirationDate.Split('/')[1],     // Better to explode here because expiration dates are required.
 					cardType: ProcessTools.DetectCreditCardType(model.Bin) ?? string.Empty),    

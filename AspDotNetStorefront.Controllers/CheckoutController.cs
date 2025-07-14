@@ -449,14 +449,13 @@ namespace AspDotNetStorefront.Controllers
 				//Set up some special info for Accept.js
 				if(gatewayToUse == Gateway.ro_GWACCEPTJS && !giftCardOrder)
 				{
-					SysLog.LogMessage("PlaceOrder::[AcceptJs::Token]", $"[Descriptor::[{persistedCheckoutContext.AcceptJsDetailsCreditCard.DataDescriptor}]] [Value::[{persistedCheckoutContext.AcceptJsDetailsCreditCard.DataValue}]]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 					customer.ThisCustomerSession[AppLogic.AcceptJsDataValue] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataValue;
 					customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataDescriptor;
 
 					billingAddress.CardNumber = persistedCheckoutContext.AcceptJsDetailsCreditCard.LastFour;
 					billingAddress.CardExpirationMonth = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationMonth;
 					billingAddress.CardExpirationYear = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationYear;
-					billingAddress.CardType = persistedCheckoutContext.AcceptJsDetailsCreditCard.CardType;
+					billingAddress.CardType = persistedCheckoutContext.AcceptJsDetailsCreditCard.CardType;					
 					billingAddress.UpdateDB();
 				}
                 var status = string.Empty;
