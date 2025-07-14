@@ -360,11 +360,52 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
 
-			//todo: update cc info on cim address table
+			if(!UpdateCimProfile(customer, model.PaymentProfileId, model.BillingAddressId, model.Bin, model.ExpirationDate))
+			{
+				NoticeProvider.PushNotice(new Notice("Payment method updated successfully! But could not update display data.", NoticeType.Warning));
+				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+			}
+
 			//todo: update cc info on all orders using this payment profile
 
 			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+		}
+
+		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string last4, string expirationDate)
+		{
+			try
+			{
+				const string sql = @"
+					update CIM_AddressPaymentProfileMap
+					set ExpirationMonth = @expMonth,
+					ExpirationYear = @expYear,
+					CardType = @cardType,
+					AddressId = @billingAddressId
+					where CustomerId = @customerId 
+					and AuthorizeNetProfileId = @paymentProfileId
+				";
+
+				DateTime? expData = ParseMonthYearString(expirationDate);
+				string cardType = ProcessTools.DetectCreditCardType(last4) ?? string.Empty;
+
+				DB.ExecuteSQL(sql, new System.Data.SqlClient.SqlParameter[]
+				{
+					new System.Data.SqlClient.SqlParameter("@customerId", customer.CustomerID),
+					new System.Data.SqlClient.SqlParameter("@paymentProfileId", paymentProfileId),
+					new System.Data.SqlClient.SqlParameter("@billingAddressId", billingAddressId),
+					new System.Data.SqlClient.SqlParameter("@cardType", cardType),				
+					new System.Data.SqlClient.SqlParameter("@expYear", expData.HasValue ? expData.Value.Year.ToString() : string.Empty),
+					new System.Data.SqlClient.SqlParameter("@expMonth", expData.HasValue ? expData.Value.Month.ToString() : string.Empty)
+				});
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+				return false;
+			}
+
+			return true;
 		}
 
 		/// <summary>

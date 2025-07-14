@@ -37,6 +37,12 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			return AcceptJsAddHostedForm;
 		}
 
+		public string GetWalletEditViewName()
+		{
+			const string AcceptJsEditHostedForm = nameof(AcceptJsEditHostedForm);
+			return AcceptJsEditHostedForm;
+		}
+
 		public object GetWalletAddViewModel(Customer customer)
 		{
 			var billingAddressList = BuildBillingAddressesSelectList(customer.CustomerID);

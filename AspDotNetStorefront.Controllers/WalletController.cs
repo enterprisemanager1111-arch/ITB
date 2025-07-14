@@ -26,9 +26,7 @@ namespace AspDotNetStorefront.Controllers
 	[RequireCustomerRecordFilter]
 	[SecureAccessFilter(forceHttps: true)]
 	public class WalletController : Controller
-	{
-		
-		
+	{	
 		readonly IWalletProvider WalletProvider;
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly NoticeProvider NoticeProvider;
@@ -235,7 +233,7 @@ namespace AspDotNetStorefront.Controllers
 
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
 			var viewModel = gatewayForm.GetWalletEditViewModel(customer, id.Value);
-			var view = gatewayForm.GetWalletAddViewName();
+			var view = gatewayForm.GetWalletEditViewName();
 
 			return View(view, viewModel);
 		}		
