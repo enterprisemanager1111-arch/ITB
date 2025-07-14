@@ -87,7 +87,6 @@ namespace AspDotNetStorefront.Controllers
 				email: checkoutContext.Email,
 				selectedShippingMethodId: checkoutContext.SelectedShippingMethodId);
 
-
 			PersistedCheckoutContextProvider.SaveCheckoutContext(customer, updatedPersistedCheckoutContext);
 
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMCreditCard);
@@ -196,10 +195,9 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			//primary billing address is being edited by customer
-			//todo: do we want the primary address to be edited or create new one or do we even care??
-			var primaryBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
-			primaryBillingAddress.UpdateDB();
+			//address associated to the payment profile is being edited
+			var paymentProfileBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
+			paymentProfileBillingAddress.UpdateDB();
 
 			//if they selected from their wallet
 			if(model.SelectedPaymentProfileId > 0 && WalletProvider.CustomerOwnsPaymentProfile(customer, model.SelectedPaymentProfileId))
@@ -207,7 +205,7 @@ namespace AspDotNetStorefront.Controllers
 				string message = string.Empty;
 				
 				//update the address on the payment profile in auth.net
-				if(!WalletProvider.UpdatePaymentProfile(customer, model.SelectedPaymentProfileId, primaryBillingAddress, out message))
+				if(!WalletProvider.UpdatePaymentProfile(customer, model.SelectedPaymentProfileId, paymentProfileBillingAddress, out message))
 				{
 					NoticeProvider.PushNotice(new Notice(message, NoticeType.Failure));
 					return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
@@ -220,19 +218,19 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
+			DateTime? expDate = ParseMonthYearString(model.ExpirationDate);
+			if(null == expDate || !expDate.HasValue)
+			{
+				expDate = DateTime.MinValue;
+			}
+
 			//find paymentprofileid on order
 			//if there isn't one then we create a new payment profile and save to order
 			long paymentProfileId = Order.GetPaymentProfileId(model.RecurringOrderId);			
 			if(0 == paymentProfileId)
 			{
-				DateTime? expDate = ParseMonthYearString(model.ExpirationDate);
-				if(null == expDate)
-				{
-					expDate = DateTime.MinValue;
-				}
-
 				//this creates the profile along with saving the address
-				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, primaryBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
+				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, paymentProfileBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
 				if(!long.TryParse(newProfileId, out paymentProfileId))
 				{
 					NoticeProvider.PushNotice(new Notice("Could Not Create Payment Profile", NoticeType.Failure));
@@ -249,9 +247,15 @@ namespace AspDotNetStorefront.Controllers
 			
 			//update existing profile
 			string errorMessage = string.Empty;
-			if(!WalletProvider.UpdatePaymentProfile(customer, primaryBillingAddress, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
+			if(!WalletProvider.UpdatePaymentProfile(customer, paymentProfileBillingAddress, paymentProfileId, model.DataDescriptor, model.DataValue, out errorMessage))
 			{
 				NoticeProvider.PushNotice(new Notice(errorMessage, NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			if(!UpdateCimProfile(customer, paymentProfileId, paymentProfileBillingAddress.AddressID, model.Bin, model.ExpirationDate))
+			{
+				NoticeProvider.PushNotice(new Notice("Payment method updated successfully! But could not update display data.", NoticeType.Warning));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
@@ -365,8 +369,6 @@ namespace AspDotNetStorefront.Controllers
 				NoticeProvider.PushNotice(new Notice("Payment method updated successfully! But could not update display data.", NoticeType.Warning));
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
-
-			//todo: update cc info on all orders using this payment profile
 
 			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);

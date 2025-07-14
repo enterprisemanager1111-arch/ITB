@@ -134,10 +134,27 @@ namespace AspDotNetStorefront.Controllers
 		[HttpGet]
 		public ActionResult HfEdit(int recurringOrderId)
 		{
-			var customer = HttpContext.GetCustomer();	
+			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
+			var customer = HttpContext.GetCustomer();
+
+			if(0 >= paymentProfileId || !customer.Owns.RecurringOrder(recurringOrderId))
+			{
+				NoticeProvider.PushNotice(new Notice("Recurring Order Not Found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			//get address associated to the payment profile
+			var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+			Address ba = new Address();
+			ba.LoadFromDB(paymentProfile.AddressId);
+			if(ba.AddressID <= 0)
+			{
+				NoticeProvider.PushNotice(new Notice("Billing Address Not Found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
 
 			var billingAddress = AddressViewModelConverter.ConvertToAddressViewModel(
-				customer.PrimaryBillingAddress,
+				ba,
 				customer);
 
 			var address = new AddressDetailViewModel(
@@ -151,7 +168,6 @@ namespace AspDotNetStorefront.Controllers
 				showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
 				returnUrl: string.Empty,
 				header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));
-
 
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
 			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
@@ -496,11 +512,16 @@ namespace AspDotNetStorefront.Controllers
 
 				if(hasPaymentProfile)
 				{
-					cardLast4 = recurringOrder.Last4;
-					cardExp = $"{recurringOrder.CardExpirationMonth}/{recurringOrder.CardExpirationYear}";
-					cardImageUrl = Url.Content(string.Format("~/skins/{0}/Images/{1}",
-								SkinProvider.GetSkinNameById(customer.SkinID),
-								DisplayTools.GetCardImage(string.Empty, recurringOrder.CardType)));
+					//pull from the payment profile table instead of order
+					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, recurringOrder.AuthorizeNetProfileId);
+					if(null != paymentProfile)
+					{
+						cardLast4 = paymentProfile.Last4;
+						cardExp = $"{paymentProfile.ExpirationMonth}/{paymentProfile.ExpirationYear}";
+						cardImageUrl = Url.Content(string.Format("~/skins/{0}/Images/{1}",
+									SkinProvider.GetSkinNameById(customer.SkinID),
+									DisplayTools.GetCardImage(string.Empty, paymentProfile.CardType)));
+					}					
 				}
 
 				return new RecurringOrderViewModel(
