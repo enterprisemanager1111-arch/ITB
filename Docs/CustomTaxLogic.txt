@@ -1,0 +1,11 @@
+To get correct to Great Plains the below was implemented
+
+- Create promo with none of the options selected will be dynamic
+- Use the below appconfigs to configure
+
+- Method used during order creation along with appconfig names
+
+Gateway::IsOkToCreateTaxCredit
+ - hvrx.tax.exclude.states
+ - hvrx.tax.promo.on
+ - hvrx.tax.promo.id
