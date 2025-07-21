@@ -133,8 +133,6 @@ namespace AspDotNetStorefrontGateways.Processors
 			if(config.IsCimEnabled && !String.IsNullOrEmpty(customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId]))
 			{
 				string app = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
-				SysLog.LogMessage("ChargeCIM", $"[ActivePaymentProfileID::[{app}]]", MessageTypeEnum.Informational, MessageSeverityEnum.Message);
-
 				string result = "ERROR";
 				string paymentProfileId = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
 				string customerProfileId = AcceptJsDataUtility.GetProfileId(customerId).ToString();
@@ -163,9 +161,12 @@ namespace AspDotNetStorefrontGateways.Processors
 					//we are going to save the profile id here
 					//and then save it to the final order on the confirmation page
 					customer.ThisCustomerSession[AppLogic.ProfileChargedId] = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
+
+					//todo[optimize]: need a ClearVals method
 					customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
+					customer.ThisCustomerSession.ClearVal("hvrx.payments.cc.uselegacy");
 
 					if(profileChargeResponse.transactionResponse.messages != null)
 					{
@@ -180,8 +181,6 @@ namespace AspDotNetStorefrontGateways.Processors
 						result = "ERROR";
 						if(profileChargeResponse.transactionResponse.errors != null)
 						{
-							string rawResponse = JsonConvert.SerializeObject(profileChargeResponse);
-							SysLog.LogMessage("RawProfileChargeResponse", rawResponse, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 							result = profileChargeResponse.transactionResponse.errors[0].errorText;
 						}
 
@@ -227,6 +226,7 @@ namespace AspDotNetStorefrontGateways.Processors
 					customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
 					customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
+					customer.ThisCustomerSession.ClearVal("hvrx.payments.cc.uselegacy");
 
 					if(ccResponse.transactionResponse.messages != null)
 					{
@@ -329,7 +329,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				merchantAuthentication = GetMerchantAuthentication()
 			};
 
-			transactionCommandOut = JsonConvert.SerializeObject(request);
+			transactionCommandOut = JsonConvert.SerializeObject(transactionRequest);
 
 			var controller = new createTransactionController(request);
 			controller.Execute(
@@ -358,6 +358,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			customer.ThisCustomerSession.ClearVal(AppLogic.ActivePaymentProfileId);
 			customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataValue);
 			customer.ThisCustomerSession.ClearVal(AppLogic.AcceptJsDataDescriptor);
+			customer.ThisCustomerSession.ClearVal("hvrx.payments.cc.uselegacy");
 
 			return AppLogic.ro_OK;
 		}
