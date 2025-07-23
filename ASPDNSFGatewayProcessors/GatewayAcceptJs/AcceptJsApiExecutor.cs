@@ -6,6 +6,11 @@ using Newtonsoft.Json;
 
 namespace GatewayAcceptJs
 {
+	//There is a possible scenario with this where you may get a duplicate transaction error.
+	//this is due to auth.net duplicate window setting.  The default is 120 seconds
+	//If you submit a transaction with the same amount, credit card number, and merchant
+	//account, within 120 seconds (2 minutes) of a previous transaction, Authorize.Net may
+	//reject it
 	public static class AcceptJsApiExecutor
 	{
 		static AcceptJsApiExecutor()
