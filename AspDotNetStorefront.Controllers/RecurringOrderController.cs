@@ -148,12 +148,13 @@ namespace AspDotNetStorefront.Controllers
 			{
 				//get address associated to the payment profile
 				var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
-				ba.LoadFromDB(paymentProfile.AddressId);
-				if(0 >= ba.AddressID)
-				{
-					ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
-				}
-			}			
+				ba.LoadFromDB(paymentProfile.AddressId);				
+			}
+
+			if(0 >= ba.AddressID)
+			{
+				ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
+			}
 
 			if(0 >= ba.AddressID)
 			{
