@@ -233,9 +233,7 @@ namespace AspDotNetStorefrontGateways.Processors
 						authorizationTransId = ccResponse.transactionResponse.transId;
 						avsResult = ccResponse.transactionResponse.avsResultCode;
 						authorizationResult = ccResponse.transactionResponse.messages[0].description;
-						authorizationCode = ccResponse.transactionResponse.authCode;
-						transactionCommandOut = string.Empty;
-						transactionResponse = string.Empty;
+						authorizationCode = ccResponse.transactionResponse.authCode;						
 						result = AppLogic.ro_OK;
 					}
 					else
