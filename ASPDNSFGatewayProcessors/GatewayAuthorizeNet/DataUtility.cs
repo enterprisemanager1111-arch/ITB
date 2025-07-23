@@ -51,7 +51,7 @@ namespace GatewayAuthorizeNet
 				connection.Open();
 
 				using(var command = new SqlCommand(
-					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId, Last4
+					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId, isnull(Last4,'') as Last4
 						from CIM_AddressPaymentProfileMap
 						where CustomerId = @customerId
 							and AuthorizeNetProfileID = @paymentProfileId", connection))
