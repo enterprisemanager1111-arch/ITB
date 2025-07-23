@@ -39,6 +39,7 @@ namespace AspDotNetStorefront.Checkout.AppliedPaymentMethodCleanup
 				selectedShippingMethodId: checkoutContext.SelectedShippingMethodId);
 
 			PersistedCheckoutContextProvider.SaveCheckoutContext(context.Customer, updatedCheckoutContext);
+			context.Customer.UpdateCustomer(requestedPaymentMethod: string.Empty);
 		}
 	}
 }
