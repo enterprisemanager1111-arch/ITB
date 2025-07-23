@@ -195,6 +195,12 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
+			if(0 >= (model.Address.Id ?? 0))
+			{
+				NoticeProvider.PushNotice(new Notice("Billing Address Not Provided", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
 			//address associated to the payment profile is being edited
 			var paymentProfileBillingAddress = AddressViewModelConverter.ConvertToAddress(model.Address, customer);
 			paymentProfileBillingAddress.UpdateDB();

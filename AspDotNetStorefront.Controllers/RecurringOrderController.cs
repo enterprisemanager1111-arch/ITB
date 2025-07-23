@@ -129,7 +129,7 @@ namespace AspDotNetStorefront.Controllers
             //            new SqlParameter("@OrderTotal", Total));
             #endregion
             return RedirectToAction(ActionNames.Index);
-        }		
+        }				
 
 		[HttpGet]
 		public ActionResult HfEdit(int recurringOrderId)
@@ -137,19 +137,27 @@ namespace AspDotNetStorefront.Controllers
 			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
 			var customer = HttpContext.GetCustomer();
 
-			if(0 >= paymentProfileId || !customer.Owns.RecurringOrder(recurringOrderId))
+			if(!customer.Owns.RecurringOrder(recurringOrderId))
 			{
-				NoticeProvider.PushNotice(new Notice("Recurring Order Not Found", NoticeType.Failure));
+				NoticeProvider.PushNotice(new Notice("Order Not Found", NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			//get address associated to the payment profile
-			var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
 			Address ba = new Address();
-			ba.LoadFromDB(paymentProfile.AddressId);
-			if(ba.AddressID <= 0)
+			if(paymentProfileId > 0)
 			{
-				NoticeProvider.PushNotice(new Notice("Billing Address Not Found", NoticeType.Failure));
+				//get address associated to the payment profile
+				var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+				ba.LoadFromDB(paymentProfile.AddressId);
+				if(0 >= ba.AddressID)
+				{
+					ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
+				}
+			}			
+
+			if(0 >= ba.AddressID)
+			{
+				NoticeProvider.PushNotice(new Notice("Billing Address Not Found. Please Create A Primary Address On Your Account Page", NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
@@ -158,16 +166,16 @@ namespace AspDotNetStorefront.Controllers
 				customer);
 
 			var address = new AddressDetailViewModel(
-				address: billingAddress,
-				residenceTypeOptions: AddressSelectListBuilder.BuildResidenceTypeSelectList(billingAddress.ResidenceType.ToString()),
-				stateOptions: AddressSelectListBuilder.BuildStateSelectList(billingAddress.Country, billingAddress.State),
-				countryOptions: AddressSelectListBuilder.BuildCountrySelectList(billingAddress.Country),
-				showCompanyField: ShowCompanyField,
-				showNickName: ShowNickName,
-				showResidenceTypeField: true,
-				showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
-				returnUrl: string.Empty,
-				header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));
+					address: billingAddress,
+					residenceTypeOptions: AddressSelectListBuilder.BuildResidenceTypeSelectList(billingAddress.ResidenceType.ToString()),
+					stateOptions: AddressSelectListBuilder.BuildStateSelectList(billingAddress.Country, billingAddress.State),
+					countryOptions: AddressSelectListBuilder.BuildCountrySelectList(billingAddress.Country),
+					showCompanyField: ShowCompanyField,
+					showNickName: ShowNickName,
+					showResidenceTypeField: true,
+					showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
+					returnUrl: string.Empty,
+					header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));			
 
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
 			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
