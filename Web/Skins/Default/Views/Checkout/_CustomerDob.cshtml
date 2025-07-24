@@ -1,0 +1,87 @@
+﻿
+@{
+	bool showModal = null != ViewBag.ShowModal ? ViewBag.ShowModal : false;
+}
+
+@if (showModal)
+{
+	
+	<div id="dob-modal" role="dialog" class="modal fade" data-keyboard="true" tabindex="-1">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal">&times;</button>
+					<h2 class="modal-title text-center">Date Of Birth Required</h2>
+				</div>
+				<div class="modal-body">
+					<p>
+						You have an item(s) in your cart that some states require a date of birth for.
+						Please provide the pet owner's date of birth.
+					</p>
+					<label>
+						<span>Owner's Date Of Birth:</span>
+					</label>
+					<div class="form-inline" style="margin-bottom:20px;">
+						<select id="dob-day" class="form-control"></select>
+						<select id="dob-month" class="form-control"></select>
+						<select id="dob-year" class="form-control"></select>
+					</div>
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<input id="btnSubmit" type="submit" value="Submit" class="btn btn-primary" />
+					<div style="margin-top:20px;">
+						<div id="resultSuccess" class="alert alert-success text-center" style="display:none;"></div>
+						<div id="resultError" class="alert alert-danger text-center" style="display:none;">An Error Occurred. Please contact us to have the date of birth registered.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<script>
+		$(document).ready(function () {
+			$('#dob-modal').modal('show');
+			initDatePicker();
+		});
+
+		function initDatePicker() {
+			for (var d = 1; d <= 31; d++) {
+				$('#dob-day').append(`<option value="${d}">${d}</option>`);
+			}
+
+			const months = [
+				"January", "February", "March", "April", "May", "June",
+				"July", "August", "September", "October", "November", "December"
+			];
+			$.each(months, function (i, month) {
+				$('#dob-month').append(`<option value="${i + 1}">${month}</option>`);
+			});
+
+			var currentYear = new Date().getFullYear();			
+			for (var y = currentYear; y >= 1920; y--) {
+				$('#dob-year').append(`<option value="${y}">${y}</option>`);
+			}
+		}
+
+		$('#btnSubmit').click(function () {
+			var dobDay = $("#dob-day").val();
+			var dobMonth = $("#dob-month").val();
+			var dobYear = $("#dob-year").val();
+			var dobValue = `${dobYear}-${dobMonth}-${dobDay}`;
+
+			$.ajax({
+				url: '/checkout/customerdob',
+				method: 'POST',
+				data: { customerdob: dobValue },
+				success: function (response) {
+					$("#resultError").hide();
+					$('#resultSuccess').text(response.message).show();
+				},
+				error: function (e) {
+					$("#resultSuccess").hide();
+					$('#resultError').show();
+				}
+			});
+		});
+	</script>
+}

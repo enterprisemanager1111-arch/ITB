@@ -3974,6 +3974,7 @@
     <Content Include="Skins\Default\Views\CheckoutOrderSummary\_OrderSummary.cshtml" />
     <Content Include="Skins\Default\Views\Account\Index.cshtml" />
     <Content Include="Views\Shared\_Captcha.cshtml" />
+    <Content Include="Skins\Default\Views\Checkout\_CustomerDob.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
