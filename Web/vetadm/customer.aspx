@@ -163,6 +163,14 @@ ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>
 						ErrorMessage="<%$ Tokens:StringResource, admin.common.FieldRequiredToLeft %>" />
 				</div>
 			</div>
+			<div class="row form-group">
+				<div class="col-sm-3">
+					<asp:Literal runat="server" Text="Date Of Birth" />
+				</div>
+				<div class="col-sm-3">
+					<asp:TextBox runat="server" ID="txtDob" type="date" />
+				</div>
+			</div>
 			<asp:Panel runat="server" ID="pnlIsRegistered" CssClass="row form-group">
 				<div class="col-sm-3">
 					<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.customer.IsRegistered %>" />
