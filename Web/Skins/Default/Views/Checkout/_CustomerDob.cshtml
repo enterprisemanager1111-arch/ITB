@@ -1,0 +1,9 @@
+﻿
+@{
+	bool showModal = null != ViewBag.ShowModal ? ViewBag.ShowModal : false;
+}
+
+@if (showModal)
+{
+	@Html.Topic("hvrx.modal.dob")
+}

@@ -341,9 +341,15 @@ namespace AspDotNetStorefrontAdmin
 			txtLastName.Text = customer.LastName;
 			txtEmail.Text = customer.EMail;
 
-			txtPhone.Text = customer.Phone;
+			txtPhone.Text = customer.Phone;			
 			txtMicroPay.Text = Localization.ParseNativeCurrency(customer.MicroPayBalance.ToString()).ToString();
 			txtNotes.Text = customer.Notes;
+
+			DateTime? dobDate = Hvrx.AppCode.HvrxCustomerHelper.GetCustomerDateOfBirth(customer.CustomerID);
+			if(dobDate.HasValue && dobDate.Value != DateTime.MinValue)
+			{
+				txtDob.Text = dobDate.Value.ToString("yyyy-MM-dd");
+			}
 
 			chkAccountLocked.Checked = customer.LockedUntil > DateTime.Now;
 			chkOver13.Checked = customer.IsOver13;
@@ -439,6 +445,16 @@ namespace AspDotNetStorefrontAdmin
 				badLogin: -1,
 				passwordChangeRequired: true,
 				storeId: ssOne.SelectedStoreID);
+
+			try
+			{
+				DateTime dt = Convert.ToDateTime(txtDob.Text);
+				Hvrx.AppCode.HvrxCustomerHelper.SaveCustomerDateOfBirth(customer.CustomerID, dt);
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
 
 			Security.LogEvent(
 				AppLogic.GetString("admin.cst_account_process.event.AdminResetCustomerPassword.Success", ThisCustomer.SkinID, ThisCustomer.LocaleSetting),
@@ -797,6 +813,16 @@ namespace AspDotNetStorefrontAdmin
 					: ddlCustomerAffiliate.SelectedValue,
 				CustomerId.Value
 				));
+
+			try
+			{
+				DateTime dt = Convert.ToDateTime(txtDob.Text);
+				Hvrx.AppCode.HvrxCustomerHelper.SaveCustomerDateOfBirth(customer.CustomerID, dt);
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
 
 			AlertMessageDisplay.PushAlertMessage("admin.customer.CustomerUpdated".StringResource(), AlertMessage.AlertType.Success);
 
