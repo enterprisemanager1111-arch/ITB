@@ -3972,6 +3972,7 @@
     <Content Include="Skins\Default\Views\CheckoutOrderSummary\_OrderSummary.cshtml" />
     <Content Include="Skins\Default\Views\Account\Index.cshtml" />
     <Content Include="Views\Shared\_Captcha.cshtml" />
+    <Content Include="Skins\Default\Views\Checkout\_CustomerDob.cshtml" />
     <Content Include="Views\CheckoutCreditCard\AcceptJsCreditCard.cshtml" />
     <Content Include="Views\CheckoutECheck\AcceptJsECheck.cshtml" />
     <Content Include="Views\CheckoutECheck\_ECheckDetail.cshtml" />

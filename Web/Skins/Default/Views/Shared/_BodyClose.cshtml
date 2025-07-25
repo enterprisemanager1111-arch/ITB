@@ -45,8 +45,8 @@
 
     adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
 </script>
-<script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7"></script>
-<script>
+<script async src="//cdn.searchspring.net/search/v3/js/searchspring.catalog.js?6dgzb7" data-categories="essential"></script>
+<script data-categories="essential">
     $(document).ready(function () {
         $('#search-box').focus(function () {
             $('#search-box').closest('div.form-group').removeClass('col-md-4').addClass('col-md-10');
@@ -66,3 +66,5 @@
 @Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
 
 <script type="text/javascript">function saLoadScript(src) { var js = window.document.createElement('script'); js.src = src; js.type = 'text/javascript'; document.getElementsByTagName("head")[0].appendChild(js); } saLoadScript("https://www.shopperapproved.com/widgets/group2.0/15832.js");</script>
+
+@Html.Topic("script.bodyclose")

@@ -185,7 +185,11 @@ namespace AspDotNetStorefrontAdmin
             lnkOrderHistory.NavigateUrl = "customer_history.aspx?customerid=" + OrderCustomer.CustomerID.ToString();
             litAffiliateID.Text = FormatStringForDisplay(CurrentOrder.AffiliateID.ToString());
             litReferrer.Text = FormatStringForDisplay(GetOrderStringField(OrderNumber, "Referrer"));
-            litCustomerRegisterDate.Text = FormatDateTime(GetCustomerRegisterDate(OrderCustomer.CustomerID));
+
+			var dobDate = Hvrx.AppCode.HvrxCustomerHelper.GetCustomerDateOfBirth(OrderCustomer.CustomerID);
+			litDateOfBirth.Text = (dobDate.HasValue && dobDate.Value != DateTime.MinValue) ? dobDate.Value.ToShortDateString() : string.Empty;
+
+			litCustomerRegisterDate.Text = FormatDateTime(GetCustomerRegisterDate(OrderCustomer.CustomerID));
             lnkCustomerName.Text = FormatStringForDisplay(String.Format("{0} {1}", GetOrderStringField(OrderNumber, "FirstName"), GetOrderStringField(OrderNumber, "LastName")));
             lnkCustomerName.NavigateUrl = String.Format("customer.aspx?customerid={0}", OrderCustomer.CustomerID);
             litCustomerPhone.Text = FormatStringForDisplay(OrderCustomer.Phone);

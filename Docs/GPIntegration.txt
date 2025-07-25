@@ -1,0 +1,4 @@
+- GP pulls orders from WSI
+- built by: Shawn.larson@trunorthdynamics.com
+- if order is missing, we can set the order as new in admin and GP will pull it in.
+- barton.abby@epicdynamicsconsulting.com  is the go to for questions

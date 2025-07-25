@@ -166,6 +166,14 @@
                                 <asp:Literal ID="litReferrer" runat="server" />
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <asp:Literal runat="server" Text="Date Of Birth:" />
+                            </div>
+                            <div class="col-md-8">
+                                <asp:Literal ID="litDateOfBirth" runat="server" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
