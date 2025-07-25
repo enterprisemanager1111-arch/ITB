@@ -165,7 +165,7 @@ ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>
 			</div>
 			<div class="row form-group">
 				<div class="col-sm-3">
-					<asp:Literal runat="server" Text="Date Of Birth" />
+					<asp:Literal runat="server" Text="Date Of Birth:" />
 				</div>
 				<div class="col-sm-3">
 					<asp:TextBox runat="server" ID="txtDob" type="date" />
