@@ -139,7 +139,7 @@ namespace AspDotNetStorefront.Controllers
 			{
 				NoticeProvider.PushNotice(
 					message: AppLogic.GetString("account.aspx.92"),
-					type: NoticeType.Warning);
+					type: NoticeType.Failure);
 
 				return RedirectToAction(ActionNames.Index, ControllerNames.Account);
 			}
