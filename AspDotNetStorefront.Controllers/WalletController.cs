@@ -5,7 +5,6 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
-using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
@@ -17,7 +16,6 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
-using GatewayAuthorizeNet;
 using AspDotNetStorefront.Controllers.HostedForms;
 
 namespace AspDotNetStorefront.Controllers
@@ -299,20 +297,24 @@ namespace AspDotNetStorefront.Controllers
 		bool CanDeletePaymentProfile(int customerId, long paymentProfileId)
 		{
 			const string sql = @"
-				IF EXISTS (
-					SELECT 1
-					FROM Orders
-					WHERE CustomerID = @customerId
-					  AND ISNULL(AuthorizeNetProfileId, 0) = @paymentProfileId
-				)
-				BEGIN
-					SELECT 1 as N
-				END
-				ELSE
-				BEGIN
-					SELECT 0 as N
-				END
+				SELECT 
+					CASE 
+						WHEN @paymentProfileId = 0 THEN 0
+						WHEN EXISTS (
+							SELECT 1
+							FROM Orders
+							WHERE CustomerID = @customerId
+							  AND ISNULL(AuthorizeNetProfileId, 0) = @paymentProfileId
+						) THEN 1
+						ELSE 0
+					END AS N
 			";
+
+			//default to false since we can't make the check
+			if(customerId <= 0 || paymentProfileId <=0 )
+			{
+				return false;
+			}
 
 			return DB.GetSqlN(sql, new SqlParameter[]
 			{
