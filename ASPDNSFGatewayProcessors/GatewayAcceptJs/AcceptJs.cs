@@ -34,6 +34,11 @@ namespace AspDotNetStorefrontGateways.Processors
 			AcceptJsConfigurationProvider = new AcceptJsConfigurationProvider(AppConfigProvider);
 		}
 
+		public override bool SupportsAdHocOrders()
+		{
+			return false;
+		}
+
 		public override string ProcessECheck(
 			int orderNumber,
 			int customerId,
