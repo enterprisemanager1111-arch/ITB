@@ -438,6 +438,20 @@ BEGIN
 	WHERE Name = 'echeck.accounttype.required'
 END
 
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'adhoccharge.aspx.30')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'adhoccharge.aspx.30', 'en-US', 'Accept.js does not support ad-hoc charges.', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'Accept.js does not support ad-hoc charges.'
+	WHERE Name = 'adhoccharge.aspx.30'
+END
+
+
 update StringResource
 set ConfigValue = 
 '<div style="font-size:18px;font-weight:bold;margin-top:20px;margin-bottom:10px">Or select a payment type from your wallet.</div>'
