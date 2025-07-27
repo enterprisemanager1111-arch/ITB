@@ -358,18 +358,21 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 					}
 					else
 					{
+						//not having a billing address is an issue for the raw cc info
+						status = $"Billing Address Not Found For Order: {OrderNumber}";
+
 						//use payment profile if set
 						if(originalOrder.AuthorizeNetProfileId > 0)
 						{
 							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
 						}
-						else
+						else if(useBillingAddress.AddressID > 0)
 						{
 							//else use cc info in database
 							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
-						}
-
-						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						}						
 					}
 
                     if (status == AppLogic.ro_OK)
@@ -408,15 +411,17 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
                     AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
                 }
-                return status;
             }
             catch (Exception ex)
             {
                 SysLog.LogMessage(String.Format("Process order error with order no: {0}", OriginalRecurringOrderNumber.ToString()), ex.ToString(),
                                        MessageTypeEnum.Informational,
                                        MessageSeverityEnum.Message);
+
+				status = $"Process order error with order no: {OriginalRecurringOrderNumber} [errror:{ex.Message}]";
             }
-            return "Recurring Cart Was Empty (Prior Processed?)";
+
+			return status;
         }
 
         #endregion
@@ -523,7 +528,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                         DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
                     }
 
-					//remove the profile id on order just in case
+					//remove the profile id on order
 					Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
 
 					// now notify customer of cancellation:
