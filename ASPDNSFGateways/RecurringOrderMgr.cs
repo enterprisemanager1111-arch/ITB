@@ -308,7 +308,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
                 ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
                 Order originalOrder = new Order(OriginalRecurringOrderNumber);
-                //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
+                
                 if (cart.CartItems.Count != 0)
                 {
                     int OrderNumber = AppLogic.GetNextOrderNumber();
