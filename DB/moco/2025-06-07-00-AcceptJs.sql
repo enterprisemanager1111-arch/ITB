@@ -461,6 +461,9 @@ update StringResource
 set ConfigValue = 'View/Edit Wallet'
 where Name = 'account.aspx.104'
 
+update StringResource
+set ConfigValue = 'Card Number (first 6):'
+where Name = 'admin.orderframe.CardNumber'
 
 IF NOT EXISTS(SELECT NULL FROM Topic WHERE Name = 'AcceptJsECheckFormInfo')
 BEGIN
