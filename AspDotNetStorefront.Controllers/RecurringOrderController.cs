@@ -133,25 +133,25 @@ namespace AspDotNetStorefront.Controllers
 
 		[HttpGet]
 		public ActionResult HfEdit(int recurringOrderId)
-		{
-			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
+		{			
 			var customer = HttpContext.GetCustomer();
-
 			if(!customer.Owns.RecurringOrder(recurringOrderId))
 			{
 				NoticeProvider.PushNotice(new Notice("Order Not Found", NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
-
+			
 			Address ba = new Address();
+			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
+
+			//find an address to display as the default on the form
 			if(paymentProfileId > 0)
 			{
 				//get address associated to the payment profile
 				var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
 				ba.LoadFromDB(paymentProfile.AddressId);				
 			}
-
-			if(0 >= ba.AddressID)
+			else
 			{
 				ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
 			}
