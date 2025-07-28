@@ -525,7 +525,7 @@ namespace AspDotNetStorefront.Controllers
 					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, recurringOrder.AuthorizeNetProfileId);
 					if(null != paymentProfile)
 					{
-						cardLast4 = paymentProfile.Last4;
+						cardLast4 = $"****{paymentProfile.Last4}";
 						cardExp = $"{paymentProfile.ExpirationMonth}/{paymentProfile.ExpirationYear}";
 						cardImageUrl = Url.Content(string.Format("~/skins/{0}/Images/{1}",
 									SkinProvider.GetSkinNameById(customer.SkinID),
