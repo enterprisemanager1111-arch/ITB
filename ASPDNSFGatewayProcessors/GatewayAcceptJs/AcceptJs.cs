@@ -208,7 +208,7 @@ namespace AspDotNetStorefrontGateways.Processors
 					{
 						cardNumber = cardNumber,
 						expirationDate = cardExpDate,
-						cardCode = cardExtraCode
+						cardCode = string.IsNullOrWhiteSpace(cardExtraCode) ? null : cardExtraCode
 					},
 					orderTotal,
 					orderNumber.ToString(),

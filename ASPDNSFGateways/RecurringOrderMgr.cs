@@ -252,16 +252,9 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 						}
 						else if(useBillingAddress.AddressID > 0)
 						{
-							//else use cc info in database							
-							if(!CardDataAvailable(useBillingAddress, out string cdMessage))
-							{
-								status = $"[LegacyCardError: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
-							}
-							else
-							{
-								ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
-								status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
-							}
+							//else use cc info in database														
+							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);							
 						}
                     }
 
