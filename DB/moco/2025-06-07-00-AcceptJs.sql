@@ -451,6 +451,19 @@ BEGIN
 	WHERE Name = 'adhoccharge.aspx.30'
 END
 
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'acceptjs.wallet.add.btn.addcard')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'acceptjs.wallet.add.btn.addcard', 'en-US', 'Add Card Details', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'Add Card Details'
+	WHERE Name = 'acceptjs.wallet.add.btn.addcard'
+END
+
+
 
 update StringResource
 set ConfigValue = 
