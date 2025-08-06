@@ -255,7 +255,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 							//else use cc info in database							
 							if(!CardDataAvailable(useBillingAddress, out string cdMessage))
 							{
-								status = $"[Error: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
+								status = $"[LegacyCardError: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
 							}
 							else
 							{
@@ -1209,27 +1209,27 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 
 			if(null == useBillingAddress)
 			{
-				message = "Missing Billing Address";
+				message = "Missing Primary Billing Address";
 				return false;
 			}
 			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardNumber))
 			{
-				message = "Missing Card Number";
+				message = "Missing Card Number On Primary Billing Address";
 				return false;
 			}
 			else if(string.IsNullOrWhiteSpace(useBillingAddress.ExtensionData))
 			{
-				message = "Missing Card Last 4";
+				message = "Missing Card CVV On Primary Billing Address";
 				return false;
 			}
 			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationMonth))
 			{
-				message = "Missing Card Expiration Month";
+				message = "Missing Card Expiration Month On Primary Billing Address";
 				return false;
 			}
 			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationYear))
 			{
-				message = "Missing Card Expiration Year";
+				message = "Missing Card Expiration Year On Primary Billing Address";
 				return false;
 			}
 			return true;

@@ -282,17 +282,29 @@ namespace AspDotNetStorefrontAdmin
             bool isPayPal = (paymentMethod == AppLogic.ro_PMPayPalExpress || paymentGateway == Gateway.ro_GWPAYPALPRO);
 
             if (paymentMethod == AppLogic.ro_PMCreditCard)
-            {
-                string ccType = GetOrderStringField(OrderNumber, "CardType");
+            {	
+				string ccType = GetOrderStringField(OrderNumber, "CardType");
 
-                litCCType.Text = FormatStringForDisplay(ccType);
-                litCCNumber.Text = FormatCardNumberForDisplay(ccType);
-                litCCLastFour.Text = FormatStringForDisplay(CurrentOrder.Last4);
-                litCCExpirationDate.Text = (litCCNumber.Text == AppLogic.ro_CCNotStoredString) ?
-                    AppLogic.ro_CCNotStoredString :
-                    CurrentOrder.CardExpirationMonth + "/" + CurrentOrder.CardExpirationYear;
+				litCCType.Text = FormatStringForDisplay(ccType);
+				litCCNumber.Text = FormatCardNumberForDisplay(ccType);
+				litCCLastFour.Text = FormatStringForDisplay(CurrentOrder.Last4);
+				litCCExpirationDate.Text = (litCCNumber.Text == AppLogic.ro_CCNotStoredString) ?
+					AppLogic.ro_CCNotStoredString :
+					CurrentOrder.CardExpirationMonth + "/" + CurrentOrder.CardExpirationYear;
 
-                divCCInfo.Visible = true;
+
+				if(CurrentOrder.AuthorizeNetProfileId > 0)
+				{
+					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(CurrentOrder.CustomerID, CurrentOrder.AuthorizeNetProfileId);
+					if(null != paymentProfile)
+					{
+						litCCLastFour.Text = $"****{paymentProfile.Last4}";
+						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth}/{paymentProfile.ExpirationYear}";
+						litCCType.Text = paymentProfile.CardType;
+					}
+				}
+
+				divCCInfo.Visible = true;
 
                 if (AppLogic.AppConfigBool("ShowCardStartDateFields"))
                 {
@@ -580,13 +592,12 @@ namespace AspDotNetStorefrontAdmin
             var gateway = GatewayLoader.GetProcessor(paymentGateway);
             var transactionType = CurrentOrder.TransactionType;
 
-            var adjustable = transactionState == AppLogic.ro_TXStateAuthorized
-                && (paymentMethod == AppLogic.ro_PMCreditCard
-                    || paymentMethod == AppLogic.ro_PMMicropay
-                    || paymentMethod == AppLogic.ro_PMPayPalExpress
-                    || isCOD)
-                && !CurrentOrder.HasBeenEdited
-                && gateway.SupportsAdHocOrders();
+			var adjustable = transactionState == AppLogic.ro_TXStateAuthorized
+				&& (paymentMethod == AppLogic.ro_PMCreditCard
+					|| paymentMethod == AppLogic.ro_PMMicropay
+					|| paymentMethod == AppLogic.ro_PMPayPalExpress
+					|| isCOD)
+				&& !CurrentOrder.HasBeenEdited;
 
             var adhocable = (CurrentOrder.ParentOrderNumber == 0 || transactionType == AppLogic.TransactionTypeEnum.RECURRING_AUTO)
                 && CurrentOrder.TransactionIsCaptured()
