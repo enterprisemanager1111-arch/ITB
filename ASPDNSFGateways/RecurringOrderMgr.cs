@@ -241,12 +241,28 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     }
                     else
                     {
+						//not having a billing address is an issue for the raw cc info
+						status = $"Billing Address Not Found For ChildOrder: {OrderNumber}. OriginalOrder: {OriginalRecurringOrderNumber}";
+
 						//use payment profile if set
 						if(originalOrder.AuthorizeNetProfileId > 0)
 						{
 							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
 						}
-						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						else if(useBillingAddress.AddressID > 0)
+						{
+							//else use cc info in database							
+							if(!CardDataAvailable(useBillingAddress, out string cdMessage))
+							{
+								status = $"[Error: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
+							}
+							else
+							{
+								ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+								status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+							}
+						}
                     }
 
                     if (status == AppLogic.ro_OK)
@@ -359,7 +375,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 					else
 					{
 						//not having a billing address is an issue for the raw cc info
-						status = $"Billing Address Not Found For Order: {OrderNumber}";
+						status = $"Billing Address Not Found For ChildOrder: {OrderNumber}. OriginalOrder: {OriginalRecurringOrderNumber}";
 
 						//use payment profile if set
 						if(originalOrder.AuthorizeNetProfileId > 0)
@@ -369,9 +385,16 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 						}
 						else if(useBillingAddress.AddressID > 0)
 						{
-							//else use cc info in database
-							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
-							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+							//else use cc info in database							
+							if(!CardDataAvailable(useBillingAddress, out string cdMessage))
+							{
+								status = $"[Error: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
+							}
+							else
+							{
+								ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+								status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+							}
 						}						
 					}
 
@@ -422,11 +445,11 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             }
 
 			return status;
-        }
+        }		
 
-        #endregion
-        //Need to create an order record without going through any gateway/payment or other recurring steps - the order has already been changed by PayPal.
-        public void ProcessPPECRecurringOrder(int OriginalOrderNumber)
+		#endregion
+		//Need to create an order record without going through any gateway/payment or other recurring steps - the order has already been changed by PayPal.
+		public void ProcessPPECRecurringOrder(int OriginalOrderNumber)
         {
             Order originalOrder = new Order(OriginalOrderNumber);
             Customer recurringCustomer = new Customer(originalOrder.CustomerID);
@@ -1174,5 +1197,42 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             return Status;
         }
 
-    }
+		/// <summary>
+		/// This is only meant to be used for legacy raw cc data until we get the data removed from db
+		/// </summary>
+		/// <param name="useBillingAddress"></param>
+		/// <param name="message"></param>
+		/// <returns></returns>
+		bool CardDataAvailable(Address useBillingAddress, out string message)
+		{
+			message = string.Empty;
+
+			if(null == useBillingAddress)
+			{
+				message = "Missing Billing Address";
+				return false;
+			}
+			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardNumber))
+			{
+				message = "Missing Card Number";
+				return false;
+			}
+			else if(string.IsNullOrWhiteSpace(useBillingAddress.ExtensionData))
+			{
+				message = "Missing Card Last 4";
+				return false;
+			}
+			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationMonth))
+			{
+				message = "Missing Card Expiration Month";
+				return false;
+			}
+			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationYear))
+			{
+				message = "Missing Card Expiration Year";
+				return false;
+			}
+			return true;
+		}
+	}
 }
