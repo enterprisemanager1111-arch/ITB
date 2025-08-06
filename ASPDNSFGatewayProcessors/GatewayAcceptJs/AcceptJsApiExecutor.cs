@@ -119,12 +119,16 @@ namespace GatewayAcceptJs
 			customerProfilePaymentType profileToCharge = new customerProfilePaymentType();
 			profileToCharge.customerProfileId = customerProfileId;
 			profileToCharge.paymentProfile = new paymentProfile { paymentProfileId = paymentProfileId };
-
+			
 			var transactionRequest = new transactionRequestType
 			{
 				transactionType = transactionMode.ToString(),
 				amount = orderTotal,
-				profile = profileToCharge
+				profile = profileToCharge,
+				order = new orderType
+				{
+					invoiceNumber = orderNumber.ToString()
+				}
 			};
 
 			try
