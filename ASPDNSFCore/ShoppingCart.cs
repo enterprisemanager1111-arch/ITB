@@ -352,6 +352,7 @@ namespace AspDotNetStorefrontCore
 				where 
 					sc.CustomerID = @customerId
 					and sc.CartType = @cartType
+					and isnull(isDelete,0) = 0
 					and p.Published = 1 
 					and pv.Published = 1 
 					and p.Deleted = 0 

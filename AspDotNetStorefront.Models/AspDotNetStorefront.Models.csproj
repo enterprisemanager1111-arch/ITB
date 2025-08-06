@@ -84,6 +84,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AcceptJsViewModels.cs" />
     <Compile Include="AccountCreateViewModels.cs" />
     <Compile Include="AccountViewModels.cs" />
     <Compile Include="AddressViewModels.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="CreditCardViewModels.cs" />
     <Compile Include="DebugRealTimeShippingViewModel.cs" />
     <Compile Include="DownloadsModels.cs" />
+    <Compile Include="ECheckViewModels.cs" />
     <Compile Include="EntityViewModel.cs" />
     <Compile Include="ErrorViewModels.cs" />
     <Compile Include="GiftCardViewModels.cs" />

@@ -11,6 +11,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string Account = "Account";
 		public static readonly string Address = "Address";
 		public static readonly string BestSellers = "BestSellers";
+		public static readonly string AcceptJs = nameof(AcceptJs);
 		public static readonly string Braintree = "Braintree";
 		public static readonly string Captcha = "Captcha";
 		public static readonly string Checkout = "Checkout";
@@ -21,6 +22,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string CheckoutConfirmation = "CheckoutConfirmation";
 		public static readonly string CheckoutCreditCard = "CheckoutCreditCard";
 		public static readonly string CheckoutDebugRealTimeShipping = "CheckoutDebugRealTimeShipping";
+		public static readonly string CheckoutECheck = nameof(CheckoutECheck);
 		public static readonly string CheckoutGiftCardEntry = "CheckoutGiftCardEntry";
 		public static readonly string CheckoutGiftCardSetup = "CheckoutGiftCardSetup";
 		public static readonly string CheckoutMicroPay = "CheckoutMicroPay";

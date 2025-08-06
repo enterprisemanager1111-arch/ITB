@@ -461,6 +461,15 @@
 											</tr>
 											<tr>
 												<td class="configSelect">
+													<asp:CheckBox CssClass="paymentCheckBox" ID="cbxECheck" runat="server" Text="E-Checks through supported gateway" />
+												</td>
+												<td class="configImage"></td>
+												<td>See <a href="http://www.aspdotnetstorefront.com/linkmanager.aspx?topic=1000manual&type=echecks" target="_blank">Manual</a> for supported gateways
+												</td>
+												<td class="paymentRightCell">&nbsp;</td>
+											</tr>
+											<tr>
+												<td class="configSelect">
 													<asp:CheckBox CssClass="paymentCheckBox" ID="cbxMicroPay" runat="server" Text="MICROPAY" />
 												</td>
 												<td class="configImage"></td>

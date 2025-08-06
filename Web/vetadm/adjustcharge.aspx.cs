@@ -31,19 +31,48 @@ namespace AspDotNetStorefrontAdmin
 			base.OnPreRender(e);
 		}
 
-		private bool UpdateOrder(int orderNumber)
+		private bool UpdateOrder(int orderNumber, out string message)
 		{
+			const string sql = @"
+declare @orderActualTotal money = (select OrderTotal from orders where OrderNumber = @orderNumber)
+declare @n int = 0;
+
+if(@requestedOrderTotal > @orderActualTotal)
+begin
+	set @n = 1;
+end
+else
+begin
+	update orders 
+	set CustomerServiceNotes=@csNotes,	
+	OrderTotal=@requestedOrderTotal, 
+	EditedOn=GETDATE() 
+	where OrderNumber=@orderNumber
+end
+
+select @n as N
+			";
+			message = string.Empty;
 			Decimal newOrderTotal;
 			if(Decimal.TryParse(txtNewOrderTotal.Text, out newOrderTotal))
 			{
 				string serviceNotes = DB.SQuote(txtCustomerServiceNotes.Text);
 				if(newOrderTotal != 0.0M)
 				{
-					DB.ExecuteSQL(String.Format("update orders set CustomerServiceNotes={0}, OrderTotal={1}, EditedOn={2} where OrderNumber={3}", 
-						serviceNotes, 
-						Localization.CurrencyStringForDBWithoutExchangeRate(newOrderTotal),
-						DB.DateQuote(DateTime.Now),
-						orderNumber));
+
+					int result = DB.GetSqlN(sql, 
+						new SqlParameter[]
+						{
+							new SqlParameter("@orderNumber", orderNumber),
+							new SqlParameter("@csNotes", serviceNotes),
+							new SqlParameter("@requestedOrderTotal", Localization.CurrencyStringForDBWithoutExchangeRate(newOrderTotal)),
+						});
+
+					if(1 == result)
+					{
+						message = "Order Total cannot be greater then the original amount.";
+						return false;
+					}
 				}
 				return true;
 			}
@@ -80,12 +109,13 @@ namespace AspDotNetStorefrontAdmin
 			{
 				AlertMessageDisplay.PushAlertMessage("admin.refund.InvalidOrderNumber".StringResource() + ": " + orderNumber, AlertMessage.AlertType.Error);
 				return;
-			}			
+			}
 
-			if(UpdateOrder(orderNumber))
+			string message = string.Empty;
+			if(UpdateOrder(orderNumber, out message))
 				AlertMessageDisplay.PushAlertMessage("admin.common.Updated".StringResource(), AlertMessage.AlertType.Success);
 			else
-				AlertMessageDisplay.PushAlertMessage("admin.common.UpdateFailed".StringResource(), AlertMessage.AlertType.Error);
+				AlertMessageDisplay.PushAlertMessage(string.IsNullOrWhiteSpace(message) ? "admin.common.UpdateFailed".StringResource() : message, AlertMessage.AlertType.Error);
 		}
 	}
 }

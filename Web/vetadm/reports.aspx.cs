@@ -274,8 +274,12 @@ namespace AspDotNetStorefrontAdmin
             using (var dbconn = DB.dbConn())
             {
                 dbconn.Open();
-                using (var reader = DB.GetRS(sql, Parameters.ToArray(), dbconn))
-                {
+				using(var command = new SqlCommand(sql, dbconn))
+				{
+					command.CommandTimeout = 600;//10 mintues
+					command.Parameters.AddRange(Parameters.ToArray());
+					var reader = command.ExecuteReader();
+
                     var headerRow = new HtmlTableRow();
                     for (int i = 0; i < reader.FieldCount; i++)
                     {
@@ -671,16 +675,22 @@ namespace AspDotNetStorefrontAdmin
         void BuildCustomReport(string reportname)
         {
             Parameters.Add(new SqlParameter("@ReportName", reportname));
+			const string sql = @"select sqlcommand from customreport with (NOLOCK) where name = @ReportName";
 
-            using (var dbc = new SqlConnection(DB.GetDBConn()))
+			using (var dbc = new SqlConnection(DB.GetDBConn()))
             {
                 dbc.Open();
-                using (var rsd = DB.GetRS("select sqlcommand from customreport with (NOLOCK) where name = @ReportName", Parameters.ToArray(), dbc))
-                {
-                    Parameters.Clear();
-                    if (rsd.Read())
-                        BuildReportFromSql(DB.RSField(rsd, "sqlcommand"));
-                }
+				using(var command = new SqlCommand(sql, dbc))
+				{
+					command.Parameters.AddRange(Parameters.ToArray());
+					command.CommandTimeout = 600;//10 minutes
+					var rsd = command.ExecuteReader();
+
+					//todo: below function is creating another db connection...smh
+					Parameters.Clear();
+					if(rsd.Read())
+						BuildReportFromSql(DB.RSField(rsd, "sqlcommand"));
+				}
             }
         }
 

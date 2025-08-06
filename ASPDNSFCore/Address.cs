@@ -1506,7 +1506,7 @@ namespace AspDotNetStorefrontCore
             {
                 tmpS.Append("      <div class='form-group'>");
                 tmpS.Append("       <label>" + AppLogic.GetString("address.cs.23", m_SkinID, m_LocaleSetting) + "</label>\n");
-                tmpS.Append("        <input type=\"text\" name=\"CardName\" id=\"CardName\" class=\"form-control\" maxlength=\"100\" value=\"" + HttpContext.Current.Server.HtmlEncode(CardName.Trim()) + "\">\n");
+                tmpS.Append($"        <div> {HttpContext.Current.Server.HtmlEncode(CardName.Trim())}</div>");
                 if (validate)
                 {
                     tmpS.Append("        <input type=\"hidden\" name=\"CardName_vldt\" value=\"[req][blankalert=" + AppLogic.GetString("address.cs.24", m_SkinID, m_LocaleSetting) + "]\">\n");

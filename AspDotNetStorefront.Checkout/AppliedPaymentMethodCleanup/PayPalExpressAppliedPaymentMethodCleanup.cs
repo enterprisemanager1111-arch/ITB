@@ -31,8 +31,11 @@ namespace AspDotNetStorefront.Checkout.AppliedPaymentMethodCleanup
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(context.Customer);
 			var updatedCheckoutContext = new PersistedCheckoutContext(
 				creditCard: checkoutContext.CreditCard,
+				eCheck: checkoutContext.ECheck,
 				payPalExpress: null,
 				purchaseOrder: checkoutContext.PurchaseOrder,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: checkoutContext.AmazonPayments,
 				termsAndConditionsAccepted: checkoutContext.TermsAndConditionsAccepted,

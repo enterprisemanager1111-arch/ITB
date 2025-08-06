@@ -143,9 +143,12 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             var encryptedCheckoutContext = customer.ThisCustomerSession.Session(CheckoutContextSessionKey);
             if (string.IsNullOrEmpty(encryptedCheckoutContext))
                 return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
                     payPalExpress: null,
                     purchaseOrder: null,
-                    braintree: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
+					braintree: null,
                     amazonPayments: null,
                     termsAndConditionsAccepted: false,
                     over13Checked: false,
@@ -158,8 +161,11 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             var serializedCheckoutContext = Security.UnmungeString(encryptedCheckoutContext);
             if (string.IsNullOrEmpty(serializedCheckoutContext))
                 return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
                     payPalExpress: null,
                     purchaseOrder: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
                     braintree: null,
                     amazonPayments: null,
                     termsAndConditionsAccepted: false,
@@ -214,9 +220,9 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                         effectiveBillingAddress.UpdateDB();
 
                         var transactionContext = new Dictionary<string, string>
-                {
-                    { "TENDER", "P" }
-                };
+						{
+							{ "TENDER", "P" }
+						};
 
                         gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
                             ? Gateway.ro_GWPAYFLOWPRO
@@ -235,7 +241,12 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     }
                     else
                     {
-                        status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						//use payment profile if set
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+						}
+						status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
                     }
 
                     if (status == AppLogic.ro_OK)
@@ -297,7 +308,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                 Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
                 ShoppingCart cart = new ShoppingCart(ProcessCustomer.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, OriginalRecurringOrderNumber, true, ShoppingCartRecID);
                 Order originalOrder = new Order(OriginalRecurringOrderNumber);
-                //if (cart.CartItems.Count != 0 && originalOrder.PaymentMethod != AppLogic.ro_PMPayPalExpress) //Commentedon_10072020
+                
                 if (cart.CartItems.Count != 0)
                 {
                     int OrderNumber = AppLogic.GetNextOrderNumber();
@@ -309,43 +320,60 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     useBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
                     useBillingAddress.PaymentMethodLastUsed = originalOrder.PaymentMethod;
                     useBillingAddress.UpdateDB();
-                    if (useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
-                   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
-                    {
+					if(useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpress
+				   || useBillingAddress.PaymentMethodLastUsed == AppLogic.ro_PMPayPalExpressMark)
+					{
 
-                        var effectiveBillingAddress = new Address();
-                        effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
-                        effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
-                        effectiveBillingAddress.CardNumber = string.Empty;
-                        effectiveBillingAddress.CardType = string.Empty;
-                        effectiveBillingAddress.CardExpirationMonth = string.Empty;
-                        effectiveBillingAddress.CardExpirationYear = string.Empty;
-                        effectiveBillingAddress.CardName = string.Empty;
-                        effectiveBillingAddress.CardStartDate = string.Empty;
-                        effectiveBillingAddress.CardIssueNumber = string.Empty;
-                        effectiveBillingAddress.UpdateDB();
+						var effectiveBillingAddress = new Address();
+						effectiveBillingAddress.LoadByCustomer(cart.ThisCustomer.CustomerID, cart.ThisCustomer.PrimaryBillingAddressID, AddressTypes.Billing);
+						effectiveBillingAddress.PaymentMethodLastUsed = useBillingAddress.PaymentMethodLastUsed;
+						effectiveBillingAddress.CardNumber = string.Empty;
+						effectiveBillingAddress.CardType = string.Empty;
+						effectiveBillingAddress.CardExpirationMonth = string.Empty;
+						effectiveBillingAddress.CardExpirationYear = string.Empty;
+						effectiveBillingAddress.CardName = string.Empty;
+						effectiveBillingAddress.CardStartDate = string.Empty;
+						effectiveBillingAddress.CardIssueNumber = string.Empty;
+						effectiveBillingAddress.UpdateDB();
 
-                        var transactionContext = new Dictionary<string, string>
-                {
-                    { "TENDER", "P" }
-                };
+						var transactionContext = new Dictionary<string, string>
+						{
+							{ "TENDER", "P" }
+						};
 
-                        gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
-                            ? Gateway.ro_GWPAYFLOWPRO
-                            : string.Empty;
+						gatewayToUse = PayPalController.GetAppropriateExpressType() == ExpressAPIType.PayFlowPro
+							? Gateway.ro_GWPAYFLOWPRO
+							: string.Empty;
 
-                        status = Gateway.MakeOrder(
-                           gatewayToUse,
-                           AppLogic.TransactionMode(),
-                           cart,
-                           OrderNumber,
-                           persistedCheckoutContext.PayPalExpress.Token,
-                           persistedCheckoutContext.PayPalExpress.PayerId,
-                           persistedCheckoutContext.PayPalExpress.Token,
-                           string.Empty,
-                           transactionContext);
-                    }
-                    status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						status = Gateway.MakeOrder(
+						   gatewayToUse,
+						   AppLogic.TransactionMode(),
+						   cart,
+						   OrderNumber,
+						   persistedCheckoutContext.PayPalExpress.Token,
+						   persistedCheckoutContext.PayPalExpress.PayerId,
+						   persistedCheckoutContext.PayPalExpress.Token,
+						   string.Empty,
+						   transactionContext);
+					}
+					else
+					{
+						//not having a billing address is an issue for the raw cc info
+						status = $"Billing Address Not Found For Order: {OrderNumber}";
+
+						//use payment profile if set
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							ProcessCustomer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = originalOrder.AuthorizeNetProfileId.ToString();
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						}
+						else if(useBillingAddress.AddressID > 0)
+						{
+							//else use cc info in database
+							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
+						}						
+					}
 
                     if (status == AppLogic.ro_OK)
                     {
@@ -383,15 +411,17 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                     sbDetails.Append(", OriginalOrderNumber=" + OriginalRecurringOrderNumber.ToString());
                     AppLogic.AuditLogInsert(0, ProcessCustomerID, NewOrderNumber, "ProcessRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
                 }
-                return status;
             }
             catch (Exception ex)
             {
                 SysLog.LogMessage(String.Format("Process order error with order no: {0}", OriginalRecurringOrderNumber.ToString()), ex.ToString(),
                                        MessageTypeEnum.Informational,
                                        MessageSeverityEnum.Message);
+
+				status = $"Process order error with order no: {OriginalRecurringOrderNumber} [errror:{ex.Message}]";
             }
-            return "Recurring Cart Was Empty (Prior Processed?)";
+
+			return status;
         }
 
         #endregion
@@ -453,34 +483,33 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                 {
                     // a Gateway AutoBill order, so cancel the gateway billing first:
                     String GW = AppLogic.ActivePaymentGatewayCleaned();
-                    if (RecurringSubscriptionID.Length != 0)
+                    
+                    // dynamically load the gateway processor class via the name
+                    GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
+
+                    IDictionary<string, string> transactionContext = new Dictionary<string, string>();
+
+                    if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
+                        transactionContext.Add("TENDER", "P");
+
+                    if (processor != null)
                     {
-                        // dynamically load the gateway processor class via the name
-                        GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
-
-                        IDictionary<string, string> transactionContext = new Dictionary<string, string>();
-
-                        if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
-                            transactionContext.Add("TENDER", "P");
-
-                        if (processor != null)
+                        Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
+                    }
+                    else
+                    {
+                        if (GW == Gateway.ro_GWPAYFLOWPRO)
                         {
-                            Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
+                            GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
+
+                            Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
                         }
                         else
                         {
-                            if (GW == Gateway.ro_GWPAYFLOWPRO)
-                            {
-                                GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
-
-                                Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
-                            }
-                            else
-                            {
-                                Status = "Invalid Gateway";
-                            }
+                            Status = "Invalid Gateway";
                         }
                     }
+                    
                 }
 
                 int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
@@ -499,8 +528,11 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                         DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
                     }
 
-                    // now notify customer of cancellation:
-                    Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+					//remove the profile id on order
+					Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
+
+					// now notify customer of cancellation:
+					Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
 
                     try
                     {

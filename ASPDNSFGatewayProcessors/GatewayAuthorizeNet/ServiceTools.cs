@@ -7,6 +7,7 @@
 using System;
 using System.Data;
 using System.Linq;
+using System.Xml.Serialization;
 using GatewayAuthorizeNet.AuthorizeNetApi;
 
 namespace GatewayAuthorizeNet
@@ -214,6 +215,20 @@ namespace GatewayAuthorizeNet
 			};
 		}
 
+		public static PaymentType CreatePaymentType(string dataDescriptor, string dataValue)
+		{
+			OpaqueDataType opaque = new OpaqueDataType()
+			{
+				dataDescriptor = dataDescriptor,
+				dataValue = dataValue
+			};
+
+			return new PaymentType()
+			{
+				Item = opaque
+			};
+		}
+
 		#endregion
 
 		#region Helper Methods
@@ -225,4 +240,15 @@ namespace GatewayAuthorizeNet
 
 		#endregion
 	}
+
+	[Serializable]
+	public class OpaqueDataType
+	{
+		[XmlElement("dataDescriptor")]
+		public string dataDescriptor { get; set; }
+
+		[XmlElement("dataValue")]
+		public string dataValue { get; set; }
+	}
+
 }

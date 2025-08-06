@@ -51,7 +51,7 @@ namespace GatewayAuthorizeNet
 				connection.Open();
 
 				using(var command = new SqlCommand(
-					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId
+					@"select top 1 AuthorizeNetProfileId, CardType, ExpirationMonth, ExpirationYear, AddressId, isnull(Last4,'') as Last4
 						from CIM_AddressPaymentProfileMap
 						where CustomerId = @customerId
 							and AuthorizeNetProfileID = @paymentProfileId", connection))
@@ -72,7 +72,8 @@ namespace GatewayAuthorizeNet
 							reader.GetString(reader.GetOrdinal("CardType")),
 							reader.GetString(reader.GetOrdinal("ExpirationMonth")),
 							reader.GetString(reader.GetOrdinal("ExpirationYear")),
-							reader.GetInt32(reader.GetOrdinal("AddressId")));
+							reader.GetInt32(reader.GetOrdinal("AddressId")),
+							reader.GetString(reader.GetOrdinal("Last4")));
 					}
 				}
 			}
@@ -100,7 +101,7 @@ namespace GatewayAuthorizeNet
 			}
 		}
 
-		public static void SavePaymentProfile(int customerid, int addressId, Int64 paymentProfileId, string expirationMonth, string expirationYear, string cardType)
+		public static void SavePaymentProfile(int customerid, int addressId, Int64 paymentProfileId, string expirationMonth, string expirationYear, string cardType, string last4)
 		{
 			using(var connection = new SqlConnection(DB.GetDBConn()))
 			{
@@ -109,22 +110,23 @@ namespace GatewayAuthorizeNet
 				using(var command = new SqlCommand(
 					@"if exists(select * from CIM_AddressPaymentProfileMap where CustomerId = @customerId and AuthorizeNetProfileId = @authorizeNetProfileId) 
 						update CIM_AddressPaymentProfileMap
-							set AddressId = @addressId, ExpirationMonth = @expirationMonth, ExpirationYear = @expirationYear
+							set AddressId = @addressId, ExpirationMonth = @expirationMonth, ExpirationYear = @expirationYear, Last4 = @last4
 							where CustomerId = @customerId
 								and AuthorizeNetProfileId = @authorizeNetProfileId
 					else
 						insert into CIM_AddressPaymentProfileMap 
-							(CustomerId, AuthorizeNetProfileId, CardType, AddressId, ExpirationMonth, ExpirationYear)
-							values (@customerId, @authorizeNetProfileId, @cardType, @addressId, @expirationMonth, @expirationYear)", connection))
+							(CustomerId, AuthorizeNetProfileId, CardType, AddressId, ExpirationMonth, ExpirationYear, Last4)
+							values (@customerId, @authorizeNetProfileId, @cardType, @addressId, @expirationMonth, @expirationYear, @last4)", connection))
 				{
 					command.Parameters.AddRange(new[]
 						{
 							new SqlParameter("@customerId", customerid),
 							new SqlParameter("@authorizeNetProfileId", paymentProfileId),
-							new SqlParameter("@cardType", cardType),
+							new SqlParameter("@cardType", string.IsNullOrWhiteSpace(cardType) ? string.Empty : cardType),
 							new SqlParameter("@addressId", addressId),
 							new SqlParameter("@expirationMonth", expirationMonth),
 							new SqlParameter("@expirationYear", expirationYear),
+							new SqlParameter("@last4", last4)
 						});
 
 					command.ExecuteNonQuery();

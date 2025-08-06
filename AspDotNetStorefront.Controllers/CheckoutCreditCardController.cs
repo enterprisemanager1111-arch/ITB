@@ -49,7 +49,7 @@ namespace AspDotNetStorefront.Controllers
 			WalletProvider = walletProvider;
 		}
 
-		[PageTypeFilter(PageTypes.Checkout)]
+		[PageTypeFilter(PageTypes.CheckoutCreditCard)]
 		[HttpGet]
 		[ImportModelStateFromTempData]
 		public ActionResult CreditCard()
@@ -81,6 +81,57 @@ namespace AspDotNetStorefront.Controllers
 					scriptUrl: AppLogic.AppConfig("Braintree.ScriptUrl"));
 
 				return View(ViewNames.BraintreeCreditCard, braintreeModel);
+			}
+			else if(AppLogic.ActivePaymentGatewayCleaned() == Gateway.ro_GWACCEPTJS)
+			{
+				var liveMode = AppLogic.AppConfigBool("UseLiveTransactions");
+
+				var acceptJsModel = new AcceptJsViewModel(
+					clientKey: liveMode
+						? AppLogic.AppConfig("AcceptJs.Live.ClientKey")
+						: AppLogic.AppConfig("AcceptJs.Test.ClientKey"),
+					apiLoginId: liveMode
+						? AppLogic.AppConfig("AcceptJs.Live.ApiLoginId")
+						: AppLogic.AppConfig("AcceptJs.Test.ApiLoginId"),
+					scriptUrlHostedForm: liveMode
+						? AppLogic.AppConfig("AcceptJs.Form.Hosted.Live.Url")
+						: AppLogic.AppConfig("AcceptJs.Form.Hosted.Test.Url"),
+					scriptUrlOwnForm: liveMode
+						? AppLogic.AppConfig("AcceptJs.Form.Own.Live.Url")
+						: AppLogic.AppConfig("AcceptJs.Form.Own.Test.Url"));
+
+				var walletsAreEnabled = customer.IsRegistered && WalletProvider.WalletsAreEnabled();
+				var displayWalletCards = walletsAreEnabled && WalletProvider.GetPaymentProfiles(customer).Any();
+
+				var qualifies = false;
+				var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+				foreach(var item in cart.CartItems)
+				{
+					if(item.VariantID != 0)
+					{
+						var RecurringIntervalType = DB.GetSqlN(@"
+                        SELECT RecurringIntervalType as N
+                        FROM ShoppingCart
+                        WHERE ShoppingCartRecID = @ShoppingCartRecID",
+							  new SqlParameter("ShoppingCartRecID", item.ShoppingCartRecordID));
+						var RecurringCount = DB.GetSqlN(@"
+                        SELECT COUNT(VariantID) as N
+                        FROM ProductVariant
+                        WHERE VariantID = @VariantId and IsRecurring=1",
+							 new SqlParameter("VariantId", item.VariantID));
+						if(RecurringCount != 0 && RecurringIntervalType > 1)
+						{
+							qualifies = true;
+						}
+					}
+				}
+
+				acceptJsModel.WalletsAreEnabled = walletsAreEnabled;
+				acceptJsModel.DisplayWalletCards = displayWalletCards;
+				acceptJsModel.IsRecurringFound = qualifies;
+				acceptJsModel.SaveToWallet = qualifies;
+
+				return View(ViewNames.AcceptJsCreditCard, acceptJsModel);
 			}
 			else
 			{
@@ -146,8 +197,11 @@ namespace AspDotNetStorefront.Controllers
 					expirationDate: expirationDate,
 					startDate: startDate,
 					cvv: cvv),
+				eCheck: checkoutContext.ECheck,
 				payPalExpress: checkoutContext.PayPalExpress,
 				purchaseOrder: checkoutContext.PurchaseOrder,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: null,
 				termsAndConditionsAccepted: checkoutContext.TermsAndConditionsAccepted,
@@ -334,7 +388,9 @@ namespace AspDotNetStorefront.Controllers
 				expirationDate = null,
 				startDate = null,
 				cvv = null;
+
 			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+			
 			var qualifies = false;
 			foreach (var item in cart.CartItems)
             {
@@ -356,6 +412,7 @@ namespace AspDotNetStorefront.Controllers
 					}
 				}
 			}
+
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 			if(checkoutContext.CreditCard != null)
 			{
