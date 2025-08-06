@@ -1,7 +1,7 @@
 /* styles 3/31/2015 */
 body {
     background-color: #FFFFFF;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 /*Added by FR: 1/6/2019*/
@@ -10,7 +10,7 @@ body {
 }
 
 .header-row {
-    background-color: #932729;
+    background-color: #fff;
 }
 
 .log-in-link {
@@ -244,8 +244,8 @@ ul.user-links {
 
 #navWrap {
     /*background-color: #f8f8f8;*/
-    background-color: #200b0b;
-    border-color: #e7e7e7;
+    background-color: #932729;
+    border-color: #932729;
 }
 
 .navbar-nav > li a {
@@ -277,6 +277,9 @@ ul.user-links {
 .navbar-default .navbar-nav > li > a {
     color: #8b0000;
     font-size: 15px;
+    font-weight:bold;
+    padding-top:21px;
+    padding-bottom:21px;
 }
 
 .dropdown-menu > li > a {
@@ -2068,7 +2071,7 @@ a {
     z-index:inherit !important;
     width: 98%;
     height: 22px;
-    background-color: white !important;
+    background-color: #efefef;
 }
 
     #search-box:focus {
@@ -2371,13 +2374,13 @@ h-box:focus + .input-search-btn > .search-btn {
     display: block;
 }
 .rx-bug{
-    color: #fff;
+    color: #b73a2e;
     vertical-align: middle;
     display: flex;
     text-align: center;
-    background-color: rgb(183 58 46);
-    padding: 4px;
-    border-radius: 1px;
+
+    padding: 4px 0;
+ 
     justify-content: center;
     font-size: 13px;
 
@@ -2427,4 +2430,62 @@ border-color:#932729;
 
 .custom-tooltip .tooltip-arrow::before {
     border-top-color: black !important;
+}
+.account-user-links{
+display:flex;
+gap:0.5rem;
+color:#932729;
+font-size:14px;
+align-items:center;
+
+}
+.account-user-links a{
+display:block;
+color:#932729;
+font-size:13px;
+}
+.cart-user-links{
+display:flex;
+align-items:center;
+gap:1rem;
+justify-content:flex-end;
+
+}
+@media (min-width:768px){
+.account-user-links{
+    height:89px;
+}
+}
+
+.btn-gold {
+    font-size: 13px;
+    font-weight: bold;
+    color: #932729;
+    border-radius: 4px;
+    background-color: #FFD97C;
+    align-items: center;
+    display: flex;
+    line-height: 1.2;
+    gap: 0.5rem;
+}
+.cart-icon-count{
+position:relative;
+text-align:left;
+}
+.minicart-count{
+    color: transparent;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+.has-count .minicart-count{
+    background-color:red;
+    width:10px;
+    height:10px;
+    border-radius:100%;
+    overflow:hidden;
+}
+.js-minicart-total{
+    font-weight:normal;
+    font-size:12px;
 }
