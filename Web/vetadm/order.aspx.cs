@@ -298,8 +298,9 @@ namespace AspDotNetStorefrontAdmin
 					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(CurrentOrder.CustomerID, CurrentOrder.AuthorizeNetProfileId);
 					if(null != paymentProfile)
 					{
+						litCCNumber.Text = $"Payment Profile: {paymentProfile.AuthorizeNetProfileId}";
 						litCCLastFour.Text = $"****{paymentProfile.Last4}";
-						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth}/{paymentProfile.ExpirationYear}";
+						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth.PadLeft(2, '0')}/{paymentProfile.ExpirationYear}";
 						litCCType.Text = paymentProfile.CardType;
 					}
 				}
