@@ -299,7 +299,7 @@ namespace AspDotNetStorefrontAdmin
 					if(null != paymentProfile)
 					{
 						litCCNumber.Text = $"Payment Profile: {paymentProfile.AuthorizeNetProfileId}";
-						litCCLastFour.Text = $"****{paymentProfile.Last4}";
+						litCCLastFour.Text = $"****{(string.IsNullOrWhiteSpace(paymentProfile.Last4) ? FormatStringForDisplay(CurrentOrder.Last4) : paymentProfile.Last4 )}";
 						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth.PadLeft(2, '0')}/{paymentProfile.ExpirationYear}";
 						litCCType.Text = paymentProfile.CardType;
 					}
