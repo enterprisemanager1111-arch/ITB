@@ -1,7 +1,7 @@
 @model AcceptJsRecurringEditViewModel
 
 <div class="group-header account-header recurring-header" style="margin-top:40px;">
-	Add New Payment Details For Recurring Order: @Model.RecurringOrderId
+	Select New Wallet For Order: @Model.RecurringOrderId
 </div>
 
 @using (Html.BeginForm(
@@ -14,48 +14,11 @@
 
 	@Html.HiddenFor(m => Model.RecurringOrderId)
 
-	<input type="hidden" name="dataValue" id="dataValue" />
-	<input type="hidden" name="dataDescriptor" id="dataDescriptor" />
-	<input type="hidden" name="lastFour" id="lastFour" />
-	<input type="hidden" name="expirationDate" id="expirationDate" />
-	<input type="hidden" name="bin" id="bin" />
-
-	<div class="addressWrapper">
-		<div class="form-text">
-			<h2>Billing Address</h2>
-		</div>
-
-		<div class="recurring-address-control">
-			@Html.Partial(ViewNames.EditAddressPartial, Model.Address)
-		</div>
-	</div>
-
 	<div id="ccWrapper">
-		<h2>Add New Credit Card</h2>
-
-		<div class="form-text">
-			@Html.Topic("AcceptJsCCFormInfo")
-		</div>
-
-		<div style="margin-top:20px;margin-bottom:20px;">
-			<button type="button" id="btnAjs"
-					data-billingAddressOptions='{"show":false, "required":false}'
-					data-apiLoginId="@Model.ApiLoginId"
-					data-clientKey="@Model.ClientKey"
-					data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")"
-					data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")"
-					data-responseHandler="HandleAcceptJsResponse"
-					class="btn btn-default AcceptUI">
-				@Html.StringResource("acceptjs.enterpaymentdetails")
-			</button>
-		</div>
-
-		@if (Model.DisplayWalletCards)
-		{
-			<div class="page-row">
-				@Html.Action("WalletOptionList", ControllerNames.Wallet)
-			</div>
-		}
+		
+		<div class="page-row">
+			@Html.Action("WalletOptionList", ControllerNames.Wallet)
+		</div>		
 
 	</div>
 
@@ -69,63 +32,16 @@
 	</div>
 }
 
-
-<script src="@Model.ScriptUrlHostedForm"></script>
 <script>
 
 	$(".update-recurring-button").on("click", function (e) {
-		return confirm("This will overwrite your current payment details with the new ones you just entered.  Are you sure?")
+		return confirm("This will overwrite your current payment option with the new one you just selected.  Are you sure?")
 	})
 
-	$("input[name='SelectedPaymentProfileId']").on("click", function (e) {
-		$("#ccWrapper").hide();
-
-		$('#dataValue').val("");
-		$('#dataDescriptor').val("");
-		$('#lastFour').val("");
-		$('#expirationDate').val("");
-		$("#bin").val("");
-
-		var cardNum = $(this).parent().find(".wallet-payment-card-number").text();
-		var cardType = $(this).data("cardtype");
-		$('#cardSummary').show().html(`To apply ${cardType} ending in ${cardNum} to this order, click 'Update Billing Info' below`);
-	});
-
-	function HandleAcceptJsResponse(response) {
-		if (response.messages.resultCode === "Error") {
-			for (var i = 0; i < response.messages.message.length; i++) {
-				console.log(response.messages.message[i].code + ":" + response.messages.message[i].text);
-			}
-		}
-		else {
-			$("input[name='SelectedPaymentProfileId']").val("");
-			$('#dataValue').val(response.opaqueData.dataValue);
-			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
-			$('#lastFour').val(response.encryptedCardData.cardNumber);
-			$('#expirationDate').val(response.encryptedCardData.expDate);
-			$("#bin").val(response.encryptedCardData.bin);
-
-			$("#btnAjs").hide();
-			$("#ccWrapper").hide();
-
-			// Determine card type from BIN (first 6 digits)
-			const cardType = getCardType(response.encryptedCardData.bin);
-
-			$('#cardSummary').show().html(`To apply ${cardType} ending in ${response.encryptedCardData.cardNumber} to this order, click 'Update Billing Info' below`);
-		}
-	}
-
-	function getCardType(bin) {
-		if (!bin) return "Card";
-
-		const firstDigit = bin[0];
-		switch (firstDigit) {
-			case '3': return "American Express";
-			case '4': return "Visa";
-			case '5': return "MasterCard";
-			case '6': return "Discover";
-			default: return "Card";
-		}
-	}
-
 </script>
+
+<style>
+	.wallet-selector > .form-text {
+		display: none;
+	}
+</style>
