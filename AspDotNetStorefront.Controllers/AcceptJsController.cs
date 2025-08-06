@@ -235,19 +235,28 @@ namespace AspDotNetStorefront.Controllers
 			long paymentProfileId = Order.GetPaymentProfileId(model.RecurringOrderId);			
 			if(0 == paymentProfileId)
 			{
-				//this creates the profile along with saving the address
-				string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, paymentProfileBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
-				if(!long.TryParse(newProfileId, out paymentProfileId))
+				try
 				{
-					NoticeProvider.PushNotice(new Notice("Could Not Create Payment Profile", NoticeType.Failure));
-					return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+					//this creates the profile along with saving the address
+					string newProfileId = WalletProvider.CreatePaymentProfileFromOpaqueData(customer, paymentProfileBillingAddress, model.DataDescriptor, model.DataValue, model.Bin, expDate.Value);
+					if(!long.TryParse(newProfileId, out paymentProfileId))
+					{
+						NoticeProvider.PushNotice(new Notice("Could Not Create Payment Profile", NoticeType.Failure));
+						return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+					}
+
+					//save new payment profile id on order
+					Order.UpdatePaymentProfileId(model.RecurringOrderId, paymentProfileId);
+
+					//return here because the profile is new, so no need to call update
+					NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
+				}
+				catch(Exception ex)
+				{
+					SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+					NoticeProvider.PushNotice(new Notice($"{ex.Message}", NoticeType.Failure));
 				}
 
-				//save new payment profile id on order
-				Order.UpdatePaymentProfileId(model.RecurringOrderId, paymentProfileId);
-
-				//return here because the profile is new, so no need to call update
-				NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 			
