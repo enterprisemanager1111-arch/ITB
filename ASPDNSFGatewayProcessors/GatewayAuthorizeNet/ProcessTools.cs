@@ -123,10 +123,12 @@ namespace GatewayAuthorizeNet
 			if(paymentProfileId > 0)
 			{
 				string cardType = DetectCreditCardType(cardNumber.Trim());
+				string last4 = AspDotNetStorefrontCore.AppLogic.SafeDisplayCardNumberLast4(cardNumber, string.Empty, 0);
 				DataUtility.SavePaymentProfile(customerId,
 					addressId, paymentProfileId,
 					expMonth, expYear,
-					cardType != null ? cardType : string.Empty);
+					cardType != null ? cardType : string.Empty,
+					last4);
 			}
 
 			return paymentProfileId;

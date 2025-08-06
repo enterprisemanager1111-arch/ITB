@@ -28,7 +28,10 @@ namespace AspDotNetStorefront.Checkout
 		public readonly PayPalExpressDetails PayPalExpress;
 		public readonly AmazonPaymentsDetails AmazonPayments;
 		public readonly PurchaseOrderDetails PurchaseOrder;
+		public readonly AcceptJsDetailsCreditCard AcceptJsDetailsCreditCard;
+		public readonly AcceptJsDetailsECheck AcceptJsDetailsECheck;
 		public readonly BraintreeDetails Braintree;
+		public readonly ECheckDetails ECheck;
 		public readonly bool TermsAndConditionsAccepted;
 		public readonly bool Over13Checked;
 		public readonly string Email;
@@ -39,9 +42,12 @@ namespace AspDotNetStorefront.Checkout
 			Address selectedShippingAddress,
 			int? selectedShippingMethodId,
 			CreditCardDetails creditCard,
+			ECheckDetails eCheck,
 			PayPalExpressDetails payPalExpress,
 			AmazonPaymentsDetails amazonPayments,
 			PurchaseOrderDetails purchaseOrder,
+			AcceptJsDetailsCreditCard acceptJsDetailsCreditCard,
+			AcceptJsDetailsECheck acceptJsDetailsECheck,
 			BraintreeDetails braintree,
 			bool termsAndConditionsAccepted,
 			bool over13Checked,
@@ -52,9 +58,12 @@ namespace AspDotNetStorefront.Checkout
 			SelectedShippingAddress = selectedShippingAddress;
 			SelectedShippingMethodId = selectedShippingMethodId;
 			CreditCard = creditCard;
+			ECheck = eCheck;
 			PayPalExpress = payPalExpress;
 			AmazonPayments = amazonPayments;
 			PurchaseOrder = purchaseOrder;
+			AcceptJsDetailsCreditCard = acceptJsDetailsCreditCard;
+			AcceptJsDetailsECheck = acceptJsDetailsECheck;
 			Braintree = braintree;
 			TermsAndConditionsAccepted = termsAndConditionsAccepted;
 			Over13Checked = over13Checked;

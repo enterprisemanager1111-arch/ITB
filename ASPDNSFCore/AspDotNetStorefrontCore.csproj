@@ -190,6 +190,7 @@
     <Compile Include="CachelessStore.cs" />
     <Compile Include="Checkout\IPersistedCheckoutContextProvider.cs" />
     <Compile Include="ControllerContextExtensions.cs" />
+    <Compile Include="ECheckAccountTypeProvider.cs" />
     <Compile Include="EntrySize.cs" />
     <Compile Include="Fax\AESCrypto.cs" />
     <Compile Include="Fax\SfaxApiHelper.cs" />
@@ -222,6 +223,7 @@
     <Compile Include="fts.cs" />
     <Compile Include="Caching\ObjectCaching\ObjectProvider\ICachedShippingMethodCollectionProvider.cs" />
     <Compile Include="Caching\ObjectCaching\ObjectProvider\ICachedShoppingCartProvider.cs" />
+    <Compile Include="PageTypeAttribute.cs" />
     <Compile Include="PageTypes.cs" />
     <Compile Include="Payment\Wallet\IWalletProvider.cs" />
     <Compile Include="Prescription.cs" />

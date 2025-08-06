@@ -1,0 +1,97 @@
+@model AcceptJsViewModel
+
+<h2>@Html.StringResource("acceptjs.creditcard.header")</h2>
+
+
+@using (Html.BeginForm(
+	actionName: ActionNames.AcceptJsCreditCard,
+	controllerName: ControllerNames.AcceptJs,
+	method: FormMethod.Post,
+	htmlAttributes: new { @class = "form credit-card-form", @id = "acceptjs-card-form" }))
+{
+	@Html.AntiForgeryToken()
+
+	<input type="hidden" name="dataValue" id="dataValue" />
+	<input type="hidden" name="dataDescriptor" id="dataDescriptor" />
+	<input type="hidden" name="lastFour" id="lastFour" />
+	<input type="hidden" name="expirationDate" id="expirationDate" />
+	<input type="hidden" name="bin" id="bin" />
+
+	<div class="form-text">
+		@Html.Topic("AcceptJsCCFormInfo")
+	</div>
+
+	<div style="margin-top:10px; margin-bottom:10px;">
+		@if (Model.IsRecurringFound)
+		{
+			@Html.LabelFor(m => m.IsRecurringFound, new { @style = "font-weight: normal" })
+		}
+	</div>
+
+	<div>
+		@if (Model.WalletsAreEnabled)
+		{
+			<div class="form-group">
+
+				@Html.CheckBoxFor(m => m.SaveToWallet, new
+				{
+					@class = "card-save-to-wallet",
+				})
+
+				@Html.LabelFor(m => m.SaveToWallet)
+
+				<div style="margin-top:10px;margin-bottom:10px;">
+					@Html.ValidationMessageFor(m => m.SaveToWallet)
+				</div>
+			</div>
+		}
+	</div>
+
+	<div>
+		<button type="button"
+				data-billingAddressOptions='{"show":false, "required":false}'
+				data-apiLoginId="@Model.ApiLoginId"
+				data-clientKey="@Model.ClientKey"
+				data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")"
+				data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")"
+				data-responseHandler="HandleAcceptJsResponse"
+				class="btn btn-primary AcceptUI">
+			@Html.StringResource("acceptjs.enterpaymentdetails")
+		</button>
+		<a href="@Url.Action(ActionNames.Index, ControllerNames.Checkout)" class="btn btn-default acceptjs-cancel">@Html.StringResource("Global.CancelButtonText")</a>
+	</div>
+}
+
+@if (Model.DisplayWalletCards)
+{
+	<div class="page-row">
+		@Html.Action(ActionNames.SelectWallet, ControllerNames.Wallet)
+	</div>
+	<script>
+		$(".js-apply-profile").hide();
+		$("input[name='SelectedPaymentProfileId']").on("click", function (e) {
+			$.minicart.showLoading("Saving Payment Type...");
+			$(".js-apply-profile").click();
+		});
+	</script>
+}
+
+<script src="@Model.ScriptUrlHostedForm"></script>
+<script>
+	function HandleAcceptJsResponse(response) {
+		if (response.messages.resultCode === "Error") {
+			for (var i = 0; i < response.messages.message.length; i++) {
+				console.log(response.messages.message[i].code + ":" + response.messages.message[i].text);
+			}
+		}
+		else {
+			$('#dataValue').val(response.opaqueData.dataValue);
+			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
+			$('#lastFour').val(response.encryptedCardData.cardNumber);
+			$('#expirationDate').val(response.encryptedCardData.expDate);
+			$("#bin").val(response.encryptedCardData.bin);
+			$.minicart.showLoading("Saving Payment Type...");
+			$('#acceptjs-card-form').submit();
+		}
+	}
+</script>

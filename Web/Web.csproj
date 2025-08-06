@@ -252,13 +252,10 @@
       <DependentUpon>SidecarFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Skins\ActiveCampaign.aspx.cs">
+    <Content Include="Skins\ActiveCampaign.aspx.cs">
       <DependentUpon>ActiveCampaign.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Skins\ActiveCampaign.aspx.designer.cs">
-      <DependentUpon>ActiveCampaign.aspx</DependentUpon>
-    </Compile>
+    </Content>
     <Compile Include="vdAPI567\rxPopupIE.aspx.cs">
       <DependentUpon>rxPopupIE.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1868,6 +1865,7 @@
     <Content Include="Skins\Default\Css\slick-theme.css" />
     <Content Include="Skins\Default\Css\slick.css" />
     <Content Include="Skins\Default\Scripts\slick.min.js" />
+    <Content Include="Skins\Default\Views\Entity\c-template.ascx" />
     <Content Include="Skins\Skin_1\2Quick5.jpg" />
     <Content Include="Skins\Skin_1\affiliate_email_invite_html.htm" />
     <Content Include="Skins\Skin_1\affiliate_linking.htm" />
@@ -3975,6 +3973,33 @@
     <Content Include="Skins\Default\Views\Account\Index.cshtml" />
     <Content Include="Views\Shared\_Captcha.cshtml" />
     <Content Include="Skins\Default\Views\Checkout\_CustomerDob.cshtml" />
+    <Content Include="Views\CheckoutCreditCard\AcceptJsCreditCard.cshtml" />
+    <Content Include="Views\CheckoutECheck\AcceptJsECheck.cshtml" />
+    <Content Include="Views\CheckoutECheck\_ECheckDetail.cshtml" />
+    <Content Include="Views\CheckoutCart\EditorTemplates\CheckoutKitDetail.cshtml" />
+    <Content Include="Views\Address\_AddressOption.cshtml" />
+    <Content Include="vetadm\XmlPackages\feed.googlebase.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.googlebase2.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.googlebase_ORIGINAL.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.mybuys_categories.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.mybuys_inventory.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.mybuys_products.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.mybuys_transactions.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.paramountrx.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.pricegrabber.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.turnto.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.bing.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.catalog.xml.config" />
+    <Content Include="vetadm\XmlPackages\feed.catalogipad.xml.config" />
+    <Content Include="Skins\Default\XmlPackages\featured.xml.config" />
+    <Content Include="Skins\Default\XmlPackages\script.head.xml.config" />
+    <Content Include="Skins\Default\Views\Shared\_Head_For_SwiftType.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_Head_saved.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_Layout_For_SwiftType.cshtml" />
+    <Content Include="Views\RecurringOrder\AcceptJsHostedForm.cshtml" />
+    <Content Include="Views\Wallet\WalletOptionList.cshtml" />
+    <Content Include="Views\Wallet\AcceptJsEditHostedForm.cshtml" />
+    <Content Include="Views\Wallet\AcceptJsAddHostedForm.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
@@ -4481,6 +4506,10 @@
       <Project>{06ed156e-ca02-4a2b-80c4-eeed5a84e9f9}</Project>
       <Name>AspDotNetStorefrontCore</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAcceptJs\GatewayAcceptJs.csproj">
+      <Project>{0ab33d49-0745-4fb7-a2ba-cd930e5416a6}</Project>
+      <Name>GatewayAcceptJs</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAmazonPayments\GatewayAmazonPayments.csproj">
       <Project>{ec30ac00-5cb0-4391-b20e-d61794914a13}</Project>
       <Name>GatewayAmazonPayments</Name>
@@ -4620,6 +4649,10 @@
     <ProjectReference Include="..\Hvrx.AppCode\Hvrx.AppCode.csproj">
       <Project>{2358E8D8-07A3-47D4-8F09-387E363CBF19}</Project>
       <Name>Hvrx.AppCode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Hvrx.DataAccess\Hvrx.DataAccess.csproj">
+      <Project>{c1692a7c-76a6-462c-9815-0b2efcd145f0}</Project>
+      <Name>Hvrx.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\HVRX.Models\Hvrx.Models.csproj">
       <Project>{16FB3B24-F93B-440D-9B80-8E3A6B3714BB}</Project>

@@ -66,8 +66,21 @@ namespace AspDotNetStorefront.Models
         public readonly DateTime CreatedOn;
         public readonly bool AllowUpdate;
         public readonly IEnumerable<RecurringOrderCartItemViewModel> CartItems;
+		public readonly string CardImageUrl;
+		public readonly string CardLast4;
+		public readonly string CardExp;
+		public bool ShowCardDetails 
+		{ 
+			get
+			{
+				return !string.IsNullOrWhiteSpace(CardImageUrl) &&
+					!string.IsNullOrWhiteSpace(CardLast4) &&
+					!string.IsNullOrWhiteSpace(CardExp);
+		}	}
 
-        public RecurringOrderViewModel(int recurringOrderId, string recurringSubscriptionId, int recurringIndex, DateTime createdOn, bool allowUpdate, IEnumerable<RecurringOrderCartItemViewModel> cartItems)
+        public RecurringOrderViewModel(int recurringOrderId, string recurringSubscriptionId, int recurringIndex, 
+			DateTime createdOn, bool allowUpdate, IEnumerable<RecurringOrderCartItemViewModel> cartItems,
+			string cardImageUr="", string cardLast4="", string cardExp="")
         {
             RecurringOrderId = recurringOrderId;
             RecurringSubscriptionId = recurringSubscriptionId;
@@ -75,6 +88,9 @@ namespace AspDotNetStorefront.Models
             CreatedOn = createdOn;
             AllowUpdate = allowUpdate;
             CartItems = cartItems;
+			CardImageUrl = cardImageUr;
+			CardLast4 = cardLast4;
+			CardExp = cardExp;
         }
     }
 

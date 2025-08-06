@@ -45,8 +45,11 @@ namespace AspDotNetStorefront.Controllers
 					expirationDate: null,
 					startDate: null,
 					cvv: null),
+				eCheck: checkoutContext.ECheck,
 				payPalExpress: checkoutContext.PayPalExpress,
 				purchaseOrder: checkoutContext.PurchaseOrder,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: new BraintreeDetails(
 					nonce: collection["braintreeNonce"], 
 					token: collection["braintreeToken"], 

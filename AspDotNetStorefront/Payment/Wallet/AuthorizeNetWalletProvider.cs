@@ -100,17 +100,22 @@ namespace AspDotNetStorefront.Payment.Wallet
 			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
 				throw new WalletException(paymentProfile.ErrorMessage);
 
+			string last4 = AppLogic.SafeDisplayCardNumberLast4(number, string.Empty, 0);
+
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
 				addressId: billingAddress.AddressID,
 				paymentProfileId: paymentProfile.PaymentProfileId,
 				expirationMonth: expirationDate.Month.ToString(),
 				expirationYear: expirationDate.Year.ToString(),
-				cardType: cardType);
+				cardType: cardType,
+				last4: last4);
 		}
 
-		public void DeletePaymentProfile(Customer customer, long paymentProfileId)
+		public bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message)
 		{
+			message = string.Empty;
+
 			var profileId = GetProfileId(customer);
 
 			var profileManager = new ProfileManager(
@@ -119,10 +124,45 @@ namespace AspDotNetStorefront.Payment.Wallet
 				profileId: profileId);
 
 			if(profileManager == null)
-				return;
+			{
+				message = "Could Not Find Profile";
+				return false;
+			}
 
-			profileManager.DeletePaymentProfile(paymentProfileId);
+			bool success = profileManager.DeletePaymentProfile(paymentProfileId);
+			if(!success)
+			{
+				message = "Could Not Delete Profile";
+				return false;
+			}
+
 			DataUtility.DeletePaymentProfile(customer.CustomerID, paymentProfileId);
+			return true;
+		}
+
+		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate)
+		{
+			throw new NotImplementedException();
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			throw new NotImplementedException();
+		}
+
+		public bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId)
+		{
+			return GetPaymentProfiles(customer).Any(x => x.ProfileId == paymentProfileId);
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address primaryBillingAddress, out string errorMessage)
+		{
+			throw new NotImplementedException();
+		}
+
+		public bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

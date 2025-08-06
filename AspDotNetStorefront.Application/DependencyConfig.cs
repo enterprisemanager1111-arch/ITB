@@ -233,6 +233,11 @@ namespace AspDotNetStorefront.Application
 					persistedCheckoutContextProvider: c.Resolve<IPersistedCheckoutContextProvider>()))
 				.As<IAppliedPaymentMethodCleanup>();
 
+			builder
+				.Register(c => new AcceptJsAppliedPaymentMethodCleanup(
+					persistedCheckoutContextProvider: c.Resolve<IPersistedCheckoutContextProvider>()))
+				.As<IAppliedPaymentMethodCleanup>();
+
 			#endregion
 
 			builder
@@ -290,7 +295,7 @@ namespace AspDotNetStorefront.Application
 				.As<IPaymentMethodInfoProvider>();
 
 			builder
-				.Register(c => new AuthorizeNetWalletProvider())
+				.Register(c => new AcceptJsWalletProvider())
 				.As<IWalletProvider>();
 
 			builder

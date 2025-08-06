@@ -1,0 +1,115 @@
+@model AcceptJsWalletEditViewModel
+
+<div class="group-header account-header recurring-header" style="margin-top:40px;">
+	<h2>Edit Payment Details</h2>
+</div>
+
+@using (Html.BeginForm(
+	actionName: ActionNames.WalletEdit,
+	controllerName: ControllerNames.AcceptJs,
+	method: FormMethod.Post,
+	htmlAttributes: new { @class = "form credit-card-form", @id = "acceptjs-card-form" }))
+{
+	@Html.AntiForgeryToken()
+
+	<input type="hidden" name="dataValue" id="dataValue" />
+	<input type="hidden" name="dataDescriptor" id="dataDescriptor" />
+	<input type="hidden" name="lastFour" id="lastFour" />
+	<input type="hidden" name="expirationDate" id="expirationDate" />
+	<input type="hidden" name="bin" id="bin" />
+	@Html.HiddenFor(m => m.PaymentProfileId)
+
+
+	<div class="addressWrapper">
+		@Html.DropDownListEntryFor(
+			expression: m => m.BillingAddressId,
+			values: Model.BillingAddressSelectList)
+	</div>
+
+	<div id="ccWrapper">
+		<h3>Update Credit Card</h3>
+
+		<div class="form-text">
+			@Html.Topic("AcceptJsCCFormInfo")
+		</div>
+
+		<div style="margin-top:20px;margin-bottom:20px;">
+			<button type="button" id="btnAjs"
+					data-billingAddressOptions='{"show":false, "required":false}'
+					data-apiLoginId="@Model.ApiLoginId"
+					data-clientKey="@Model.ClientKey"
+					data-acceptUIFormBtnTxt="@Html.StringResource("acceptjs.submit")"
+					data-acceptUIFormHeaderTxt="@Html.StringResource("acceptjs.filloutform")"
+					data-responseHandler="HandleAcceptJsResponse"
+					class="btn btn-default AcceptUI">
+				@Html.StringResource("acceptjs.enterpaymentdetails")
+			</button>
+		</div>
+	</div>
+
+	<div id="cardSummary" class="alert alert-info" style="margin-top: 20px;display:none;"></div>
+	<div id="cardError" class="alert alert-danger" style="margin-top: 20px;display:none;"></div>
+
+	<div style="margin-top:40px;">
+		<input type="submit" class="btn btn-primary btnUpdate" value="@Html.StringResource("recurringorder.updateinfo")" />
+		<a href="@Url.Action(ActionNames.Index)" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
+	</div>
+}
+
+
+<script src="@Model.ScriptUrlHostedForm"></script>
+<script>
+
+	$(".btnUpdate").on("click", function (e) {
+		if (!$("#acceptjs-card-form").valid()) {
+			e.preventDefault();
+			return false;
+		}
+		else if ($('#dataValue').val().length == 0 || $("#dataDescriptor").val().length == 0) {
+			$("#cardSummary").hide();
+			$('#cardError').show().html("Please add card payment details");
+			return false;
+		}
+
+		return confirm("This will overwrite your current payment details with the new ones you just entered.  Are you sure?")
+	})
+
+	function HandleAcceptJsResponse(response) {
+		if (response.messages.resultCode === "Error") {
+			for (var i = 0; i < response.messages.message.length; i++) {
+				$('#cardSummary').hide()
+				$('#cardError').show().html(response.messages.message[i].code + ":" + response.messages.message[i].text);				
+			}
+		}
+		else {
+			$('#dataValue').val(response.opaqueData.dataValue);
+			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
+			$('#lastFour').val(response.encryptedCardData.cardNumber);
+			$('#expirationDate').val(response.encryptedCardData.expDate);
+			$("#bin").val(response.encryptedCardData.bin);
+
+			$("#btnAjs").hide();
+			$("#ccWrapper").hide();
+			$("#cardError").hide();
+
+			// Determine card type from BIN (first 6 digits)
+			const cardType = getCardType(response.encryptedCardData.bin);
+
+			$('#cardSummary').show().html(`To apply ${cardType} ending in ${response.encryptedCardData.cardNumber} to this order, click 'Update Billing Info' below`);
+		}
+	}
+
+	function getCardType(bin) {
+		if (!bin) return "Card";
+
+		const firstDigit = bin[0];
+		switch (firstDigit) {
+			case '3': return "American Express";
+			case '4': return "Visa";
+			case '5': return "MasterCard";
+			case '6': return "Discover";
+			default: return "Card";
+		}
+	}
+
+</script>
