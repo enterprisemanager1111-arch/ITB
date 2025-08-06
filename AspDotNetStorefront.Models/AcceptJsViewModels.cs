@@ -22,8 +22,7 @@ namespace AspDotNetStorefront.Models
 	public class AcceptJsRecurringEditPostViewModel : AcceptJsPostViewModel
 	{
 		public int RecurringOrderId { get; set; }		
-		public long SelectedPaymentProfileId { get; set; }
-		public AddressViewModel Address { get; set; }
+		public long SelectedPaymentProfileId { get; set; }		
 	}
 
 	public class AcceptJsWalletAddPostViewModel : AcceptJsPostViewModel
