@@ -9,6 +9,7 @@ namespace AspDotNetStorefrontCore
 	public class PageTypes
 	{
 		public const string Checkout = "checkout";
+		public const string CheckoutCreditCard = "checkoutcreditcard";
 		public const string Entity = "entity";
 		public const string Home = "home";
 		public const string News = "news";

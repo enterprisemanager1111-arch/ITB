@@ -14,6 +14,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 	{
 		bool WalletsAreEnabled();
 
+		bool CustomerOwnsPaymentProfile(Customer customer, long paymentProfileId);
+
 		long GetProfileId(Customer customer);
 
 		PaymentProfile GetPaymentProfile(Customer customer, long paymentProfileId);
@@ -21,11 +23,18 @@ namespace AspDotNetStorefront.Payment.Wallet
 		IEnumerable<PaymentProfile> GetPaymentProfiles(Customer customer);
 
 		long CreateProfile(Customer customer);
-
+		
 		void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate);
 
-		void DeletePaymentProfile(Customer customer, long paymentProfileId);
+		string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate);
 
+		bool DeletePaymentProfile(Customer customer, long paymentProfileId, out string message);
+
+		bool UpdatePaymentProfile(Customer customer, Address billingAddress, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
+
+		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address primaryBillingAddress, out string errorMessage);
+
+		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
 	}
 
 	public class PaymentProfile

@@ -1,106 +1,114 @@
 ﻿@model CheckoutCreditCardViewModel
 
 <div class="page-wrap credit-card-page">
-    <h2>@Html.StringResource("checkout.creditcard.header")</h2>
-    @using (Html.BeginForm(
-        actionName: ActionNames.CreditCard,
-        controllerName: ControllerNames.CheckoutCreditCard,
-        method: FormMethod.Post,
-        htmlAttributes: new { @class = "form credit-card-form" }))
-    {
-<div class="row">
-    <div class="col-sm-6">
+	<h2>@Html.StringResource("checkout.creditcard.header")</h2>
+	@using (Html.BeginForm(
+		actionName: ActionNames.CreditCard,
+		controllerName: ControllerNames.CheckoutCreditCard,
+		method: FormMethod.Post,
+		htmlAttributes: new { @class = "form credit-card-form" }))
+	{
+		<div class="row">
+			<div class="col-sm-6">
 
-        @Html.EditorEntryFor(
-                                          expression: m => m.Name,
-                                          @class: "card-name",
-                                          editorClass: "card-name",
-                                          displayWidth: EntrySize.Medium)
+				@Html.EditorEntryFor(
+					expression: m => m.Name,
+					@class: "card-name",
+					editorClass: "card-name",
+					displayWidth: EntrySize.Medium)
 
-        @Html.EditorEntryFor(
-                                          expression: m => m.Number,
-                                          @class: "card-number",
-                                          editorClass: "card-number",
-                                          displayWidth: EntrySize.Medium)
+				@Html.EditorEntryFor(
+					expression: m => m.Number,
+					@class: "card-number",
+					editorClass: "card-number",
+					displayWidth: EntrySize.Medium)
 
-        @Html.DropDownListEntryFor(
-                                              expression: m => m.CardType,
-                                              values: Model.CardTypes,
-                                              @default: Html.StringResource("address.cs.32").ToString(),
-                                          @class: "card-type",
-                                          editorClass: "card-type",
-                                          displayWidth: EntrySize.Medium)
+				@Html.DropDownListEntryFor(
+					expression: m => m.CardType,
+					values: Model.CardTypes,
+					@default: Html.StringResource("address.cs.32").ToString(),
+					@class: "card-type",
+					editorClass: "card-type",
+					displayWidth: EntrySize.Medium)
 
-        @Html.EditorEntryFor(
-                                          expression: m => m.ExpirationDate,
-                                          @class: "card-expiration",
-                                          editorClass: "card-expiration",
-                                          displayWidth: EntrySize.ExtraSmall)
+				@Html.EditorEntryFor(
+					expression: m => m.ExpirationDate,
+					@class: "card-expiration",
+					editorClass: "card-expiration",
+					displayWidth: EntrySize.ExtraSmall)
 
-        @if (Model.ShowIssueNumber)
-        {
-@Html.EditorEntryFor(
-                       expression: m => m.IssueNumber,
-                       @class: "card-issue-number",
-                       editorClass: "card-issue-number",
-                       displayWidth: EntrySize.ExtraSmall)}
+				@if (Model.ShowIssueNumber)
+				{
+					@Html.EditorEntryFor(
+						expression: m => m.IssueNumber,
+						@class: "card-issue-number",
+						editorClass: "card-issue-number",
+						displayWidth: EntrySize.ExtraSmall)
+				}
 
-        @if (Model.ShowStartDate)
-        {
-@Html.EditorEntryFor(
-                       expression: m => m.StartDate,
-                       @class: "card-start-date",
-                       editorClass: "card-start-date",
-                       displayWidth: EntrySize.ExtraSmall)}
+				@if (Model.ShowStartDate)
+				{
+					@Html.EditorEntryFor(
+						expression: m => m.StartDate,
+						@class: "card-start-date",
+						editorClass: "card-start-date",
+						displayWidth: EntrySize.ExtraSmall)
+				}
 
-        @Html.EditorEntryFor(
-                                          expression: m => m.Cvv,
-                                          @class: "card-cvv",
-                                          editorClass: "card-cvv",
-                                          displayWidth: EntrySize.ExtraSmall)
+				@Html.EditorEntryFor(
+					expression: m => m.Cvv,
+					@class: "card-cvv",
+					editorClass: "card-cvv",
+					displayWidth: EntrySize.ExtraSmall)
 
-        @if (Model.ShowSaveCreditCardNumber)
-        {
-@Html.EditorEntryFor(
-                    expression: (m => m.SaveCreditCardNumber))}
-        @if (Model.IsRecurringFound)
-        {
-@Html.LabelFor(m => m.IsRecurringFound, new { @style = "font-weight: normal" })}
+				@if (Model.ShowSaveCreditCardNumber)
+				{
+					@Html.EditorEntryFor(
+						expression: (m => m.SaveCreditCardNumber))
+				}
 
-        @if (Model.WalletsAreEnabled)
-        {
-<div class="form-group">
+				@if (Model.IsRecurringFound)
+				{
+					@Html.LabelFor(m => m.IsRecurringFound, new { @style = "font-weight: normal" })
+				}
 
-    @Html.CheckBoxFor(m => m.SaveToWallet, new
-    {
-        @class = "card-save-to-wallet"
-    })
+				@if (Model.WalletsAreEnabled)
+				{
+					<div class="form-group">
 
-    @Html.LabelFor(m => m.SaveToWallet)
+						@Html.CheckBoxFor(m => m.SaveToWallet, new
+						{
+							@class = "card-save-to-wallet"
+						})
 
-    <span>
-        @Html.ValidationMessageFor(m => m.SaveToWallet)
-    </span>
-</div>}
-    </div>
-    <div class="col-sm-6 hidden-xs">
-        <div id="card-entry-wrapper"></div>
-    </div>
-</div>
-                <div class="page-action-bar credit-card-actions">
-                    <button type="submit" class="btn btn-primary credit-card-submit">@Html.StringResource("common.cs.61")</button>
-                    <a href="@Url.Action(ActionNames.Index, ControllerNames.Checkout)" class="btn btn-default credit-card-cancel">@Html.StringResource("Global.CancelButtonText")</a>
-                </div>}
+						@Html.LabelFor(m => m.SaveToWallet)
+
+						<span>
+							@Html.ValidationMessageFor(m => m.SaveToWallet)
+						</span>
+					</div>
+				}
+			</div>
+			<div class="col-sm-6 hidden-xs">
+				<div id="card-entry-wrapper"></div>
+			</div>
+		</div>
+		<div class="page-action-bar credit-card-actions">
+			<button type="submit" class="btn btn-primary credit-card-submit">@Html.StringResource("common.cs.61")</button>
+			<a href="@Url.Action(ActionNames.Index, ControllerNames.Checkout)" class="btn btn-default credit-card-cancel">@Html.StringResource("Global.CancelButtonText")</a>
+		</div>
+	}
 
 
-    @if (Model.DisplayWalletCards)
-    {
-<div class="page-row">
-    @Html.Action(ActionNames.SelectWallet, ControllerNames.Wallet)
-</div>}
+	@if (Model.DisplayWalletCards)
+	{
+		<div class="page-row">
+			@Html.Action(ActionNames.SelectWallet, ControllerNames.Wallet)
+		</div>
+	}
 
-    <script src="~/Scripts/card.js"></script>
-    <script>
+	<script src="~/Scripts/card.js"></script>
+	<script>
 		(function($) {
 			var validateCreditCardNumber = @Html.JavascriptBool(Model.ValidateCreditCardNumber);
 			if(!validateCreditCardNumber) {
@@ -167,5 +175,5 @@
 				target.val(cardTypeOptionValue);
 			};
 		})(adnsf$);
-    </script>
+	</script>
 </div>

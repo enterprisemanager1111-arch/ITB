@@ -123,10 +123,13 @@ namespace AspDotNetStorefront.Controllers
 
 			var updatedCheckoutContext = new PersistedCheckoutContext(
 				creditCard: checkoutContext.CreditCard,
+				eCheck: checkoutContext.ECheck,
 				payPalExpress: new PayPalExpressDetails(
 					token: token,
 					payerId: expressCheckoutDetails),
 				purchaseOrder: checkoutContext.PurchaseOrder,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
 				braintree: checkoutContext.Braintree,
 				amazonPayments: null,
 				termsAndConditionsAccepted: checkoutContext.TermsAndConditionsAccepted,

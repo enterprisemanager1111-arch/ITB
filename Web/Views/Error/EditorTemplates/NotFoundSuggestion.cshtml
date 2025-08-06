@@ -3,6 +3,6 @@
 <div class="not-found-suggestion">
 	<a href="@Model.Url" class="not-found-suggestion-link">@Model.Name</a>
 	<div class="not-found-suggestion-description">
-		 @Model.Description
+		@Html.Raw(@Model.Description)
 	</div>
 </div>
