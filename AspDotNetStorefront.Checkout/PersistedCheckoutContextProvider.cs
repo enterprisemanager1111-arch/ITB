@@ -18,8 +18,11 @@ namespace AspDotNetStorefront.Checkout
 			var encryptedCheckoutContext = customer.ThisCustomerSession.Session(CheckoutContextSessionKey);
 			if(string.IsNullOrEmpty(encryptedCheckoutContext))
 				return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
 					payPalExpress: null,
 					purchaseOrder: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
 					braintree: null,
 					amazonPayments: null,
 					termsAndConditionsAccepted: false,
@@ -33,8 +36,11 @@ namespace AspDotNetStorefront.Checkout
 			var serializedCheckoutContext = Security.UnmungeString(encryptedCheckoutContext);
 			if(string.IsNullOrEmpty(serializedCheckoutContext))
 				return new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
 					payPalExpress: null,
 					purchaseOrder: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
 					braintree: null,
 					amazonPayments: null,
 					termsAndConditionsAccepted: false,
@@ -53,8 +59,11 @@ namespace AspDotNetStorefront.Checkout
 		{
 			var serializedCheckoutContext = JsonConvert.SerializeObject(checkoutContext
 				?? new PersistedCheckoutContext(creditCard: null,
+					eCheck: null,
 					payPalExpress: null,
 					purchaseOrder: null,
+					acceptJsDetailsCreditCard: null,
+					acceptJsDetailsECheck: null,
 					braintree: null,
 					amazonPayments: null,
 					termsAndConditionsAccepted: false,

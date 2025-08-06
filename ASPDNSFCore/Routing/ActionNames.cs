@@ -10,6 +10,7 @@ namespace AspDotNetStorefront.Routing
 	{
 		public static readonly string Accept = "Accept";
 		public static readonly string Account = "Account";
+		public static readonly string Add = "Add";
 		public static readonly string AddGiftCard = "AddGiftCard";
 		public static readonly string AddPromoCode = "AddPromoCode";
 		public static readonly string AddToCart = "AddToCart";
@@ -23,6 +24,8 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string AmazonPaymentsCallback = "AmazonPaymentsCallback";
 		public static readonly string AmazonPaymentsComplete = "AmazonPaymentsComplete";
 		public static readonly string AmazonPaymentsDetail = "AmazonPaymentsDetail";
+		public static readonly string AcceptJsCreditCard = nameof(AcceptJsCreditCard);
+		public static readonly string AcceptJsECheck = nameof(AcceptJsECheck);		
 		public static readonly string AuthorizeNetSilentPost = "AuthorizeNetSilentPost";
 		public static readonly string BraintreeCreditCard = "BraintreeCreditCard";
 		public static readonly string BraintreeThreeDSecureFail = "BraintreeThreeDSecureFail";
@@ -40,6 +43,8 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string CreateAccount = "CreateAccount";
 		public static readonly string CreditCard = "CreditCard";
 		public static readonly string CreditCardDetail = "CreditCardDetail";
+		public static readonly string ECheck = nameof(ECheck);
+		public static readonly string ECheckDetail = nameof(ECheckDetail);
 		public static readonly string DebugRealTimeShipping = "DebugRealTimeShipping";
 		public static readonly string Decline = "Decline";
 		public static readonly string Delete = "Delete";
@@ -84,6 +89,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string RateProduct = "RateProduct";
 		public static readonly string RateComment = "RateComment";
 		public static readonly string Receipt = "Receipt";
+		public static readonly string RecurringOrderEdit = nameof(RecurringOrderEdit);
 		public static readonly string RefreshSession = "RefreshSession";
 		public static readonly string RemovePromo = "RemovePromo";
 		public static readonly string RemoveGiftCard = "RemoveGiftCard";
@@ -115,5 +121,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string UpdateOver13 = "UpdateOver13";
 		public static readonly string UpdateTermsAndConditions = "UpdateTermsAndConditions";
 		public static readonly string UpdateRecurringOrderInterval = "UpdateRecurringOrderInterval";
+		public static readonly string WalletAdd = "WalletAdd";
+		public static readonly string WalletEdit = "WalletEdit";
 	}
 }

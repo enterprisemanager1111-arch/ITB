@@ -116,6 +116,7 @@
   <ItemGroup>
     <Compile Include="MediaTypeFormatting\PlainTextFormatter.cs" />
     <Compile Include="Optimization\AdnsfBundler.cs" />
+    <Compile Include="Payment\Wallet\AcceptJsWalletProvider.cs" />
     <Compile Include="Payment\Wallet\AuthorizeNetWalletProvider.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Shipping\ShippingMethodCollectionProvider.cs" />
@@ -125,6 +126,10 @@
     <ProjectReference Include="..\ASPDNSFCore\AspDotNetStorefrontCore.csproj">
       <Project>{06ed156e-ca02-4a2b-80c4-eeed5a84e9f9}</Project>
       <Name>AspDotNetStorefrontCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAcceptJs\GatewayAcceptJs.csproj">
+      <Project>{0ab33d49-0745-4fb7-a2ba-cd930e5416a6}</Project>
+      <Name>GatewayAcceptJs</Name>
     </ProjectReference>
     <ProjectReference Include="..\ASPDNSFGatewayProcessors\GatewayAuthorizeNet\GatewayAuthorizeNet.csproj">
       <Project>{be725ebc-0882-4f04-b56c-bb1b2be740b7}</Project>

@@ -185,7 +185,11 @@ namespace AspDotNetStorefrontAdmin
             lnkOrderHistory.NavigateUrl = "customer_history.aspx?customerid=" + OrderCustomer.CustomerID.ToString();
             litAffiliateID.Text = FormatStringForDisplay(CurrentOrder.AffiliateID.ToString());
             litReferrer.Text = FormatStringForDisplay(GetOrderStringField(OrderNumber, "Referrer"));
-            litCustomerRegisterDate.Text = FormatDateTime(GetCustomerRegisterDate(OrderCustomer.CustomerID));
+
+			var dobDate = Hvrx.AppCode.HvrxCustomerHelper.GetCustomerDateOfBirth(OrderCustomer.CustomerID);
+			litDateOfBirth.Text = (dobDate.HasValue && dobDate.Value != DateTime.MinValue) ? dobDate.Value.ToShortDateString() : string.Empty;
+
+			litCustomerRegisterDate.Text = FormatDateTime(GetCustomerRegisterDate(OrderCustomer.CustomerID));
             lnkCustomerName.Text = FormatStringForDisplay(String.Format("{0} {1}", GetOrderStringField(OrderNumber, "FirstName"), GetOrderStringField(OrderNumber, "LastName")));
             lnkCustomerName.NavigateUrl = String.Format("customer.aspx?customerid={0}", OrderCustomer.CustomerID);
             litCustomerPhone.Text = FormatStringForDisplay(OrderCustomer.Phone);
@@ -207,6 +211,9 @@ namespace AspDotNetStorefrontAdmin
             litFraudedOn.Text = FormatDateTime(CurrentOrder.FraudedOn);
             litReceiptSentOn.Text = FormatDateTime(CurrentOrder.ReceiptEMailSentOn);
             lblRecurringOrder.Text = IsRecurring(OrderNumber);
+			if(CurrentOrder.PaymentGateway == Gateway.ro_GWACCEPTJS
+				&& CurrentOrder.PaymentMethod == AppLogic.ro_PMECheck)
+				ctrlAlertMessage.PushAlertMessage(AppLogic.GetString("admin.orderdetails.echeck.payment.status.warning"), AlertMessage.AlertType.Warning);
             //Localization
             if (AppLogic.NumLocaleSettingsInstalled() > 1)
             {
@@ -600,16 +607,21 @@ namespace AspDotNetStorefrontAdmin
                 && paymentMethod != AppLogic.ro_PMPurchaseOrder
                 && paymentMethod != AppLogic.ro_PMRequestQuote;     //Don't show the void option for payment methods that will just be rejected on the next page
 
+			// Accept.js eChecks are not refundable, but we provide the option to "force refund" if the funds are refunded outside of adnsf.
+			var orderUsesAcceptJsEcheck = paymentMethod == AppLogic.ro_PMECheck && paymentGateway.EqualsIgnoreCase(Gateway.ro_GWACCEPTJS);
             var refundable = !orderHasBeenEdited
                 && transactionState == AppLogic.ro_TXStateCaptured
                 && (transactionType != AppLogic.TransactionTypeEnum.RECURRING_AUTO
-                    || CurrentOrder.AuthorizationPNREF.Length > 0);
+                    || CurrentOrder.AuthorizationPNREF.Length > 0)
+				&& !orderUsesAcceptJsEcheck;
 
-            var forcerefundable = refundable
-                && (paymentMethod == AppLogic.ro_PMCreditCard
+			var paymentMethodAllowsRefunds =
+				paymentMethod == AppLogic.ro_PMCreditCard
                     || paymentMethod == AppLogic.ro_PMMicropay
-                    || paymentMethod == AppLogic.ro_PMAmazonPayments);
+				|| paymentMethod == AppLogic.ro_PMAmazonPayments;
 
+			var forcerefundable = (refundable && paymentMethodAllowsRefunds)
+				|| (orderUsesAcceptJsEcheck && transactionState != AppLogic.ro_TXStateRefunded);
             var fraudable = !orderHasBeenEdited
                 && transactionState != AppLogic.ro_TXStateFraud
                 && transactionType == AppLogic.TransactionTypeEnum.CHARGE

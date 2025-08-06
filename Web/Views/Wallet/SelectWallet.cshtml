@@ -32,8 +32,8 @@
 		}
 		@Html.ValidationMessageFor(m => m.SelectedPaymentProfileId);
 
-		<div class="page-action-bar">
-			<button type="submit" class="btn btn-primary">@Html.StringResource("checkout.wallet.calltoaction")</button>
+		<div class="page-action-bar" style="margin-top:20px;">
+			<button type="submit" class="btn btn-primary js-apply-profile">@Html.StringResource("checkout.wallet.calltoaction")</button>
 		</div>
 	}
 </div>

@@ -6,9 +6,9 @@
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using AspDotNetStorefront.Caching.ObjectCaching;
@@ -21,6 +21,7 @@ using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontGateways;
 using AspDotNetStorefrontGateways.Processors;
+using Hvrx.AppCode;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -331,7 +332,21 @@ namespace AspDotNetStorefront.Controllers
                 customer.UpdateCustomer(orderNotes: model.OrderNotes.Trim());
             }
 
-            var checkoutConfiguration = CheckoutConfigurationProvider.GetCheckoutConfiguration();
+			try
+			{
+				bool requireDob = CartRequiresDateOfBirth(customer);
+				DateTime? dobDate = HvrxCustomerHelper.GetCustomerDateOfBirth(customer.CustomerID);
+				if(requireDob && (!dobDate.HasValue || dobDate.Value == DateTime.MinValue))
+				{
+					return RedirectToAction(ActionNames.Index);
+				}			
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
+
+			var checkoutConfiguration = CheckoutConfigurationProvider.GetCheckoutConfiguration();
 
             var selectedPaymentMethod = PaymentMethodInfoProvider
                 .GetPaymentMethodInfo(
@@ -447,6 +462,18 @@ namespace AspDotNetStorefront.Controllers
                     customer.ThisCustomerSession[AppLogic.BraintreePaymentMethod] = persistedCheckoutContext.Braintree.PaymentMethod;
                 }
 
+				//Set up some special info for Accept.js
+				if(gatewayToUse == Gateway.ro_GWACCEPTJS && !giftCardOrder)
+				{
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataValue] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataValue;
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor] = persistedCheckoutContext.AcceptJsDetailsCreditCard.DataDescriptor;
+
+					billingAddress.CardNumber = persistedCheckoutContext.AcceptJsDetailsCreditCard.LastFour;
+					billingAddress.CardExpirationMonth = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationMonth;
+					billingAddress.CardExpirationYear = persistedCheckoutContext.AcceptJsDetailsCreditCard.ExpirationYear;
+					billingAddress.CardType = persistedCheckoutContext.AcceptJsDetailsCreditCard.CardType;					
+					billingAddress.UpdateDB();
+				}
                 var status = string.Empty;
                 orderNumber = AppLogic.GetNextOrderNumber();
 
@@ -621,6 +648,11 @@ namespace AspDotNetStorefront.Controllers
                 || paymentMethod == AppLogic.ro_PMCOD
                 || paymentMethod == AppLogic.ro_PMMicropay)
             {
+				if(gatewayToUse == Gateway.ro_GWACCEPTJS && !giftCardOrder)
+				{
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataValue] = persistedCheckoutContext.AcceptJsDetailsECheck.DataValue;
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor] = persistedCheckoutContext.AcceptJsDetailsECheck.DataDescriptor;
+				}
                 orderNumber = AppLogic.GetNextOrderNumber();
                 var status = Gateway.MakeOrder(string.Empty, AppLogic.TransactionMode(), cart, orderNumber, string.Empty, string.Empty, string.Empty, string.Empty);
 
@@ -647,8 +679,59 @@ namespace AspDotNetStorefront.Controllers
                 });
         }
 
+		[HttpGet]
+		[ChildActionOnly]
+		public ActionResult CustomerDob()
+		{
+			try
+			{
+				Customer customer = HttpContext.GetCustomer();
+				DateTime? dobDate = HvrxCustomerHelper.GetCustomerDateOfBirth(customer.CustomerID);
+				if(dobDate.HasValue && dobDate.Value != DateTime.MinValue)
+				{
+					ViewBag.ShowModal = false;
+					return PartialView("_CustomerDob");
+				}
 
-        bool Over13Required(Customer customer)
+				ViewBag.ShowModal = CartRequiresDateOfBirth(customer);
+			}
+			catch(Exception e)
+			{
+				ViewBag.ShowModal = false;
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
+
+			return PartialView("_CustomerDob");
+		}			
+
+		[HttpPost]
+		public JsonResult CustomerDob(string customerdob)
+		{
+			string message = "Date Of Birth Saved Successfully! You can close this window and proceed with checkout.";
+			try
+			{
+				var customer = HttpContext.GetCustomer();
+				var dobDate = Convert.ToDateTime(customerdob);
+				HvrxCustomerHelper.SaveCustomerDateOfBirth(customer.CustomerID, dobDate);
+			}
+			catch(Exception e)
+			{
+				message = $"An Error Occurred: {e.Message}";
+				Response.StatusCode = 500;
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
+
+			return new JsonResult() { Data = new { message = message } };
+		}
+
+		bool CartRequiresDateOfBirth(Customer customer)
+		{
+			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+			int[] restrictedProductIds = AppLogic.AppConfig("hvrx.product.restricted.dob").Split(',').Select(x => int.Parse(x)).ToArray();
+			return cart.CartItems.Select(x => x.ProductID).Intersect(restrictedProductIds).Any();
+		}
+
+		bool Over13Required(Customer customer)
         {
             return AppLogic.AppConfigBool("RequireOver13Checked") && !customer.IsOver13;
         }
@@ -671,9 +754,12 @@ namespace AspDotNetStorefront.Controllers
             var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
             var updatedCheckoutContext = new PersistedCheckoutContext(
                 creditCard: checkoutContext.CreditCard,
-                payPalExpress: checkoutContext.PayPalExpress,
+				eCheck: checkoutContext.ECheck,
+				payPalExpress: checkoutContext.PayPalExpress,
                 purchaseOrder: checkoutContext.PurchaseOrder,
-                braintree: checkoutContext.Braintree,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
+				braintree: checkoutContext.Braintree,
                 amazonPayments: checkoutContext.AmazonPayments,
                 termsAndConditionsAccepted: checkoutContext.TermsAndConditionsAccepted,
                 over13Checked: over13Selected.Value,
@@ -702,9 +788,12 @@ namespace AspDotNetStorefront.Controllers
             var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
             var updatedCheckoutContext = new PersistedCheckoutContext(
                 creditCard: checkoutContext.CreditCard,
-                payPalExpress: checkoutContext.PayPalExpress,
+				eCheck: checkoutContext.ECheck,
+				payPalExpress: checkoutContext.PayPalExpress,
                 purchaseOrder: checkoutContext.PurchaseOrder,
-                braintree: checkoutContext.Braintree,
+				acceptJsDetailsCreditCard: checkoutContext.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: checkoutContext.AcceptJsDetailsECheck,
+				braintree: checkoutContext.Braintree,
                 amazonPayments: checkoutContext.AmazonPayments,
                 termsAndConditionsAccepted: termsAndConditionAccepted.Value,
                 over13Checked: checkoutContext.Over13Checked,
@@ -784,6 +873,7 @@ namespace AspDotNetStorefront.Controllers
             //payment details for 2Checkout and braintree are not stored on the customer
             var activeGateway = AppLogic.ActivePaymentGatewayCleaned();
             var gatewayIsOffsite = activeGateway == Gateway.ro_GWBRAINTREE
+					|| activeGateway == Gateway.ro_GWACCEPTJS
                     || activeGateway == Gateway.ro_GWTWOCHECKOUT;
 
             if (paymentMethod == null

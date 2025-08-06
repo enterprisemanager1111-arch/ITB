@@ -122,7 +122,7 @@
 	var updateFileUpload = function (kitItemId, imageUrl) {
 		var kitItemElement = $(settings.kitControlWrapSelector + '[data-kit-item-id="' + kitItemId + '"]');
 		kitItemElement.find(settings.hiddenFileUploadSelector).val(imageUrl);
-		kitItemElement.find(settings.fileUploadImageSelector).attr('src', imageUrl)
+		kitItemElement.find(settings.fileUploadImageSelector).attr('src', imageUrl + '?nocache=' + new Date().getTime())
 			.removeClass('off');
 	};
 

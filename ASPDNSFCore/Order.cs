@@ -167,7 +167,7 @@ namespace AspDotNetStorefrontCore
         private DateTime m_ShippedOn;
         private DateTime m_DownloadEMailSentOn;
         private DateTime m_DistributorEMailSentOn;
-        private String m_CustomerServiceNotes;
+		private String m_CustomerServiceNotes;
         private int m_ParentOrderNumber;
         private int m_RelatedOrderNumber;
         private String m_ChildOrderNumbers;
@@ -205,14 +205,16 @@ namespace AspDotNetStorefrontCore
         private bool m_LevelDiscountsApplyToExtendedPrices;
         private string m_CaptureTXResult;
         private string m_CaptureTXCommand;
-        private string m_RefundTXResult;
+		private string m_RefundTXResult;
         private string m_RefundTXCommand;
         private string m_AuthorizationPNREF;
         private string m_AuthorizationCode;
         private string m_OrdersCCSaltField;
         private string m_ReceiptHtml = string.Empty;
+		public long AuthorizeNetProfileId { get; private set; }
+		public string CardType { get; private set; }
 
-        public Order(int OrderNumber) : this(OrderNumber, Localization.GetDefaultLocale()) { }
+		public Order(int OrderNumber) : this(OrderNumber, Localization.GetDefaultLocale()) { }
 
         public Order(int OrderNumber, String ViewInLocaleSetting)
         {
@@ -221,7 +223,36 @@ namespace AspDotNetStorefrontCore
             LoadFromDB();
         }
 
-        public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
+		public static long GetPaymentProfileId(int OrderNumber)
+		{
+			long paymentProfileId = 0;
+			using(var con = new SqlConnection(DB.GetDBConn()))
+			{
+				con.Open();
+				using(var rs = DB.GetRS("SELECT ISNULL(AuthorizeNetProfileId,0) as AuthorizeNetProfileId FROM Orders with (NOLOCK) WHERE OrderNumber ='" + OrderNumber.ToString() + "';", con))
+				{
+					if(rs.Read())
+					{
+						paymentProfileId = DB.RSFieldLong(rs, "AuthorizeNetProfileId");
+					}
+				}
+			}
+			return paymentProfileId;
+		}
+
+		public static void UpdatePaymentProfileId(int orderNumber, long paymentProfileId)
+		{
+			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
+		}
+
+		public static void UpdatePaymentProfileId(int orderNumber, string paymentProfileId)
+		{
+			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
+		}
+
+		public static string UpdateOrder(int ordernumber, SqlParameter[] spa)
         {
 			var err = string.Empty;
 
@@ -421,7 +452,9 @@ namespace AspDotNetStorefrontCore
                             m_AuthorizationPNREF = DB.RSField(rs, "AuthorizationPNREF");
                             m_AuthorizationCode = DB.RSField(rs, "AuthorizationCode");
                             m_ReceiptHtml = DB.RSField(rs, "ReceiptHtml");
-                        }
+							AuthorizeNetProfileId = DB.RSFieldLong(rs, "AuthorizeNetProfileId");
+							CardType = DB.RSField(rs, "CardType");
+						}
 
                         m_IsNew = DB.RSFieldBool(rs, "IsNew");
 						var newItem = new CartItem();

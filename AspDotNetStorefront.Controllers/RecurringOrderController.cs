@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Classes;
+using AspDotNetStorefront.Controllers.HostedForms;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Models.Converter;
@@ -128,7 +129,61 @@ namespace AspDotNetStorefront.Controllers
             //            new SqlParameter("@OrderTotal", Total));
             #endregion
             return RedirectToAction(ActionNames.Index);
-        }
+        }				
+
+		[HttpGet]
+		public ActionResult HfEdit(int recurringOrderId)
+		{			
+			var customer = HttpContext.GetCustomer();
+			if(!customer.Owns.RecurringOrder(recurringOrderId))
+			{
+				NoticeProvider.PushNotice(new Notice("Order Not Found", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+			
+			Address ba = new Address();
+			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
+
+			//find an address to display as the default on the form
+			if(paymentProfileId > 0)
+			{
+				//get address associated to the payment profile
+				var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
+				ba.LoadFromDB(paymentProfile.AddressId);				
+			}
+			else
+			{
+				ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
+			}
+
+			if(0 >= ba.AddressID)
+			{
+				NoticeProvider.PushNotice(new Notice("Billing Address Not Found. Please Create A Primary Address On Your Account Page", NoticeType.Failure));
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
+
+			var billingAddress = AddressViewModelConverter.ConvertToAddressViewModel(
+				ba,
+				customer);
+
+			var address = new AddressDetailViewModel(
+					address: billingAddress,
+					residenceTypeOptions: AddressSelectListBuilder.BuildResidenceTypeSelectList(billingAddress.ResidenceType.ToString()),
+					stateOptions: AddressSelectListBuilder.BuildStateSelectList(billingAddress.Country, billingAddress.State),
+					countryOptions: AddressSelectListBuilder.BuildCountrySelectList(billingAddress.Country),
+					showCompanyField: ShowCompanyField,
+					showNickName: ShowNickName,
+					showResidenceTypeField: true,
+					showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
+					returnUrl: string.Empty,
+					header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));			
+
+			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
+			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
+			var view = gatewayForm.GetRecurringOrderEditViewName();
+
+			return View(view, viewModel);
+		}
 
         public ActionResult Edit(int recurringOrderId)
         {
@@ -359,12 +414,14 @@ namespace AspDotNetStorefront.Controllers
         {
             readonly CreditCardSelectListBuilder CreditCardSelectListBuilder;
             readonly UrlHelper Url;
+			readonly ISkinProvider SkinProvider;
 
-            public RecurringOrderControllerHelper(CreditCardSelectListBuilder creditCardSelectListBuilder)
+			public RecurringOrderControllerHelper(CreditCardSelectListBuilder creditCardSelectListBuilder)
             {
                 CreditCardSelectListBuilder = creditCardSelectListBuilder;
                 Url = DependencyResolver.Current.GetService<UrlHelper>();
-            }
+				SkinProvider = DependencyResolver.Current.GetService<ISkinProvider>();
+			}
 
             public RecurringOrderIndexViewModel BuildRecurringOrderIndexViewModel(Customer customer)
             {
@@ -418,7 +475,6 @@ namespace AspDotNetStorefront.Controllers
 
             public RecurringOrderViewModel BuildRecurringOrderViewModel(int recurringOrderId, Customer customer)
             {
-
                 var shoppingCart = new ShoppingCart(customer.SkinID, customer, CartTypeEnum.RecurringCart, recurringOrderId, false, 0);
                 if (null == shoppingCart.CartItems || shoppingCart.CartItems.Count <= 0)
                     return null;
@@ -458,13 +514,35 @@ namespace AspDotNetStorefront.Controllers
                         , shoppingCarRecId: ci.ShoppingCartRecordID
                         ));
 
-                return new RecurringOrderViewModel(
+				string cardLast4 = string.Empty;
+				string cardExp = string.Empty;
+				string cardImageUrl = string.Empty;
+				bool hasPaymentProfile = recurringOrder.AuthorizeNetProfileId > 0;
+
+				if(hasPaymentProfile)
+				{
+					//pull from the payment profile table instead of order
+					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, recurringOrder.AuthorizeNetProfileId);
+					if(null != paymentProfile)
+					{
+						cardLast4 = $"****{paymentProfile.Last4}";
+						cardExp = $"{paymentProfile.ExpirationMonth}/{paymentProfile.ExpirationYear}";
+						cardImageUrl = Url.Content(string.Format("~/skins/{0}/Images/{1}",
+									SkinProvider.GetSkinNameById(customer.SkinID),
+									DisplayTools.GetCardImage(string.Empty, paymentProfile.CardType)));
+					}					
+				}
+
+				return new RecurringOrderViewModel(
                     recurringOrderId: recurringOrderId,
                     recurringSubscriptionId: cartItem.RecurringSubscriptionID,
                     recurringIndex: cartItem.RecurringIndex,
                     createdOn: cartItem.CreatedOn,
                     allowUpdate: allowUpdate,
-                    cartItems: cartItems);
+                    cartItems: cartItems,
+					cardImageUr: cardImageUrl,
+					cardLast4: cardLast4,
+					cardExp: cardExp);
             }
 
             public RecurringOrderEditViewModel BuildRecurringOrderEditViewModel(int recurringOrderId, AddressDetailViewModel address, CreditCardViewModel creditCard, Customer customer)

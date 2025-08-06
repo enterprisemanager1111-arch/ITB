@@ -103,7 +103,32 @@ namespace AspDotNetStorefrontGateways.Processors
             return string.Empty;
         }
 
-        public virtual string RecurringBillingCancelSubscription(String RecurringSubscriptionID, int OriginalRecurringOrderNumber,  IDictionary<string, string> TransactionContext)
+		public virtual string ProcessECheck(
+			int orderNumber,
+			int customerId,
+			decimal orderTotal,
+			bool useLiveTransactions,
+			TransactionModeEnum transactionMode,
+			Address useBillingAddress,
+			Address useShippingAddress,
+			out string avsResult,
+			out string authorizationResult,
+			out string authorizationCode,
+			out string authorizationTransId,
+			out string transactionCommandOut,
+			out string transactionResponse)
+		{
+			avsResult = string.Empty;
+			authorizationResult = string.Empty;
+			authorizationCode = string.Empty;
+			authorizationTransId = string.Empty;
+			transactionCommandOut = string.Empty;
+			transactionResponse = string.Empty;
+
+			return string.Empty;
+		}
+
+		public virtual string RecurringBillingCancelSubscription(String RecurringSubscriptionID, int OriginalRecurringOrderNumber,  IDictionary<string, string> TransactionContext)
         {
             return string.Empty;
         }
@@ -135,7 +160,7 @@ namespace AspDotNetStorefrontGateways.Processors
             String resource = AppLogic.GetString(StringResourceName, LocaleSetting);
             if (StringResourceName != resource)
             {
-                return resource.Replace(" ", " "); // The first one is actually a weird space character.
+                return resource.Replace("Â ", " "); // The first one is actually a weird space character.
             }
             return TypeName;
         }

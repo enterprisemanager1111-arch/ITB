@@ -191,6 +191,14 @@ namespace AspDotNetStorefront.Controllers
                     customer.ThisCustomerSession.ClearVal(AppLogic.BraintreePaymentMethod);
                 }
 
+				//AcceptJs cleanup
+				if(order.PaymentGateway == Gateway.ro_GWACCEPTJS)
+				{
+					string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
+					Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
+					customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
+				}
+
 				//Compunix - TaxJar Integration
                 if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled")
                     && order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))

@@ -42,8 +42,11 @@ namespace AspDotNetStorefront.Controllers
 
 			var updatedCheckoutContext = new PersistedCheckoutContext(
 				creditCard: context.CreditCard,
+				eCheck: context.ECheck,
 				payPalExpress: context.PayPalExpress,
 				purchaseOrder: context.PurchaseOrder,
+				acceptJsDetailsCreditCard: context.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: context.AcceptJsDetailsECheck,
 				braintree: new BraintreeDetails(
 					nonce: context.Braintree.Nonce,
                     token: context.Braintree.Token,
@@ -75,8 +78,11 @@ namespace AspDotNetStorefront.Controllers
 
 			var updatedCheckoutContext = new PersistedCheckoutContext(
 				creditCard: context.CreditCard,
+				eCheck: context.ECheck,
 				payPalExpress: context.PayPalExpress,
 				purchaseOrder: context.PurchaseOrder,
+				acceptJsDetailsCreditCard: context.AcceptJsDetailsCreditCard,
+				acceptJsDetailsECheck: context.AcceptJsDetailsECheck,
 				braintree: new BraintreeDetails(
 					nonce: nonce,   //We got a new nonce after the 3dSecure request
 					token: context.Braintree.Token,

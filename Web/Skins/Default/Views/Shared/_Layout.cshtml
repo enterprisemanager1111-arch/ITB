@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     @Html.Partial("_Head")
      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
@@ -11,7 +11,6 @@
 		var pageName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
 		var isVarxCustomer = null != Request.QueryString["s"];
 	}
-
 	@if (pageName.EqualsIgnoreCase("home") && isVarxCustomer)
 	{
 		@Html.Topic("Template.VARX")
@@ -21,86 +20,85 @@
 	{
 		@Html.Topic("Template.Announcement")
 	}
-	@*----IMPORTANT----*@
-	@*If changes are made to this layout, make sure to update the static errors view layout in /StaticErrorPages*@
-
 	<div class="background">
-		<div class="body-background ">
+        <div class="body-background ">
 			<div style="background-color: #fff;">
-				<div class="container navwrap-container">
-					<div class="row header-row">
+                <div class="container navwrap-container">
+                    <div class="row header-row">
 						<div class="col-xs-6 col-sm-4 col-lg-3" style="padding-top: 10px;">
 							@Html.Topic("Template.Logo.New")
-							<div class="rx-bug">
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M440.1 448.4l-96.28-96.21l95.87-95.95c9.373-9.381 9.373-24.59 0-33.97l-22.62-22.64c-9.373-9.381-24.57-9.381-33.94 0L288.1 295.6L220.5 228c46.86-22.92 76.74-75.46 64.95-133.1C273.9 38.74 221.8 0 164.6 0H31.1C14.33 0 0 14.34 0 32.03v264.1c0 13.26 10.75 24.01 23.1 24.01l31.1 .085c13.25 0 23.1-10.75 23.1-24.02V240.2H119.4l112.1 112L135.4 448.4c-9.373 9.381-9.373 24.59 0 33.97l22.62 22.64c9.373 9.38 24.57 9.38 33.94 0l96.13-96.21l96.28 96.21c9.373 9.381 24.57 9.381 33.94 0l22.62-22.64C450.3 472.9 450.3 457.7 440.1 448.4zM79.1 80.06h87.1c22.06 0 39.1 17.95 39.1 40.03s-17.94 40.03-39.1 40.03H79.1V80.06z" /></svg>
-								<span>Licensed U.S. Pharmacy</span>
-							</div>
-						</div>
+                            <div class="rx-bug">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M440.1 448.4l-96.28-96.21l95.87-95.95c9.373-9.381 9.373-24.59 0-33.97l-22.62-22.64c-9.373-9.381-24.57-9.381-33.94 0L288.1 295.6L220.5 228c46.86-22.92 76.74-75.46 64.95-133.1C273.9 38.74 221.8 0 164.6 0H31.1C14.33 0 0 14.34 0 32.03v264.1c0 13.26 10.75 24.01 23.1 24.01l31.1 .085c13.25 0 23.1-10.75 23.1-24.02V240.2H119.4l112.1 112L135.4 448.4c-9.373 9.381-9.373 24.59 0 33.97l22.62 22.64c9.373 9.38 24.57 9.38 33.94 0l96.13-96.21l96.28 96.21c9.373 9.381 24.57 9.381 33.94 0l22.62-22.64C450.3 472.9 450.3 457.7 440.1 448.4zM79.1 80.06h87.1c22.06 0 39.1 17.95 39.1 40.03s-17.94 40.03-39.1 40.03H79.1V80.06z" /></svg>
+                                <span>Licensed U.S. Pharmacy</span>
+                            </div>
+                        </div>
 
 						<div id="logo-2" class="col-xs-6 col-sm-4 col-lg-5">
-							<table style="width:100%">
-								<tr>
-									<td>
-										<input class="form-control" style="height: 40px !important;"
-											   id="search-box"
-											   name="search-box"
-											   type="text"
-											   value="" />
-									</td>
-									<td>
-										<button class="btn btn-default search-button" onclick="onSearchButtonClicked(); return false;" style="height: 40px !important;"><span class="glyphicon glyphicon-search pull-right"></span> </button>
-									</td>
-								</tr>
-							</table>
-							@*@Html.Topic("Template.helpdesk")*@
-						</div>
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <input class="form-control" style="height: 40px !important;"
+                                               id="search-box"
+                                               name="search-box"
+                                               type="text"
+                                               value="" />
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-default search-button" onclick="onSearchButtonClicked(); return false;" style="height: 40px !important;"><span class="glyphicon glyphicon-search pull-right"></span> </button>
+                                    </td>
+                                </tr>
+                            </table>
+                            @*@Html.Topic("Template.helpdesk")*@
+                        </div>
 
 						<div class="col-xs-12 col-sm-4 col-lg-4 account-sec" style="padding-top: 10px;">
-							@Html.Action(ActionNames.Index, ControllerNames.UserLinks)
-							@Html.Topic("Template.Freeshipping")
-							@Html.Topic("Template.TrustGuard")
-						</div>
+                            @Html.Action(ActionNames.Index, ControllerNames.UserLinks)
+                            @Html.Topic("Template.Freeshipping")
+                            @Html.Topic("Template.TrustGuard")
+                        </div>
 
-					</div>
-					<div class="clearfix"></div>
-				</div>
-			</div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
 
-			<div id="navWrap">
-				<div class="container">
-					@Html.Topic("Top_vertical_menu")
-				</div>
-			</div>
+            <div id="navWrap">
+                <div class="container">
+                    @Html.Topic("Top_vertical_menu")
+                </div>
+            </div>
 
-			@if (pageName == "home")
-			{
-				@Html.Topic("Template.Home.Billboard")
-			}
 
-			<div class="container">
 
-				<div class="notices">
-					@Html.Action(ActionNames.Index, ControllerNames.Notice)
-				</div>
-				@Html.Action(
-					actionName: "Detail",
-					controllerName: "Breadcrumb",
-					routeValues: new
-					{
-						PageTitle = ViewBag.PageTitle,
-						PathInfo = ViewBag.PathInfo
-					})
+            @if (pageName == "home")
+            {
+                @Html.Topic("Template.Home.Billboard")
+            }
 
-				<div class="body-wrapper">
-					<!-- Contents start -->
-					@RenderBody()
-					<!-- Contents end -->
-				</div>
+            <div class="container">
 
-				<div class="clearfix"></div>
+                <div class="notices">
+                    @Html.Action(ActionNames.Index, ControllerNames.Notice)
+                </div>
+                @Html.Action(
+                    actionName: "Detail",
+                    controllerName: "Breadcrumb",
+                    routeValues: new
+                    {
+                        PageTitle = ViewBag.PageTitle,
+                        PathInfo = ViewBag.PathInfo
+                    })
 
-			</div>
-		</div>
+                <div class="body-wrapper">
+                    <!-- Contents start -->
+                    @RenderBody()
+                    <!-- Contents end -->
+                </div>
+
+                <div class="clearfix"></div>
+
+            </div>
+        </div>
 
 		<div class="footer">
 			<div class="container">
@@ -140,7 +138,7 @@
 		</script>*@
 
 
-	<script type="text/javascript">
+	<script type="text/javascript" data-categories="essential">
 		function onSearchButtonClicked() {
 			if ($("#search-box").val() !== "")
 				window.location.href = "/search/SearchSpringResult?q=" + $('#search-box').val();
