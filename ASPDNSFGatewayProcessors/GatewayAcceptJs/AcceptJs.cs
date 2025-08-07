@@ -202,28 +202,30 @@ namespace AspDotNetStorefrontGateways.Processors
 				string cardNumber = billingAddress.CardNumber;
 				string cardExpDate = string.Format("{0}-{1}", billingAddress.CardExpirationYear, billingAddress.CardExpirationMonth.PadLeft(2, '0'));
 
-				//use the cc info stored in database
-				var ccResponse = AcceptJsApiExecutor.ChargeCreditCardRaw(
-					new creditCardType()
-					{
-						cardNumber = cardNumber,
-						expirationDate = cardExpDate,
-						cardCode = string.IsNullOrWhiteSpace(cardExtraCode) ? null : cardExtraCode
-					},
-					orderTotal,
-					orderNumber.ToString(),
-					transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
-					ConvertAspAddress(billingAddress),
-					out transactionCommandOut
-				);
+				createTransactionResponse ccResponse = null;
 
 				try
 				{
+					//use the cc info stored in database
+					ccResponse = AcceptJsApiExecutor.ChargeCreditCardRaw(
+						new creditCardType()
+						{
+							cardNumber = cardNumber,
+							expirationDate = cardExpDate,
+							cardCode = cardExtraCode
+						},
+						orderTotal,
+						orderNumber.ToString(),
+						transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
+						ConvertAspAddress(billingAddress),
+						out transactionCommandOut
+					);
+				
 					transactionResponse = JsonConvert.SerializeObject(ccResponse);
 				}
-				catch
+				catch(Exception e)
 				{
-					transactionResponse = string.Empty;
+					transactionResponse = e.Message;
 				}
 
 				if(ccResponse != null && ccResponse.messages.resultCode == messageTypeEnum.Ok)

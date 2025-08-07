@@ -3,6 +3,7 @@ using AuthorizeNet.Api.Controllers;
 using AuthorizeNet.Api.Controllers.Bases;
 using AspDotNetStorefrontGateways.Processors;
 using Newtonsoft.Json;
+using System;
 
 namespace GatewayAcceptJs
 {
@@ -224,14 +225,10 @@ namespace GatewayAcceptJs
 
 		public static createTransactionResponse ChargeCreditCardRaw(creditCardType creditCardType, decimal amount, string orderNumber, transactionTypeEnum transactionMode, customerAddressType billingAddress, out string transactionCommand)
 		{
-			var paymentType = new paymentType { Item = creditCardType };
-
 			var transactionRequest = new transactionRequestType
 			{
 				transactionType = transactionMode.ToString(), 
-				amount = amount,
-				payment = paymentType,
-				billTo = billingAddress,
+				amount = amount,				
 				order = new orderType
 				{
 					invoiceNumber = orderNumber
@@ -240,22 +237,16 @@ namespace GatewayAcceptJs
 
 			try
 			{
-				var t2 = new transactionRequestType
-				{
-					transactionType = transactionMode.ToString(),
-					amount = amount,										
-					order = new orderType
-					{
-						invoiceNumber = orderNumber
-					}
-				};
-
-				transactionCommand = JsonConvert.SerializeObject(t2);
+				transactionCommand = JsonConvert.SerializeObject(transactionRequest);
 			}
-			catch
+			catch(Exception e)
 			{
 				transactionCommand = string.Empty;
 			}
+
+			//setting these after so the data doesn't end up in request logs
+			transactionRequest.payment = new paymentType { Item = creditCardType };
+			transactionRequest.billTo = billingAddress;
 
 			var request = new createTransactionRequest
 			{
@@ -264,10 +255,52 @@ namespace GatewayAcceptJs
 
 			// Execute request
 			var controller = new createTransactionController(request);
-			controller.Execute();
+			controller.Execute();		
 
-			return controller.GetApiResponse();
+			var apiResponse = controller.GetApiResponse();
+			if(!ControllerExecuteIsValid(apiResponse, controller, out string errorMessage))
+			{
+				throw new Exception(errorMessage);
+			}
+
+			return apiResponse;
 		}
+		
+		public static bool ControllerExecuteIsValid<TQ, TS>(TS apiResponse, ApiOperationBase<TQ, TS> controller, out string errorMessage)
+			where TQ : ANetApiRequest
+			where TS : ANetApiResponse
+		{
+			errorMessage = string.Empty;
+
+			try
+			{
+				//no response from auth.net
+				if(null == apiResponse)
+				{
+					//try to get error details
+					var errorResponse = controller.GetErrorResponse();
+					if(errorResponse != null && errorResponse.messages?.message?.Length > 0)
+					{
+						var error = errorResponse.messages.message[0];
+						errorMessage = $"Null API response. Error Code: {error.code}, Message: {error.text}";
+						return false;
+					}
+
+					errorMessage = "Null API response from Authorize.Net and no error details available.";
+					return false;
+				}
+
+				//valid response
+				return true;
+			}
+			catch(Exception ex)
+			{
+				errorMessage = $"Exception during controller execution: {ex.Message}";				
+			}
+
+			return false;
+		}
+
 	}
 }
 
