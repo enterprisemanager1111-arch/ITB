@@ -241,7 +241,7 @@ namespace GatewayAcceptJs
 			}
 			catch(Exception e)
 			{
-				transactionCommand = string.Empty;
+				transactionCommand = $"Could Not Serialize: {e.Message} ";
 			}
 
 			//setting these after so the data doesn't end up in request logs
@@ -258,47 +258,31 @@ namespace GatewayAcceptJs
 			controller.Execute();		
 
 			var apiResponse = controller.GetApiResponse();
-			if(!ControllerExecuteIsValid(apiResponse, controller, out string errorMessage))
-			{
-				throw new Exception(errorMessage);
-			}
+
+			VerifyControllerExecute(apiResponse, controller);		
 
 			return apiResponse;
 		}
 		
-		public static bool ControllerExecuteIsValid<TQ, TS>(TS apiResponse, ApiOperationBase<TQ, TS> controller, out string errorMessage)
+		//checks if there was a network level error on the controller
+		//api response leve should be checked on the returned api response object
+		public static void VerifyControllerExecute<TQ, TS>(TS apiResponse, ApiOperationBase<TQ, TS> controller)
 			where TQ : ANetApiRequest
 			where TS : ANetApiResponse
 		{
-			errorMessage = string.Empty;
-
-			try
+			//api response is successful
+			if(null != apiResponse)
+				return;
+			
+			//try to get error details
+			var errorResponse = controller.GetErrorResponse();
+			if(null != errorResponse && errorResponse.messages?.message?.Length > 0)
 			{
-				//no response from auth.net
-				if(null == apiResponse)
-				{
-					//try to get error details
-					var errorResponse = controller.GetErrorResponse();
-					if(errorResponse != null && errorResponse.messages?.message?.Length > 0)
-					{
-						var error = errorResponse.messages.message[0];
-						errorMessage = $"Null API response. Error Code: {error.code}, Message: {error.text}";
-						return false;
-					}
-
-					errorMessage = "Null API response from Authorize.Net and no error details available.";
-					return false;
-				}
-
-				//valid response
-				return true;
-			}
-			catch(Exception ex)
-			{
-				errorMessage = $"Exception during controller execution: {ex.Message}";				
+				var error = errorResponse.messages.message[0];
+				throw new Exception($"Null API response. Error Code: {error.code}, Message: {error.text}");						
 			}
 
-			return false;
+			throw new Exception($"Null API response from Authorize.Net and no error details available.");						
 		}
 
 	}
