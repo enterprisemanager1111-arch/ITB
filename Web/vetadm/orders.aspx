@@ -26,58 +26,8 @@
 		</h1>
 		<aspdnsf:FilteredListing runat="server"
 			ID="FilteredListing"
-			SqlQuery="
-			SELECT {0}
-			OrderNumber, 
-			OrderDate, 
-			OrderTotal, 
-			Email, 
-			ShippingPhone, 
-			o.StoreId, 
-			Store.Name AS StoreName, 
-			CONVERT(bit, IsPrinted) AS IsPrinted, 
-			TransactionState, 
-			ShippedOn, 
-			ShippingState, 
-			CONVERT(bit, IsNew) AS IsNew,
-			(
-				SELECT STUFF((
-					SELECT ' | ' + CONCAT(osc.OrderedProductName, '-', osc.OrderedProductVariantName)
-					FROM (
-						SELECT TOP 2 osc.OrderedProductName, osc.OrderedProductVariantName
-						FROM Orders_ShoppingCart osc
-						WHERE osc.OrderNumber = o.OrderNumber
-						ORDER BY osc.OrderedProductName
-					) AS osc
-					FOR XML PATH(''), TYPE
-				).value('.', 'nvarchar(max)'), 1, 2, '')
-			) AS OrderItems,
-			(
-				CASE 
-					WHEN EXISTS 
-					(
-						SELECT 1
-						FROM ShoppingCart sc
-						WHERE sc.CartType = 2
-						  AND isnull(sc.IsDelete,0) = 0
-						  AND sc.RecurringSubscriptionID = ''
-						  AND sc.RecurringIntervalType != 1
-						  AND sc.OriginalRecurringOrderNumber = 
-							CASE 
-							WHEN isnull(o.ParentOrderNumber,0) > 0
-							  THEN o.ParentOrderNumber
-							  ELSE o.OrderNumber
-							END
-					)
-					THEN 1
-					ELSE 0
-				END
-			) AS IsRecurring
-			FROM Orders o
-			LEFT JOIN Store ON o.StoreID = Store.StoreID
-			WHERE {1}			
-			"
-			SortExpression="o.OrderNumber"
+			SqlQuery="select {0} OrderNumber, OrderDate, OrderTotal, Email, ShippingPhone, Orders.StoreId, Store.Name [StoreName], CONVERT(bit, IsPrinted) IsPrinted, TransactionState, ShippedOn, ShippingState, CONVERT(bit, IsNew) IsNew FROM Orders left join Store on Orders.StoreID = Store.StoreID WHERE {1}"
+			SortExpression="OrderNumber"
 			SortDirection="Descending">
 			<ActionBarTemplate>
 				<aspdnsf:LinkGroupOrders runat="server" ID="LinkGroupOrders" SelectedLink="orders.aspx" />
@@ -94,7 +44,7 @@
 			<Filters>
 				<aspdnsf:IntegerFilter runat="server"
 					Label="<%$Tokens:StringResource, admin.order.OrderNumberTransactionSubscriptionID %>"
-					FieldName="o.OrderNumber" />
+					FieldName="OrderNumber" />
 
 				<aspdnsf:MultiFieldStringFilter runat="server"
 					Label="<%$Tokens:StringResource, admin.order.NameSearch %>"
@@ -103,7 +53,7 @@
 				<aspdnsf:DateRangeFilter runat="server"
 					StartLabel="<%$Tokens:StringResource, admin.orders.StartDate %>"
 					EndLabel="<%$Tokens:StringResource, admin.orders.EndDate %>"
-					FieldName="o.OrderDate" />
+					FieldName="OrderDate" />
 					
 				<aspdnsf:BooleanFilter runat="server" FieldName="IsNew" Label="<%$Tokens:StringResource, admin.orders.new %>" />
 
@@ -111,7 +61,7 @@
 
 				<aspdnsf:ShippingMethodFilter runat="server"
 					Label="Shipping Method"
-					FieldName="o.ShippingMethod" />
+					FieldName="Orders.ShippingMethod" />
 			</Filters>
 			<ExpandableFilters>
 				<aspdnsf:OrderItemFilter ID="OrderItemFilter1" runat="server"
@@ -120,7 +70,7 @@
 				<aspdnsf:DecimalRangeFilter ID="NumericRangeFilter1" runat="server"
 					StartLabel="<%$Tokens:StringResource, admin.orders.MinimumOrderTotal %>"
 					EndLabel="<%$Tokens:StringResource, admin.orders.MaximumOrderTotal %>"
-					FieldName="o.OrderTotal" />
+					FieldName="OrderTotal" />
 
 				<aspdnsf:DataQueryFilter runat="server"
 					Label="<%$Tokens:StringResource, admin.order.PaymentMethod %>"
@@ -138,7 +88,7 @@
 
 				<aspdnsf:DataQueryFilter ID="DataQueryFilter2" runat="server"
 					Label="<%$Tokens:StringResource, admin.order.ForStore %>"
-					FieldName="o.StoreId"
+					FieldName="Orders.StoreId"
 					DataQuery="select StoreId, Name from Store"
 					DataTextField="Name"
 					DataValueField="StoreId" />
@@ -159,7 +109,7 @@
 
 				<aspdnsf:PromotionFilter ID="PromotionFilter1" runat="server"
 					Label="<%$Tokens:StringResource, admin.orders.PromotionCode %>"
-					FieldName="o.OrderNumber"
+					FieldName="OrderNumber"
 					PromotionFieldName="OrderId" />
 
 				<aspdnsf:DataQueryFilter ID="DataQueryFilter3" runat="server"
@@ -222,7 +172,7 @@
 							<asp:TemplateField
 								HeaderText="<%$Tokens:StringResource, admin.orders.BulkPrinting.Items %>">
 								<ItemTemplate>
-									<%# Eval("OrderItems") %>
+									<%# BuildOrderItems((int)Eval("OrderNumber")) %>
 								</ItemTemplate>
 							</asp:TemplateField>
 
@@ -259,7 +209,7 @@
 							<asp:TemplateField
 								HeaderText="REC">
 								<ItemTemplate>
-									<%# (int)Eval("IsRecurring") %>
+									<%# IsRecurring((int)Eval("OrderNumber")) %>
 								</ItemTemplate>
 							</asp:TemplateField>
 							<asp:TemplateField
