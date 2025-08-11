@@ -42,20 +42,20 @@
 							</div>
 						}
 					</div>
+
+					<div style="margin-top:40px;">
+						<input type="submit" class="btn btn-primary update-recurring-button" value="@Html.StringResource("recurringorder.updateinfo")" />
+						<a href="@Url.Action(ActionNames.Index)" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
+					</div>
+				}
+				else
+				{
+					@Html.StringResourceFormat("recurringorder.edit.acceptjs.emptywallet", Model.RecurringOrderId)
 				}
 
 			</div>
 		</div>		
-
-	</div>
-
-	<div id="cardSummary" class="alert alert-info" style="margin-top: 20px;display:none;"></div>
-
-
-	<div style="margin-top:40px;">
-		<input type="submit" class="btn btn-primary update-recurring-button" value="@Html.StringResource("recurringorder.updateinfo")" />
-		<a href="@Url.Action(ActionNames.Index)" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
-	</div>
+	</div>		
 }
 
 <script>
