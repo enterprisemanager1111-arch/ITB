@@ -298,54 +298,40 @@ namespace AspDotNetStorefrontGateways.Processors
 				})
 				.ToArray();
 
-			//Add the customer's payment info from the Accept.js form
-			var opaqueData = new opaqueDataType
+			createTransactionResponse response = null;
+
+			try
 			{
-				dataDescriptor = customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor],
-				dataValue = customer.ThisCustomerSession[AppLogic.AcceptJsDataValue]
-			};
+				//use the cc info stored in database
+				response = AcceptJsApiExecutor.ChargeTokenizedCard(
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataDescriptor],
+					customer.ThisCustomerSession[AppLogic.AcceptJsDataValue],
+					orderTotal,
+					orderNumber.ToString(),
+					transactionMode == TransactionModeEnum.auth ? transactionTypeEnum.authOnlyTransaction : transactionTypeEnum.authCaptureTransaction,
+					ConvertAspAddress(billingAddress),
+					lineItems,
+					out transactionCommandOut
+				);
 
-			var paymentType = new paymentType
+				transactionResponse = JsonConvert.SerializeObject(response);
+			}
+			catch(Exception e)
 			{
-				Item = opaqueData
-			};
-
-			var transactionRequest = new transactionRequestType
-			{
-				transactionType = transactionMode == TransactionModeEnum.auth
-					? transactionTypeEnum.authOnlyTransaction.ToString()
-					: transactionTypeEnum.authCaptureTransaction.ToString(),
-				amount = orderTotal,
-				amountSpecified = true,
-				payment = paymentType,
-				billTo = acceptJsBillingAddress,
-				lineItems = lineItems
-			};
-
-			if(useLiveTransactions)
-				transactionRequest.solution = new solutionType
-				{
-					id = SolutionId
-				};
-
-			var request = new createTransactionRequest
-			{
-				transactionRequest = transactionRequest,
-				merchantAuthentication = GetMerchantAuthentication()
-			};
-
-			transactionCommandOut = JsonConvert.SerializeObject(transactionRequest);
-
-			var controller = new createTransactionController(request);
-			controller.Execute(
-				GetRunEnvironment(useLiveTransactions));
-
-			var response = controller.GetApiResponse();
+				transactionResponse = e.Message;
+			}
 
 			if(response == null)
 				return "NO RESPONSE FROM GATEWAY!";
 
-			transactionResponse = JsonConvert.SerializeObject(response);
+			try
+			{
+				transactionResponse = JsonConvert.SerializeObject(response);
+			}
+			catch(Exception e)
+			{
+				transactionResponse = $"Could Not Serialize: {e.Message}";
+			}
 
 			if(response.messages.resultCode != messageTypeEnum.Ok)
 				return response.transactionResponse?.errors?[0].errorText
@@ -375,6 +361,7 @@ namespace AspDotNetStorefrontGateways.Processors
 			var orderTotal = order.Total();
 			orderTotal.ValidateNumberOfDigits(15); // Accept.js limit
 
+			//todo: Move to AcceptJsApiExecutor
 			var transactionRequest = new transactionRequestType
 			{
 				transactionType = transactionTypeEnum.priorAuthCaptureTransaction.ToString(),
@@ -427,6 +414,7 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			var originalOrder = new AspDotNetStorefrontCore.Order(orderNumber);
 
+			//todo: Move to AcceptJsApiExecutor
 			var transactionRequest = new transactionRequestType
 			{
 				transactionType = transactionTypeEnum.voidTransaction.ToString(),
@@ -489,6 +477,7 @@ namespace AspDotNetStorefrontGateways.Processors
 
 			refundAmount.ValidateNumberOfDigits(15);
 
+			//todo: Move to AcceptJsApiExecutor
 			var transactionRequest = new transactionRequestType
 			{
 				payment = GetPreviousOrderPaymentInfo(originalOrderNumber),
