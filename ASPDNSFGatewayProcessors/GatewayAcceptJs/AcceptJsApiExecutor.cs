@@ -1,9 +1,9 @@
+using System;
 using AuthorizeNet.Api.Contracts.V1;
 using AuthorizeNet.Api.Controllers;
 using AuthorizeNet.Api.Controllers.Bases;
-using AspDotNetStorefrontGateways.Processors;
 using Newtonsoft.Json;
-using System;
+using AspDotNetStorefrontGateways.Processors;
 
 namespace GatewayAcceptJs
 {
@@ -14,6 +14,8 @@ namespace GatewayAcceptJs
 	//reject it
 	public static class AcceptJsApiExecutor
 	{
+		static string SolutionId = "AAA143870";
+
 		static AcceptJsApiExecutor()
 		{
 			var config = new AcceptJsConfigurationProvider();
@@ -227,13 +229,22 @@ namespace GatewayAcceptJs
 		{
 			var transactionRequest = new transactionRequestType
 			{
-				transactionType = transactionMode.ToString(), 
-				amount = amount,				
+				transactionType = transactionMode.ToString(),
+				amount = amount,
+				amountSpecified = true,
 				order = new orderType
 				{
 					invoiceNumber = orderNumber
 				}
 			};
+
+			if(AuthorizeNet.Environment.PRODUCTION == ApiOperationBase<ANetApiRequest, ANetApiResponse>.RunEnvironment)
+			{
+				transactionRequest.solution = new solutionType
+				{
+					id = SolutionId
+				};
+			}
 
 			try
 			{
@@ -264,6 +275,67 @@ namespace GatewayAcceptJs
 			return apiResponse;
 		}
 		
+		public static createTransactionResponse ChargeTokenizedCard(string dataDescriptor, string dataValue, decimal amount, string orderNumber, transactionTypeEnum transactionMode, customerAddressType billingAddress, lineItemType[] cartItems, out string transactionCommand)
+		{			
+			var transactionRequest = new transactionRequestType
+			{
+				transactionType = transactionMode.ToString(),
+				amount = amount,
+				amountSpecified = true,								
+				lineItems = cartItems,
+				order = new orderType
+				{
+					invoiceNumber = orderNumber.ToString()
+				}
+			};
+
+			if(AuthorizeNet.Environment.PRODUCTION == ApiOperationBase<ANetApiRequest, ANetApiResponse>.RunEnvironment)
+			{
+				transactionRequest.solution = new solutionType
+				{
+					id = SolutionId
+				};
+			}							
+
+			try
+			{
+				transactionCommand = JsonConvert.SerializeObject(transactionRequest);
+			}
+			catch(Exception e)
+			{
+				transactionCommand = $"Could Not Serialize: {e.Message}";
+			}
+
+			var opaqueData = new opaqueDataType
+			{
+				dataDescriptor = dataDescriptor,
+				dataValue = dataValue
+			};
+
+			var paymentType = new paymentType
+			{
+				Item = opaqueData
+			};
+
+			transactionRequest.billTo = billingAddress;
+			transactionRequest.payment = paymentType;
+
+			var request = new createTransactionRequest
+			{
+				transactionRequest = transactionRequest
+			};
+
+			// Execute request
+			var controller = new createTransactionController(request);
+			controller.Execute();
+
+			var apiResponse = controller.GetApiResponse();
+
+			VerifyControllerExecute(apiResponse, controller);
+
+			return apiResponse;
+		}
+
 		//checks if there was a network level error on the controller
 		//api response leve should be checked on the returned api response object
 		public static void VerifyControllerExecute<TQ, TS>(TS apiResponse, ApiOperationBase<TQ, TS> controller)
