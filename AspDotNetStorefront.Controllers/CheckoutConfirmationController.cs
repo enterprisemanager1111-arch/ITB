@@ -195,7 +195,10 @@ namespace AspDotNetStorefront.Controllers
 				if(order.PaymentGateway == Gateway.ro_GWACCEPTJS)
 				{
 					string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
-					Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
+					if(!string.IsNullOrWhiteSpace(paymentProfileId))
+					{
+						Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
+					}
 					customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
 				}
 
