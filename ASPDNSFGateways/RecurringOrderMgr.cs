@@ -378,16 +378,8 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 						}
 						else if(useBillingAddress.AddressID > 0)
 						{
-							//else use cc info in database							
-							if(!CardDataAvailable(useBillingAddress, out string cdMessage))
-							{
-								status = $"[Error: OriginalOrder:{OriginalRecurringOrderNumber} ChildOrder:{OrderNumber}]:[{cdMessage}]";
-							}
-							else
-							{
-								ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
-								status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);
-							}
+							ProcessCustomer.ThisCustomerSession["hvrx.payments.cc.uselegacy"] = "true";
+							status = Gateway.MakeRecurringOrder(cart, OrderNumber, RecurringSubscriptionID, XID, ShoppingCartRecID);							
 						}						
 					}
 
@@ -1189,43 +1181,5 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
 
             return Status;
         }
-
-		/// <summary>
-		/// This is only meant to be used for legacy raw cc data until we get the data removed from db
-		/// </summary>
-		/// <param name="useBillingAddress"></param>
-		/// <param name="message"></param>
-		/// <returns></returns>
-		bool CardDataAvailable(Address useBillingAddress, out string message)
-		{
-			message = string.Empty;
-
-			if(null == useBillingAddress)
-			{
-				message = "Missing Primary Billing Address";
-				return false;
-			}
-			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardNumber))
-			{
-				message = "Missing Card Number On Primary Billing Address";
-				return false;
-			}
-			else if(string.IsNullOrWhiteSpace(useBillingAddress.ExtensionData))
-			{
-				message = "Missing Card CVV On Primary Billing Address";
-				return false;
-			}
-			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationMonth))
-			{
-				message = "Missing Card Expiration Month On Primary Billing Address";
-				return false;
-			}
-			else if(string.IsNullOrWhiteSpace(useBillingAddress.CardExpirationYear))
-			{
-				message = "Missing Card Expiration Year On Primary Billing Address";
-				return false;
-			}
-			return true;
-		}
 	}
 }
