@@ -4,8 +4,10 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using AspDotNetStorefront.Payment.Wallet;
 
 namespace AspDotNetStorefront.Models
 {
@@ -40,7 +42,9 @@ namespace AspDotNetStorefront.Models
 	public class AcceptJsRecurringEditViewModel : AcceptJsViewModel
 	{
 		public int RecurringOrderId { get; set; }
+		public long ActivePaymentProfileId { get; set; }
 		public AddressDetailViewModel Address { get; set; }
+		public IEnumerable<WalletPaymentType> WalletPaymentTypes { get; set; }
 
 		public AcceptJsRecurringEditViewModel(
 			string clientKey,

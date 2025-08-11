@@ -17,13 +17,39 @@
 	<div id="ccWrapper">
 		
 		<div class="page-row">
-			@Html.Action("WalletOptionList", ControllerNames.Wallet)
+			<div class="wallet-selector">
+
+				@if (Model.WalletPaymentTypes.Any())
+				{
+					<div class="form-text">
+						@Html.StringResource("recurringorder.edit.acceptjs.instructions")
+					</div>
+
+					<div class="wallet-payment-types form-group">
+						@foreach (var walletPaymentType in Model.WalletPaymentTypes)
+						{
+							<div class="wallet-payment radio" style="margin-bottom:20px;">
+								<label>
+									<input type="radio"
+										   name="SelectedPaymentProfileId"
+										   value="@walletPaymentType.PaymentProfileId"
+										   @Html.AttributeBool(walletPaymentType.PaymentProfileId == Model.ActivePaymentProfileId, "checked")
+										   data-cardType="@walletPaymentType.CardType">
+									<img class="wallet-payment-card-image" src="@walletPaymentType.CardImage">
+									<span class="wallet-payment-card-number">@walletPaymentType.CardNumber</span>
+									<span class="wallet-payment-card-expiration-date">@Html.StringResource("checkout.wallet.expires"): @walletPaymentType.ExpirationMonth/@walletPaymentType.ExpirationYear</span>
+								</label>
+							</div>
+						}
+					</div>
+				}
+
+			</div>
 		</div>		
 
 	</div>
 
 	<div id="cardSummary" class="alert alert-info" style="margin-top: 20px;display:none;"></div>
-
 
 
 	<div style="margin-top:40px;">
