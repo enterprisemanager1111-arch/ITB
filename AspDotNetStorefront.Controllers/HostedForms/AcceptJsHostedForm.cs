@@ -3,6 +3,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web.Mvc;
 using AspDotNetStorefront.Caching.ObjectCaching;
+using AspDotNetStorefront.Classes;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefrontCore;
@@ -17,12 +18,14 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 		AppConfigProvider AppConfigProvider;
 		IWalletProvider WalletProvider;
 		ICachedShoppingCartProvider CachedShoppingCartProvider;
+		ISkinProvider SkinProvider;
 
 		public AcceptJsHostedForm()
 		{
 			AppConfigProvider = DependencyResolver.Current.GetService<AppConfigProvider>();
 			CachedShoppingCartProvider = DependencyResolver.Current.GetService<ICachedShoppingCartProvider>();
 			WalletProvider = DependencyResolver.Current.GetService<IWalletProvider>();
+			SkinProvider = DependencyResolver.Current.GetService<ISkinProvider>();
 		}		
 
 		public string GetRecurringOrderEditViewName()
@@ -85,11 +88,28 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 
 		AcceptJsRecurringEditViewModel BuildAcceptJsViewModel(Customer customer, int orderId, AddressDetailViewModel addressViewModel)
 		{
-			var model = BuildAcceptJsViewModel(customer);
+			var model = BuildAcceptJsViewModel(customer);			
+			var paymentProfiles = WalletProvider.GetPaymentProfiles(customer);
+
+			var pp = paymentProfiles
+					.Select(profile => new WalletPaymentType
+					{
+						PaymentProfileId = profile.PaymentProfileId,
+						CardType = profile.CardType,
+						CardNumber = profile.CreditCardNumberMasked,
+						ExpirationMonth = profile.ExpirationMonth,
+						ExpirationYear = profile.ExpirationYear,
+						CardImage = DependencyResolver.Current.GetService<UrlHelper>().Content(string.Format("~/skins/{0}/Images/{1}",
+								SkinProvider.GetSkinNameById(customer.SkinID),
+								DisplayTools.GetCardImage(string.Empty, profile.CardType)))
+					});
+
 			return new AcceptJsRecurringEditViewModel(model.ClientKey, model.ApiLoginId, model.ScriptUrlHostedForm, model.ScriptUrlOwnForm)
 			{
 				RecurringOrderId = orderId,
-				Address = addressViewModel
+				Address = addressViewModel,
+				ActivePaymentProfileId = Order.GetPaymentProfileId(orderId),
+				WalletPaymentTypes = pp
 			};
 		}
 
