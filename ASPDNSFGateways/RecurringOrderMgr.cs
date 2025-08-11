@@ -483,124 +483,127 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
         public String CancelRecurringOrder(int OriginalRecurringOrderNumber, int ShoppingCartRecID = 0)
         {
             String Status = AppLogic.ro_OK;
-            if (OriginalRecurringOrderNumber != 0)
+			if(0 == OriginalRecurringOrderNumber)
+			{
+				return Status;
+			}
+            
+            String RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
+
+            if (RecurringSubscriptionID.Length != 0)
             {
-                String RecurringSubscriptionID = AppLogic.GetRecurringSubscriptionIDFromOrder(OriginalRecurringOrderNumber);
+                // a Gateway AutoBill order, so cancel the gateway billing first:
+                String GW = AppLogic.ActivePaymentGatewayCleaned();
+                    
+                // dynamically load the gateway processor class via the name
+                GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
 
-                if (RecurringSubscriptionID.Length != 0)
+                IDictionary<string, string> transactionContext = new Dictionary<string, string>();
+
+                if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
+                    transactionContext.Add("TENDER", "P");
+
+                if (processor != null)
                 {
-                    // a Gateway AutoBill order, so cancel the gateway billing first:
-                    String GW = AppLogic.ActivePaymentGatewayCleaned();
-                    
-                    // dynamically load the gateway processor class via the name
-                    GatewayProcessor processor = GatewayLoader.GetProcessor(GW);
-
-                    IDictionary<string, string> transactionContext = new Dictionary<string, string>();
-
-                    if (RecurringSubscriptionID.ToUpper().StartsWith("B-"))
-                        transactionContext.Add("TENDER", "P");
-
-                    if (processor != null)
-                    {
-                        Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
-                    }
-                    else
-                    {
-                        if (GW == Gateway.ro_GWPAYFLOWPRO)
-                        {
-                            GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
-
-                            Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
-                        }
-                        else
-                        {
-                            Status = "Invalid Gateway";
-                        }
-                    }
-                    
+                    Status = processor.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
                 }
-
-                int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
-
-                if (Status == AppLogic.ro_OK)
+                else
                 {
-                    // now clean it up in the cart only if it cannot be restarted/reactivated
-                    DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
-                    //DB.ExecuteSQL(String.Format("delete from ShoppingCart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
-                    if (ShoppingCartRecID > 0)
+                    if (GW == Gateway.ro_GWPAYFLOWPRO)
                     {
-                        DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0} and ShoppingCartRecID={1}", OriginalRecurringOrderNumber.ToString(), ShoppingCartRecID));
+                        GatewayProcessor pfp = GatewayLoader.GetProcessor(Gateway.ro_GWPAYFLOWPRO);
+
+                        Status = pfp.RecurringBillingCancelSubscription(RecurringSubscriptionID, OriginalRecurringOrderNumber, transactionContext);
                     }
                     else
                     {
-                        DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                        Status = "Invalid Gateway";
                     }
+                }
+                    
+            }
 
-					//remove the profile id on order
-					Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
+            int ProcessCustomerID = Order.GetOrderCustomerID(OriginalRecurringOrderNumber);
 
-					// now notify customer of cancellation:
-					Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+            if (Status == AppLogic.ro_OK)
+            {
+				//remove the profile id on order
+				Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
 
-                    try
+				// now clean it up in the cart only if it cannot be restarted/reactivated
+				DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                
+                if (ShoppingCartRecID > 0)
+                {
+                    DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0} and ShoppingCartRecID={1}", OriginalRecurringOrderNumber.ToString(), ShoppingCartRecID));
+                }
+                else
+                {
+                    DB.ExecuteSQL(String.Format("update ShoppingCart set IsDelete=1 where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));
+                }				
+
+				// now notify customer of cancellation:
+				Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
+
+                try
+                {
+                    // send email notification to customer
+                    string emailSubject = String.Format(AppLogic.GetString("recurringorder.canceled.subject", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), AppLogic.AppConfig("StoreName"));
+                    string emailBody = String.Format(AppLogic.GetString("recurringorder.canceled.body", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), OriginalRecurringOrderNumber.ToString());
+                    AppLogic.SendMail(subject: emailSubject,
+                        body: emailBody + AppLogic.AppConfig("MailFooter"),
+                        useHtml: true,
+                        fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
+                        fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
+                        toAddress: ProcessCustomer.EMail,
+                        toName: ProcessCustomer.EMail,
+                        bccAddresses: String.Empty,
+                        server: AppLogic.MailServer());
+
+
+                    // send email notification to admin
+                    if (AppLogic.AppConfig("GotOrderEMailTo").Length != 0 && !AppLogic.AppConfigBool("TurnOffStoreAdminEMailNotifications"))
                     {
-                        // send email notification to customer
-                        string emailSubject = String.Format(AppLogic.GetString("recurringorder.canceled.subject", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), AppLogic.AppConfig("StoreName"));
-                        string emailBody = String.Format(AppLogic.GetString("recurringorder.canceled.body", ProcessCustomer.SkinID, ProcessCustomer.LocaleSetting), OriginalRecurringOrderNumber.ToString());
-                        AppLogic.SendMail(subject: emailSubject,
-                            body: emailBody + AppLogic.AppConfig("MailFooter"),
-                            useHtml: true,
-                            fromAddress: AppLogic.AppConfig("ReceiptEMailFrom"),
-                            fromName: AppLogic.AppConfig("ReceiptEMailFromName"),
-                            toAddress: ProcessCustomer.EMail,
-                            toName: ProcessCustomer.EMail,
-                            bccAddresses: String.Empty,
-                            server: AppLogic.MailServer());
-
-
-                        // send email notification to admin
-                        if (AppLogic.AppConfig("GotOrderEMailTo").Length != 0 && !AppLogic.AppConfigBool("TurnOffStoreAdminEMailNotifications"))
+                        String SendToList = AppLogic.AppConfig("GotOrderEMailTo").Replace(",", ";");
+                        if (SendToList.IndexOf(';') != -1)
                         {
-                            String SendToList = AppLogic.AppConfig("GotOrderEMailTo").Replace(",", ";");
-                            if (SendToList.IndexOf(';') != -1)
-                            {
-                                foreach (String s in SendToList.Split(';'))
-                                {
-                                    AppLogic.SendMail(subject: emailSubject,
-                                        body: emailBody + AppLogic.AppConfig("MailFooter"),
-                                        useHtml: true,
-                                        fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
-                                        fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-                                        toAddress: s.Trim(),
-                                        toName: s.Trim(),
-                                        bccAddresses: String.Empty,
-                                        server: AppLogic.MailServer());
-                                }
-                            }
-                            else
+                            foreach (String s in SendToList.Split(';'))
                             {
                                 AppLogic.SendMail(subject: emailSubject,
                                     body: emailBody + AppLogic.AppConfig("MailFooter"),
                                     useHtml: true,
                                     fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
                                     fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
-                                    toAddress: SendToList,
-                                    toName: SendToList,
+                                    toAddress: s.Trim(),
+                                    toName: s.Trim(),
                                     bccAddresses: String.Empty,
                                     server: AppLogic.MailServer());
                             }
                         }
+                        else
+                        {
+                            AppLogic.SendMail(subject: emailSubject,
+                                body: emailBody + AppLogic.AppConfig("MailFooter"),
+                                useHtml: true,
+                                fromAddress: AppLogic.AppConfig("GotOrderEMailFrom"),
+                                fromName: AppLogic.AppConfig("GotOrderEMailFromName"),
+                                toAddress: SendToList,
+                                toName: SendToList,
+                                bccAddresses: String.Empty,
+                                server: AppLogic.MailServer());
+                        }
                     }
-                    catch { }
                 }
-
-                if (AppLogic.AppConfigBool("AuditLog.Enabled"))
-                {
-                    StringBuilder sbDetails = new StringBuilder("Result=" + Status);
-                    sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
-                    AppLogic.AuditLogInsert(0, ProcessCustomerID, OriginalRecurringOrderNumber, "CancelRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
-                }
+                catch { }
             }
+
+            if (AppLogic.AppConfigBool("AuditLog.Enabled"))
+            {
+                StringBuilder sbDetails = new StringBuilder("Result=" + Status);
+                sbDetails.Append(", RecurringSubscriptionID=" + RecurringSubscriptionID);
+                AppLogic.AuditLogInsert(0, ProcessCustomerID, OriginalRecurringOrderNumber, "CancelRecurringOrder", sbDetails.ToString(), CommonLogic.GetThisPageName(true), "RecurringOrderMgr");
+            }
+            
             return Status;
         }
 

@@ -242,13 +242,39 @@ namespace AspDotNetStorefrontCore
 
 		public static void UpdatePaymentProfileId(int orderNumber, long paymentProfileId)
 		{
-			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			const string sql = @"
+			IF EXISTS(
+				SELECT 1
+				FROM ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				AND RecurringSubscriptionID='' 
+				AND CartType = 2 
+				AND RecurringIntervalType != 1 
+				AND OriginalRecurringOrderNumber = @orderNumber
+			)
+			BEGIN
+				UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber
+			END
+			";
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
 		public static void UpdatePaymentProfileId(int orderNumber, string paymentProfileId)
 		{
-			const string sql = @"UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber";
+			const string sql = @"
+			IF EXISTS(
+				SELECT 1
+				FROM ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				AND RecurringSubscriptionID='' 
+				AND CartType = 2 
+				AND RecurringIntervalType != 1 
+				AND OriginalRecurringOrderNumber = @orderNumber
+			)
+			BEGIN
+				UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber
+			END
+			";
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
