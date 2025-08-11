@@ -255,7 +255,7 @@ namespace AspDotNetStorefront.Controllers
 			if(!CanDeletePaymentProfile(customer.CustomerID, id))
 			{
 				NoticeProvider.PushNotice(
-					message: "Payment method has associated recurring orders.  Stop billing on those orders first.",
+					message: AppLogic.GetString("checkout.wallet.delete.hasrecurring"),
 					type: NoticeType.Failure);
 
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
