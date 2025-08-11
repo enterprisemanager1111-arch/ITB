@@ -1,7 +1,7 @@
 @model AcceptJsRecurringEditViewModel
 
 <div class="group-header account-header recurring-header" style="margin-top:40px;">
-	Select New Wallet For Order: @Model.RecurringOrderId
+	@Html.StringResourceFormat("recurringorder.edit.acceptjs.header", Model.RecurringOrderId)
 </div>
 
 @using (Html.BeginForm(
@@ -65,9 +65,3 @@
 	})
 
 </script>
-
-<style>
-	.wallet-selector > .form-text {
-		display: none;
-	}
-</style>
