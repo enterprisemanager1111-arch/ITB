@@ -17,6 +17,7 @@ using AspDotNetStorefront.Controllers.HostedForms;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Models.Converter;
+using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontCore.Validation;
@@ -37,7 +38,8 @@ namespace AspDotNetStorefront.Controllers
         readonly NoticeProvider NoticeProvider;
         readonly IPostalCodeLookupProvider PostalCodeLookupProvider;
         readonly AddressViewModelConverter AddressViewModelConverter;
-        readonly bool ShowCompanyField;
+		readonly IWalletProvider WalletProvider;
+		readonly bool ShowCompanyField;
         readonly bool ShowNickName;
 
         public RecurringOrderController(
@@ -46,9 +48,11 @@ namespace AspDotNetStorefront.Controllers
             CreditCardSelectListBuilder creditCardSelectListBuilder,
             NoticeProvider noticeProvider,
             IPostalCodeLookupProvider postalCodeLookupProvider,
-            AddressViewModelConverter addressViewModelConverter)
+            AddressViewModelConverter addressViewModelConverter,
+			IWalletProvider walletProvider)
         {
-            AddressHeaderProvider = addressHeaderProvider;
+			WalletProvider = walletProvider;
+			AddressHeaderProvider = addressHeaderProvider;
             ControllerHelper = new RecurringOrderControllerHelper(creditCardSelectListBuilder);
             AddressSelectListBuilder = addressSelectListBuilder;
             CreditCardSelectListBuilder = creditCardSelectListBuilder;
@@ -140,46 +144,23 @@ namespace AspDotNetStorefront.Controllers
 				NoticeProvider.PushNotice(new Notice("Order Not Found", NoticeType.Failure));
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
-			
-			Address ba = new Address();
-			long paymentProfileId = Order.GetPaymentProfileId(recurringOrderId);
 
-			//find an address to display as the default on the form
-			if(paymentProfileId > 0)
+			if(!WalletProvider.WalletsAreEnabled())
 			{
-				//get address associated to the payment profile
-				var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(customer.CustomerID, paymentProfileId);
-				ba.LoadFromDB(paymentProfile.AddressId);				
-			}
-			else
-			{
-				ba.LoadByCustomer(customer.CustomerID, AddressTypes.Billing);
-			}
-
-			if(0 >= ba.AddressID)
-			{
-				NoticeProvider.PushNotice(new Notice("Billing Address Not Found. Please Create A Primary Address On Your Account Page", NoticeType.Failure));
+				NoticeProvider.PushNotice(AppLogic.GetString("checkout.wallet.disabled"), NoticeType.Warning);
 				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
 			}
 
-			var billingAddress = AddressViewModelConverter.ConvertToAddressViewModel(
-				ba,
-				customer);
+			var wallets = WalletProvider.GetPaymentProfiles(customer);
+			if(!wallets.Any())
+			{
+				NoticeProvider.PushNotice("Create Wallet", NoticeType.Warning);
+				return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);
+			}
 
-			var address = new AddressDetailViewModel(
-					address: billingAddress,
-					residenceTypeOptions: AddressSelectListBuilder.BuildResidenceTypeSelectList(billingAddress.ResidenceType.ToString()),
-					stateOptions: AddressSelectListBuilder.BuildStateSelectList(billingAddress.Country, billingAddress.State),
-					countryOptions: AddressSelectListBuilder.BuildCountrySelectList(billingAddress.Country),
-					showCompanyField: ShowCompanyField,
-					showNickName: ShowNickName,
-					showResidenceTypeField: true,
-					showPostalCodeLookup: PostalCodeLookupProvider.IsEnabled(billingAddress.Country),
-					returnUrl: string.Empty,
-					header: AddressHeaderProvider.GetHeaderText(billingAddress.Id, AddressTypes.Billing));			
-
+		
 			var gatewayForm = PaymentGatewayFormFactory.GetActiveForm(AppLogic.ActivePaymentGatewayCleaned());
-			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, address);
+			var viewModel = gatewayForm.GetRecurringOrderViewModel(customer, recurringOrderId, null);
 			var view = gatewayForm.GetRecurringOrderEditViewName();
 
 			return View(view, viewModel);
