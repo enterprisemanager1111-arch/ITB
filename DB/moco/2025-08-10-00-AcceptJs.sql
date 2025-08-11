@@ -10,3 +10,16 @@ BEGIN
 	SET ConfigValue = ''
 	WHERE Name = 'recurringorder.edit.acceptjs.instructions'
 END
+
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'recurringorder.edit.acceptjs.header')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'recurringorder.edit.acceptjs.header', 'en-US', 'Select Wallet For Recurring Order: {0}', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'Select Wallet For Recurring Order: {0}'
+	WHERE Name = 'recurringorder.edit.acceptjs.header'
+END
