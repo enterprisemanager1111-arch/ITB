@@ -13,6 +13,7 @@ using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
+using System.Linq;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -50,9 +51,24 @@ namespace AspDotNetStorefront.Controllers
 			}
 
 			// 301 Redirect to the correct search engine name in the url if it is wrong
-			if(!string.IsNullOrEmpty(product.SEName)
+			if(!string.IsNullOrEmpty(product.SEName) 			
 				&& !StringComparer.OrdinalIgnoreCase.Equals(searchEngineName, product.SEName))
-				return RedirectPermanent(Url.BuildProductLink(id, product.SEName));
+			{
+				var productLink = Url.BuildProductLink(id, product.SEName);
+
+				var querystring = Request.QueryString.AllKeys
+					.Where(k => k != null)
+					.Select(k => $"{HttpUtility.UrlEncode(k)}={HttpUtility.UrlEncode(Request.QueryString[k])}");
+
+				var query = string.Join("&", querystring);
+
+				// Add ? or & depending on whether productLink already has a query
+				var separator = productLink.Contains("?") ? "&" : "?";
+
+				return RedirectPermanent(string.IsNullOrEmpty(query)
+					? productLink
+					: productLink + separator + query);
+			}
 
 			// Set the xmlpackage
 			var xmlpackageName = !string.IsNullOrEmpty(product.XmlPackage)
