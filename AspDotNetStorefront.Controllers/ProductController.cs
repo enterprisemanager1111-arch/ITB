@@ -67,7 +67,7 @@ namespace AspDotNetStorefront.Controllers
 
 				return RedirectPermanent(string.IsNullOrEmpty(query)
 					? productLink
-					: productLink + separator + query);
+					: $"{productLink}{separator}{query}");
 			}
 
 			// Set the xmlpackage
