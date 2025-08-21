@@ -57,7 +57,7 @@ namespace AspDotNetStorefront.Controllers
 				var productLink = Url.BuildProductLink(id, product.SEName);
 
 				var querystring = Request.QueryString.AllKeys
-					.Where(k => k != null)
+					.Where(k => k != null && !k.EqualsIgnoreCase("searchEngineName"))
 					.Select(k => $"{HttpUtility.UrlEncode(k)}={HttpUtility.UrlEncode(Request.QueryString[k])}");
 
 				var query = string.Join("&", querystring);
