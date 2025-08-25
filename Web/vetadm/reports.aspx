@@ -45,6 +45,8 @@
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.emptyskulabel %>" Value="EmptySku" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.orderstatslabel %>" Value="OrderStats" />
 						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.orderpaymentstatuslabel %>" Value="OrderPaymentStatus" />
+						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.refundedordersreport %>" Value="RefundedOrders" />
+						<asp:ListItem Text="<%$Tokens:StringResource, admin.reports.voidedordersreport %>" Value="VoidedOrders" />
 					</asp:DropDownList>
 					<div>
 						<asp:Literal runat="server" ID="litReportDescription" />
