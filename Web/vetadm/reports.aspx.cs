@@ -177,7 +177,15 @@ namespace AspDotNetStorefrontAdmin
                     litReportDescription.Text = AppLogic.GetString("admin.reports.orderstatsdescription", ThisCustomer.LocaleSetting);
                     pnlDateSpecs.Visible = true;
                     break;
-            }
+				case "voidedorders":
+					litReportDescription.Text = AppLogic.GetString("admin.reports.voidedordersdescription", ThisCustomer.LocaleSetting);
+					pnlDateSpecs.Visible = true;
+					break;
+				case "refundedorders":
+					litReportDescription.Text = AppLogic.GetString("admin.reports.refundedordersdescription", ThisCustomer.LocaleSetting);
+					pnlDateSpecs.Visible = true;
+					break;
+			}
 
             btnReport.Visible = true;
         }
@@ -262,7 +270,13 @@ namespace AspDotNetStorefrontAdmin
                 case "orderpaymentstatus":
                     BuildOrderPaymentStatusReport();
                     break;
-            }
+				case "voidedorders":
+					BuildVoidedOrdersReport();
+					break;
+				case "refundedorders":
+					BuildRefundedOrdersReport();
+					break;
+			}
         }
 
         void BuildReportFromSql(string sql)
@@ -1390,7 +1404,83 @@ namespace AspDotNetStorefrontAdmin
             BuildReportFromSql(sql);
         }
 
-        void BuildSummaryReport()
+		void BuildVoidedOrdersReport()
+		{
+			var sql = @"
+select o.OrderNumber, o.OrderGUID, o.ParentOrderNumber, o.QuoteCheckout, o.IsNew, o.ShippedOn,
+o.CustomerID, o.CustomerGUID, o.Referrer, o.SkinID, o.LastName, o.FirstName, o.Email, o.Notes, 
+o.BillingEqualsShipping, o.BillingLastName, o.BillingFirstName, o.BillingCompany, o.BillingAddress1, 
+o.BillingAddress2, o.BillingSuite, o.BillingCity, o.BillingState, o.BillingZip, o.BillingCountry,
+o.BillingPhone, o.ShippingLastName, o.ShippingFirstName, o.ShippingCompany, o.ShippingResidenceType,
+o.ShippingAddress1, o.ShippingAddress2, o.ShippingSuite, o.ShippingCity, o.ShippingState,
+o.ShippingZip, o.ShippingCountry, o.ShippingMethodID, o.ShippingMethod, o.ShippingPhone, 
+o.ShippingCalculationID, o.Phone, o.RegisterDate, o.AffiliateID, o.CouponCode, o.CouponType, 
+o.CouponDescription, o.CouponDiscountAmount, o.CouponDiscountPercent, o.CouponIncludesFreeShipping, 
+o.OkToEmail, o.Deleted, o.CardType, o.OrderSubtotal, o.OrderTax, o.OrderShippingCosts, 
+o.OrderTotal, o.PaymentGateway, o.AuthorizationCode, o.AuthorizationPNREF, o.TransactionCommand, 
+o.OrderDate, o.LevelID, o.LevelName, o.LevelDiscountPercent, o.LevelDiscountAmount, o.LevelHasFreeShipping, 
+o.LevelAllowsQuantityDiscounts, o.LevelHasNoTax, o.LevelAllowsCoupons, o.LevelDiscountsApplyToExtendedPrices,
+o.PaymentMethod, o.OrderNotes, o.PONumber, o.DownloadEmailSentOn, o.ReceiptEmailSentOn, 
+o.DistributorEmailSentOn, o.ShippingTrackingNumber, o.ShippedVIA, o.CustomerServiceNotes,
+o.RTShipRequest, o.RTShipResponse, o.TransactionState, o.AVSResult, o.CaptureTXCommand, 
+o.CaptureTXResult, o.VoidTXCommand, o.VoidTXResult, o.RefundTXCommand, o.RefundTXResult, o.CardinalLookupResult, 
+o.CardinalAuthenticateResult, o.CardinalGatewayParms, o.AffiliateCommissionRecorded, 
+o.OrderOptions, o.OrderWeight, o.CarrierReportedRate, o.CarrierReportedWeight,
+o.LocaleSetting, o.FinalizationData, o.ExtensionData, o.AlreadyConfirmed, o.CartType, 
+o.THUB_POSTED_TO_ACCOUNTING, o.THUB_POSTED_DATE, o.THUB_ACCOUNTING_REF, o.Last4, o.ReadyToShip,
+o.IsPrinted, o.AuthorizedOn, o.CapturedOn, o.RefundedOn, o.VoidedOn, o.EditedOn, o.InventoryWasReduced, 
+o.MaxMindFraudScore, o.MaxMindDetails, o.CardStartDate, o.CardIssueNumber, o.TransactionType, o.Crypt, 
+o.VATRegistrationID, o.FraudedOn, o.RefundReason, o.AuthorizationPNREF as TransactionID, 
+o.RecurringSubscriptionID, o.RelatedOrderNumber, o.CreatedOn, o.RecurringDiscount 
+from Orders o with (nolock) 
+where o.TransactionState = 'VOIDED'
+and o.VoidedOn between @StartDate and @EndDate
+order by o.OrderNumber desc
+			";
+
+			PopulateDateParameters();
+			BuildReportFromSql(sql);
+		}
+
+		void BuildRefundedOrdersReport()
+		{
+			var sql = @"
+select o.OrderNumber, o.OrderGUID, o.ParentOrderNumber, o.QuoteCheckout, o.IsNew, o.ShippedOn,
+o.CustomerID, o.CustomerGUID, o.Referrer, o.SkinID, o.LastName, o.FirstName, o.Email, o.Notes, 
+o.BillingEqualsShipping, o.BillingLastName, o.BillingFirstName, o.BillingCompany, o.BillingAddress1, 
+o.BillingAddress2, o.BillingSuite, o.BillingCity, o.BillingState, o.BillingZip, o.BillingCountry,
+o.BillingPhone, o.ShippingLastName, o.ShippingFirstName, o.ShippingCompany, o.ShippingResidenceType,
+o.ShippingAddress1, o.ShippingAddress2, o.ShippingSuite, o.ShippingCity, o.ShippingState,
+o.ShippingZip, o.ShippingCountry, o.ShippingMethodID, o.ShippingMethod, o.ShippingPhone, 
+o.ShippingCalculationID, o.Phone, o.RegisterDate, o.AffiliateID, o.CouponCode, o.CouponType, 
+o.CouponDescription, o.CouponDiscountAmount, o.CouponDiscountPercent, o.CouponIncludesFreeShipping, 
+o.OkToEmail, o.Deleted, o.CardType, o.OrderSubtotal, o.OrderTax, o.OrderShippingCosts, 
+o.OrderTotal, o.PaymentGateway, o.AuthorizationCode, o.AuthorizationPNREF, o.TransactionCommand, 
+o.OrderDate, o.LevelID, o.LevelName, o.LevelDiscountPercent, o.LevelDiscountAmount, o.LevelHasFreeShipping, 
+o.LevelAllowsQuantityDiscounts, o.LevelHasNoTax, o.LevelAllowsCoupons, o.LevelDiscountsApplyToExtendedPrices,
+o.PaymentMethod, o.OrderNotes, o.PONumber, o.DownloadEmailSentOn, o.ReceiptEmailSentOn, 
+o.DistributorEmailSentOn, o.ShippingTrackingNumber, o.ShippedVIA, o.CustomerServiceNotes,
+o.RTShipRequest, o.RTShipResponse, o.TransactionState, o.AVSResult, o.CaptureTXCommand, 
+o.CaptureTXResult, o.VoidTXCommand, o.VoidTXResult, o.RefundTXCommand, o.RefundTXResult, o.CardinalLookupResult, 
+o.CardinalAuthenticateResult, o.CardinalGatewayParms, o.AffiliateCommissionRecorded, 
+o.OrderOptions, o.OrderWeight, o.CarrierReportedRate, o.CarrierReportedWeight,
+o.LocaleSetting, o.FinalizationData, o.ExtensionData, o.AlreadyConfirmed, o.CartType, 
+o.THUB_POSTED_TO_ACCOUNTING, o.THUB_POSTED_DATE, o.THUB_ACCOUNTING_REF, o.Last4, o.ReadyToShip,
+o.IsPrinted, o.AuthorizedOn, o.CapturedOn, o.RefundedOn, o.VoidedOn, o.EditedOn, o.InventoryWasReduced, 
+o.MaxMindFraudScore, o.MaxMindDetails, o.CardStartDate, o.CardIssueNumber, o.TransactionType, o.Crypt, 
+o.VATRegistrationID, o.FraudedOn, o.RefundReason, o.AuthorizationPNREF as TransactionID, 
+o.RecurringSubscriptionID, o.RelatedOrderNumber, o.CreatedOn, o.RecurringDiscount 
+from Orders o with (nolock) 
+where o.TransactionState = 'REFUNDED'
+and o.RefundedOn between @StartDate and @EndDate
+order by o.OrderNumber desc
+			";
+
+			PopulateDateParameters();
+			BuildReportFromSql(sql);
+		}
+
+		void BuildSummaryReport()
         {
             using (var dbConn = new SqlConnection(DB.GetDBConn()))
             {

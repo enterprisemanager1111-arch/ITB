@@ -48,7 +48,22 @@ namespace AspDotNetStorefront.Controllers
 
 			//301 Redirect to the correct search engine name in the url if it is wrong
 			if(!StringComparer.OrdinalIgnoreCase.Equals(searchEngineName, entity.SEName))
-				return RedirectPermanent(Url.BuildEntityLink(normalizedEntityType, id, entity.SEName));
+			{
+				var entityLink = Url.BuildEntityLink(normalizedEntityType, id, entity.SEName);
+
+				var querystring = Request.QueryString.AllKeys
+					.Where(k => k != null && !k.EqualsIgnoreCase("searchEngineName"))
+					.Select(k => $"{HttpUtility.UrlEncode(k)}={HttpUtility.UrlEncode(Request.QueryString[k])}");
+
+				var query = string.Join("&", querystring);
+
+				// Add ? or & depending on whether productLink already has a query
+				var separator = entityLink.Contains("?") ? "&" : "?";
+
+				return RedirectPermanent(string.IsNullOrEmpty(query)
+					? entityLink
+					: $"{entityLink}{separator}{query}");				
+			}
 
 			//Set last seen values on the profile
 			HttpContext.Profile.SetPropertyValue("LastViewedEntityName", entity.EntityType);
