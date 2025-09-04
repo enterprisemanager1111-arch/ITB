@@ -44,7 +44,7 @@
 					</div>
 
 					<div style="margin-top:40px;">
-						<input type="submit" class="btn btn-primary update-recurring-button" value="@Html.StringResource("recurringorder.updateinfo")" />
+						<input type="submit" class="btn btn-primary update-recurring-button" value="@Html.StringResource("recurringorder.edit.acceptjs.btn.update")" />
 						<a href="@Url.Action(ActionNames.Index)" class="btn btn-default cancel-button">@Html.StringResource("address.cs.68")</a>
 					</div>
 				}
@@ -61,7 +61,7 @@
 <script>
 
 	$(".update-recurring-button").on("click", function (e) {
-		return confirm("This will overwrite your current payment option with the new one you just selected.  Are you sure?")
+		return confirm('@Html.StringResource("recurringorder.edit.acceptjs.alert.overwrite")');
 	})
 
 </script>
