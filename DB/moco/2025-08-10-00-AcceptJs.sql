@@ -102,3 +102,16 @@ BEGIN
 	SET ConfigValue = 'Save Payment Method'
 	WHERE Name = 'wallet.acceptjs.add.btn.update'
 END
+
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'checkout.wallet.instruction')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'checkout.wallet.instruction', 'en-US', '<div style="font-size:18px;font-weight:bold;margin-top:20px;margin-bottom:10px">Or select a payment method from your wallet.</div>', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = '<div style="font-size:18px;font-weight:bold;margin-top:20px;margin-bottom:10px">Or select a payment method from your wallet.</div>'
+	WHERE Name = 'checkout.wallet.instruction'
+END
