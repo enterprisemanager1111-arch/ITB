@@ -1076,7 +1076,7 @@ namespace AspDotNetStorefrontCore
             }
             if (IsAdminSite)
             {
-                return CardNumberDecrypt;
+				return CardNumberDecrypt.Length == 4 ? $"****{CardNumberDecrypt}" : CardNumberDecrypt;
             }
             else
             {
