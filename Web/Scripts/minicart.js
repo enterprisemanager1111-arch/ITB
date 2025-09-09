@@ -360,7 +360,7 @@
                 else {
                     $(titleCountLabelSelector).text(settings.minicart_CountLabel);
                 }
-                debugger;
+                
                 if (minicartData.CartCount > 1) {
                     $("#MinicartViewCartStrings").text('items');
                 }

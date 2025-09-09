@@ -60,7 +60,7 @@ namespace AspDotNetStorefront.Controllers
 			var updatedPersistedCheckoutContext = new PersistedCheckoutContext(							
 				creditCard: new CreditCardDetails(
 					name: customer.Name,
-					number: model.Bin,     //Put this here so that it can display in the payment summary section of the checkout page
+					number: model.LastFour,     //Put this here so that it can display in the payment summary section of the checkout page
 					issueNumber: null,
 					cardType: null,
 					expirationDate: null,
@@ -71,8 +71,8 @@ namespace AspDotNetStorefront.Controllers
 				purchaseOrder: checkoutContext.PurchaseOrder,
 				acceptJsDetailsCreditCard: new AcceptJsDetailsCreditCard(
 					dataValue: model.DataValue,
-					dataDescriptor: model.DataDescriptor,
-					lastFour: model.Bin,
+					dataDescriptor: model.DataDescriptor,					
+					lastFour: model.LastFour,
 					expirationMonth: model.ExpirationDate.Split('/')[0],    //No special handling to check for empty values here.
 					expirationYear: model.ExpirationDate.Split('/')[1],     // Better to explode here because expiration dates are required.
 					cardType: ProcessTools.DetectCreditCardType(model.Bin) ?? string.Empty),    
@@ -103,6 +103,7 @@ namespace AspDotNetStorefront.Controllers
 						dataDescriptor: model.DataDescriptor,
 						dataValue: model.DataValue,
 						bin: model.Bin,
+						last4: model.LastFour,
 						expirationDate: ParseMonthYearString(model.ExpirationDate).Value
 					);
 
@@ -240,6 +241,7 @@ namespace AspDotNetStorefront.Controllers
 					dataDescriptor: model.DataDescriptor,
 					dataValue: model.DataValue,
 					bin: model.Bin,
+					last4: model.LastFour,
 					expirationDate: ParseMonthYearString(model.ExpirationDate).Value
 				);
 			}
@@ -300,7 +302,7 @@ namespace AspDotNetStorefront.Controllers
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 			}
 
-			if(!UpdateCimProfile(customer, model.PaymentProfileId, model.BillingAddressId, model.Bin, model.ExpirationDate))
+			if(!UpdateCimProfile(customer, model.PaymentProfileId, model.BillingAddressId, model.Bin, model.LastFour, model.ExpirationDate))
 			{
 				NoticeProvider.PushNotice(new Notice("Payment method updated successfully! But could not update display data.", NoticeType.Warning));
 				return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
@@ -310,7 +312,7 @@ namespace AspDotNetStorefront.Controllers
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
 		}
 
-		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string expirationDate)
+		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string last4, string expirationDate)
 		{
 			try
 			{
@@ -326,8 +328,7 @@ namespace AspDotNetStorefront.Controllers
 				";
 
 				DateTime? expData = ParseMonthYearString(expirationDate);
-				string cardType = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;
-				string last4 = AppLogic.SafeDisplayCardNumberLast4(bin,string.Empty, 0);
+				string cardType = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;				
 
 				DB.ExecuteSQL(sql, new System.Data.SqlClient.SqlParameter[]
 				{

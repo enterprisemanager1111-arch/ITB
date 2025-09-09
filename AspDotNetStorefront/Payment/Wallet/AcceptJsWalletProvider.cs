@@ -26,6 +26,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 			var paymentProfileWrapper = DataUtility
 				.GetPaymentProfileWrapper(customer.CustomerID, customer.EMail, paymentProfileId);
 
+			if(null == paymentProfileWrapper) { return null; }
+
 			return new PaymentProfile(
 				customerId: (int)paymentProfileWrapper.CustomerId,
 				email: customer.EMail,
@@ -60,7 +62,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			return profileManager.ProfileIdLong;
 		}
 
-		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate)
+		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, string last4, DateTime expirationDate)
 		{
 			var profileId = GetProfileId(customer);
 			if(profileId == 0)
@@ -81,8 +83,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 				throw new WalletException(paymentProfile.ErrorMessage);
 
 			//cardType is the first 6 digits of bin which is enough to get type
-			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;
-			string last4 = AppLogic.SafeDisplayCardNumberLast4(bin, string.Empty, 0);
+			string cardTypeDetected = ProcessTools.DetectCreditCardType(bin) ?? string.Empty;			
 
 			DataUtility.SavePaymentProfile(
 				customerid: customer.CustomerID,
