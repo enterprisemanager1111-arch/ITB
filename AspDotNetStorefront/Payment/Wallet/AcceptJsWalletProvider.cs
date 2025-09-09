@@ -26,6 +26,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 			var paymentProfileWrapper = DataUtility
 				.GetPaymentProfileWrapper(customer.CustomerID, customer.EMail, paymentProfileId);
 
+			if(null == paymentProfileWrapper) { return null; }
+
 			return new PaymentProfile(
 				customerId: (int)paymentProfileWrapper.CustomerId,
 				email: customer.EMail,
