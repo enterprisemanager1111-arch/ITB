@@ -76,10 +76,16 @@ namespace AspDotNetStorefront.Controllers
 			if(!customer.Owns.Wallet(model.SelectedPaymentProfileId))
 				throw new HttpException(403, "Forbidden");
 
+			var paymentProfile = WalletProvider.GetPaymentProfile(customer, model.SelectedPaymentProfileId);
+			if(null == paymentProfile)
+			{
+				NoticeProvider.PushNotice(new Notice("Could Not Select Payment Method", NoticeType.Failure));
+				return RedirectToAction(ActionNames.CreditCard, ControllerNames.CheckoutCreditCard);
+			}
+
 			customer.UpdateCustomer(requestedPaymentMethod: AppLogic.ro_PMCreditCard);
 			customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId] = model.SelectedPaymentProfileId.ToString();
 
-			var paymentProfile = WalletProvider.GetPaymentProfile(customer, model.SelectedPaymentProfileId);
 			var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
 
 			var expirationDate = new DateTime(
