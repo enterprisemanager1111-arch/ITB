@@ -140,7 +140,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 			return true;
 		}
 
-		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, DateTime expirationDate)
+		public string CreatePaymentProfileFromOpaqueData(Customer customer, Address billingAddress, string dataDescriptor, string dataValue, string bin, string last4, DateTime expirationDate)
 		{
 			throw new NotImplementedException();
 		}

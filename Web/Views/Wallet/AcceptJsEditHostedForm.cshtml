@@ -84,7 +84,7 @@
 		else {
 			$('#dataValue').val(response.opaqueData.dataValue);
 			$('#dataDescriptor').val(response.opaqueData.dataDescriptor);
-			$('#lastFour').val(response.encryptedCardData.cardNumber);
+			$('#lastFour').val(response.encryptedCardData.cardNumber.slice(-4));
 			$('#expirationDate').val(response.encryptedCardData.expDate);
 			$("#bin").val(response.encryptedCardData.bin);
 
