@@ -162,6 +162,7 @@ namespace AspDotNetStorefront.Controllers
 
                 //Handle impersonation
                 var impersonationValue = customer.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
+				ViewBag.ImpersonationAdminId = impersonationValue;//for datalayer
                 if (!string.IsNullOrEmpty(impersonationValue))
                 {
                     int impersonatorId = 0;

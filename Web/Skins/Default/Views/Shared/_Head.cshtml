@@ -19,6 +19,11 @@
 	if(customer.IsRegistered && null != customer.ThisCustomerSession)
 	{
 		adminId = customer.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
+		if(string.IsNullOrWhiteSpace(adminId) && !string.IsNullOrWhiteSpace(ViewBag.ImpersonationAdminId)) 
+		{
+			//this occurs on order confirmation
+			adminId = ViewBag.ImpersonationAdminId;
+		}
 	}
 }
 
