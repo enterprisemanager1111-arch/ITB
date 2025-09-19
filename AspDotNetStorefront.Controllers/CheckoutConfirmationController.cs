@@ -273,6 +273,37 @@ namespace AspDotNetStorefront.Controllers
             return View(model);
         }
 
+		[HttpPost]
+		public ActionResult GAPurchaseEvent(string data, int orderNumber)
+		{
+			const string sql = @"
+				INSERT INTO gaEventLog (EventName, EventPayload, CustomerID, OrderNumber)
+				VALUES ('purchase', @data, @customerId, @orderNumber);
+			";
+
+			if(!AppLogic.AppConfigBool("moco.checkoutconfirmation.gaeventdebug.enabled"))
+			{
+				return Content(string.Empty);
+			}
+
+			try
+			{
+				var customer = HttpContext.GetCustomer();
+				
+				DB.ExecuteSQL(sql, new SqlParameter[]
+				{
+					new SqlParameter("@data", data),
+					new SqlParameter("@customerId", customer.CustomerID),
+					new SqlParameter("@orderNumber", orderNumber)
+				});
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
+			}
+
+			return Content(string.Empty);
+		}
 
         private void SendDataToAwinServer(Order order)
         {
