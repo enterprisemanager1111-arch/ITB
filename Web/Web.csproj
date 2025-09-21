@@ -252,6 +252,8 @@
       <DependentUpon>SidecarFeed.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Content Include="Scripts\log4javascript.js" />
+    <Content Include="Scripts\log4javascript_uncompressed.js" />
     <Content Include="Skins\ActiveCampaign.aspx.cs">
       <DependentUpon>ActiveCampaign.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
