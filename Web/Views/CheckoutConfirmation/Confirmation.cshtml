@@ -1,34 +1,69 @@
 ﻿@model OrderConfirmationViewModel
 
+@section orderconfirmjs {
+
+	<script src="/scripts/log4javascript.js"></script>
+	<script>
+		var logger = log4javascript.getLogger("clientLogger");
+		var ajaxAppender = new log4javascript.AjaxAppender("/ClientLog/Post");
+		ajaxAppender.setLayout(new log4javascript.NullLayout()); // send raw JSON
+		ajaxAppender.addHeader("Content-Type", "application/json");
+
+		logger.addAppender(ajaxAppender);
+
+		function sendJsError(level, message) {
+			// send JSON string directly
+			logger.error(JSON.stringify({
+				Level: level,
+				Message: message
+			}));
+		}
+
+		// Capture uncaught JS errors silently
+		window.onerror = function (message, source, lineno, colno, error) {
+			sendJsError("Error", "Unhandled JS error: " + message +
+				" at " + source + ":" + lineno + ":" + colno +
+				(error && error.stack ? "\nStack: " + error.stack : ""));
+			return false; // suppress browser default alert
+		};
+
+		// Capture unhandled promise rejections silently
+		window.onunhandledrejection = function (event) {
+			sendJsError("Error", "Unhandled Promise rejection: " + event.reason);
+		};
+
+	</script>
+}
+
 @Html.Raw(Model.Body)
 
-@if(Model.ShowGoogleTrackingCode)
+@if (Model.ShowGoogleTrackingCode)
 {
 	@Html.Raw(Model.GoogleTrackingCode);
 }
 
-@if(Model.ShowGeneralTrackingCode)
+@if (Model.ShowGeneralTrackingCode)
 {
 	@Html.Raw(Model.GeneralTrackingCode);
 }
 
-@if(Model.ShowGoogleTrustedStores)
+@if (Model.ShowGoogleTrustedStores)
 {
 	@Html.Action(
 		ActionNames.GoogleTrustedStores,
 		ControllerNames.CheckoutConfirmation,
-		new { orderNumber = Model.OrderNumber } )
-}
-
-@if(Model.AddBuySafeScript)
-{
-	@Html.Action(
-		ActionNames.BuySafeGuarantee, 
-		ControllerNames.CheckoutConfirmation, 
 		new { orderNumber = Model.OrderNumber })
 }
 
-@if(Model.AddPayPalExpressCheckoutScript)
+@if (Model.AddBuySafeScript)
+{
+	@Html.Action(
+		ActionNames.BuySafeGuarantee,
+		ControllerNames.CheckoutConfirmation,
+		new { orderNumber = Model.OrderNumber })
+}
+
+@if (Model.AddPayPalExpressCheckoutScript)
 {
 	<script>
 		(function (d, s, id) {
