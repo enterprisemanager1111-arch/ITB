@@ -726,9 +726,17 @@ namespace AspDotNetStorefront.Controllers
 
 		bool CartRequiresDateOfBirth(Customer customer)
 		{
-			var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
-			int[] restrictedProductIds = AppLogic.AppConfig("hvrx.product.restricted.dob").Split(',').Select(x => int.Parse(x)).ToArray();
-			return cart.CartItems.Select(x => x.ProductID).Intersect(restrictedProductIds).Any();
+			try
+			{
+				var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
+				int[] restrictedProductIds = AppLogic.AppConfig("hvrx.product.restricted.dob").Split(',').Select(x => int.Parse(x)).ToArray();
+				return cart.CartItems.Select(x => x.ProductID).Intersect(restrictedProductIds).Any();
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
+			}
+			return false;
 		}
 
 		bool Over13Required(Customer customer)
