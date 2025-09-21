@@ -9,35 +9,37 @@ namespace AspDotNetStorefront.Controllers
 		[HttpPost]
 		public ActionResult Post()
 		{
-			string json;
-			using(var reader = new System.IO.StreamReader(Request.InputStream))
-			{
-				json = reader.ReadToEnd();
-			}
-
-			if(string.IsNullOrWhiteSpace(json))
-				return new HttpStatusCodeResult(400);
-
-			ClientLogMessage logMessage;
 			try
 			{
-				logMessage = JsonConvert.DeserializeObject<ClientLogMessage>(json);
-			}
-			catch
-			{
-				return new HttpStatusCodeResult(400);
-			}
+				string json;
+				using(var reader = new System.IO.StreamReader(Request.InputStream))
+				{
+					json = reader.ReadToEnd();
+				}
 
-			if(logMessage == null || string.IsNullOrWhiteSpace(logMessage.Message))
-				return new HttpStatusCodeResult(400);
+				if(string.IsNullOrWhiteSpace(json))
+					return new HttpStatusCodeResult(400);
 
-			// Insert into DB...
-			using(var conn = new System.Data.SqlClient.SqlConnection(AspDotNetStorefrontCore.DB.GetDBConn()))
-			using(var cmd = new System.Data.SqlClient.SqlCommand())
-			{
-				cmd.Connection = conn;
+				ClientLogMessage logMessage;
+				try
+				{
+					logMessage = JsonConvert.DeserializeObject<ClientLogMessage>(json);
+				}
+				catch
+				{
+					return new HttpStatusCodeResult(400);
+				}
 
-				cmd.CommandText = @"
+				if(logMessage == null || string.IsNullOrWhiteSpace(logMessage.Message))
+					return new HttpStatusCodeResult(400);
+
+				// Insert into DB...
+				using(var conn = new System.Data.SqlClient.SqlConnection(AspDotNetStorefrontCore.DB.GetDBConn()))
+				using(var cmd = new System.Data.SqlClient.SqlCommand())
+				{
+					cmd.Connection = conn;
+
+					cmd.CommandText = @"
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'ClientJsLog' AND type = 'U')
 BEGIN
     CREATE TABLE dbo.ClientJsLog
@@ -51,21 +53,26 @@ BEGIN
         CreatedAt DATETIME NOT NULL DEFAULT GETDATE()
     )
 END";
-				conn.Open();
-				cmd.ExecuteNonQuery();
+					conn.Open();
+					cmd.ExecuteNonQuery();
 
-				cmd.CommandText = @"
+					cmd.CommandText = @"
 INSERT INTO dbo.ClientJsLog (LogLevel, Message, Url, UserAgent, ClientIP)
 VALUES (@Level, @Message, @Url, @UserAgent, @ClientIP)";
 
-				cmd.Parameters.Clear();
-				cmd.Parameters.AddWithValue("@Level", logMessage.Level ?? "Info");
-				cmd.Parameters.AddWithValue("@Message", logMessage.Message);
-				cmd.Parameters.AddWithValue("@Url", Request.RawUrl ?? string.Empty);
-				cmd.Parameters.AddWithValue("@UserAgent", Request.UserAgent ?? string.Empty);
-				cmd.Parameters.AddWithValue("@ClientIP", Request.UserHostAddress ?? string.Empty);
+					cmd.Parameters.Clear();
+					cmd.Parameters.AddWithValue("@Level", logMessage.Level ?? "Info");
+					cmd.Parameters.AddWithValue("@Message", logMessage.Message);
+					cmd.Parameters.AddWithValue("@Url", Request.RawUrl ?? string.Empty);
+					cmd.Parameters.AddWithValue("@UserAgent", Request.UserAgent ?? string.Empty);
+					cmd.Parameters.AddWithValue("@ClientIP", Request.UserHostAddress ?? string.Empty);
 
-				cmd.ExecuteNonQuery();
+					cmd.ExecuteNonQuery();
+				}
+			}
+			catch(Exception ex)
+			{
+				AspDotNetStorefrontCore.SysLog.LogException(ex, AspDotNetStorefrontCore.MessageTypeEnum.GeneralException, AspDotNetStorefrontCore.MessageSeverityEnum.Message);
 			}
 
 			return new HttpStatusCodeResult(200);
