@@ -93,6 +93,7 @@ from #PageConstrainedRows
 -- Return the restults from the temp table
 select *
 from #PageConstrainedRows
+order by [Paging.RowIndex]
 
 -- Clean up
 if object_id('tempdb..#NumberedRows') is not null	
