@@ -60,8 +60,9 @@
 
 <script async>(function (w, d, t, r, u) { var f, n, i; w[u] = w[u] || [], f = function () { var o = { ti: "25016218" }; o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad") }, n = d.createElement(t), n.src = r, n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && s !== "loaded" && s !== "complete" || (f(), n.onload = n.onreadystatechange = null) }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i) })(window, document, "script", "//bat.bing.com/bat.js", "uetq");</script>
 
-<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
-<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>
+<!--<script src="//d2wy8f7a9ursnm.cloudfront.net/v5/bugsnag.min.js"></script>
+<script>window.bugsnagClient = bugsnag('7d7f4a739e60d6f1a352c22549cc7003')</script>-->
+
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
 @Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
 
