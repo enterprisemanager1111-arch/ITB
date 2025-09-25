@@ -51,7 +51,7 @@ namespace AspDotNetStorefrontCore
         public string EpochTime { get; set; }
         public string ToFaxNumber { get; set; }
         public int Pages { get; set; }
-        public int Duration { get; set; }
+        public int? Duration { get; set; }
         public string RemoteID { get; set; }
         public string ErrorCode { get; set; }
         public string AccountCode { get; set; }
