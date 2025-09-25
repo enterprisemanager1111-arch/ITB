@@ -51,7 +51,7 @@ namespace AspDotNetStorefrontCore
         public string EpochTime { get; set; }
         public string ToFaxNumber { get; set; }
         public int Pages { get; set; }
-        public int Duration { get; set; }
+        public int? Duration { get; set; }
         public string RemoteID { get; set; }
         public string ErrorCode { get; set; }
         public string AccountCode { get; set; }
@@ -2613,10 +2613,16 @@ namespace AspDotNetStorefrontCore
                             SendMail(subject: SubjectReceipt, body: ord.Receipt(activeCustomer, true) + AppConfig("MailFooter"), useHtml: true, fromAddress: AppConfig("ReceiptEMailFrom"), fromName: AppConfig("ReceiptEMailFromName"), toAddress: ord.BillingAddress.m_EMail, toName: ord.BillingAddress.m_EMail, bccAddresses: String.Empty, replyToAddress: AppConfig("ReceiptEMailFrom"));
                             DB.ExecuteSQL("update Orders set ReceiptEMailSentOn=getdate() where OrderNumber=" + ord.OrderNumber.ToString());
                         }
-                        catch { }
+                        catch(Exception ex)
+						{
+							SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+						}
                     }
                 }
-                catch { }
+                catch(Exception ex2)
+				{
+					SysLog.LogException(ex2, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+				}
             }
             bool DelayTheDropShipNotification = AppConfigBool("DelayedDropShipNotifications");
             if (!DelayTheDropShipNotification && (AppConfigBool("MaxMind.Enabled") && ord.MaxMindFraudScore >= AppConfigNativeDecimal("MaxMind.DelayDropShipThreshold")))

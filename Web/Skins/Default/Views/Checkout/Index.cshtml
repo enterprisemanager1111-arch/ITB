@@ -471,6 +471,7 @@ $(".place-order-button").click(function() {
             id: 'OrderNotesInForm',
             name: 'OrderNotes'
         }).appendTo("#orderForm");
+        showLoading("Placing Order...");
     });
 
     $("#OrderNotes").change(function() {

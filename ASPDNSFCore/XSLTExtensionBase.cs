@@ -2603,7 +2603,14 @@ namespace AspDotNetStorefrontCore
             return HttpContext.Current.Server.HtmlEncode(HtmlContent);
         }
 
-        public virtual string ShowUpsellProducts(String sProductID)
+		public virtual string JavaScriptStringEncode(string sHtmlContent)
+		{
+			InputValidator IV = new InputValidator("Decode");
+			String HtmlContent = IV.ValidateString("HtmlContent", sHtmlContent);
+			return HttpUtility.JavaScriptStringEncode(sHtmlContent);
+		}
+
+		public virtual string ShowUpsellProducts(String sProductID)
         {
             InputValidator IV = new InputValidator("ShowUpsellProducts");
             int ProductID = IV.ValidateInt("ProductID", sProductID);

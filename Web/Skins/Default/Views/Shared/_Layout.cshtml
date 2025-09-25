@@ -1,8 +1,10 @@
 ﻿<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    @Html.Partial("_Head")
-     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
+	@Html.Raw(System.IO.File.ReadAllText(Server.MapPath("~/Views/Shared/_NewRelicSnippet.html")))
+	@RenderSection("orderconfirmjs", false)
+	@Html.Partial("_Head")
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
 </head>
 <body>
 

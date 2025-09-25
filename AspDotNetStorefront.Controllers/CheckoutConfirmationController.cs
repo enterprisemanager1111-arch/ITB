@@ -45,232 +45,238 @@ namespace AspDotNetStorefront.Controllers
         [PageTypeFilter(PageTypes.OrderConfirmation)]
         public ActionResult Confirmation(int orderNumber)
         {
-            var customer = HttpContext.GetCustomer();
-            var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
-            var order = new Order(orderNumber, customer.LocaleSetting);
+			try
+			{
+				var customer = HttpContext.GetCustomer();
+				var checkoutContext = PersistedCheckoutContextProvider.LoadCheckoutContext(customer);
+				var order = new Order(orderNumber, customer.LocaleSetting);
 
-            //Missing info
-            if (customer.CustomerID == 0 || orderNumber == 0)
-            {
-                NoticeProvider.PushNotice(AppLogic.GetString("orderconfirmation.Invalid"), NoticeType.Failure);
-                return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
-            }
-
-            //No such order
-            if (order.IsEmpty)
-            {
-                NoticeProvider.PushNotice(AppLogic.GetString("orderconfirmation.aspx.19"), NoticeType.Failure);
-                return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
-            }
-
-            //Wrong customer
-            if (customer.CustomerID != order.CustomerID)
-            {
-                return RedirectToAction(ActionNames.Detail, ControllerNames.Topic, new { @name = "ordernotfound" });
-            }
-
-            if (customer.ThisCustomerSession["3DSecure.LookupResult"].Length > 0)
-            {
-                var sqlParams = new SqlParameter[]
-                {
-                    new SqlParameter("@LookupResult", customer.ThisCustomerSession["3DSecure.LookupResult"]),
-                    new SqlParameter("@OrderNumber", orderNumber)
-                };
-
-                DB.ExecuteSQL("UPDATE Orders SET CardinalLookupResult = @LookupResult WHERE OrderNumber = @OrderNumber", sqlParams);
-            }
-
-            //Order cleanup
-            if (!order.AlreadyConfirmed)
-            {
-                ViewBag.OrderAlreadyConfirmed = false; // Adding a variable to the viewbag so that xmlpackages can tell the order has not yet been confirmed
-                var paymentMethod = AppLogic.CleanPaymentMethod(order.PaymentMethod);
-
-                DB.ExecuteSQL("update Customer set OrderOptions=NULL, OrderNotes=NULL, FinalizationData=NULL where CustomerID=" + customer.CustomerID.ToString());
-
-                //New order notification
-                AppLogic.SendOrderEMail(customer, orderNumber, false, paymentMethod, true);
-
-                //MC 5/1/2017: send RX fax authorizations if they exist
-
-                List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(orderNumber.ToString());
-
-                if (prescriptionToFaxList.Count == 0)
-                {
-                    using (var db = new EntityDataContext())
-                    {
-                        foreach (var item in order.CartItems)
-                        {
-                            if (Prescription.PrescriptionRequired(item.VariantID))
-                            {
-                                //ItemPetVet ipv = db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID).First();
-                                foreach (ItemPetVet ipv in db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID))
-                                {
-                                    if (ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == "I have refills on file")
-                                    {
-                                        Pet pet = db.Pets.Where(x => x.Id == ipv.PetID).First();
-                                        Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
-                                        string Name = item.ProductName + " - " + item.VariantName;
-                                        string ShippingAddress = order.ShippingAddress.m_Address1 + " " + order.ShippingAddress.m_City + " " + order.ShippingAddress.m_State + " " + order.ShippingAddress.m_Zip;
-
-                                        if (!string.IsNullOrEmpty(vet.Fax))
-                                        {
-                                            string confirmationId = SendRXRequestToVet(orderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
-
-                                            if (confirmationId != string.Empty)
-                                                DB.ExecuteSQL("UPDATE Orders_ShoppingCart SET IsGift = " + confirmationId + " WHERE ShoppingCartRecId = " + item.ShoppingCartRecordID);
-                                        }
-                                        try
-                                        {
-                                            PrescriptionToFax.Insert(orderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
-                                            if (ipv.ContactType == "I have refills on file")
-                                            {
-                                                DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + orderNumber);
-                                            }
-                                            //PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
-                                        }
-                                        catch (Exception firstEx)
-                                        {
-                                            //Trying to log random prescription to fax errors
-                                            try
-                                            {
-                                                new ErrorMessage($"OrderNumber: {orderNumber.ToString()} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
-                                            }
-                                            catch
-                                            {
-
-                                            }
-                                        }
-
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                //Low inventory notification
-                if (AppLogic.AppConfigBool("SendLowStockWarnings") && order.TransactionIsCaptured()) //If delayed capture, we'll check this when the order is captured
-                {
-                    List<int> purchasedVariants = new List<int>();
-                    foreach (CartItem ci in order.CartItems)
-                    {
-                        purchasedVariants.Add(ci.VariantID);
-                    }
-
-                    AppLogic.LowInventoryWarning(purchasedVariants);
-                }
-
-                //Handle impersonation
-                var impersonationValue = customer.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
-				ViewBag.ImpersonationAdminId = impersonationValue;//for datalayer
-                if (!string.IsNullOrEmpty(impersonationValue))
-                {
-                    int impersonatorId = 0;
-
-                    if (int.TryParse(impersonationValue, out impersonatorId))
-                    {
-                        var impersonator = new Customer(impersonatorId);
-                        var impersonationSql = "UPDATE Orders SET Notes = Notes + @ImpersonationNote WHERE OrderNumber = @OrderNumber";
-                        var impersonationSqlParams = new SqlParameter[]
-                        {
-                            new SqlParameter("@OrderNumber", orderNumber),
-                            new SqlParameter("@ImpersonationNote", string.Format(AppLogic.GetString("admin.order.ImpersonationNote"), impersonator.EMail))
-                        };
-
-                        DB.ExecuteSQL(impersonationSql, impersonationSqlParams);
-                        customer.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
-                    }
-
-                }
-
-                //Braintree cleanup
-                if (order.PaymentGateway == Gateway.ro_GWBRAINTREE)
-                {
-                    //Clear out some session values we don't need anymore
-                    customer.ThisCustomerSession.ClearVal(AppLogic.Braintree3dSecureKey);
-                    customer.ThisCustomerSession.ClearVal(AppLogic.BraintreeNonceKey);
-                    customer.ThisCustomerSession.ClearVal(AppLogic.BraintreePaymentMethod);
-                }
-
-				//AcceptJs cleanup
-				if(order.PaymentGateway == Gateway.ro_GWACCEPTJS)
+				//Missing info
+				if(customer.CustomerID == 0 || orderNumber == 0)
 				{
-					string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
-					if(!string.IsNullOrWhiteSpace(paymentProfileId))
-					{
-						Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
-					}
-					customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
+					NoticeProvider.PushNotice(AppLogic.GetString("orderconfirmation.Invalid"), NoticeType.Failure);
+					return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
 				}
 
-				//Compunix - TaxJar Integration
-                if (AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled")
-                    && order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
-                {
-                    TaxJar taxJar = new TaxJar();
-                    taxJar.CreateTaxJarOrder(order);
-                }
-                //Compunix - TaxJar Integration				//Make sure we don't do this again
-                DB.ExecuteSQL("UPDATE Orders SET AlreadyConfirmed = 1 WHERE OrderNumber = @OrderNumber", new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+				//No such order
+				if(order.IsEmpty)
+				{
+					NoticeProvider.PushNotice(AppLogic.GetString("orderconfirmation.aspx.19"), NoticeType.Failure);
+					return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
+				}
 
-                SendDataToAwinServer(order);
-            }
+				//Wrong customer
+				if(customer.CustomerID != order.CustomerID)
+				{
+					return RedirectToAction(ActionNames.Detail, ControllerNames.Topic, new { @name = "ordernotfound" });
+				}
 
-            //Build the return model
-            var body = string.Empty;
-            var googleTrackingCode = new Topic("GoogleTrackingCode").Contents;
-            var generalTrackingCode = new Topic("ConfirmationTracking").Contents;
-            var showGeneralTrackingCode = !string.IsNullOrEmpty(generalTrackingCode)
-                && !order.AlreadyConfirmed;
-            var showGoogleTrackingCode = AppLogic.AppConfigBool("IncludeGoogleTrackingCode")
-                && !order.AlreadyConfirmed;
-            var showGoogleTrustedStores = AppLogic.AppConfigBool("GoogleTrustedStoreEnabled")
-                && !string.IsNullOrEmpty(AppLogic.AppConfig("GoogleTrustedStoreID"))
-                && !order.AlreadyConfirmed;
+				if(customer.ThisCustomerSession["3DSecure.LookupResult"].Length > 0)
+				{
+					var sqlParams = new SqlParameter[]
+					{
+					new SqlParameter("@LookupResult", customer.ThisCustomerSession["3DSecure.LookupResult"]),
+					new SqlParameter("@OrderNumber", orderNumber)
+					};
 
-            var xmlPackage = AppLogic.AppConfig("XmlPackage.OrderConfirmationPage");
+					DB.ExecuteSQL("UPDATE Orders SET CardinalLookupResult = @LookupResult WHERE OrderNumber = @OrderNumber", sqlParams);
+				}
 
-            if (string.IsNullOrEmpty(xmlPackage))
-                xmlPackage = "page.orderconfirmation.xml.config";
+				//Order cleanup
+				if(!order.AlreadyConfirmed)
+				{
+					ViewBag.OrderAlreadyConfirmed = false; // Adding a variable to the viewbag so that xmlpackages can tell the order has not yet been confirmed
+					var paymentMethod = AppLogic.CleanPaymentMethod(order.PaymentMethod);
 
-            body = AppLogic.RunXmlPackage(xmlPackage, new Parser(), customer, customer.SkinID, String.Empty, "OrderNumber=" + orderNumber.ToString(), true, true);
+					DB.ExecuteSQL("update Customer set OrderOptions=NULL, OrderNotes=NULL, FinalizationData=NULL where CustomerID=" + customer.CustomerID.ToString());
 
-            if (showGoogleTrackingCode)
-            {
-                if (!string.IsNullOrEmpty(googleTrackingCode))
-                    googleTrackingCode = googleTrackingCode
-                        .Replace("(!ORDERTOTAL!)", Localization.CurrencyStringForGatewayWithoutExchangeRate(order.Total()))
-                        .Replace("(!ORDERNUMBER!)", orderNumber.ToString())
-                        .Replace("(!CUSTOMERID!)", customer.CustomerID.ToString());
-            }
+					//New order notification
+					AppLogic.SendOrderEMail(customer, orderNumber, false, paymentMethod, true);
 
-            if (showGeneralTrackingCode)
-                generalTrackingCode = generalTrackingCode
-                    .Replace("(!ORDERTOTAL!)", Localization.CurrencyStringForGatewayWithoutExchangeRate(order.Total()))
-                    .Replace("(!ORDERNUMBER!)", orderNumber.ToString())
-                    .Replace("(!CUSTOMERID!)", customer.CustomerID.ToString());
+					//MC 5/1/2017: send RX fax authorizations if they exist
+					List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(orderNumber.ToString());
+					if(prescriptionToFaxList.Count == 0)
+					{
+						using(var db = new EntityDataContext())
+						{
+							foreach(var item in order.CartItems)
+							{
+								if(Prescription.PrescriptionRequired(item.VariantID))
+								{
+									//ItemPetVet ipv = db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID).First();
+									foreach(ItemPetVet ipv in db.ItemPetVets.Where(x => x.ShoppingCartID == item.ShoppingCartRecordID))
+									{
+										if(ipv.ContactType == "I want Heartland to contact my vet" || ipv.ContactType == "I have refills on file")
+										{
+											Pet pet = db.Pets.Where(x => x.Id == ipv.PetID).First();
+											Vet vet = db.Vets.Where(x => x.Id == ipv.VetID).First();
+											string Name = item.ProductName + " - " + item.VariantName;
+											string ShippingAddress = order.ShippingAddress.m_Address1 + " " + order.ShippingAddress.m_City + " " + order.ShippingAddress.m_State + " " + order.ShippingAddress.m_Zip;
 
-            var model = new OrderConfirmationViewModel(
-                orderNumber: orderNumber,
-                body: body,
-                googleTrackingCode: googleTrackingCode,
-                generalTrackingCode: generalTrackingCode,
-                showGoogleTrackingCode: showGoogleTrackingCode,
-                showGeneralTrackingCode: showGeneralTrackingCode,
-                showGoogleTrustedStores: showGoogleTrustedStores,
-                addPayPalExpressCheckoutScript: order.PaymentMethod == AppLogic.ro_PMPayPalExpress
-                    && !order.AlreadyConfirmed,
-                addBuySafeScript: AppLogic.GlobalConfigBool("BuySafe.Enabled")
-                    && !string.IsNullOrEmpty(AppLogic.GlobalConfig("BuySafe.Hash"))
-                    && !order.AlreadyConfirmed);
+											if(!string.IsNullOrEmpty(vet.Fax))
+											{
+												string confirmationId = SendRXRequestToVet(orderNumber.ToString(), vet.Phone, vet.Fax, vet.VeterinarianName, customer.FullName(), Name, item.Quantity.ToString(), pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString(), ipv.ContactType);
 
-            //Get rid of old data - do this at the very end so we have all the info we need for order processing and building the model above
-            ClearSensitiveOrderData(customer);
+												if(confirmationId != string.Empty)
+													DB.ExecuteSQL("UPDATE Orders_ShoppingCart SET IsGift = " + confirmationId + " WHERE ShoppingCartRecId = " + item.ShoppingCartRecordID);
+											}
+											try
+											{
+												PrescriptionToFax.Insert(orderNumber.ToString(), vet.Id, vet.Phone, vet.Fax, vet.VeterinarianName, customer.CustomerID, customer.FullName(), Name, item.Quantity.ToString(), pet.Id, pet.PetName, pet.Species, pet.Medications, pet.Conditions, pet.Allergies, ShippingAddress, String.Format("{0:MM/dd/yyyy}", order.OrderDate), String.Format("{0:MM/dd/yyyy}", pet.DOB), pet.Weight.ToString());
+												if(ipv.ContactType == "I have refills on file")
+												{
+													DB.ExecuteSQL("update PrescriptionToFax set StopFax = 1 where PrescriptionToFax.OrderNumber = " + orderNumber);
+												}
+												//PrescriptionToFax.ToggleSendFaxes(prescriptionToFaxId, enableFaxes: false);
+											}
+											catch(Exception firstEx)
+											{
+												//Trying to log random prescription to fax errors
+												try
+												{
+													new ErrorMessage($"OrderNumber: {orderNumber.ToString()} + Error: {firstEx?.Message ?? ""} + InnerException: {firstEx.InnerException?.Message ?? ""} + StackTrace: + {firstEx.StackTrace ?? ""}");
+												}
+												catch
+												{
 
-            if (!customer.IsRegistered || AppLogic.AppConfigBool("ForceSignoutOnOrderCompletion"))
-                ClearCustomerSession(customer);
+												}
+											}
 
-            return View(model);
+										}
+									}
+								}
+							}
+						}
+					}
+
+					//Low inventory notification
+					if(AppLogic.AppConfigBool("SendLowStockWarnings") && order.TransactionIsCaptured()) //If delayed capture, we'll check this when the order is captured
+					{
+						List<int> purchasedVariants = new List<int>();
+						foreach(CartItem ci in order.CartItems)
+						{
+							purchasedVariants.Add(ci.VariantID);
+						}
+						AppLogic.LowInventoryWarning(purchasedVariants);
+					}
+
+					//Handle impersonation
+					var impersonationValue = customer.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
+					ViewBag.ImpersonationAdminId = impersonationValue;//for datalayer
+					if(!string.IsNullOrEmpty(impersonationValue))
+					{
+						int impersonatorId = 0;
+
+						if(int.TryParse(impersonationValue, out impersonatorId))
+						{
+							var impersonator = new Customer(impersonatorId);
+							var impersonationSql = "UPDATE Orders SET Notes = Notes + @ImpersonationNote WHERE OrderNumber = @OrderNumber";
+							var impersonationSqlParams = new SqlParameter[]
+							{
+							new SqlParameter("@OrderNumber", orderNumber),
+							new SqlParameter("@ImpersonationNote", string.Format(AppLogic.GetString("admin.order.ImpersonationNote"), impersonator.EMail))
+							};
+
+							DB.ExecuteSQL(impersonationSql, impersonationSqlParams);
+							customer.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
+						}
+					}
+
+					//Braintree cleanup
+					if(order.PaymentGateway == Gateway.ro_GWBRAINTREE)
+					{
+						//Clear out some session values we don't need anymore
+						customer.ThisCustomerSession.ClearVal(AppLogic.Braintree3dSecureKey);
+						customer.ThisCustomerSession.ClearVal(AppLogic.BraintreeNonceKey);
+						customer.ThisCustomerSession.ClearVal(AppLogic.BraintreePaymentMethod);
+					}
+
+					//AcceptJs cleanup
+					if(order.PaymentGateway == Gateway.ro_GWACCEPTJS)
+					{
+						string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
+						if(!string.IsNullOrWhiteSpace(paymentProfileId))
+						{
+							Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
+						}
+						customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
+					}
+
+					//Compunix - TaxJar Integration
+					if(AppLogic.AppConfigBool("Compunix.TaxJar.Orders.Enabled")
+						&& order.EMail.EqualsIgnoreCase(AppLogic.AppConfig("Compunix.TaxJar.TestMode.Email")))
+					{
+						TaxJar taxJar = new TaxJar();
+						taxJar.CreateTaxJarOrder(order);
+					}
+					//Compunix - TaxJar Integration				//Make sure we don't do this again
+
+					DB.ExecuteSQL("UPDATE Orders SET AlreadyConfirmed = 1 WHERE OrderNumber = @OrderNumber", new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+
+					SendDataToAwinServer(order);
+				}
+
+				//Build the return model
+				var body = string.Empty;
+				var googleTrackingCode = new Topic("GoogleTrackingCode").Contents;
+				var generalTrackingCode = new Topic("ConfirmationTracking").Contents;
+				var showGeneralTrackingCode = !string.IsNullOrEmpty(generalTrackingCode)
+					&& !order.AlreadyConfirmed;
+				var showGoogleTrackingCode = AppLogic.AppConfigBool("IncludeGoogleTrackingCode")
+					&& !order.AlreadyConfirmed;
+				var showGoogleTrustedStores = AppLogic.AppConfigBool("GoogleTrustedStoreEnabled")
+					&& !string.IsNullOrEmpty(AppLogic.AppConfig("GoogleTrustedStoreID"))
+					&& !order.AlreadyConfirmed;
+
+				var xmlPackage = AppLogic.AppConfig("XmlPackage.OrderConfirmationPage");
+
+				if(string.IsNullOrEmpty(xmlPackage))
+					xmlPackage = "page.orderconfirmation.xml.config";
+
+				body = AppLogic.RunXmlPackage(xmlPackage, new Parser(), customer, customer.SkinID, String.Empty, "OrderNumber=" + orderNumber.ToString(), true, true);
+
+				if(showGoogleTrackingCode)
+				{
+					if(!string.IsNullOrEmpty(googleTrackingCode))
+						googleTrackingCode = googleTrackingCode
+							.Replace("(!ORDERTOTAL!)", Localization.CurrencyStringForGatewayWithoutExchangeRate(order.Total()))
+							.Replace("(!ORDERNUMBER!)", orderNumber.ToString())
+							.Replace("(!CUSTOMERID!)", customer.CustomerID.ToString());
+				}
+
+				if(showGeneralTrackingCode)
+					generalTrackingCode = generalTrackingCode
+						.Replace("(!ORDERTOTAL!)", Localization.CurrencyStringForGatewayWithoutExchangeRate(order.Total()))
+						.Replace("(!ORDERNUMBER!)", orderNumber.ToString())
+						.Replace("(!CUSTOMERID!)", customer.CustomerID.ToString());
+
+				var model = new OrderConfirmationViewModel(
+					orderNumber: orderNumber,
+					body: body,
+					googleTrackingCode: googleTrackingCode,
+					generalTrackingCode: generalTrackingCode,
+					showGoogleTrackingCode: showGoogleTrackingCode,
+					showGeneralTrackingCode: showGeneralTrackingCode,
+					showGoogleTrustedStores: showGoogleTrustedStores,
+					addPayPalExpressCheckoutScript: order.PaymentMethod == AppLogic.ro_PMPayPalExpress
+						&& !order.AlreadyConfirmed,
+					addBuySafeScript: AppLogic.GlobalConfigBool("BuySafe.Enabled")
+						&& !string.IsNullOrEmpty(AppLogic.GlobalConfig("BuySafe.Hash"))
+						&& !order.AlreadyConfirmed);
+
+				//Get rid of old data - do this at the very end so we have all the info we need for order processing and building the model above
+				ClearSensitiveOrderData(customer);
+
+				if(!customer.IsRegistered || AppLogic.AppConfigBool("ForceSignoutOnOrderCompletion"))
+					ClearCustomerSession(customer);
+
+				return View(model);
+			}
+			catch(Exception ex)
+			{
+				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+				throw;
+			}
         }
 
 		[HttpPost]
@@ -292,7 +298,7 @@ namespace AspDotNetStorefront.Controllers
 				
 				DB.ExecuteSQL(sql, new SqlParameter[]
 				{
-					new SqlParameter("@data", data),
+					new SqlParameter("@data", HttpUtility.UrlDecode(data)),
 					new SqlParameter("@customerId", customer.CustomerID),
 					new SqlParameter("@orderNumber", orderNumber)
 				});
