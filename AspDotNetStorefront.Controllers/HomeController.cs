@@ -114,46 +114,54 @@ namespace AspDotNetStorefront.Controllers
         {
             if (request == null) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
             if ((request.AccessCode ?? string.Empty) != API_KEY) return Json(new AutomatedFaxesResponse { Result = "Invalid Request" });
+			var response = new AutomatedFaxesResponse { FaxNumbersSent = new List<string>() };
 
-            var response = new AutomatedFaxesResponse { FaxNumbersSent = new List<string>() };
-            var prescriptionsToFax = PrescriptionToFaxHistory.GetPrescriptionToFaxHistoryForUpdates();
-            if (prescriptionsToFax != null && prescriptionsToFax.Any())
-            {
-                var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
-                if (sFaxResponse != null && sFaxResponse.IsSuccess)
-                {
-                    foreach (var p in prescriptionsToFax)
-                    {
-                        try
-                        {
-                            var faxResponse = sFaxResponse.Result.FirstOrDefault(f => 
-                                !string.IsNullOrWhiteSpace(f.SendFaxQueueId()) &&
-                                f.SendFaxQueueId().Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
+			try
+			{				
+				var prescriptionsToFax = PrescriptionToFaxHistory.GetPrescriptionToFaxHistoryForUpdates();
+				if(prescriptionsToFax != null && prescriptionsToFax.Any())
+				{
+					var sFaxResponse = await AppLogic.GetUpdatedFaxInformation();
+					if(sFaxResponse != null && sFaxResponse.IsSuccess)
+					{
+						foreach(var p in prescriptionsToFax)
+						{
+							try
+							{
+								var faxResponse = sFaxResponse.Result.FirstOrDefault(f =>
+									!string.IsNullOrWhiteSpace(f.SendFaxQueueId()) &&
+									f.SendFaxQueueId().Equals(p.SendFaxQueueId, StringComparison.OrdinalIgnoreCase));
 
-                            if (faxResponse != null)
-                            {
-                                response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
-                                string note = "OK";
-                                if (!string.IsNullOrWhiteSpace(faxResponse.ErrorCode))
-                                {
-                                    note = $"[ErrorCode:{faxResponse.ErrorCode}]-[SentStatus:{faxResponse.SentStatus}]";
-                                }
-                                else if (!faxResponse.SentStatus.EqualsIgnoreCase("Sent"))
-                                {
-                                    note = $"[SentStatus:{faxResponse.SentStatus}]";
-                                }
-                                PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), note);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            response.Result = ex.Message;
-                            break;
-                        }
-                    }
-                }
-
-            }
+								if(faxResponse != null)
+								{
+									response.FaxNumbersSent.Add(faxResponse.ToFaxNumber);
+									string note = "OK";
+									if(!string.IsNullOrWhiteSpace(faxResponse.ErrorCode))
+									{
+										note = $"[ErrorCode:{faxResponse.ErrorCode}]-[SentStatus:{faxResponse.SentStatus}]";
+									}
+									else if(!faxResponse.SentStatus.EqualsIgnoreCase("Sent"))
+									{
+										note = $"[SentStatus:{faxResponse.SentStatus}]";
+									}
+									PrescriptionToFaxHistory.UpdateFaxHistory(faxResponse.SendFaxQueueId(), note);
+								}
+							}
+							catch(Exception ex)
+							{
+								SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+								response.Result = ex.Message;
+								break;
+							}
+						}
+					}
+				}
+			}
+			catch(Exception ex2)
+			{
+				SysLog.LogException(ex2, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+				response = new AutomatedFaxesResponse { Result = "Invalid Request" };
+			}
 
             return Json(response);
         }
