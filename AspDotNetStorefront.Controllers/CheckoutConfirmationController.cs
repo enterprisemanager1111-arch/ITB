@@ -298,7 +298,7 @@ namespace AspDotNetStorefront.Controllers
 				
 				DB.ExecuteSQL(sql, new SqlParameter[]
 				{
-					new SqlParameter("@data", data),
+					new SqlParameter("@data", HttpUtility.UrlDecode(data)),
 					new SqlParameter("@customerId", customer.CustomerID),
 					new SqlParameter("@orderNumber", orderNumber)
 				});
