@@ -164,5 +164,10 @@ namespace AspDotNetStorefront.Payment.Wallet
 		{
 			throw new NotImplementedException();
 		}
+
+		public string CreatePaymentProfileFromRawData(Customer customer, Address billingAddress, string cardNumber, string cvv, DateTime expirationDate)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

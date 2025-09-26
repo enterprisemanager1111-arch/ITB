@@ -5,7 +5,9 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
@@ -310,6 +312,97 @@ namespace AspDotNetStorefront.Controllers
 
 			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+		}
+
+		[HttpGet]
+		public ActionResult rConvert(int convertOrderNum)
+		{
+			var customer = HttpContext.GetCustomer();
+			if(!customer.IsAdminSuperUser)
+			{
+				return RedirectToAction(ActionNames.Index, ControllerNames.Home);
+			}
+
+			StringBuilder sb = new StringBuilder();
+			sb.AppendLine("<div>Begin Conversion</div>");
+			try
+			{
+
+				/*
+				const string sql = @"";
+				List<int> customerList = new List<int>();
+				using(var connection = DB.dbConn())
+				{
+					connection.Open();
+					using(var reader = DB.GetRS(sql, connection))
+					{
+						while(reader.Read())
+						{
+							customerList.Add(DB.RSFieldInt(reader, "CustomerId"));
+						}
+					}
+				}*/
+
+				Order o = new Order(convertOrderNum);
+				List<int> customerList = new List<int>();
+				customerList.Add(o.CustomerID);
+				foreach(var cId in customerList)
+				{
+					var orderCustomer = new Customer(cId);
+					if(null == orderCustomer || !orderCustomer.IsRegistered || orderCustomer.CustomerID <= 0)
+					{
+						sb.AppendLine($"<div>bad customer: {cId} </div>");
+						continue;
+					}
+
+					if(WalletProvider.GetProfileId(orderCustomer) > 0)
+					{
+						sb.AppendLine($"<div>has profile: {cId}</div>");
+						continue;
+					}
+
+					Address billingAddress = new Address();
+					billingAddress.LoadFromDB(orderCustomer.PrimaryBillingAddressID);
+					if(billingAddress.AddressID <= 0)
+					{
+						sb.AppendLine($"<div>Billing Address Not Found: {orderCustomer.EMail}</div>");
+						continue;
+					}
+
+					if(null == orderCustomer || orderCustomer.CustomerID <= 0)
+					{
+						sb.AppendLine($"<div>Customer Does Not Exist: {orderCustomer.EMail}</div>");
+					}
+
+					if(null == orderCustomer.PrimaryBillingAddress)
+					{
+						sb.AppendLine($"<div>Customer Primary Billing Empty: CustomerID: {orderCustomer.CustomerID}</div>");
+					}
+
+					string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
+
+					//create payment profile
+					string paymentProfileId = WalletProvider.CreatePaymentProfileFromRawData(
+						customer: orderCustomer,
+						billingAddress: orderCustomer.PrimaryBillingAddress,
+						cardNumber: orderCustomer.PrimaryBillingAddress.CardNumber,
+						cvv: orderCustomer.PrimaryBillingAddress.ExtensionData,
+						expirationDate: Convert.ToDateTime(expDate)
+					);
+
+					Order.UpdatePaymentProfileId(o.OrderNumber, paymentProfileId);
+					sb.AppendLine($"<div>Profile Response: {paymentProfileId}</div>");
+				}				
+			}
+			catch(Exception ex)
+			{
+				sb.AppendLine($"<div>Error: {ex.Message}</div>");
+				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);				
+			}
+
+			sb.AppendLine("<div>End Conversion</div>");
+			return Content(sb.ToString());
+
 		}
 
 		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string last4, string expirationDate)

@@ -97,6 +97,42 @@ namespace AspDotNetStorefront.Payment.Wallet
 			return paymentProfile.PaymentProfileId;
 		}
 
+		public string CreatePaymentProfileFromRawData(Customer customer, Address billingAddress, string cardNumber, string cvv, DateTime expirationDate)
+		{
+			var profileId = GetProfileId(customer);
+			if(profileId == 0)
+				profileId = CreateProfile(customer);
+
+			var profileManager = new AcceptJsProfileManager(
+				customerId: customer.CustomerID,
+				email: customer.EMail,
+				profileId: profileId.ToString());
+
+			var paymentProfile = profileManager.CreatePaymentProfileFromRawCard(
+				billingAddress: billingAddress,
+				cardNumber: cardNumber,
+				cvv: cvv,
+				expDate:expirationDate.ToString("yyyy-MM")
+			);
+
+			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
+				throw new WalletException(paymentProfile.ErrorMessage);
+
+			//cardType is the first 6 digits of bin which is enough to get type
+			string cardTypeDetected = ProcessTools.DetectCreditCardType(cardNumber) ?? string.Empty;
+
+			DataUtility.SavePaymentProfile(
+				customerid: customer.CustomerID,
+				addressId: billingAddress.AddressID,
+				paymentProfileId: paymentProfile.PaymentProfileIdLong,
+				expirationMonth: expirationDate.Month.ToString(),
+				expirationYear: expirationDate.Year.ToString(),
+				cardType: cardTypeDetected,
+				last4: cardNumber.Substring(cardNumber.Length - 4, 4));
+
+			return paymentProfile.PaymentProfileId;
+		}
+
 		public void CreatePaymentProfile(Customer customer, Address billingAddress, string cardType, string number, string cvv, DateTime expirationDate)
 		{
 			throw new NotImplementedException();
