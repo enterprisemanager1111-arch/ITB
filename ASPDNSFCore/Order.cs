@@ -267,7 +267,6 @@ namespace AspDotNetStorefrontCore
 
 		/// <summary>
 		/// Saves the payment profile to the AuthorizeNetProfileId and CreatedWithProfileId columns.
-		/// Updates the Card details on the order with the details from the payment profile in the wallet
 		/// </summary>
 		/// <param name="orderNumber"></param>
 		/// <param name="paymentProfileId"></param>
@@ -284,22 +283,7 @@ namespace AspDotNetStorefrontCore
 					AND OriginalRecurringOrderNumber = @orderNumber
 				)
 				BEGIN
-					UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId, CreatedWithProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber;
-
-					if exists(select null from CIM_AddressPaymentProfileMap c where c.AuthorizeNetProfileId = @paymentProfileId)
-					begin
-						update Orders
-						set	CardType = z.CardType,
-						Last4 = z.Last4,
-						CardExpirationMonth = z.ExpirationMonth,
-						CardExpirationYear = z.ExpirationYear
-						from (
-							select top 1 x.CardType, x.Last4, x.ExpirationMonth, x.ExpirationYear
-							from CIM_AddressPaymentProfileMap x
-							where x.AuthorizeNetProfileId = @paymentProfileId
-						) z
-						where OrderNumber = @orderNumber
-					end
+					UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId, CreatedWithProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber;					
 				END
 			";
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
