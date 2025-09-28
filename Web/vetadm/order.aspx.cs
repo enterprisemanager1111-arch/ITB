@@ -292,17 +292,13 @@ namespace AspDotNetStorefrontAdmin
 					AppLogic.ro_CCNotStoredString :
 					CurrentOrder.CardExpirationMonth + "/" + CurrentOrder.CardExpirationYear;
 
-
-				if(CurrentOrder.AuthorizeNetProfileId > 0)
+				//show the card info that was saved on the order for the payment profile
+				if(CurrentOrder.CreatedWithProfileId > 0)
 				{
-					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(CurrentOrder.CustomerID, CurrentOrder.AuthorizeNetProfileId);
-					if(null != paymentProfile)
-					{
-						litCCNumber.Text = $"Payment Profile: {paymentProfile.AuthorizeNetProfileId}";
-						litCCLastFour.Text = $"****{(string.IsNullOrWhiteSpace(paymentProfile.Last4) ? FormatStringForDisplay(CurrentOrder.Last4) : paymentProfile.Last4 )}";
-						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth.PadLeft(2, '0')}/{paymentProfile.ExpirationYear}";
-						litCCType.Text = paymentProfile.CardType;
-					}
+					litCCNumber.Text = $"Payment Profile: {CurrentOrder.CreatedWithProfileId}";
+					litCCLastFour.Text = $"****{FormatStringForDisplay(CurrentOrder.Last4)}";
+					litCCExpirationDate.Text = $"{CurrentOrder.CardExpirationMonth.PadLeft(2, '0')}/{CurrentOrder.CardExpirationYear}";
+					litCCType.Text = CurrentOrder.CardType;
 				}
 
 				divCCInfo.Visible = true;
