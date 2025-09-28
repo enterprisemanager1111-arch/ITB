@@ -197,7 +197,7 @@ namespace AspDotNetStorefront.Controllers
 						string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
 						if(!string.IsNullOrWhiteSpace(paymentProfileId))
 						{
-							Order.SetConfirmationPaymentProfile(orderNumber, paymentProfileId);
+							Order.SetConfirmationPaymentProfile(orderNumber, paymentProfileId);							
 						}
 						customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
 					}
