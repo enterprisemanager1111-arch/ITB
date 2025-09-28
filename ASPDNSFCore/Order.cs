@@ -265,21 +265,42 @@ namespace AspDotNetStorefrontCore
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
+		/// <summary>
+		/// Saves the payment profile to the AuthorizeNetProfileId and CreatedWithProfileId columns.
+		/// Updates the Card details on the order with the details from the payment profile in the wallet
+		/// </summary>
+		/// <param name="orderNumber"></param>
+		/// <param name="paymentProfileId"></param>
 		public static void SetConfirmationPaymentProfile(int orderNumber, string paymentProfileId)
 		{
 			const string sql = @"
-			IF EXISTS(
-				SELECT 1
-				FROM ShoppingCart
-				where isnull(IsDelete, 0) = 0
-				AND RecurringSubscriptionID='' 
-				AND CartType = 2 
-				AND RecurringIntervalType != 1 
-				AND OriginalRecurringOrderNumber = @orderNumber
-			)
-			BEGIN
-				UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId, CreatedWithProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber
-			END
+				IF EXISTS(
+					SELECT 1
+					FROM ShoppingCart
+					where isnull(IsDelete, 0) = 0
+					AND RecurringSubscriptionID='' 
+					AND CartType = 2 
+					AND RecurringIntervalType != 1 
+					AND OriginalRecurringOrderNumber = @orderNumber
+				)
+				BEGIN
+					UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId, CreatedWithProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber;
+
+					if exists(select null from CIM_AddressPaymentProfileMap c where c.AuthorizeNetProfileId = @paymentProfileId)
+					begin
+						update Orders
+						set	CardType = z.CardType,
+						Last4 = z.Last4,
+						CardExpirationMonth = z.ExpirationMonth,
+						CardExpirationYear = z.ExpirationYear
+						from (
+							select top 1 x.CardType, x.Last4, x.ExpirationMonth, x.ExpirationYear
+							from CIM_AddressPaymentProfileMap x
+							where x.AuthorizeNetProfileId = @paymentProfileId
+						) z
+						where OrderNumber = @orderNumber
+					end
+				END
 			";
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
