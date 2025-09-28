@@ -528,7 +528,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             if (Status == AppLogic.ro_OK)
             {
 				//remove the profile id on order
-				Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
+				Order.UpdateActivePaymentProfileId(OriginalRecurringOrderNumber, 0);
 
 				// now clean it up in the cart only if it cannot be restarted/reactivated
 				DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));

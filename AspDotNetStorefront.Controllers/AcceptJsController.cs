@@ -196,7 +196,7 @@ namespace AspDotNetStorefront.Controllers
 			}
 			
 			//switch the payment profile id on the order
-			Order.UpdatePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
+			Order.UpdateActivePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
 
 			NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);			
@@ -390,7 +390,7 @@ namespace AspDotNetStorefront.Controllers
 						expirationDate: Convert.ToDateTime(expDate)
 					);
 
-					Order.UpdatePaymentProfileId(o.OrderNumber, paymentProfileId);
+					Order.SetConfirmationPaymentProfile(o.OrderNumber, paymentProfileId);
 					sb.AppendLine($"<div>Profile Response: {paymentProfileId}</div>");
 				}				
 			}
