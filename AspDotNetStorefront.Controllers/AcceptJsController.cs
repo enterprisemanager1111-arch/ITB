@@ -13,7 +13,6 @@ using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
-using AspDotNetStorefront.Models.Converter;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
@@ -26,18 +25,15 @@ namespace AspDotNetStorefront.Controllers
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly IWalletProvider WalletProvider;
 		readonly NoticeProvider NoticeProvider;
-		readonly AddressViewModelConverter AddressViewModelConverter;
 
 		public AcceptJsController(
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider, 
 			IWalletProvider walletProvider,
-			NoticeProvider noticeProvider,
-			AddressViewModelConverter addressViewModelConverter)
+			NoticeProvider noticeProvider)
 		{
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			WalletProvider = walletProvider;
-			NoticeProvider = noticeProvider;
-			AddressViewModelConverter = addressViewModelConverter;
+			NoticeProvider = noticeProvider;			
 		}
 
 		[HttpPost]
