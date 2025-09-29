@@ -115,7 +115,7 @@ namespace AspDotNetStorefront.Payment.Wallet
 				expDate:expirationDate.ToString("yyyy-MM")
 			);
 
-			if(!string.IsNullOrEmpty(paymentProfile.ErrorCode))
+			if(!paymentProfile.Success || !string.IsNullOrEmpty(paymentProfile.ErrorCode))
 				throw new WalletException(paymentProfile.ErrorMessage);
 
 			//cardType is the first 6 digits of bin which is enough to get type
