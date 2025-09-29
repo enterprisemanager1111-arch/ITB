@@ -313,6 +313,9 @@ namespace AspDotNetStorefront.Controllers
 		[HttpGet]
 		public ActionResult rConvert(int convertOrderNum)
 		{
+			//need to find recurring orders where customer does not have a profile or paymentprofile neither one
+
+
 			var customer = HttpContext.GetCustomer();
 			if(!customer.IsAdminSuperUser)
 			{
@@ -323,22 +326,6 @@ namespace AspDotNetStorefront.Controllers
 			sb.AppendLine("<div>Begin Conversion</div>");
 			try
 			{
-
-				/*
-				const string sql = @"";
-				List<int> customerList = new List<int>();
-				using(var connection = DB.dbConn())
-				{
-					connection.Open();
-					using(var reader = DB.GetRS(sql, connection))
-					{
-						while(reader.Read())
-						{
-							customerList.Add(DB.RSFieldInt(reader, "CustomerId"));
-						}
-					}
-				}*/
-
 				Order o = new Order(convertOrderNum);
 				List<int> customerList = new List<int>();
 				customerList.Add(o.CustomerID);
@@ -368,11 +355,13 @@ namespace AspDotNetStorefront.Controllers
 					if(null == orderCustomer || orderCustomer.CustomerID <= 0)
 					{
 						sb.AppendLine($"<div>Customer Does Not Exist: {orderCustomer.EMail}</div>");
+						continue;
 					}
 
 					if(null == orderCustomer.PrimaryBillingAddress)
 					{
 						sb.AppendLine($"<div>Customer Primary Billing Empty: CustomerID: {orderCustomer.CustomerID}</div>");
+						continue;
 					}
 
 					string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
