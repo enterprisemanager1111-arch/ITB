@@ -274,7 +274,35 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                             DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
                         }
 
-                        try
+						//save the profile id used to create the order
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							DB.ExecuteSQL(@"
+								update Orders
+								set CreatedWithProfileId = @paymentProfileId
+								where OrderNumber = @currentOrderNumber;
+
+								if exists(select null from CIM_AddressPaymentProfileMap c where c.AuthorizeNetProfileId = @paymentProfileId)
+								begin
+									update Orders
+									set	CardType = z.CardType,
+									Last4 = z.Last4,
+									CardExpirationMonth = z.ExpirationMonth,
+									CardExpirationYear = z.ExpirationYear
+									from (
+										select top 1 x.CardType, x.Last4, x.ExpirationMonth, x.ExpirationYear
+										from CIM_AddressPaymentProfileMap x
+										where x.AuthorizeNetProfileId = @paymentProfileId
+									) z
+									where OrderNumber = @currentOrderNumber
+								end
+							", new SqlParameter[] { 
+								new SqlParameter("@paymentProfileId", originalOrder.AuthorizeNetProfileId),
+								new SqlParameter("@currentOrderNumber", OrderNumber)
+							});
+						}
+
+						try
                         {
                             AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
                         }
@@ -399,7 +427,35 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                             DB.ExecuteSQL("Update orders set IsNew=0 where OrderNumber=" + OrderNumber.ToString());
                         }
 
-                        try
+						//save the profile id used to create the order
+						if(originalOrder.AuthorizeNetProfileId > 0)
+						{
+							DB.ExecuteSQL(@"
+								update Orders
+								set CreatedWithProfileId = @paymentProfileId
+								where OrderNumber = @currentOrderNumber;
+
+								if exists(select null from CIM_AddressPaymentProfileMap c where c.AuthorizeNetProfileId = @paymentProfileId)
+								begin
+									update Orders
+									set	CardType = z.CardType,
+									Last4 = z.Last4,
+									CardExpirationMonth = z.ExpirationMonth,
+									CardExpirationYear = z.ExpirationYear
+									from (
+										select top 1 x.CardType, x.Last4, x.ExpirationMonth, x.ExpirationYear
+										from CIM_AddressPaymentProfileMap x
+										where x.AuthorizeNetProfileId = @paymentProfileId
+									) z
+									where OrderNumber = @currentOrderNumber
+								end
+							", new SqlParameter[] {
+								new SqlParameter("@paymentProfileId", originalOrder.AuthorizeNetProfileId),
+								new SqlParameter("@currentOrderNumber", OrderNumber)
+							});
+						}
+
+						try
                         {
                             AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
                         }
@@ -528,7 +584,7 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
             if (Status == AppLogic.ro_OK)
             {
 				//remove the profile id on order
-				Order.UpdatePaymentProfileId(OriginalRecurringOrderNumber, 0);
+				Order.UpdateActivePaymentProfileId(OriginalRecurringOrderNumber, 0);
 
 				// now clean it up in the cart only if it cannot be restarted/reactivated
 				DB.ExecuteSQL(String.Format("delete from kitcart where OriginalRecurringOrderNumber={0}", OriginalRecurringOrderNumber.ToString()));

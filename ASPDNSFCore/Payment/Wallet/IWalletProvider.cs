@@ -35,6 +35,8 @@ namespace AspDotNetStorefront.Payment.Wallet
 		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, Address primaryBillingAddress, out string errorMessage);
 
 		bool UpdatePaymentProfile(Customer customer, long paymentProfileId, string dataDescriptor, string dataValue, out string errorMessage);
+
+		string CreatePaymentProfileFromRawData(Customer customer, Address billingAddress, string cardNumber, string cvv, DateTime expirationDate);
 	}
 
 	public class PaymentProfile
