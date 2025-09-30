@@ -335,6 +335,35 @@ namespace GatewayAcceptJs
 
 			return apiResponse;
 		}
+		
+		public static createCustomerPaymentProfileResponse CreateCustomerPaymentProfileFromRawCard(string profileId, creditCardType creditCardType, customerAddressType address)
+		{
+			var paymentType = new paymentType { Item = creditCardType };
+
+			var paymentProfile = new customerPaymentProfileType
+			{
+				customerType = customerTypeEnum.individual,
+				billTo = address,
+				payment = paymentType
+			};
+
+			var request = new createCustomerPaymentProfileRequest
+			{
+				customerProfileId = profileId,
+				paymentProfile = paymentProfile,
+				validationMode = validationModeEnum.none
+			};
+
+			// Execute request
+			var controller = new createCustomerPaymentProfileController(request);
+			controller.Execute();
+
+			var apiResponse = controller.GetApiResponse();
+
+			VerifyControllerExecute(apiResponse, controller);
+
+			return apiResponse;
+		}
 
 		//checks if there was a network level error on the controller
 		//api response leve should be checked on the returned api response object

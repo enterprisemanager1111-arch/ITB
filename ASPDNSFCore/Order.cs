@@ -211,7 +211,8 @@ namespace AspDotNetStorefrontCore
         private string m_AuthorizationCode;
         private string m_OrdersCCSaltField;
         private string m_ReceiptHtml = string.Empty;
-		public long AuthorizeNetProfileId { get; private set; }
+		public long AuthorizeNetProfileId { get; private set; } //the active payment profile id for recurring orders
+		public long CreatedWithProfileId { get; private set; } //the profileid that was used to create the order
 		public string CardType { get; private set; }
 
 		public Order(int OrderNumber) : this(OrderNumber, Localization.GetDefaultLocale()) { }
@@ -223,8 +224,69 @@ namespace AspDotNetStorefrontCore
             LoadFromDB();
         }
 
-		public static long GetPaymentProfileId(int OrderNumber)
+		public static bool IsRecurringOrChildOf(int orderNumber)
 		{
+			const string sql = @"
+				declare @parentOrderNumber int = (select top 1 isnull(ParentOrderNumber,0) from orders where OrderNumber = @OrderNumber)
+				declare @useOrderNumber int = (select case when @parentOrderNumber > 0 then @parentOrderNumber else @OrderNumber end)
+
+				if exists(
+				Select null
+				from ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				and RecurringSubscriptionID='' 
+				and CartType = 2 
+				and RecurringIntervalType != 1 
+				and NextRecurringShipDate >= CONVERT(DATE, GETDATE())
+				and OriginalRecurringOrderNumber = @useOrderNumber
+				)
+				begin
+				select 1 as 'N'
+				end
+				else 
+				begin 
+				select 0 as 'N'
+				end
+			";
+
+			return 1 == DB.GetSqlN(sql, new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+		}
+
+		public static int RecurringIndex(int orderNumber)
+		{
+			const string sql = @"
+				declare @parentOrderNumber int = (select top 1 isnull(ParentOrderNumber,0) from orders where OrderNumber = @OrderNumber)
+				declare @useOrderNumber int = (select case when @parentOrderNumber > 0 then @parentOrderNumber else @OrderNumber end)
+
+				if exists(
+				Select null
+				from ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				and RecurringSubscriptionID='' 
+				and CartType = 2 
+				and RecurringIntervalType != 1 
+				and NextRecurringShipDate >= CONVERT(DATE, GETDATE())
+				and OriginalRecurringOrderNumber = @useOrderNumber
+				)
+				begin
+				select isnull(RecurringIndex,0) as 'N' from ShoppingCart where OriginalRecurringOrderNumber = @useOrderNumber
+				end
+				else 
+				begin 
+				select 0 as 'N'
+				end
+			";
+
+			return DB.GetSqlN(sql, new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+		}
+
+		public static long GetActivePaymentProfileId(int OrderNumber)
+		{
+			if(OrderNumber <= 0)
+			{
+				return 0;
+			}
+
 			long paymentProfileId = 0;
 			using(var con = new SqlConnection(DB.GetDBConn()))
 			{
@@ -240,7 +302,7 @@ namespace AspDotNetStorefrontCore
 			return paymentProfileId;
 		}
 
-		public static void UpdatePaymentProfileId(int orderNumber, long paymentProfileId)
+		public static void UpdateActivePaymentProfileId(int orderNumber, long paymentProfileId)
 		{
 			const string sql = @"
 			IF EXISTS(
@@ -259,7 +321,31 @@ namespace AspDotNetStorefrontCore
 			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
 		}
 
-		public static void UpdatePaymentProfileId(int orderNumber, string paymentProfileId)
+		/// <summary>
+		/// Saves the payment profile to the AuthorizeNetProfileId and CreatedWithProfileId columns.
+		/// </summary>
+		/// <param name="orderNumber"></param>
+		/// <param name="paymentProfileId"></param>
+		public static void SetConfirmationPaymentProfile(int orderNumber, string paymentProfileId)
+		{
+			const string sql = @"
+				IF EXISTS(
+					SELECT 1
+					FROM ShoppingCart
+					where isnull(IsDelete, 0) = 0
+					AND RecurringSubscriptionID='' 
+					AND CartType = 2 
+					AND RecurringIntervalType != 1 
+					AND OriginalRecurringOrderNumber = @orderNumber
+				)
+				BEGIN
+					UPDATE Orders SET AuthorizeNetProfileId = @paymentProfileId, CreatedWithProfileId = @paymentProfileId WHERE OrderNumber = @orderNumber;					
+				END
+			";
+			DB.ExecuteSQL(sql, new SqlParameter[] { new SqlParameter("@paymentProfileId", paymentProfileId), new SqlParameter("@orderNumber", orderNumber) });
+		}
+
+		public static void UpdateActivePaymentProfileId(int orderNumber, string paymentProfileId)
 		{
 			const string sql = @"
 			IF EXISTS(
@@ -479,6 +565,7 @@ namespace AspDotNetStorefrontCore
                             m_AuthorizationCode = DB.RSField(rs, "AuthorizationCode");
                             m_ReceiptHtml = DB.RSField(rs, "ReceiptHtml");
 							AuthorizeNetProfileId = DB.RSFieldLong(rs, "AuthorizeNetProfileId");
+							CreatedWithProfileId = DB.RSFieldLong(rs, "CreatedWithProfileId");
 							CardType = DB.RSField(rs, "CardType");
 						}
 
