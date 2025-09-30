@@ -70,9 +70,10 @@ namespace GatewayAcceptJs
 				{
 					if(!string.IsNullOrWhiteSpace(str))
 					{
+						SysLog.LogMessage(str, str, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);
 						//if we have an existing profile then delete it and start over						
 						var deleteResponse = AcceptJsApiExecutor.DeleteProfile(str);
-						if(deleteResponse.messages.resultCode == messageTypeEnum.Ok)
+						if(null != deleteResponse?.messages && deleteResponse.messages.resultCode == messageTypeEnum.Ok)
 							response = AcceptJsApiExecutor.CreateCustomerProfile(customerId, email, profileDescription);
 					}
 				}
@@ -100,7 +101,31 @@ namespace GatewayAcceptJs
 			}
 			cimResponse.PaymentProfileId = response.customerPaymentProfileId;
 			return cimResponse;
-		}		
+		}
+
+		public AcceptJsCimResponse CreatePaymentProfileFromRawCard(Address billingAddress, string cardNumber, string cvv, string expDate)
+		{
+			string cardExpDate = string.Format("{0}-{1}", billingAddress.CardExpirationYear, billingAddress.CardExpirationMonth.PadLeft(2, '0'));
+			customerAddressType ctAddress = ConvertAspAddress(billingAddress);
+			creditCardType creditCardType = new creditCardType()
+			{
+				cardNumber = cardNumber,
+				cardCode = string.IsNullOrWhiteSpace(cvv) ? null : cvv,
+				expirationDate = cardExpDate
+			};
+
+			var response = AcceptJsApiExecutor.CreateCustomerPaymentProfileFromRawCard(this.ProfileId, creditCardType, ctAddress);
+
+			var cimResponse = AcceptJsServiceTools.ParseDirectResponse(response.validationDirectResponse);
+			if(response.messages.resultCode == messageTypeEnum.Error)
+			{
+				cimResponse.ErrorMessage = response.messages.message[0].text;
+				cimResponse.ErrorCode = response.messages.message[0].code;
+				cimResponse.Success = false;
+			}
+			cimResponse.PaymentProfileId = response.customerPaymentProfileId;
+			return cimResponse;
+		}
 
 		public customerPaymentProfileMaskedType GetPaymentProfile(string paymentProfileId)
 		{

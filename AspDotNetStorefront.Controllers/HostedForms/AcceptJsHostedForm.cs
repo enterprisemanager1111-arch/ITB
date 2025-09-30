@@ -108,7 +108,7 @@ namespace AspDotNetStorefront.Controllers.HostedForms
 			{
 				RecurringOrderId = orderId,
 				Address = addressViewModel,
-				ActivePaymentProfileId = Order.GetPaymentProfileId(orderId),
+				ActivePaymentProfileId = Order.GetActivePaymentProfileId(orderId),
 				WalletPaymentTypes = pp
 			};
 		}
