@@ -224,6 +224,62 @@ namespace AspDotNetStorefrontCore
             LoadFromDB();
         }
 
+		public static bool IsRecurringOrChildOf(int orderNumber)
+		{
+			const string sql = @"
+				declare @parentOrderNumber int = (select top 1 isnull(ParentOrderNumber,0) from orders where OrderNumber = @OrderNumber)
+				declare @useOrderNumber int = (select case when @parentOrderNumber > 0 then @parentOrderNumber else @OrderNumber end)
+
+				if exists(
+				Select null
+				from ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				and RecurringSubscriptionID='' 
+				and CartType = 2 
+				and RecurringIntervalType != 1 
+				and NextRecurringShipDate >= CONVERT(DATE, GETDATE())
+				and OriginalRecurringOrderNumber = @useOrderNumber
+				)
+				begin
+				select 1 as 'N'
+				end
+				else 
+				begin 
+				select 0 as 'N'
+				end
+			";
+
+			return 1 == DB.GetSqlN(sql, new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+		}
+
+		public static int RecurringIndex(int orderNumber)
+		{
+			const string sql = @"
+				declare @parentOrderNumber int = (select top 1 isnull(ParentOrderNumber,0) from orders where OrderNumber = @OrderNumber)
+				declare @useOrderNumber int = (select case when @parentOrderNumber > 0 then @parentOrderNumber else @OrderNumber end)
+
+				if exists(
+				Select null
+				from ShoppingCart
+				where isnull(IsDelete, 0) = 0
+				and RecurringSubscriptionID='' 
+				and CartType = 2 
+				and RecurringIntervalType != 1 
+				and NextRecurringShipDate >= CONVERT(DATE, GETDATE())
+				and OriginalRecurringOrderNumber = @useOrderNumber
+				)
+				begin
+				select isnull(RecurringIndex,0) as 'N' from ShoppingCart where OriginalRecurringOrderNumber = @useOrderNumber
+				end
+				else 
+				begin 
+				select 0 as 'N'
+				end
+			";
+
+			return DB.GetSqlN(sql, new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
+		}
+
 		public static long GetActivePaymentProfileId(int OrderNumber)
 		{
 			if(OrderNumber <= 0)

@@ -53,35 +53,14 @@ namespace AspDotNetStorefrontAdmin
 
         protected string IsRecurring(int orderNumber)
         {
-            Order _order = new Order(orderNumber);
-            int ProcessCustomerID = Order.GetOrderCustomerID(orderNumber);
-            Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
+			const string Yes = nameof(Yes);
+			const string No = nameof(No);
+			return Order.IsRecurringOrChildOf(orderNumber) ? Yes : No;
+		}
 
-            if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
-            {
-                return "Yes";
-            }
-            else
-            {
-                return "No";
-            }
-        }
         protected int RecurringIntervalIndex(int orderNumber)
         {
-            Order _order = new Order(orderNumber);
-            int ProcessCustomerID = Order.GetOrderCustomerID(orderNumber);
-            Customer ProcessCustomer = new Customer(ProcessCustomerID, true);
-            ShoppingCart _shoppingCart = new ShoppingCart(_order.SkinID, ProcessCustomer, CartTypeEnum.RecurringCart, _order.ParentOrderNumber == 0 ? _order.OrderNumber : _order.ParentOrderNumber, false, 0, null);
-            if (_shoppingCart.CartItems.Count() > 0 && _shoppingCart.CartItems.Where(x => x.RecurringIntervalType != 1).Count() > 0)
-            {
-                return _shoppingCart.CartItems[0].RecurringIndex;
-            }
-            else
-            {
-                return 0;
-            }
-
+			return Order.RecurringIndex(orderNumber);
         }
 
         protected void btnPrint_Click(object sender, EventArgs e)
