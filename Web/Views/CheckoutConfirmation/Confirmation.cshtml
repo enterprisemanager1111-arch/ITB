@@ -21,16 +21,30 @@
 
 		// Capture uncaught JS errors silently
 		window.onerror = function (message, source, lineno, colno, error) {
-			sendJsError("Error", "Unhandled JS error: " + message +
-				" at " + source + ":" + lineno + ":" + colno +
-				(error && error.stack ? "\nStack: " + error.stack : ""));
+			const isFromSite = source && source.startsWith(window.location.origin);
+			sendJsError(
+				"Error",
+				"Unhandled JS error: " + message +
+				"\nSource: " + source +
+				"\nLine: " + lineno +
+				"\nColumn: " + colno +
+				"\nFromSite: " + isFromSite +
+				(error && error.stack ? "\nStack: " + error.stack : "")
+			);
 			return false; // suppress browser default alert
 		};
 
+
 		// Capture unhandled promise rejections silently
 		window.onunhandledrejection = function (event) {
-			sendJsError("Error", "Unhandled Promise rejection: " + event.reason);
+			const reason = event.reason;
+			sendJsError(
+				"UnhandledPromiseRejection",
+				"Reason: " + (reason instanceof Error ? reason.message : String(reason)) +
+				(reason && reason.stack ? "\nStack: " + reason.stack : "")
+			);
 		};
+
 
 	</script>
 }
