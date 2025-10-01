@@ -38,11 +38,23 @@
 		// Capture unhandled promise rejections silently
 		window.onunhandledrejection = function (event) {
 			const reason = event.reason;
-			sendJsError(
-				"UnhandledPromiseRejection",
-				"Reason: " + (reason instanceof Error ? reason.message : String(reason)) +
-				(reason && reason.stack ? "\nStack: " + reason.stack : "")
-			);
+			let msg;
+
+			if (reason instanceof Error) {
+				msg = reason.message;
+				if (reason.stack) msg += "\nStack: " + reason.stack;
+			} else if (reason === undefined) {
+				msg = "undefined rejection (no value passed to Promise.reject)";
+			} else {
+				try {
+					msg = JSON.stringify(reason);
+				} catch {
+					msg = String(reason);
+				}
+				if (reason && reason.stack) msg += "\nStack: " + reason.stack;
+			}
+
+			sendJsError("UnhandledPromiseRejection", msg);
 		};
 
 
