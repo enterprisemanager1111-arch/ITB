@@ -197,7 +197,7 @@ namespace AspDotNetStorefront.Controllers
 						string paymentProfileId = customer.ThisCustomerSession[AppLogic.ProfileChargedId];
 						if(!string.IsNullOrWhiteSpace(paymentProfileId))
 						{
-							Order.UpdatePaymentProfileId(orderNumber, paymentProfileId);
+							Order.SetConfirmationPaymentProfile(orderNumber, paymentProfileId);							
 						}
 						customer.ThisCustomerSession.ClearVal(AppLogic.ProfileChargedId);
 					}
@@ -209,8 +209,9 @@ namespace AspDotNetStorefront.Controllers
 						TaxJar taxJar = new TaxJar();
 						taxJar.CreateTaxJarOrder(order);
 					}
-					//Compunix - TaxJar Integration				//Make sure we don't do this again
-
+					//Compunix - TaxJar Integration		
+							
+					//Make sure we don't do this again
 					DB.ExecuteSQL("UPDATE Orders SET AlreadyConfirmed = 1 WHERE OrderNumber = @OrderNumber", new SqlParameter[] { new SqlParameter("@OrderNumber", orderNumber) });
 
 					SendDataToAwinServer(order);
