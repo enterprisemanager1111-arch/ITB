@@ -5,13 +5,14 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Checkout;
 using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
-using AspDotNetStorefront.Models.Converter;
 using AspDotNetStorefront.Payment.Wallet;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
@@ -24,18 +25,15 @@ namespace AspDotNetStorefront.Controllers
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly IWalletProvider WalletProvider;
 		readonly NoticeProvider NoticeProvider;
-		readonly AddressViewModelConverter AddressViewModelConverter;
 
 		public AcceptJsController(
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider, 
 			IWalletProvider walletProvider,
-			NoticeProvider noticeProvider,
-			AddressViewModelConverter addressViewModelConverter)
+			NoticeProvider noticeProvider)
 		{
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			WalletProvider = walletProvider;
-			NoticeProvider = noticeProvider;
-			AddressViewModelConverter = addressViewModelConverter;
+			NoticeProvider = noticeProvider;			
 		}
 
 		[HttpPost]
@@ -194,7 +192,7 @@ namespace AspDotNetStorefront.Controllers
 			}
 			
 			//switch the payment profile id on the order
-			Order.UpdatePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
+			Order.UpdateActivePaymentProfileId(model.RecurringOrderId, model.SelectedPaymentProfileId);
 
 			NoticeProvider.PushNotice(new Notice($"Payment Data Updated Successfully For Order {model.RecurringOrderId}", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.RecurringOrder);			
@@ -310,6 +308,86 @@ namespace AspDotNetStorefront.Controllers
 
 			NoticeProvider.PushNotice(new Notice("Payment method updated successfully!", NoticeType.Success));
 			return RedirectToAction(ActionNames.Index, ControllerNames.Wallet);
+		}
+
+		[HttpGet]
+		public ActionResult rConvert(int convertOrderNum)
+		{
+			//need to find recurring orders where customer does not have a profile or paymentprofile neither one
+
+
+			var customer = HttpContext.GetCustomer();
+			if(!customer.IsAdminSuperUser)
+			{
+				return RedirectToAction(ActionNames.Index, ControllerNames.Home);
+			}
+
+			StringBuilder sb = new StringBuilder();
+			sb.AppendLine("<div>Begin Conversion</div>");
+			try
+			{
+				Order o = new Order(convertOrderNum);
+				List<int> customerList = new List<int>();
+				customerList.Add(o.CustomerID);
+				foreach(var cId in customerList)
+				{
+					var orderCustomer = new Customer(cId);
+					if(null == orderCustomer || !orderCustomer.IsRegistered || orderCustomer.CustomerID <= 0)
+					{
+						sb.AppendLine($"<div>bad customer: {cId} </div>");
+						continue;
+					}
+
+					if(WalletProvider.GetProfileId(orderCustomer) > 0)
+					{
+						sb.AppendLine($"<div>has profile: {cId}</div>");
+						continue;
+					}
+
+					Address billingAddress = new Address();
+					billingAddress.LoadFromDB(orderCustomer.PrimaryBillingAddressID);
+					if(billingAddress.AddressID <= 0)
+					{
+						sb.AppendLine($"<div>Billing Address Not Found: {orderCustomer.EMail}</div>");
+						continue;
+					}
+
+					if(null == orderCustomer || orderCustomer.CustomerID <= 0)
+					{
+						sb.AppendLine($"<div>Customer Does Not Exist: {orderCustomer.EMail}</div>");
+						continue;
+					}
+
+					if(null == orderCustomer.PrimaryBillingAddress)
+					{
+						sb.AppendLine($"<div>Customer Primary Billing Empty: CustomerID: {orderCustomer.CustomerID}</div>");
+						continue;
+					}
+
+					string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
+
+					//create payment profile
+					string paymentProfileId = WalletProvider.CreatePaymentProfileFromRawData(
+						customer: orderCustomer,
+						billingAddress: orderCustomer.PrimaryBillingAddress,
+						cardNumber: orderCustomer.PrimaryBillingAddress.CardNumber,
+						cvv: orderCustomer.PrimaryBillingAddress.ExtensionData,
+						expirationDate: Convert.ToDateTime(expDate)
+					);
+
+					Order.SetConfirmationPaymentProfile(o.OrderNumber, paymentProfileId);
+					sb.AppendLine($"<div>Profile Response: {paymentProfileId}</div>");
+				}				
+			}
+			catch(Exception ex)
+			{
+				sb.AppendLine($"<div>Error: {ex.Message}</div>");
+				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);				
+			}
+
+			sb.AppendLine("<div>End Conversion</div>");
+			return Content(sb.ToString());
+
 		}
 
 		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string last4, string expirationDate)

@@ -137,7 +137,6 @@ namespace AspDotNetStorefrontGateways.Processors
 			// Switch to CIM if enabled
 			if(config.IsCimEnabled && !String.IsNullOrEmpty(customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId]))
 			{
-				string app = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
 				string result = "ERROR";
 				string paymentProfileId = customer.ThisCustomerSession[AppLogic.ActivePaymentProfileId];
 				string customerProfileId = AcceptJsDataUtility.GetProfileId(customerId).ToString();
@@ -158,7 +157,7 @@ namespace AspDotNetStorefrontGateways.Processors
 				}
 				catch
 				{
-					transactionResponse = string.Empty;
+					transactionResponse = "Serializing response failed";
 				}				
 
 				if(profileChargeResponse.messages.resultCode == messageTypeEnum.Ok)
