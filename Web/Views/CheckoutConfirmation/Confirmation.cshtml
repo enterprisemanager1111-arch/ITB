@@ -3,7 +3,7 @@
 @section orderconfirmjs {
 	@if (HttpContext.Current.GetCustomer().IsRegistered)
 	{
-	<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+	@*<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
 	<script>
 		window.LogRocket && window.LogRocket.init('opooh1/heartland');
 		function LLGetCookie(name) {
@@ -21,7 +21,7 @@
 		LogRocket.identify({
 			transactionID: "@(Model.OrderNumber)"
 		});
-	</script>
+	</script>*@
 	}
 
 	<script src="/scripts/log4javascript.js"></script>
