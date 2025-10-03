@@ -51,6 +51,8 @@
 				"\nLine: " + lineno +
 				"\nColumn: " + colno +
 				"\nFromSite: " + isFromSite +
+				"\nUrl: " + window.location.href +
+				"\nUserAgent: " + navigator.userAgent +
 				(error && error.stack ? "\nStack: " + error.stack : "")
 			);
 			return false; // suppress browser default alert
