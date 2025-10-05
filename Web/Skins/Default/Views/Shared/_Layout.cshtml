@@ -6,7 +6,7 @@
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
 </head>
 <body>
-
+	@Html.Partial("_ImpersonationBanner")
 	@Html.Partial("_BodyOpen")
 	@{
 		var pageName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
