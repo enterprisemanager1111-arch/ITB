@@ -4,7 +4,7 @@
 	@{ var customer = HttpContext.Current.GetCustomer(); }
 	@if (customer.IsRegistered)
 	{
-		<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+		@*<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
 		<script>
 			window.LogRocket && window.LogRocket.init('opooh1/heartland');
 			function LLGetCookie(name) {
@@ -25,7 +25,7 @@
 				email: "@(customer.EMail)",
 				userID: "@(customer.CustomerID)"
 			});
-		</script>
+		</script>*@
 	}
 	@Html.Partial("_Head")
 	<link href="/Skins/Default/Css/moco.guidedcheckout.css" rel="stylesheet" />

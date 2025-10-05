@@ -65,7 +65,7 @@ VALUES (@Level, @Message, @Url, @UserAgent, @ClientIP)";
 					cmd.Parameters.AddWithValue("@Message", logMessage.Message);
 					cmd.Parameters.AddWithValue("@Url", Request.RawUrl ?? string.Empty);
 					cmd.Parameters.AddWithValue("@UserAgent", Request.UserAgent ?? string.Empty);
-					cmd.Parameters.AddWithValue("@ClientIP", Request.UserHostAddress ?? string.Empty);
+					cmd.Parameters.AddWithValue("@ClientIP", GetClientIP());
 
 					cmd.ExecuteNonQuery();
 				}
@@ -78,6 +78,18 @@ VALUES (@Level, @Message, @Url, @UserAgent, @ClientIP)";
 			return new HttpStatusCodeResult(200);
 		}
 
+		string GetClientIP()
+		{
+			string ip = Request.Headers["CF-Connecting-IP"];
+
+			if(string.IsNullOrEmpty(ip))
+				ip = Request.Headers["X-Forwarded-For"];
+
+			if(string.IsNullOrEmpty(ip))
+				ip = Request.UserHostAddress;
+
+			return ip;
+		}
 	}
 
 	public class ClientLogMessage
