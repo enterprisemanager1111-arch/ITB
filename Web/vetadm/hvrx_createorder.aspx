@@ -5,7 +5,9 @@
 
 
 <asp:Content ContentPlaceHolderID="head" runat="server">
-
+	<script type="text/javascript">
+		var impersonateConfirmPrompt = "<asp:Literal runat="server" Text="<%$Tokens:EscapedStringResource, admin.createorder.confirm, javascript %>" />";
+	</script>
 </asp:Content>
 
 <asp:Content ContentPlaceHolderID="bodyContentPlaceholder" runat="Server">
@@ -28,14 +30,15 @@
 			</div>
 		</div>
 
-		<div class="item-action-bar">
+		<div>
 			<asp:HyperLink runat="server"
 				CssClass="btn btn-default"
 				NavigateUrl="<%# ReturnUrlTracker.GetHyperlinkReturnUrl() %>"
 				Text="Cancel" />
 
 			<asp:Button runat="server"
-				CssClass="btn btn-default"
+				CssClass="btn btn-primary"
+				OnClientClick="return confirm(impersonateConfirmPrompt);"
 				OnClick="btnStartImpersonation_Click"
 				Text="Start Impersonation" />
 		</div>
