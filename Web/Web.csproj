@@ -838,6 +838,13 @@
     <Compile Include="vetadm\country.aspx.designer.cs">
       <DependentUpon>country.aspx</DependentUpon>
     </Compile>
+    <Compile Include="vetadm\hvrx_createorder.aspx.cs">
+      <DependentUpon>hvrx_createorder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vetadm\hvrx_createorder.aspx.designer.cs">
+      <DependentUpon>hvrx_createorder.aspx</DependentUpon>
+    </Compile>
     <Compile Include="vetadm\creditcards.aspx.cs">
       <DependentUpon>creditcards.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3178,6 +3185,7 @@
     <Content Include="vetadm\Controls\XmlPackageControl.ascx" />
     <Content Include="vetadm\countries.aspx" />
     <Content Include="vetadm\country.aspx" />
+    <Content Include="vetadm\hvrx_createorder.aspx" />
     <Content Include="vetadm\creditcards.aspx" />
     <Content Include="vetadm\Css\nv.d3.css" />
     <Content Include="vetadm\Css\promotions.css" />
