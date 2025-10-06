@@ -1,0 +1,25 @@
+﻿@{ 
+	Customer impersonatedUser = HttpContext.Current.GetCustomer();
+	Customer adminUser = null;
+	try
+	{
+		string impersonationValue = impersonatedUser.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
+		if (!string.IsNullOrWhiteSpace(impersonationValue))
+		{
+			int adminCustomerId = 0;
+			if (int.TryParse(impersonationValue, out adminCustomerId))
+			{
+				adminUser = new Customer(adminCustomerId);
+			}
+		}
+	}
+	catch(Exception ex)
+	{
+		SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+	}
+}
+
+@if(null != adminUser && (adminUser.IsAdminSuperUser || adminUser.IsAdminSuperUser))
+{
+	@Html.StringResourceFormat("hvrx.banner.impersonation", impersonatedUser.FullName())
+}
