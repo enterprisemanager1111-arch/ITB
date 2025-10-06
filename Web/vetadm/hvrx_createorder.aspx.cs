@@ -59,10 +59,24 @@ namespace AspDotNetStorefrontAdmin
 
 		protected void btnStartImpersonation_Click(object sender, EventArgs e)
 		{
+			const string utmQuery = "utm_source={0}&utm_medium={1}&utm_campaign={2}";
 			try
 			{
 				int customerId = Convert.ToInt32(ViewState["impersonationCustomerId"]);
-				Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}", customerId));
+				if(0 >= customerId)
+				{
+					throw new ArgumentException($"Invalid Customer ID: {customerId}");
+				}
+
+				string referralVal = ddlReferral.SelectedValue;
+				if(string.IsNullOrWhiteSpace(referralVal))
+				{
+					throw new ArgumentException("Referral Value Is Empty");
+				}
+
+				string utmQueryVal = string.Format(utmQuery, referralVal.ToLower().Replace(" ", "_"), "medium", "impersonation");
+
+				Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}&{1}", customerId, utmQueryVal));
 				return;
 			}
 			catch
