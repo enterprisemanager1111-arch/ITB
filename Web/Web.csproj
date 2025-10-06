@@ -4010,6 +4010,7 @@
     <Content Include="Views\Wallet\WalletOptionList.cshtml" />
     <Content Include="Views\Wallet\AcceptJsEditHostedForm.cshtml" />
     <Content Include="Views\Wallet\AcceptJsAddHostedForm.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_ImpersonationBanner.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">
