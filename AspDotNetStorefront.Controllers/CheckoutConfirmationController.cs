@@ -178,7 +178,7 @@ namespace AspDotNetStorefront.Controllers
 							};
 
 							DB.ExecuteSQL(impersonationSql, impersonationSqlParams);
-							customer.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
+							//customer.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
 						}
 					}
 
