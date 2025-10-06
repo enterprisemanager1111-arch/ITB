@@ -1,0 +1,44 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" Inherits="AspDotNetStorefrontAdmin.Hvrx_CreateOrder" MaintainScrollPositionOnPostback="true" MasterPageFile="~/App_Templates/Admin_Default/AdminMaster.master" Codebehind="hvrx_createorder.aspx.cs" %>
+
+<%@ Import Namespace="AspDotNetStorefrontCore" %>
+
+
+
+<asp:Content ContentPlaceHolderID="head" runat="server">
+
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="bodyContentPlaceholder" runat="Server">
+
+	<h1>
+		<i class="fa fa-users"></i>
+		<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.title.createorder %>" />
+	</h1>
+
+	<aspdnsf:ReturnUrlTracker runat="server" ID="ReturnUrlTracker" DefaultReturnUrl="Customers.aspx" Blacklist="customeraddress.aspx" />
+	<aspdnsf:AlertMessage runat="server" ID="AlertMessageDisplay" />
+
+	<div class="white-ui-box">
+		<div class="row form-group">
+			<div class="col-sm-3">
+				<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.hvrx_createorder.label.referral %>" />
+			</div>
+			<div class="col-sm-3">
+				<asp:DropDownList runat="server" ID="ddlReferral" CssClass="form-control" />
+			</div>
+		</div>
+
+		<div class="item-action-bar">
+			<asp:HyperLink runat="server"
+				CssClass="btn btn-default"
+				NavigateUrl="<%# ReturnUrlTracker.GetHyperlinkReturnUrl() %>"
+				Text="Cancel" />
+
+			<asp:Button runat="server"
+				CssClass="btn btn-default"
+				OnClick="btnStartImpersonation_Click"
+				Text="Start Impersonation" />
+		</div>
+	</div>
+
+</asp:Content>
