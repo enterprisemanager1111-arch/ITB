@@ -53,7 +53,7 @@ namespace AspDotNetStorefrontAdmin
 				.ToList();
 
 				ddlReferral.Items.Clear();
-				ddlReferral.Items.Add(new System.Web.UI.WebControls.ListItem("Select Referral", string.Empty));
+				ddlReferral.Items.Add(new System.Web.UI.WebControls.ListItem(AppLogic.GetString("admin.hvrx_createorder.label.referral"), string.Empty));
 				ddlReferral.Items.AddRange(sorted.ToArray());
 			}
 		}

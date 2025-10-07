@@ -525,6 +525,9 @@ namespace AspDotNetStorefront.Controllers
 				adminUser.CustomerID,
 				adminUser.CurrentSessionID);
 
+			impersonatedUser.ThisCustomerSession.UpdateCustomerSession(null, null);
+			impersonatedUser.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
+
 			// Log out the current customer
 			impersonatedUser.Logout();
 			Request

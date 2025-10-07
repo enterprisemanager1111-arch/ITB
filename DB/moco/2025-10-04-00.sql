@@ -4,13 +4,37 @@
 IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'admin.hvrx_createorder.label.referral')
 BEGIN
 	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
-	VALUES(1, 'admin.hvrx_createorder.label.referral', 'en-US', 'Referral Selection', GetDate())
+	VALUES(1, 'admin.hvrx_createorder.label.referral', 'en-US', 'Where did they hear about us?', GetDate())
 END
 ELSE
 BEGIN
     UPDATE StringResource
-	SET ConfigValue = 'Referral Selection'
+	SET ConfigValue = 'Where did they hear about us?'
 	WHERE Name = 'admin.hvrx_createorder.label.referral'
+END
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'admin.hvrx_createorder.label.medium')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'admin.hvrx_createorder.label.medium', 'en-US', 'How did they come to us?', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'How did they come to us?'
+	WHERE Name = 'admin.hvrx_createorder.label.medium'
+END
+
+IF NOT EXISTS(SELECT NULL FROM StringResource WHERE Name = 'admin.hvrx_createorder.summary')
+BEGIN
+	INSERT INTO StringResource(StoreID, Name, LocaleSetting, ConfigValue, CreatedOn)
+	VALUES(1, 'admin.hvrx_createorder.summary', 'en-US', 'We need to collect additional info about the customer. Please select options below:', GetDate())
+END
+ELSE
+BEGIN
+    UPDATE StringResource
+	SET ConfigValue = 'We need to collect additional info about the customer. Please select options below:'
+	WHERE Name = 'admin.hvrx_createorder.summary'
 END
 
 
