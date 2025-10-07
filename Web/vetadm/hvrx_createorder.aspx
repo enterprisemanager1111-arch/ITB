@@ -22,28 +22,25 @@
 
 	<div class="white-ui-box">
 		<div class="row form-group">
-			<div class="col-sm-3">
-				<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.hvrx_createorder.label.referral %>" />
-			</div>
-			<div class="col-sm-3">
+			<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.hvrx_createorder.summary %>" />
+		</div>
+		<div class="row form-group">
+			<div class="col-xs-4">
 				<asp:DropDownList runat="server" ID="ddlReferral" CssClass="form-control" />
 				<asp:RequiredFieldValidator
 					runat="server"
 					ControlToValidate="ddlReferral"
 					InitialValue=""
-					ErrorMessage="Please select a referral."
+					ErrorMessage="Please select an option"
 					CssClass="text-danger">
 				</asp:RequiredFieldValidator>
 			</div>
 		</div>
 
 		<div class="row form-group">
-			<div class="col-sm-3">
-				<asp:Literal runat="server" Text="<%$ Tokens:StringResource, admin.hvrx_createorder.label.referral %>" />
-			</div>
-			<div class="col-sm-3">
+			<div class="col-xs-4">
 				<asp:DropDownList runat="server" ID="ddlMedium" CssClass="form-control">
-					<asp:ListItem Text="Select Medium" Value="" />
+					<asp:ListItem Text="<%$ Tokens:StringResource, admin.hvrx_createorder.label.medium %>" Value="" />
 					<asp:ListItem Text="Chat" Value="Chat" />
 					<asp:ListItem Text="Phone" Value="Phone" />
 					<asp:ListItem Text="Email" Value="Email" />
@@ -52,7 +49,7 @@
 					runat="server"
 					ControlToValidate="ddlMedium"
 					InitialValue=""
-					ErrorMessage="Please select a medium."
+					ErrorMessage="Please select an option"
 					CssClass="text-danger">
 				</asp:RequiredFieldValidator>
 			</div>
