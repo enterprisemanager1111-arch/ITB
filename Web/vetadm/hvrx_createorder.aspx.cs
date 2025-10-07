@@ -44,7 +44,7 @@ namespace AspDotNetStorefrontAdmin
 				{
 					ddlReferral.Items.Add(new System.Web.UI.WebControls.ListItem(
 						item["Name"].ToString(),
-						item["Id"].ToString()
+						item["Name"].ToString()
 					));
 				}
 
