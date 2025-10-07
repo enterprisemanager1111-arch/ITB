@@ -1,6 +1,28 @@
 ﻿@model OrderConfirmationViewModel
 
 @section orderconfirmjs {
+	@if (HttpContext.Current.GetCustomer().IsRegistered)
+	{
+	@*<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+	<script>
+		window.LogRocket && window.LogRocket.init('opooh1/heartland');
+		function LLGetCookie(name) {
+			const nameEQ = name + "=";
+			const ca = document.cookie.split(';');
+			for (let i = 0; i < ca.length; i++) {
+				let c = ca[i];
+				while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+				if (c.indexOf(nameEQ) === 0) {
+					return decodeURIComponent(c.substring(nameEQ.length, c.length));
+				}
+			}
+			return null;
+		}
+		LogRocket.identify({
+			transactionID: "@(Model.OrderNumber)"
+		});
+	</script>*@
+	}
 
 	<script src="/scripts/log4javascript.js"></script>
 	<script>
@@ -21,16 +43,44 @@
 
 		// Capture uncaught JS errors silently
 		window.onerror = function (message, source, lineno, colno, error) {
-			sendJsError("Error", "Unhandled JS error: " + message +
-				" at " + source + ":" + lineno + ":" + colno +
-				(error && error.stack ? "\nStack: " + error.stack : ""));
+			const isFromSite = source && source.startsWith(window.location.origin);
+			sendJsError(
+				"Error",
+				"Unhandled JS error: " + message +
+				"\nSource: " + source +
+				"\nLine: " + lineno +
+				"\nColumn: " + colno +
+				"\nFromSite: " + isFromSite +
+				"\nUrl: " + window.location.href +
+				"\nUserAgent: " + navigator.userAgent +
+				(error && error.stack ? "\nStack: " + error.stack : "")
+			);
 			return false; // suppress browser default alert
 		};
 
+
 		// Capture unhandled promise rejections silently
 		window.onunhandledrejection = function (event) {
-			sendJsError("Error", "Unhandled Promise rejection: " + event.reason);
+			const reason = event.reason;
+			let msg;
+
+			if (reason instanceof Error) {
+				msg = reason.message;
+				if (reason.stack) msg += "\nStack: " + reason.stack;
+			} else if (reason === undefined) {
+				msg = "undefined rejection (no value passed to Promise.reject)";
+			} else {
+				try {
+					msg = JSON.stringify(reason);
+				} catch {
+					msg = String(reason);
+				}
+				if (reason && reason.stack) msg += "\nStack: " + reason.stack;
+			}
+
+			sendJsError("UnhandledPromiseRejection", msg);
 		};
+
 
 	</script>
 }

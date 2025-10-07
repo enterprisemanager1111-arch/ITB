@@ -1,31 +1,58 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    @Html.Partial("_Head")
-    <link href="/Skins/Default/Css/moco.guidedcheckout.css" rel="stylesheet" />
+	@{ var customer = HttpContext.Current.GetCustomer(); }
+	@if (customer.IsRegistered)
+	{
+		@*<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+		<script>
+			window.LogRocket && window.LogRocket.init('opooh1/heartland');
+			function LLGetCookie(name) {
+				const nameEQ = name + "=";
+				const ca = document.cookie.split(';');
+				for (let i = 0; i < ca.length; i++) {
+					let c = ca[i];
+					while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+					if (c.indexOf(nameEQ) === 0) {
+						return decodeURIComponent(c.substring(nameEQ.length, c.length));
+					}
+				}
+				return null;
+			}
+
+			LogRocket.identify({
+				GAID: LLGetCookie("_ga"),
+				email: "@(customer.EMail)",
+				userID: "@(customer.CustomerID)"
+			});
+		</script>*@
+	}
+	@Html.Partial("_Head")
+	<link href="/Skins/Default/Css/moco.guidedcheckout.css" rel="stylesheet" />
 </head>
 <body>
-	@Html.Partial("_BodyOpen")	
+	@Html.Partial("_ImpersonationBanner")
+	@Html.Partial("_BodyOpen")
 	<div class="background">
 		<div class="body-background">
 			<div class="header-wrapper">
 				<header class="site-header">
-                    <div class="container">
-                        <div class="row vcenter" style="background-color: #fff">
-                            <div class="col-sm-3">
-                                <div class="site-logo" style="padding-top:15px">
-                                    @Html.Topic("Template.Logo.New")
-                                </div>
-                            </div>
-                            <div class="col-sm-9">
-                            </div>
-                        </div>
-                        <div id="navWrap" class="row">
-                            <div class="container">
-                                @Html.Topic("Checkout_top_vertical_menu")
-                            </div>
-                        </div>
-                    </div>
+					<div class="container">
+						<div class="row vcenter" style="background-color: #fff">
+							<div class="col-sm-3">
+								<div class="site-logo" style="padding-top:15px">
+									@Html.Topic("Template.Logo.New")
+								</div>
+							</div>
+							<div class="col-sm-9">
+							</div>
+						</div>
+						<div id="navWrap" class="row">
+							<div class="container">
+								@Html.Topic("Checkout_top_vertical_menu")
+							</div>
+						</div>
+					</div>
 				</header>
 			</div>
 
@@ -58,7 +85,7 @@
 
 		</div>
 		<footer>
-			<!-- Site Footer -->  
+			<!-- Site Footer -->
 			<div class="site-footer-bottom">
 				<div class="container">
 					<div class="row">

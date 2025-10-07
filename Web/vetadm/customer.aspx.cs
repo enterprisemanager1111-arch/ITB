@@ -118,8 +118,8 @@ namespace AspDotNetStorefrontAdmin
 		}
 
 		protected void btnCreateOrder_Click(object sender, EventArgs e)
-		{
-			Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}", CustomerId));
+		{		
+			Response.Redirect(string.Format("hvrx_createorder.aspx?customerId={0}", CustomerId));
 		}
 
 		/// <summary>
