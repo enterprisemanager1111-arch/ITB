@@ -312,7 +312,37 @@ namespace AspDotNetStorefront.Controllers
 			return Content(string.Empty);
 		}
 
-        private void SendDataToAwinServer(Order order)
+		[HttpPost]
+		public JsonResult GAPurchaseEventUpdate(string ordernumber, string llid)
+		{
+			if(!AppLogic.AppConfigBool("moco.checkoutconfirmation.gaeventdebug.enabled"))
+				return Json(null);
+
+			if(string.IsNullOrWhiteSpace(ordernumber))
+				return Json(null);			
+
+			try
+			{
+				var customer = HttpContext.GetCustomer();
+				const string sql = "UPDATE gaEventLog SET LLSessionId = @llid WHERE OrderNumber = @orderNumber";
+				DB.ExecuteSQL(sql, new SqlParameter[]
+				{
+					new SqlParameter("@orderNumber", ordernumber),					
+					new SqlParameter("@llid", llid)
+				});
+
+				return Json(null);
+			}
+			catch(Exception e)
+			{
+				SysLog.LogException(e, MessageTypeEnum.DatabaseException, MessageSeverityEnum.Error);				
+			}
+
+			return Json(null);
+		}
+
+
+		private void SendDataToAwinServer(Order order)
         {
             try
             {
@@ -480,5 +510,12 @@ namespace AspDotNetStorefront.Controllers
 
             customer.Logout();
         }
-    }
+
+		public class GAPurchaseEventPayload
+		{
+			public string ordernumber { get; set; }
+			public string llid { get; set; }
+		}
+
+	}
 }
