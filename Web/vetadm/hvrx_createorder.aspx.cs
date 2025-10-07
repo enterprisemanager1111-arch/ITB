@@ -53,12 +53,18 @@ namespace AspDotNetStorefrontAdmin
 				.ToList();
 
 				ddlReferral.Items.Clear();
+				ddlReferral.Items.Add(new System.Web.UI.WebControls.ListItem("Select Referral", string.Empty));
 				ddlReferral.Items.AddRange(sorted.ToArray());
 			}
 		}
 
 		protected void btnStartImpersonation_Click(object sender, EventArgs e)
 		{
+			if(!Page.IsValid)
+			{
+				return;
+			}
+
 			const string utmQuery = "utm_source={0}&utm_medium={1}&utm_campaign={2}";
 			try
 			{
@@ -74,7 +80,14 @@ namespace AspDotNetStorefrontAdmin
 					throw new ArgumentException("Referral Value Is Empty");
 				}
 
-				string utmQueryVal = string.Format(utmQuery, referralVal.ToLower().Replace(" ", "_"), "medium", "impersonation");
+				string mediumVal = ddlMedium.SelectedValue;
+				if(string.IsNullOrWhiteSpace(mediumVal))
+				{
+					throw new ArgumentException("Referral Value Is Empty");
+				}
+
+				string utmQueryVal = string.Format(utmQuery, 
+					referralVal.ToLower().Replace(" ", "_"), ddlMedium.SelectedValue, "impersonation");
 
 				Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}&{1}", customerId, utmQueryVal));
 				return;
