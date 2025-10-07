@@ -24,7 +24,7 @@ namespace AspDotNetStorefrontAdmin
 				return;
 			}
 
-			Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}", customerId));
+			Response.Redirect(string.Format("hvrx_createorder.aspx?customerId={0}", customerId));
 		}
 	}
 }

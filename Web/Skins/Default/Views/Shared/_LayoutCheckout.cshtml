@@ -31,27 +31,28 @@
 	<link href="/Skins/Default/Css/moco.guidedcheckout.css" rel="stylesheet" />
 </head>
 <body>
-	@Html.Partial("_BodyOpen")	
+	@Html.Partial("_ImpersonationBanner")
+	@Html.Partial("_BodyOpen")
 	<div class="background">
 		<div class="body-background">
 			<div class="header-wrapper">
 				<header class="site-header">
-                    <div class="container">
-                        <div class="row vcenter" style="background-color: #fff">
-                            <div class="col-sm-3">
-                                <div class="site-logo" style="padding-top:15px">
-                                    @Html.Topic("Template.Logo.New")
-                                </div>
-                            </div>
-                            <div class="col-sm-9">
-                            </div>
-                        </div>
-                        <div id="navWrap" class="row">
-                            <div class="container">
-                                @Html.Topic("Checkout_top_vertical_menu")
-                            </div>
-                        </div>
-                    </div>
+					<div class="container">
+						<div class="row vcenter" style="background-color: #fff">
+							<div class="col-sm-3">
+								<div class="site-logo" style="padding-top:15px">
+									@Html.Topic("Template.Logo.New")
+								</div>
+							</div>
+							<div class="col-sm-9">
+							</div>
+						</div>
+						<div id="navWrap" class="row">
+							<div class="container">
+								@Html.Topic("Checkout_top_vertical_menu")
+							</div>
+						</div>
+					</div>
 				</header>
 			</div>
 
@@ -84,7 +85,7 @@
 
 		</div>
 		<footer>
-			<!-- Site Footer -->  
+			<!-- Site Footer -->
 			<div class="site-footer-bottom">
 				<div class="container">
 					<div class="row">
