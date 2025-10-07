@@ -89,15 +89,18 @@ namespace AspDotNetStorefrontAdmin
 				string utmQueryVal = string.Format(utmQuery, 
 					referralVal.ToLower().Replace(" ", "_"), ddlMedium.SelectedValue, "impersonation");
 
-				Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}&{1}", customerId, utmQueryVal));
+				Response.Redirect(string.Format("impersonationhandler.axd?customerId={0}&{1}", customerId, utmQueryVal), false);
+				Context.ApplicationInstance.CompleteRequest();
 				return;
 			}
-			catch
+			catch (Exception ex)
 			{
+				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 				AlertMessageDisplay.PushAlertMessage(AppLogic.GetString("admin.createorder.error"), AlertMessage.AlertType.Error);				
 			}			
 
-			Response.Redirect("customers.aspx");
+			Response.Redirect("customers.aspx", false);
+			Context.ApplicationInstance.CompleteRequest();
 		}
 
 	}
