@@ -4,7 +4,7 @@
 // For details on this license please visit the product homepage at the URL above.
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
-using System.Threading;
+using System;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Auth;
@@ -28,7 +28,7 @@ namespace AspDotNetStorefront
 				context.Response.Redirect("customers.aspx", false);
 				context.ApplicationInstance.CompleteRequest();
 				return;
-			}
+			}			
 
 			var targetCustomer = new Customer(customerId);
 
@@ -85,9 +85,39 @@ namespace AspDotNetStorefront
 				actionName: ActionNames.Index,
 				controllerName: ControllerNames.Home,
 				storeId: targetCustomer.StoreID);
-			context.Response.Redirect(redirectUrl, false);
+
+			string formattedRedirectUrl = TryFormatRedirectUrlWithUtm(redirectUrl);
+
+			context.Response.Redirect(formattedRedirectUrl, false);
 			context.ApplicationInstance.CompleteRequest();
 
 		}
+
+		private string TryFormatRedirectUrlWithUtm(string redirectUrl)
+		{
+			if(string.IsNullOrWhiteSpace(redirectUrl))
+				return redirectUrl;
+
+			string utmSource = CommonLogic.QueryStringCanBeDangerousContent("utm_source");
+			if(string.IsNullOrWhiteSpace(utmSource))
+				return redirectUrl; // require utm_source
+
+			string utmMedium = CommonLogic.QueryStringCanBeDangerousContent("utm_medium");
+			string utmCampaign = CommonLogic.QueryStringCanBeDangerousContent("utm_campaign");
+
+			var sb = new System.Text.StringBuilder();
+			sb.Append($"utm_source={Uri.EscapeDataString(utmSource)}");
+
+			if(!string.IsNullOrWhiteSpace(utmMedium))
+				sb.Append($"&utm_medium={Uri.EscapeDataString(utmMedium)}");
+
+			if(!string.IsNullOrWhiteSpace(utmCampaign))
+				sb.Append($"&utm_campaign={Uri.EscapeDataString(utmCampaign)}");
+
+			string separator = redirectUrl.Contains("?") ? "&" : "?";
+			return redirectUrl + separator + sb.ToString();
+		}
+
+
 	}
 }

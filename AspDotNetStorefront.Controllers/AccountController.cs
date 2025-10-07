@@ -29,6 +29,8 @@ namespace AspDotNetStorefront.Controllers
 		readonly CaptchaVerificationProvider CaptchaVerificationProvider;
 		readonly CaptchaSettings CaptchaSettings;
 
+		readonly Func<IClaimsIdentityProvider> ClaimsIdentityProviderFactory;
+
 		public AccountController(NoticeProvider noticeProvider,
 			IClaimsIdentityProvider claimsIdentityProvider,
 			SendWelcomeEmailProvider sendWelcomeEmailProvider,
@@ -43,6 +45,7 @@ namespace AspDotNetStorefront.Controllers
 			SendWelcomeEmailProvider = sendWelcomeEmailProvider;
 			AppConfigProvider = appConfigProvider;
 			CaptchaVerificationProvider = captchaVerificationProvider;
+			ClaimsIdentityProviderFactory = DependencyResolver.Current.GetService<Func<IClaimsIdentityProvider>>();
 		}
 
 		[HttpGet]
@@ -489,6 +492,66 @@ namespace AspDotNetStorefront.Controllers
 			}
 
 			return RedirectToAction(ActionNames.Index, ControllerNames.Checkout);
+		}
+
+		[HttpGet]
+		public ActionResult EndImpersonatedSession()
+		{
+			Customer impersonatedUser = Customer.Current;//this is the customer we are impersonating        	
+			Customer adminUser = null;//this is the admin doing the impersonation		
+			string impersonationValue = impersonatedUser.ThisCustomerSession[AppLogic.ImpersonationSessionKey];
+
+			if(!string.IsNullOrWhiteSpace(impersonationValue))
+			{
+				int adminCustomerId = 0;
+				if(int.TryParse(impersonationValue, out adminCustomerId))
+				{
+					adminUser = new Customer(adminCustomerId);
+				}
+			}
+
+			if(null == adminUser || !(adminUser.IsAdminSuperUser || adminUser.IsAdminUser))
+			{
+				return RedirectToAction(ActionNames.Index);
+			}
+
+			var claimsIdentityProvider = ClaimsIdentityProviderFactory();
+			var identity = claimsIdentityProvider.CreateClaimsIdentity(adminUser);
+
+			// Record the impersonation in the log
+			Security.LogEvent("Impersonation End Success",
+				string.Format("{0} ended impersonating {1}", adminUser.EMail, impersonatedUser.EMail),
+				impersonatedUser.CustomerID,
+				adminUser.CustomerID,
+				adminUser.CurrentSessionID);
+
+			impersonatedUser.ThisCustomerSession.UpdateCustomerSession(null, null);
+			impersonatedUser.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
+
+			// Log out the current customer
+			impersonatedUser.Logout();
+			Request
+				.GetOwinContext()
+				.Authentication
+				.SignOut();
+
+			// Log in the admin
+			Request
+				.GetOwinContext()
+				.Authentication
+				.SignIn(
+					properties: new Microsoft.Owin.Security.AuthenticationProperties
+					{
+						IsPersistent = false
+					},
+					identities: identity);
+
+			AppLogic.ExecuteSigninLogic(null, adminUser);
+			adminUser.ThisCustomerSession.UpdateCustomerSession(null, null);
+			adminUser.ThisCustomerSession.ClearVal(AppLogic.ImpersonationSessionKey);
+
+			//redirect to admin
+			return Redirect($"/{AppLogic.AdminDir()}");
 		}
 	}
 }

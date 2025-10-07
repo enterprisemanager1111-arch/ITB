@@ -6,12 +6,6 @@
 <%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
 <%@ Import Namespace="AspDotNetStorefrontCore" %>
 
-<asp:Content ContentPlaceHolderID="head" runat="server">
-	<script type="text/javascript">
-		var impersonateConfirmPrompt = "<asp:Literal runat="server" Text="<%$Tokens:EscapedStringResource, admin.createorder.confirm, javascript %>" />";
-	</script>
-</asp:Content>
-
 <asp:Content runat="server" ContentPlaceHolderID="bodyContentPlaceholder">
 	<h1>
 		<i class="fa fa-user"></i>
@@ -32,8 +26,7 @@
 			<asp:Button runat="server"
 				ID="btnCreateOrder"
 				CssClass="btn btn-action"
-				OnClick="btnCreateOrder_Click"
-				OnClientClick="return confirm(impersonateConfirmPrompt);"
+				OnClick="btnCreateOrder_Click"				
 				ValidationGroup="vldMain"
 				Text="<%$ Tokens:StringResource, admin.customer.CreateOrder %>" />
 
