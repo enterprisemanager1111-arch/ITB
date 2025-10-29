@@ -87,21 +87,25 @@ namespace AspDotNetStorefront.Controllers
 			{
 				try
 				{
+					//must be future date
 					var newShipDate = Convert.ToDateTime(nextShipDate);
-					if(DateTime.Compare(NextRecurringShipDate.Date, newShipDate.Date) != 0)
+					if(DateTime.Compare(NextRecurringShipDate.Date, newShipDate.Date) >= 0)
 					{
-						//change next ship date
-						NextRecurringShipDate = newShipDate;
-						DB.ExecuteSQL(String.Format("update shoppingcart set NextRecurringShipDate={0} where originalrecurringordernumber={1} and ShoppingCartRecID={2}",
-							DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)), recurringOrderId, ShoppingCarRecordId));
+						return RedirectToAction(ActionNames.Index);
+					}					
+					
+					//change next ship date
+					NextRecurringShipDate = newShipDate;
+					DB.ExecuteSQL(String.Format("update shoppingcart set NextRecurringShipDate={0} where originalrecurringordernumber={1} and ShoppingCartRecID={2}",
+						DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)), recurringOrderId, ShoppingCarRecordId));
 
-						//reload cart
-						ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
-						if(null == ShoppingCart)
-						{
-							return RedirectToAction(ActionNames.Index);
-						}
+					//reload cart
+					ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
+					if(null == ShoppingCart)
+					{
+						return RedirectToAction(ActionNames.Index);
 					}
+					
 				}
 				catch 
 				{
