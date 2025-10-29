@@ -112,17 +112,20 @@
 <script>
 	function UpdateRecurring(recurringordernumber, count, ShoppingCarRecId) {
 		var recurring_intervaltype = $("#RecurringIntervalType_" + count).val();
-		var nextShipDate = $("#nextShipDateWrapper-" + ShoppingCarRecId).text();
+		var nextShipDate = $.trim($("#nextShipDateWrapper-" + ShoppingCarRecId).text());
+		if (!nextShipDate) {
+			alert("Must Select Future Date");
+			return;
+		}
 		$.minicart.showLoading("Updating...")
 		$.ajax({
 			url: '/RecurringOrder/UpdateRecurringOrderInterval',
 			data: { "recurringOrderId": recurringordernumber, "recurringintervaltype": recurring_intervaltype, "ShoppingCarRecordId": ShoppingCarRecId, "nextShipDate": nextShipDate },
 			type: "POST",
-			success: function (data) {
-				location.reload();
-			},
+			success: function (data) { },
 			error: function (error) { },
 			complete: function (data) {
+				location.reload();
 			}
 		});
 	}
@@ -166,6 +169,16 @@
 	$('#saveDateBtn').click(function () {
 		var dateStr = $('#shipDateInput').val();
 		if (dateStr && null != currentItemId) {
+
+			var today = new Date();
+			today.setHours(0, 0, 0, 0);
+
+			var selectedDate = new Date(dateStr);
+			if (selectedDate <= today) {
+				alert('Please select a future date.');
+				return;
+			}
+
 			var parts = dateStr.split('-');
 			var formattedDate = parts[1] + '/' + parts[2] + '/' + parts[0];
 			$('#nextShipDateWrapper-' + currentItemId).text(formattedDate);
