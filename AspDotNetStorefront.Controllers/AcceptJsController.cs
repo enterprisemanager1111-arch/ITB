@@ -338,9 +338,10 @@ namespace AspDotNetStorefront.Controllers
 						continue;
 					}
 
-					if(WalletProvider.GetProfileId(orderCustomer) > 0)
+					long profileId = WalletProvider.GetProfileId(orderCustomer);
+					if(profileId > 0)
 					{
-						sb.AppendLine($"<div>has profile: {cId}</div>");
+						sb.AppendLine($"<div>has profile: [CustomerID:{cId}] [ProfileID:{profileId}]</div>");
 						continue;
 					}
 
