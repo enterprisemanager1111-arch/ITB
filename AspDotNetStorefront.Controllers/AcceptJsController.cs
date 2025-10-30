@@ -25,15 +25,18 @@ namespace AspDotNetStorefront.Controllers
 		readonly IPersistedCheckoutContextProvider PersistedCheckoutContextProvider;
 		readonly IWalletProvider WalletProvider;
 		readonly NoticeProvider NoticeProvider;
+		readonly AppConfigProvider AppConfigProvider;
 
 		public AcceptJsController(
 			IPersistedCheckoutContextProvider persistedCheckoutContextProvider, 
 			IWalletProvider walletProvider,
-			NoticeProvider noticeProvider)
+			NoticeProvider noticeProvider,
+			AppConfigProvider appConfigProvider)
 		{
 			PersistedCheckoutContextProvider = persistedCheckoutContextProvider;
 			WalletProvider = walletProvider;
-			NoticeProvider = noticeProvider;			
+			NoticeProvider = noticeProvider;
+			AppConfigProvider = appConfigProvider;
 		}
 
 		[HttpPost]
@@ -311,11 +314,9 @@ namespace AspDotNetStorefront.Controllers
 		}
 
 		[HttpGet]
-		public ActionResult rConvert(int convertOrderNum)
+		public ActionResult rConvertGroup()
 		{
-			//need to find recurring orders where customer does not have a profile or paymentprofile neither one
-
-
+			List<int> orderNumbs = GetOrderList();
 			var customer = HttpContext.GetCustomer();
 			if(!customer.IsAdminSuperUser)
 			{
@@ -323,72 +324,77 @@ namespace AspDotNetStorefront.Controllers
 			}
 
 			StringBuilder sb = new StringBuilder();
-			sb.AppendLine("<div>Begin Conversion</div>");
-			try
-			{
-				Order o = new Order(convertOrderNum);
-				List<int> customerList = new List<int>();
-				customerList.Add(o.CustomerID);
-				foreach(var cId in customerList)
+			foreach(var onum in orderNumbs)
+			{				
+				sb.AppendLine($"<div>Begin Conversion: Order {onum}</div>");
+				try
 				{
-					var orderCustomer = new Customer(cId);
-					if(null == orderCustomer || !orderCustomer.IsRegistered || orderCustomer.CustomerID <= 0)
+					Order o = new Order(onum);
+					List<int> customerList = new List<int>();
+					customerList.Add(o.CustomerID);
+					foreach(var cId in customerList)
 					{
-						sb.AppendLine($"<div>bad customer: {cId} </div>");
-						continue;
+						var orderCustomer = new Customer(cId);
+						if(null == orderCustomer || !orderCustomer.IsRegistered || orderCustomer.CustomerID <= 0)
+						{
+							sb.AppendLine($"<div>bad customer: {cId} </div>");
+							continue;
+						}
+
+						long profileId = WalletProvider.GetProfileId(orderCustomer);
+						if(profileId > 0)
+						{
+							sb.AppendLine($"<div>has profile: [CustomerID:{cId}] [ProfileID:{profileId}]</div>");
+							continue;
+						}
+
+						Address billingAddress = new Address();
+						billingAddress.LoadFromDB(orderCustomer.PrimaryBillingAddressID);
+						if(billingAddress.AddressID <= 0)
+						{
+							sb.AppendLine($"<div>Billing Address Not Found: {orderCustomer.EMail}</div>");
+							continue;
+						}
+
+						if(null == orderCustomer || orderCustomer.CustomerID <= 0)
+						{
+							sb.AppendLine($"<div>Customer Does Not Exist: {orderCustomer.EMail}</div>");
+							continue;
+						}
+
+						if(null == orderCustomer.PrimaryBillingAddress)
+						{
+							sb.AppendLine($"<div>Customer Primary Billing Empty: CustomerID: {orderCustomer.CustomerID}</div>");
+							continue;
+						}
+
+						string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
+
+						//create payment profile
+						string paymentProfileId = WalletProvider.CreatePaymentProfileFromRawData(
+							customer: orderCustomer,
+							billingAddress: orderCustomer.PrimaryBillingAddress,
+							cardNumber: orderCustomer.PrimaryBillingAddress.CardNumber,
+							cvv: orderCustomer.PrimaryBillingAddress.ExtensionData,
+							expirationDate: Convert.ToDateTime(expDate)
+						);
+
+						Order.SetConfirmationPaymentProfile(o.OrderNumber, paymentProfileId);
+						sb.AppendLine($"<div>Profile Response: {paymentProfileId}</div>");
 					}
+				}
+				catch(Exception ex)
+				{
+					sb.AppendLine($"<div>Error: {ex.Message}</div>");
+					SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+				}
 
-					long profileId = WalletProvider.GetProfileId(orderCustomer);
-					if(profileId > 0)
-					{
-						sb.AppendLine($"<div>has profile: [CustomerID:{cId}] [ProfileID:{profileId}]</div>");
-						continue;
-					}
-
-					Address billingAddress = new Address();
-					billingAddress.LoadFromDB(orderCustomer.PrimaryBillingAddressID);
-					if(billingAddress.AddressID <= 0)
-					{
-						sb.AppendLine($"<div>Billing Address Not Found: {orderCustomer.EMail}</div>");
-						continue;
-					}
-
-					if(null == orderCustomer || orderCustomer.CustomerID <= 0)
-					{
-						sb.AppendLine($"<div>Customer Does Not Exist: {orderCustomer.EMail}</div>");
-						continue;
-					}
-
-					if(null == orderCustomer.PrimaryBillingAddress)
-					{
-						sb.AppendLine($"<div>Customer Primary Billing Empty: CustomerID: {orderCustomer.CustomerID}</div>");
-						continue;
-					}
-
-					string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
-
-					//create payment profile
-					string paymentProfileId = WalletProvider.CreatePaymentProfileFromRawData(
-						customer: orderCustomer,
-						billingAddress: orderCustomer.PrimaryBillingAddress,
-						cardNumber: orderCustomer.PrimaryBillingAddress.CardNumber,
-						cvv: orderCustomer.PrimaryBillingAddress.ExtensionData,
-						expirationDate: Convert.ToDateTime(expDate)
-					);
-
-					Order.SetConfirmationPaymentProfile(o.OrderNumber, paymentProfileId);
-					sb.AppendLine($"<div>Profile Response: {paymentProfileId}</div>");
-				}				
+				sb.AppendLine("<div>End Conversion</div><br/><br/>");			
 			}
-			catch(Exception ex)
-			{
-				sb.AppendLine($"<div>Error: {ex.Message}</div>");
-				SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);				
-			}
-
-			sb.AppendLine("<div>End Conversion</div>");
-			return Content(sb.ToString());
-
+			string returnVal = sb.ToString();
+			var resultAppConfig = AppConfigProvider.GetAppConfigContextless("moco.cardconversion.result.DO.NOT.TOUCH");
+			AppConfigProvider.UpdateAppConfig(resultAppConfig.AppConfigId, configValue: returnVal);
+			return Content(returnVal);
 		}
 
 		private bool UpdateCimProfile(Customer customer, long paymentProfileId, int billingAddressId, string bin, string last4, string expirationDate)
@@ -471,6 +477,12 @@ namespace AspDotNetStorefront.Controllers
 			{
 				return null;
 			}
+		}
+
+		List<int> GetOrderList()
+		{
+			string orderListRaw = AppLogic.AppConfig("moco.cardconversion.DO.NOT.TOUCH");
+			return orderListRaw.Split(',').Select(x => int.Parse(x.Trim())).ToList();
 		}
 	}
 }
