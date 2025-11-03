@@ -1,7 +1,7 @@
 //STORE_FRONT_VERSION 10.16+
-using AspDotNetStorefront.Core;
+//using AspDotNetStorefront.Core;
 //STORE_FRONT_VERSION 10.15-
-//using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore;
 
 using System;
 using System.Collections.Generic;
