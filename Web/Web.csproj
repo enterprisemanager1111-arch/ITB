@@ -258,6 +258,10 @@
       <DependentUpon>ActiveCampaign.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Content>
+    <Content Include="Skins\mocomaintenance.aspx.cs">
+      <DependentUpon>mocomaintenance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
     <Compile Include="vdAPI567\rxPopupIE.aspx.cs">
       <DependentUpon>rxPopupIE.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1875,6 +1879,7 @@
     <Content Include="Skins\Default\Css\slick.css" />
     <Content Include="Skins\Default\Scripts\slick.min.js" />
     <Content Include="Skins\Default\Views\Entity\c-template.ascx" />
+    <Content Include="Skins\mocomaintenance.aspx" />
     <Content Include="Skins\Skin_1\2Quick5.jpg" />
     <Content Include="Skins\Skin_1\affiliate_email_invite_html.htm" />
     <Content Include="Skins\Skin_1\affiliate_linking.htm" />
