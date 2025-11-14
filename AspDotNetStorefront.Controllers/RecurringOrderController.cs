@@ -70,7 +70,7 @@ namespace AspDotNetStorefront.Controllers
 
             return View(model);
         }
-        public ActionResult UpdateRecurringOrderInterval(int recurringOrderId, string recurringintervaltype, int ShoppingCarRecordId)
+		public ActionResult UpdateRecurringOrderInterval(int recurringOrderId, string recurringintervaltype, int ShoppingCarRecordId, string nextShipDate = null)
         {
             var customer = HttpContext.GetCustomer();
             var ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
@@ -80,8 +80,38 @@ namespace AspDotNetStorefront.Controllers
             }
 
             var CartItem = ShoppingCart.CartItems.Where(x => x.ShoppingCarRecId == ShoppingCarRecordId).FirstOrDefault();
-            decimal productprice = Convert.ToDecimal(CartItem.Price.Replace(@"$", string.Empty));
-            DateTime NextRecurringShipDate = CartItem.NextRecurringShipDate;
+			DateTime NextRecurringShipDate = CartItem.NextRecurringShipDate;
+
+			//are they updating their next ship date
+			if(!string.IsNullOrWhiteSpace(nextShipDate))
+			{
+				try
+				{
+					//only change if future date
+					var newShipDate = Convert.ToDateTime(nextShipDate);				
+					if(DateTime.Now.Date < newShipDate.Date)
+					{
+						//change next ship date
+						NextRecurringShipDate = newShipDate;
+						DB.ExecuteSQL(String.Format("update shoppingcart set NextRecurringShipDate={0} where originalrecurringordernumber={1} and ShoppingCartRecID={2}",
+							DB.DateQuote(Localization.ToDBShortDateString(NextRecurringShipDate)), recurringOrderId, ShoppingCarRecordId));
+
+						//reload cart
+						ShoppingCart = ControllerHelper.BuildRecurringOrderViewModel(recurringOrderId, customer);
+						if(null == ShoppingCart)
+						{
+							return RedirectToAction(ActionNames.Index);
+						}
+					}
+				}
+				catch(Exception ex)
+				{
+					SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+					return RedirectToAction(ActionNames.Index);
+				}
+			}
+
+			decimal productprice = Convert.ToDecimal(CartItem.Price.Replace(@"$", string.Empty));            
             VariantInterval intervalDetail = VariantInterval.GetVariantIntervalDetail(CartItem.VariantID, Convert.ToInt32(CartItem.RecurringIntervalType));
 
             var order = new Order(recurringOrderId, Localization.GetDefaultLocale());
