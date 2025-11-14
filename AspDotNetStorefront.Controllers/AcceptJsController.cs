@@ -6,6 +6,7 @@
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -368,7 +369,18 @@ namespace AspDotNetStorefront.Controllers
 							continue;
 						}
 
+
 						string expDate = $"{billingAddress.CardExpirationYear}-{billingAddress.CardExpirationMonth.PadLeft(2, '0')}";
+
+						sb.AppendLine($"ExpDate: {expDate}");
+
+						var dt = DateTime.ParseExact(
+							expDate,
+							"yy-MM",
+							CultureInfo.InvariantCulture
+						);
+
+						sb.AppendLine($"Converted: {dt.ToShortDateString()}");
 
 						//create payment profile
 						string paymentProfileId = WalletProvider.CreatePaymentProfileFromRawData(
@@ -376,7 +388,7 @@ namespace AspDotNetStorefront.Controllers
 							billingAddress: orderCustomer.PrimaryBillingAddress,
 							cardNumber: orderCustomer.PrimaryBillingAddress.CardNumber,
 							cvv: orderCustomer.PrimaryBillingAddress.ExtensionData,
-							expirationDate: Convert.ToDateTime(expDate)
+							expirationDate: dt
 						);
 
 						Order.SetConfirmationPaymentProfile(o.OrderNumber, paymentProfileId);
