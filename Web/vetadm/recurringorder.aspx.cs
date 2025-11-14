@@ -135,10 +135,6 @@ namespace AspDotNetStorefrontAdmin
                 {
                     divFaxInfo.Visible = true;
                     divPrescriptionsToFax.Visible = true;
-                    //lblCountFaxesSent.Text = FaxedPrescriptions.CountFaxesSent.ToString();
-                    //lblLastDateFaxSent.Text = FaxedPrescriptions.LastDateFaxSent.ToString("MM/dd/yyyy");
-                    //btnStopFaxes.Visible = !FaxedPrescriptions.StopFaxes;
-                    //lblFaxesStopped.Visible = FaxedPrescriptions.StopFaxes;
                     lstPrescriptions.DataSource = FaxedPrescriptions;
                     lstPrescriptions.DataBind();
 

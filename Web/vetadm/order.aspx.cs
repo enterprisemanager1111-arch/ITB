@@ -292,22 +292,19 @@ namespace AspDotNetStorefrontAdmin
 					AppLogic.ro_CCNotStoredString :
 					CurrentOrder.CardExpirationMonth + "/" + CurrentOrder.CardExpirationYear;
 
-				//show the card info that was saved on the order for the payment profile
-				//once we get all raw card data converted then this first statement will be primary
-				if(CurrentOrder.CreatedWithProfileId > 0)
+				//show the card info that was saved on the order for the payment profile				
+				if(CurrentOrder.CreatedWithProfileId > 0 || CurrentOrder.AuthorizeNetProfileId > 0)
 				{
-					litCCNumber.Text = $"Payment Profile: {CurrentOrder.CreatedWithProfileId}";
-					litCCLastFour.Text = $"****{FormatStringForDisplay(CurrentOrder.Last4)}";
-					litCCExpirationDate.Text = $"{CurrentOrder.CardExpirationMonth.PadLeft(2, '0')}/{CurrentOrder.CardExpirationYear}";
-					litCCType.Text = CurrentOrder.CardType;
-				}
-				else if(CurrentOrder.AuthorizeNetProfileId > 0)//fallback
-				{
-					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(CurrentOrder.CustomerID, CurrentOrder.AuthorizeNetProfileId);
+					long useProfileId = CurrentOrder.CreatedWithProfileId;
+					if(useProfileId <= 0)
+					{
+						useProfileId = CurrentOrder.AuthorizeNetProfileId;
+					}
+					var paymentProfile = GatewayAuthorizeNet.DataUtility.GetPaymentProfile(CurrentOrder.CustomerID, useProfileId);
 					if(null != paymentProfile)
 					{
 						litCCNumber.Text = $"Payment Profile: {paymentProfile.AuthorizeNetProfileId}";
-						litCCLastFour.Text = $"****{(string.IsNullOrWhiteSpace(paymentProfile.Last4) ? FormatStringForDisplay(CurrentOrder.Last4) : paymentProfile.Last4)}";
+						litCCLastFour.Text = $"****{paymentProfile.Last4}";
 						litCCExpirationDate.Text = $"{paymentProfile.ExpirationMonth.PadLeft(2, '0')}/{paymentProfile.ExpirationYear}";
 						litCCType.Text = paymentProfile.CardType;
 					}

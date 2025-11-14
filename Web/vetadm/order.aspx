@@ -448,9 +448,12 @@
                                             Prescription Name
                                         </div>
                                         <div class="col-md-2">
+                                            Pet Name
+                                        </div>
+                                        <div class="col-md-1">
                                             Sent Count
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-2">
                                             Last Date Sent
                                         </div>
                                         <div class="col-md-2">
@@ -467,9 +470,12 @@
                                                     </a>
                                                 </div>
                                                 <div class="col-md-2">
+                                                    <%# DataBinder.Eval(Container.DataItem, "PetName") %>
+                                                </div>
+                                                <div class="col-md-1">
                                                     <%# DataBinder.Eval(Container.DataItem, "CountFaxesSent") %>
                                                 </div>
-                                                <div class="col-md-3">
+                                                <div class="col-md-2">
                                                     <%# DataBinder.Eval(Container.DataItem, "LastDateFaxSent") %>
                                                 </div>
                                                 <div class="col-md-2">
