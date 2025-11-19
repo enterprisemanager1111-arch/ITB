@@ -31,19 +31,43 @@ namespace AspDotNetStorefront
         public string DoItUsernamePwd(string email, string password, string document)
         {
             bool isDebug = AppLogic.AppConfigBool("moco.wsi.debug.enabled");
+			string[] debugIpBlackList = AppLogic.AppConfig("moco.wsi.debug.ip.blacklist").Split(',');
+			bool isBlackListIp = IsBlackListIp(debugIpBlackList,GetIp());
+
+			if(isDebug && !isBlackListIp)
+			{
+				SysLog.LogMessage("[WSI]::[Recevied DoItUsernamePwd Request]::[Email:" + email + "]", document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Message);
+				var headers = System.Web.HttpContext.Current?.Request?.Headers;
+				if(null != headers)
+				{
+					var sb = new StringBuilder();
+					sb.Append("<headers>");
+					foreach(var key in headers.AllKeys)
+					{
+						sb.Append("<item>");
+						sb.Append($"<key>{key}</key>");
+						sb.Append($"<value>{headers[key]}</value>");
+						sb.Append("</item>");
+					}
+					sb.Append("</headers>");
+
+					SysLog.LogMessage("[WSI]::[Request Headers]", sb.ToString(), MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+				}
+			}
+
             var wsi = new WSI();
             if (!wsi.AuthenticateRequest(email, password))
             {
-                if (isDebug)
-                    SysLog.LogMessage("Authentication Failed: " + email, document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+                if (isDebug && !isBlackListIp)
+                    SysLog.LogMessage("[WSI]::[Authentication Failed]", document, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 
                 throw new ArgumentException("Authentication Failed");
             }
 
             try
             {
-                if (isDebug)
-                    SysLog.LogMessage("Start WSI Call", document, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                if (isDebug && !isBlackListIp)
+                    SysLog.LogMessage("[WSI]::[Start WSI Call]", document, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
                 wsi.LoadFromString(document);
                 wsi.DoIt();
@@ -52,14 +76,14 @@ namespace AspDotNetStorefront
                     .GetResults()
                     .InnerXml;
 
-                if (isDebug)
-                    SysLog.LogMessage("End WSI Call", responseXml, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
+                if (isDebug && !isBlackListIp)
+                    SysLog.LogMessage("[WSI]::[End WSI Call]", responseXml, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
 
                 return responseXml;
             }
             catch (XmlException x)
             {
-                if (isDebug)
+                if (isDebug && !isBlackListIp)
                     SysLog.LogException(x, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
 
                 throw new ArgumentException("Invalid Import XmlDocument");
@@ -67,7 +91,7 @@ namespace AspDotNetStorefront
             catch (Exception e)
             {
                 string result = wsi.GetResultsAsString();
-                if (isDebug)
+                if (isDebug && !isBlackListIp)
                 {
                     SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
                     SysLog.LogMessage(result, string.Empty, MessageTypeEnum.Informational, MessageSeverityEnum.Message);
@@ -77,11 +101,38 @@ namespace AspDotNetStorefront
 
         }
 
-        //There is an exe on the server that calls this method
-        //The checkout sets up the recurring cart after the original order is created
-        //so all we need is the original order number and customer id
-        //the calculations will come from the aspdnsf cart object
-        public List<ReminderEmail> GetRemainderEmailList()
+		private bool IsBlackListIp(string[] debugIpBlackList, string ip)
+		{
+			if(string.IsNullOrWhiteSpace(ip) || null == debugIpBlackList)
+			{
+				return false;
+			}
+
+			return debugIpBlackList.Any(x => x.Equals(ip));
+		}
+
+		string GetIp()
+		{
+			string realIp = null;
+			var request = System.Web.HttpContext.Current?.Request;
+
+			if(null != request)
+			{
+				realIp =
+					request.Headers["CF-Connecting-IP"] ??
+					request.Headers["True-Client-IP"] ??
+					request.Headers["X-Forwarded-For"] ??
+					request.UserHostAddress; // fallback (Cloudflare edge IP)
+			}
+
+			return realIp;
+		}
+
+		//There is an exe on the server that calls this method
+		//The checkout sets up the recurring cart after the original order is created
+		//so all we need is the original order number and customer id
+		//the calculations will come from the aspdnsf cart object
+		public List<ReminderEmail> GetRemainderEmailList()
         {
             List<ReminderEmail> emailList = new List<ReminderEmail>();
             try
