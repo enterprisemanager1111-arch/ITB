@@ -244,9 +244,12 @@ namespace AspDotNetStorefrontWSI
 
             if (string.IsNullOrEmpty(password))
                 throw new ArgumentException("AuthenticationPassword is required");
+		
+			string decodedEmail = System.Net.WebUtility.HtmlDecode(email);
+			string decodedPassword = System.Net.WebUtility.HtmlDecode(password);
 
-            var loginAllowed = false;
-            m_ThisCustomer = new Customer(null, email, true, false, true);
+			var loginAllowed = false;
+            m_ThisCustomer = new Customer(null, decodedEmail, true, false, true);
             
             if (m_ThisCustomer.IsRegistered && m_ThisCustomer.IsAdminUser)
             {
@@ -264,7 +267,7 @@ namespace AspDotNetStorefrontWSI
 				}
 				else
 				{
-					loginAllowed = m_ThisCustomer.CheckLogin(password);
+					loginAllowed = m_ThisCustomer.CheckLogin(decodedPassword);
 				}
             }
 
