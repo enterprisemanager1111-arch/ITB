@@ -19,10 +19,12 @@ namespace AspDotNetStorefrontCore.Tokens.Handlers
 		readonly string[] ParameterNames = { NameParam, RuntimeParams };
 
 		readonly TokenParameterConverter TokenParameterConverter;
+		readonly TokenHtmlHelper TokenHtmlHelper;
 
-		public XmlPackage(TokenParameterConverter tokenParameterConverter)
+		public XmlPackage(TokenParameterConverter tokenParameterConverter, TokenHtmlHelper tokenHtmlHelper)
 		{
 			TokenParameterConverter = tokenParameterConverter;
+			TokenHtmlHelper = tokenHtmlHelper;
 		}
 
 		public string RenderToken(TokenHandlerContext context)
@@ -59,7 +61,8 @@ namespace AspDotNetStorefrontCore.Tokens.Handlers
 				xmlPackage: new AspDotNetStorefrontCore.XmlPackage(
 					packageName: xmlPackageName,
 					customer: context.Customer,
-					additionalRuntimeParms: runtimeParameters),
+					additionalRuntimeParms: runtimeParameters,
+					htmlHelper: TokenHtmlHelper),
 				UseParser: new Parser(),
 				ThisCustomer: context.Customer,
 				SkinID: context.Customer.SkinID,
