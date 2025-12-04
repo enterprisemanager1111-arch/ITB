@@ -13,11 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
 
-@Html.XmlPackage("ga4.events", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
-
-
 @*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run at the top of the head tag*@
 @Html.XmlPackage("script.head", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
 
 @* Bundle and minify jQuery. *@
 <script src="~/Scripts/jquery-1.10.2.min.js"></script>
@@ -29,7 +27,6 @@
 		"~/scripts/jquery.adnsfalias.js"
 	}
 )
-
 
 @* Bundle and minify CSS. *@
 @AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
