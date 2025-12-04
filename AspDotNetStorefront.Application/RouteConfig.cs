@@ -221,6 +221,20 @@ namespace AspDotNetStorefront.Application
 						{ RouteDataKeys.LegacyUrlGenerationEnabled, legacyRouteGenerationEnabled }}));
 
 			routes.Add(
+				name: RouteNames.TopicDetailLandingPageTemplate,
+				item: new AdnsfRoute(
+					url: "t3-{name}.aspx",
+					routeHandler: legacy301RedirectHandler,
+					defaults: new RouteValueDictionary {
+						{ RouteDataKeys.Controller, ControllerNames.Topic },
+						{ RouteDataKeys.Action, ActionNames.Detail },
+						{ RouteDataKeys.DisableTemplate, true }},
+					constraints: new RouteValueDictionary {
+						{ RouteDataKeys.LegacyRoutesEnabled, legacyRouteRecognitionEnabled },
+						{ RouteDataKeys.LegacyUrlGenerationEnabled, legacyRouteGenerationEnabled },
+						{ RouteDataKeys.DisableTemplate, "^[Tt]rue$" }}));
+
+			routes.Add(
 				name: RouteNames.TopicDetailNoTemplate,
 				item: new AdnsfRoute(
 					url: "t2-{name}.aspx",

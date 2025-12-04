@@ -4016,6 +4016,10 @@
     <Content Include="Views\Wallet\AcceptJsEditHostedForm.cshtml" />
     <Content Include="Views\Wallet\AcceptJsAddHostedForm.cshtml" />
     <Content Include="Skins\Default\Views\Shared\_ImpersonationBanner.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_LandingPageLayout.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_BodyCloseLandingPage.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_BodyOpenLandingPage.cshtml" />
+    <Content Include="Skins\Default\Views\Shared\_HeadLandingPage.cshtml" />
     <None Include="Views\_references.js" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Web.config">

@@ -1,0 +1,42 @@
+﻿
+@* Bundle and minify JavaScript. *@
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
+	bundlePath: "~/scripts/bundled",
+	filePaths: new[]
+	{
+		Url.AppRelativeSkinUrl("scripts/bootstrap.js"),
+		"~/scripts/addtocart.js",
+		"~/scripts/jquery.validate.js",
+		"~/scripts/additional-methods.js",
+		"~/scripts/validationoptions.js",
+		"~/scripts/jquery.validate.unobtrusive.js",
+		"~/scripts/jquery.validate.bootstrap.js"		
+	}
+)
+
+<script type="text/javascript">
+    adnsf$.initializeAddToCartForms(
+        {
+            ajaxAddToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddToCart, ControllerNames.Minicart)),
+			ajaxAddKitToCartUrl: @Html.JavascriptString(Url.Action(ActionNames.AjaxAddKitToCart, ControllerNames.Minicart)),
+			addToCartMessage: @Html.JavascriptString(AppLogic.GetString("minicart.addingtocart")),
+			addToWishMessage: @Html.JavascriptString(AppLogic.GetString("miniwish.addingtocart")),
+			invalidQuatityMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.entervalidquantity")),
+			addToCartFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtocart.error")),
+			addToWishFailureMessage: @Html.JavascriptString(AppLogic.GetString("addtowish.error")),
+			checkoutUrl: @Html.JavascriptString(Url.Action(ActionNames.Index, ControllerNames.Checkout)),
+			loginUrl: @Html.JavascriptString(Url.Action(ActionNames.SignIn, ControllerNames.Account))
+    });
+
+    adnsf$.validator.unobtrusive.adapters.addSingleVal('min', 'val');
+</script>
+
+
+<script async>(function (w, d, t, r, u) { var f, n, i; w[u] = w[u] || [], f = function () { var o = { ti: "25016218" }; o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad") }, n = d.createElement(t), n.src = r, n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && s !== "loaded" && s !== "complete" || (f(), n.onload = n.onreadystatechange = null) }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i) })(window, document, "script", "//bat.bing.com/bat.js", "uetq");</script>
+
+
+@*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run before the closing body tag*@
+@Html.XmlPackage("script.bodyclose", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
+
+@Html.XmlPackage("hvrx.listenlayer", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })

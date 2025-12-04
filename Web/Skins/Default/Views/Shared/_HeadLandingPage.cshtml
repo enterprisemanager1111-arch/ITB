@@ -1,0 +1,46 @@
+﻿
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+@* Search appconfigs/settings for 'meta' to set the global page title and other meta tags *@
+@Html.Action(ActionNames.Detail, ControllerNames.MetaTag, new { metaTitle = @ViewBag.MetaTitle, metaDescription = @ViewBag.MetaDescription, metaKeywords = @ViewBag.MetaKeywords })
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="/Skins/Default/Images/icons/logo-icon.gif" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://use.fontawesome.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+
+@Html.XmlPackage("ga4.events", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
+
+@*This xmlpackage can be used to add dynamic data to javascripts such as tracking scripts that should run at the top of the head tag*@
+@Html.XmlPackage("script.head", new { OrderAlreadyConfirmed = ViewBag.OrderAlreadyConfirmed })
+
+@* Bundle and minify jQuery. *@
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderScriptBundle(
+	bundlePath: "~/scripts/jquery",
+	filePaths: new[]
+	{
+		"~/scripts/jquery.js",
+		"~/scripts/jquery.adnsfalias.js"
+	}
+)
+
+
+@* Bundle and minify CSS. *@
+@AspDotNetStorefront.Optimization.AdnsfBundler.RenderStyleBundle(
+	bundlePath: Url.SkinUrl("css/bundled"),
+	filePaths: new[]
+	{
+		Url.AppRelativeSkinUrl("css/bootstrap.css"),
+		Url.AppRelativeSkinUrl("css/font-awesome.css"),
+		Url.AppRelativeSkinUrl("css/base.css"),
+		Url.AppRelativeSkinUrl("css/style.css"),
+		Url.AppRelativeSkinUrl("css/minicart-style.css")		
+	}
+)
+
