@@ -6,9 +6,41 @@
 <body id="popup-body">
 	@Html.Partial("_BodyOpenLandingPage")
 
-	<!-- Contents start -->
-	@RenderBody()
-	<!-- Contents end -->
+	<div class="background">
+		<div class="container">
+
+			<div class="notices">
+				@Html.Action(ActionNames.Index, ControllerNames.Notice)
+			</div>
+
+			<div class="body-wrapper">
+				<!-- Contents start -->
+				@RenderBody()
+				<!-- Contents end -->
+			</div>
+		</div>
+
+		<div class="footer">
+			<div class="container">
+				@Html.Topic("Template.lp.footer")
+				<div class="clearfix"></div>
+			</div>
+			<div class="sub-footer">
+				@Html.Topic("Template.lp.SubFooter")
+			</div>
+
+		</div>
+
+	</div>
+
+	<!-- Minicart modal -->
+	@Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.ShoppingCart })
+
+	<!-- Miniwish modal -->
+	@Html.Action(ActionNames.Index, ControllerNames.Minicart, new { cartType = CartTypeEnum.WishCart })
+
+	<!-- Minicart and miniwish resources (javascript and overlay html) -->
+	@Html.Action(ActionNames.MinicartResources, ControllerNames.Minicart)
 
 	@Html.Partial("_BodyCloseLandingPage")
 </body>
