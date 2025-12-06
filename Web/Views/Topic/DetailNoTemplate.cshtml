@@ -1,7 +1,13 @@
 ﻿@model TopicViewModel
 
 @{
-	Layout = ViewEngines.Engines.FindViewPath(ViewContext.Controller.ControllerContext, "_PopupLayout");
+	string useLayout = "_PopupLayout";
+	if (Request.Url.AbsolutePath.StartsWithIgnoreCase("/t3-"))
+	{
+		useLayout = "_LandingPageLayout";
+	}
+
+	Layout = ViewEngines.Engines.FindViewPath(ViewContext.Controller.ControllerContext, useLayout);
 }
 
 @{

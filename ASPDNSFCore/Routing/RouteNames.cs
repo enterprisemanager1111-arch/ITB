@@ -78,6 +78,7 @@ namespace AspDotNetStorefront.Routing
 		public static readonly string SiteMapFeedTopics = "SiteMapFeedTopics";
 		public static readonly string TopicDetail = "TopicDetail";
 		public static readonly string TopicDetailNoTemplate = "TopicDetailNoTemplate";
+		public static readonly string TopicDetailLandingPageTemplate = "TopicDetailLandingPageTemplate";
 		public static readonly string TopicDetailNoTemplateRewritten = "TopicDetailNoTemplateRewritten";
 		public static readonly string TopicDetailRewritten = "TopicDetailRewritten";
 		public static readonly string Vector = "Vector";
