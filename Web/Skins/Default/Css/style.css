@@ -213,8 +213,8 @@ ul.user-links {
 }
 
 .navbar-form .form-group .btn-primary {
-    background-color: #d9534f;
-    border-color: #d9534f;
+    background-color: #BF1149;
+    border-color: #BF1149;
 }
 
 .navbar-default .navbar-brand {
@@ -244,8 +244,8 @@ ul.user-links {
 
 #navWrap {
     /*background-color: #f8f8f8;*/
-    background-color: #932729;
-    border-color: #932729;
+    background-color: #BF1149;
+    border-color: #BF1149;
 }
 
 .navbar-nav > li a {
@@ -317,8 +317,8 @@ ul.user-links {
 }
 
 .btn-primary {
-    background-color: #d9534f;
-    border-color: #d9534f;
+    background-color: #BF1149;
+    border-color: #BF1149;
 }
 
 .js-checkout-update-container .gift-card-entry-form .btn-default {
@@ -336,8 +336,8 @@ ul.user-links {
 }
 
 .btn-primary:hover, btn-primary:focus, btn-primary:active, btn-primary.active, .open .dropdown-toggle.btn-primary {
-    background-color: #8b0000;
-    border-color: #8b0000;
+    background-color: #A80F40;
+    border-color: #A80F40;
     color: #fff;
 }
 
@@ -539,8 +539,8 @@ ul.user-links {
         }
 
     .tabbed-product-page .product-page-top .product-info-column .product-info-wrap .add-to-cart-group .btn-primary {
-        background-color: #D9534F;
-        border-color: #D9534F;
+        background-color: #0F766E;
+        border-color: #0F766E;
         padding: 6px 20px;
     }
 
@@ -574,8 +574,8 @@ ul.user-links {
 }
 
 .credit-card-page .btn-primary {
-    background-color: #D9534F;
-    border-color: #D9534F;
+    background-color: #BF1149;
+    border-color: #BF1149;
 }
 
 .breadcrumb {
@@ -2485,4 +2485,12 @@ text-align:left;
 .js-minicart-total{
     font-weight:normal;
     font-size:12px;
+}
+.home-featured-products .btn-primary, .add-to-cart-group > .btn-primary {
+    background-color: #0F766E;
+    border-color: #0F766E;
+}
+span.pharmacy-find-the-product {
+    color: #BF1149;
+    font-weight: bold;
 }
