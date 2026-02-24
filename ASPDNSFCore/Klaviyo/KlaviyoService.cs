@@ -8,6 +8,7 @@ using System.Configuration;
 using System.Net;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -18,6 +19,8 @@ namespace AspDotNetStorefrontCore.Klaviyo
 		const string ApiBaseUrl = "https://a.klaviyo.com";
 		const string Revision = "2024-02-15";
 		const string AppSettingsKeyName = "KlaviyoPrivateApiKey";
+		const int MaxRetryAttempts = 3;
+		const int BaseDelayMs = 500;
 
 		readonly string _privateApiKey;
 		readonly HttpClient _httpClient;
@@ -83,18 +86,12 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				}
 			};
 
-			var json = JsonConvert.SerializeObject(payload);
-			var content = new StringContent(json, Encoding.UTF8, "application/vnd.api+json");
-
-			try
-			{
-				var response = _httpClient.PostAsync("/api/events", content).ConfigureAwait(false).GetAwaiter().GetResult();
-				return response.StatusCode == HttpStatusCode.Accepted; // 202
-			}
-			catch (Exception)
-			{
-				return false;
-			}
+			return ExecuteWithRetry(
+				() => new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/vnd.api+json"),
+				"/api/events",
+				"Klaviyo TrackEvent",
+				request.MetricName,
+				r => r.StatusCode == HttpStatusCode.Accepted);
 		}
 
 		public bool IdentifyProfile(IdentifyProfileRequest request)
@@ -115,18 +112,108 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				}
 			};
 
-			var json = JsonConvert.SerializeObject(payload);
-			var content = new StringContent(json, Encoding.UTF8, "application/vnd.api+json");
+			return ExecuteWithRetry(
+				() => new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/vnd.api+json"),
+				"/api/profiles",
+				"Klaviyo IdentifyProfile",
+				request.Email ?? request.ExternalId ?? "profile",
+				r => r.StatusCode == HttpStatusCode.Created || r.StatusCode == HttpStatusCode.Accepted || r.StatusCode == HttpStatusCode.OK);
+		}
 
-			try
+
+		/// Execute POST with 2–3 retries and exponential backoff on transient failures. Logs each attempt and final failure.
+		bool ExecuteWithRetry(Func<HttpContent> createContent, string endpoint, string operationName, string operationDetail, Func<HttpResponseMessage, bool> isSuccess)
+		{
+			for (int attempt = 1; attempt <= MaxRetryAttempts; attempt++)
 			{
-				var response = _httpClient.PostAsync("/api/profiles", content).ConfigureAwait(false).GetAwaiter().GetResult();
-				return response.StatusCode == HttpStatusCode.Created || response.StatusCode == HttpStatusCode.Accepted || response.StatusCode == HttpStatusCode.OK;
+				HttpContent content = null;
+				try
+				{
+					content = createContent();
+					var response = _httpClient.PostAsync(endpoint, content).ConfigureAwait(false).GetAwaiter().GetResult();
+
+					if (isSuccess(response))
+						return true;
+
+					if (IsTransientStatusCode(response.StatusCode))
+					{
+						SysLog.LogMessage(
+							string.Format("[Klaviyo] {0} attempt {1}/{2} failed (transient). {3}. Status: {4}.",
+								operationName, attempt, MaxRetryAttempts, operationDetail, (int)response.StatusCode),
+							response.ReasonPhrase ?? response.StatusCode.ToString(),
+							MessageTypeEnum.Informational,
+							MessageSeverityEnum.Alert);
+
+						if (attempt < MaxRetryAttempts)
+						{
+							var delayMs = BaseDelayMs * (1 << (attempt - 1));
+							Thread.Sleep(delayMs);
+						}
+					}
+					else
+					{
+						SysLog.LogMessage(
+							string.Format("[Klaviyo] {0} failed (non-transient). {1}. Status: {2}.",
+								operationName, operationDetail, (int)response.StatusCode),
+							response.ReasonPhrase ?? response.StatusCode.ToString(),
+							MessageTypeEnum.Informational,
+							MessageSeverityEnum.Error);
+						return false;
+					}
+				}
+				catch (Exception ex)
+				{
+					bool transient = IsTransientException(ex);
+					SysLog.LogMessage(
+						string.Format("[Klaviyo] {0} attempt {1}/{2} failed. {3}. {4}",
+							operationName, attempt, MaxRetryAttempts, operationDetail, transient ? "Transient." : "Non-transient."),
+						ex.Message + (ex.InnerException != null ? " | " + ex.InnerException.Message : ""),
+						MessageTypeEnum.Informational,
+						transient ? MessageSeverityEnum.Alert : MessageSeverityEnum.Error);
+
+					if (!transient)
+					{
+						SysLog.LogException(ex, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+						return false;
+					}
+					if (attempt < MaxRetryAttempts)
+					{
+						var delayMs = BaseDelayMs * (1 << (attempt - 1));
+						Thread.Sleep(delayMs);
+					}
+				}
+				finally
+				{
+					if (content != null)
+						content.Dispose();
+				}
 			}
-			catch (Exception)
-			{
-				return false;
-			}
+
+			SysLog.LogMessage(
+				string.Format("[Klaviyo] {0} failed after {1} attempts. {2}.", operationName, MaxRetryAttempts, operationDetail),
+				"All retries exhausted.",
+				MessageTypeEnum.Informational,
+				MessageSeverityEnum.Error);
+			return false;
+		}
+
+		static bool IsTransientStatusCode(HttpStatusCode status)
+		{
+			// 408 Request Timeout, 429 Too Many Requests, 5xx server errors
+			if (status == HttpStatusCode.RequestTimeout || status == (HttpStatusCode)429)
+				return true;
+			if ((int)status >= 500 && (int)status <= 599)
+				return true;
+			return false;
+		}
+
+		static bool IsTransientException(Exception ex)
+		{
+			if (ex is HttpRequestException || ex is TaskCanceledException)
+				return true;
+			if (ex.InnerException is HttpRequestException || ex.InnerException is TaskCanceledException)
+				return true;
+			return false;
 		}
 
 		static ProfileAttributes BuildProfileAttributes(string email, string phoneNumber, string externalId, string anonymousId, string firstName, string lastName, Dictionary<string, object> properties)
