@@ -12,6 +12,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using AspDotNetStorefront.Caching.ObjectCaching;
+using AspDotNetStorefrontCore.Klaviyo;
 
 namespace AspDotNetStorefrontCore
 {
@@ -152,6 +153,8 @@ namespace AspDotNetStorefrontCore
 			// All validation has passed. We can now perform Add or Update on the Product, accordingly
 
 			var cart = CachedShoppingCartProvider.Get(context.Customer, context.CartType, AppLogic.StoreID());
+			var shouldTrackAddedToCart = !context.IsWishlist && context.CartType == CartTypeEnum.ShoppingCart;
+			var quantityAddedForEvent = quantity;
 
 			if(context.ShoppingCartRecId.HasValue
 				&& context.ShoppingCartRecId > 0
@@ -171,6 +174,7 @@ namespace AspDotNetStorefrontCore
 				var cartItem = cart.CartItems.Where(ci => ci.ShoppingCartRecordID == context.ShoppingCartRecId).FirstOrDefault();
 				var previousQuantity = cartItem.Quantity;
 				var adjustedQty = quantity - previousQuantity;
+				quantityAddedForEvent = adjustedQty;
 
 				if(adjustedQty > 0)
 				{
@@ -183,6 +187,9 @@ namespace AspDotNetStorefrontCore
 				}
 				else if(adjustedQty < 0) // We are removing from the original quantity
 					RemoveItemFromCart(cart, (int)context.ShoppingCartRecId, -adjustedQty);
+
+				if(adjustedQty <= 0)
+					shouldTrackAddedToCart = false;
 			}
 			else // This is a normal AddToCart
 			{
@@ -224,6 +231,67 @@ namespace AspDotNetStorefrontCore
 					productIdContext.ProductId,
 					chosenColor,
 					chosenSize));
+
+			// Fire Klaviyo "Added to Cart" after the cart has been successfully updated.
+			if(shouldTrackAddedToCart && quantityAddedForEvent > 0)
+			{
+				try
+				{
+					var payload = new KlaviyoEventPayload
+					{
+						EventType = KlaviyoEventKind.AddedToCart,
+						OccurredAtUtc = DateTime.UtcNow,
+						CartId = BuildCartIdentifier(context.Customer, context.CartType),
+						CustomerEmail = context.Customer?.EMail,
+						CustomerExternalId = context.Customer != null && context.Customer.CustomerID > 0
+							? context.Customer.CustomerID.ToString()
+							: null,
+						CustomerPhoneNumber = context.Customer?.Phone,
+						Items = new List<KlaviyoEventItem>
+						{
+							new KlaviyoEventItem
+							{
+								ProductId = productIdContext.ProductId,
+								ProductName = XmlCommon.GetLocaleEntry(product.LocaleName, context.Customer.LocaleSetting, true),
+								Sku = product.SKU ?? string.Empty,
+								Category = GetPrimaryCategoryName(productIdContext.ProductId) ?? string.Empty,
+								UnitPrice = variant.SalePrice != 0 ? variant.SalePrice : variant.Price,
+								Quantity = quantityAddedForEvent,
+								LineTotal = (variant.SalePrice != 0 ? variant.SalePrice : variant.Price) * quantityAddedForEvent
+							}
+						}
+					};
+
+					var firstItem = payload.Items.FirstOrDefault();
+					var klaviyo = new KlaviyoService();
+					klaviyo.TrackEvent(new TrackEventRequest
+					{
+						MetricName = "Added to Cart",
+						Email = payload.CustomerEmail,
+						ExternalId = payload.CustomerExternalId,
+						PhoneNumber = payload.CustomerPhoneNumber,
+						AnonymousId = context.Customer?.ThisCustomerSession != null
+							? context.Customer.ThisCustomerSession.SessionID.ToString()
+							: null,
+						Time = payload.OccurredAtUtc,
+						Properties = new Dictionary<string, object>
+						{
+							{ "cart_id", payload.CartId ?? string.Empty },
+							{ "product_id", firstItem?.ProductId ?? 0 },
+							{ "product_name", firstItem?.ProductName ?? string.Empty },
+							{ "variant_id", productIdContext.VariantId },
+							{ "sku", firstItem?.Sku ?? string.Empty },
+							{ "quantity", firstItem?.Quantity ?? 0 },
+							{ "price", firstItem?.UnitPrice ?? 0m },
+							{ "category", firstItem?.Category ?? string.Empty }
+						}
+					});
+				}
+				catch
+				{
+					// Never block cart updates due to analytics.
+				}
+			}
 
 			return new CartActionResponse(
 					updatedCart: CachedShoppingCartProvider.Get(context.Customer, context.CartType, AppLogic.StoreID()),
@@ -1630,6 +1698,35 @@ namespace AspDotNetStorefrontCore
 						CartActionMessageType.Failure,
 						messageText)
 				});
+		}
+
+		static string BuildCartIdentifier(Customer customer, CartTypeEnum cartType)
+		{
+			if(customer == null || customer.CustomerID <= 0)
+				return "anon_" + cartType;
+			return string.Format("{0}_{1}", customer.CustomerID, cartType);
+		}
+
+		static string GetPrimaryCategoryName(int productId)
+		{
+			string categoryName = null;
+			using(var conn = new SqlConnection(DB.GetDBConn()))
+			{
+				conn.Open();
+				using(var rs = DB.GetRS(
+					"select top 1 c.Name " +
+					"from ProductCategory pc " +
+					"join Category c on pc.CategoryID = c.CategoryID " +
+					"where pc.ProductID = @pid and c.Published = 1 and c.Deleted = 0 " +
+					"order by c.ParentCategoryId desc, c.CategoryID desc",
+					new SqlParameter[] { new SqlParameter("@pid", productId) },
+					conn))
+				{
+					if(rs.Read())
+						categoryName = DB.RSField(rs, "Name");
+				}
+			}
+			return categoryName;
 		}
 
 		#endregion
