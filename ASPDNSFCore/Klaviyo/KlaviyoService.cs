@@ -91,7 +91,8 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				"/api/events",
 				"Klaviyo TrackEvent",
 				request.MetricName,
-				r => r.StatusCode == HttpStatusCode.Accepted);
+				r => r.StatusCode == HttpStatusCode.Accepted,
+				() => JsonConvert.SerializeObject(payload));
 		}
 
 		public bool IdentifyProfile(IdentifyProfileRequest request)
@@ -117,12 +118,16 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				"/api/profiles",
 				"Klaviyo IdentifyProfile",
 				request.Email ?? request.ExternalId ?? "profile",
-				r => r.StatusCode == HttpStatusCode.Created || r.StatusCode == HttpStatusCode.Accepted || r.StatusCode == HttpStatusCode.OK);
+				r => r.StatusCode == HttpStatusCode.Created || r.StatusCode == HttpStatusCode.Accepted || r.StatusCode == HttpStatusCode.OK,
+				() => JsonConvert.SerializeObject(payload));
 		}
 
 
-		/// Execute POST with 2–3 retries and exponential backoff on transient failures. Logs each attempt and final failure.
-		bool ExecuteWithRetry(Func<HttpContent> createContent, string endpoint, string operationName, string operationDetail, Func<HttpResponseMessage, bool> isSuccess)
+		const int MaxPayloadLogLength = 2000;
+		const int MaxResponseBodyLogLength = 500;
+
+		/// <summary>Execute POST with retries. Logs sanitized request payload, response status/body, and exception via SysLog.</summary>
+		bool ExecuteWithRetry(Func<HttpContent> createContent, string endpoint, string operationName, string operationDetail, Func<HttpResponseMessage, bool> isSuccess, Func<string> getPayloadForLog)
 		{
 			for (int attempt = 1; attempt <= MaxRetryAttempts; attempt++)
 			{
@@ -135,12 +140,22 @@ namespace AspDotNetStorefrontCore.Klaviyo
 					if (isSuccess(response))
 						return true;
 
+					string responseBody = null;
+					try
+					{
+						if (response.Content != null)
+							responseBody = response.Content.ReadAsStringAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+					}
+					catch { }
+
+					string details = BuildErrorDetails((int)response.StatusCode, response.ReasonPhrase, responseBody, getPayloadForLog);
+
 					if (IsTransientStatusCode(response.StatusCode))
 					{
 						SysLog.LogMessage(
-							string.Format("[Klaviyo] {0} attempt {1}/{2} failed (transient). {3}. Status: {4}.",
-								operationName, attempt, MaxRetryAttempts, operationDetail, (int)response.StatusCode),
-							response.ReasonPhrase ?? response.StatusCode.ToString(),
+							string.Format("[Klaviyo] {0} attempt {1}/{2} failed (transient). {3}. Response: {4} {5}.",
+								operationName, attempt, MaxRetryAttempts, operationDetail, (int)response.StatusCode, response.ReasonPhrase ?? ""),
+							details,
 							MessageTypeEnum.Informational,
 							MessageSeverityEnum.Alert);
 
@@ -153,9 +168,9 @@ namespace AspDotNetStorefrontCore.Klaviyo
 					else
 					{
 						SysLog.LogMessage(
-							string.Format("[Klaviyo] {0} failed (non-transient). {1}. Status: {2}.",
-								operationName, operationDetail, (int)response.StatusCode),
-							response.ReasonPhrase ?? response.StatusCode.ToString(),
+							string.Format("[Klaviyo] {0} failed (non-transient). {1}. Response: {2} {3}.",
+								operationName, operationDetail, (int)response.StatusCode, response.ReasonPhrase ?? ""),
+							details,
 							MessageTypeEnum.Informational,
 							MessageSeverityEnum.Error);
 						return false;
@@ -164,10 +179,13 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				catch (Exception ex)
 				{
 					bool transient = IsTransientException(ex);
+					string details = BuildErrorDetails(null, null, null, getPayloadForLog);
+					details = (details ?? "") + "\r\nException: " + ex.Message + (ex.InnerException != null ? " | " + ex.InnerException.Message : "");
+
 					SysLog.LogMessage(
 						string.Format("[Klaviyo] {0} attempt {1}/{2} failed. {3}. {4}",
 							operationName, attempt, MaxRetryAttempts, operationDetail, transient ? "Transient." : "Non-transient."),
-						ex.Message + (ex.InnerException != null ? " | " + ex.InnerException.Message : ""),
+						details,
 						MessageTypeEnum.Informational,
 						transient ? MessageSeverityEnum.Alert : MessageSeverityEnum.Error);
 
@@ -189,12 +207,45 @@ namespace AspDotNetStorefrontCore.Klaviyo
 				}
 			}
 
+			string finalDetails = BuildErrorDetails(null, null, null, getPayloadForLog);
 			SysLog.LogMessage(
 				string.Format("[Klaviyo] {0} failed after {1} attempts. {2}.", operationName, MaxRetryAttempts, operationDetail),
-				"All retries exhausted.",
+				(finalDetails ?? "") + "\r\nAll retries exhausted.",
 				MessageTypeEnum.Informational,
 				MessageSeverityEnum.Error);
 			return false;
+		}
+
+		/// <summary>Build log details: response status, response body (truncated), and sanitized request payload. No full card numbers.</summary>
+		static string BuildErrorDetails(int? responseStatusCode, string responseReasonPhrase, string responseBody, Func<string> getPayloadForLog)
+		{
+			var sb = new StringBuilder();
+			if (responseStatusCode.HasValue)
+			{
+				sb.Append("ResponseStatus: ").Append(responseStatusCode.Value).Append(" ").Append(responseReasonPhrase ?? "").Append("\r\n");
+				if (!string.IsNullOrEmpty(responseBody))
+				{
+					var body = responseBody.Length > MaxResponseBodyLogLength ? responseBody.Substring(0, MaxResponseBodyLogLength) + "..." : responseBody;
+					sb.Append("ResponseBody: ").Append(Security.ScrubCCNumbers(body)).Append("\r\n");
+				}
+			}
+			if (getPayloadForLog != null)
+			{
+				try
+				{
+					var raw = getPayloadForLog();
+					if (!string.IsNullOrEmpty(raw))
+					{
+						var payload = raw.Length > MaxPayloadLogLength ? raw.Substring(0, MaxPayloadLogLength) + "..." : raw;
+						sb.Append("RequestPayload (sanitized): ").Append(Security.ScrubCCNumbers(payload));
+					}
+				}
+				catch (Exception ex)
+				{
+					sb.Append("RequestPayload: (serialization error: ").Append(ex.Message).Append(")");
+				}
+			}
+			return sb.Length > 0 ? sb.ToString() : null;
 		}
 
 		static bool IsTransientStatusCode(HttpStatusCode status)
