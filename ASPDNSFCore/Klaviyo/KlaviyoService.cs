@@ -77,7 +77,12 @@ namespace AspDotNetStorefrontCore.Klaviyo
 								Attributes = BuildProfileAttributes(request.Email, request.PhoneNumber, request.ExternalId, request.AnonymousId, request.FirstName, request.LastName, null)
 							}
 						},
-						Properties = request.Properties ?? new Dictionary<string, object>(),
+						Properties = AddConsentProperties(
+							request.Properties,
+							request.EmailMarketingConsent,
+							request.SmsMarketingConsent,
+							request.ConsentTimestampUtc,
+							request.ConsentSource),
 						Time = ToIso8601Utc(time),
 						Value = request.Value,
 						ValueCurrency = request.ValueCurrency,
@@ -105,11 +110,18 @@ namespace AspDotNetStorefrontCore.Klaviyo
 			if (!hasId)
 				return false;
 
+			var profileProperties = AddConsentProperties(
+				request.Properties,
+				request.EmailMarketingConsent,
+				request.SmsMarketingConsent,
+				request.ConsentTimestampUtc,
+				request.ConsentSource);
+
 			var payload = new ProfileCreateRequest
 			{
 				Data = new ProfileResource
 				{
-					Attributes = BuildProfileAttributes(request.Email, request.PhoneNumber, request.ExternalId, null, request.FirstName, request.LastName, request.Properties)
+					Attributes = BuildProfileAttributes(request.Email, request.PhoneNumber, request.ExternalId, null, request.FirstName, request.LastName, profileProperties)
 				}
 			};
 
@@ -265,6 +277,32 @@ namespace AspDotNetStorefrontCore.Klaviyo
 			if (ex.InnerException is HttpRequestException || ex.InnerException is TaskCanceledException)
 				return true;
 			return false;
+		}
+
+		/// Merge consent fields into a properties dictionary using the standard Klaviyo keys:
+		/// email_marketing_consent, sms_marketing_consent, consent_timestamp, consent_source.
+		static Dictionary<string, object> AddConsentProperties(
+			Dictionary<string, object> properties,
+			bool? emailMarketingConsent,
+			bool? smsMarketingConsent,
+			DateTime? consentTimestampUtc,
+			string consentSource)
+		{
+			var result = properties ?? new Dictionary<string, object>();
+
+			if (emailMarketingConsent.HasValue)
+				result["email_marketing_consent"] = emailMarketingConsent.Value;
+
+			if (smsMarketingConsent.HasValue)
+				result["sms_marketing_consent"] = smsMarketingConsent.Value;
+
+			if (consentTimestampUtc.HasValue)
+				result["consent_timestamp"] = ToIso8601Utc(consentTimestampUtc.Value);
+
+			if (!string.IsNullOrWhiteSpace(consentSource))
+				result["consent_source"] = consentSource;
+
+			return result;
 		}
 
 		static ProfileAttributes BuildProfileAttributes(string email, string phoneNumber, string externalId, string anonymousId, string firstName, string lastName, Dictionary<string, object> properties)
