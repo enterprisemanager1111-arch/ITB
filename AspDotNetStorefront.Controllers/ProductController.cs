@@ -5,6 +5,7 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Web;
 using System.Web.Mvc;
@@ -14,6 +15,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using System.Linq;
+using AspDotNetStorefrontCore.Klaviyo;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -97,6 +99,36 @@ namespace AspDotNetStorefront.Controllers
 
 				//Fire an event
 				AppLogic.eventHandler("ViewProductPage").CallEvent("&ViewProductPage=true");
+
+				// Fire Klaviyo "Viewed Product"
+				try
+				{
+					var variantId = AppLogic.GetDefaultProductVariant(product.ProductID);
+					var variant = new ProductVariant(variantId);
+					var categoryName = GetPrimaryCategoryName(product.ProductID);
+
+					var properties = new Dictionary<string, object>
+					{
+						{ "product_id", product.ProductID },
+						{ "product_name", XmlCommon.GetLocaleEntry(product.LocaleName, customer.LocaleSetting, true) },
+						{ "sku", product.SKU ?? string.Empty },
+						{ "variant_id", variant.VariantID },
+						{ "price", variant.SalePrice != 0 ? variant.SalePrice : variant.Price },
+						{ "category", categoryName ?? string.Empty }
+					};
+
+					var klaviyo = new KlaviyoService();
+					klaviyo.TrackEvent(new TrackEventRequest
+					{
+						MetricName = "Viewed Product",
+						Email = customer?.EMail,
+						ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+						AnonymousId = System.Web.HttpContext.Current?.Session?.SessionID,
+						Time = DateTime.UtcNow,
+						Properties = properties
+					});
+				}
+				catch { /* never block the page on analytics */ }
 
 				//Update Product looks(views count)
 				DB.ExecuteSQL("update product set Looks=Looks+1 where ProductID = @ProductId", new SqlParameter[] { new SqlParameter("ProductId", product.ProductID) });
@@ -417,6 +449,28 @@ namespace AspDotNetStorefront.Controllers
 				Type = type;
 				Name = name;
 			}
+		}
+
+		string GetPrimaryCategoryName(int productId)
+		{
+			string categoryName = null;
+			using(var conn = new SqlConnection(DB.GetDBConn()))
+			{
+				conn.Open();
+				using(var rs = DB.GetRS(
+					"select top 1 c.Name " +
+					"from ProductCategory pc " +
+					"join Category c on pc.CategoryID = c.CategoryID " +
+					"where pc.ProductID = @pid and c.Published = 1 and c.Deleted = 0 " +
+					"order by c.ParentCategoryId desc, c.CategoryID desc",
+					new SqlParameter[] { new SqlParameter("@pid", productId) },
+					conn))
+				{
+					if(rs.Read())
+						categoryName = DB.RSField(rs, "Name");
+				}
+			}
+			return categoryName;
 		}
 	}
 }
