@@ -208,6 +208,14 @@ namespace AspDotNetStorefrontCore.Klaviyo
 		public string LastName { get; set; }
 
 		public Dictionary<string, object> Properties { get; set; }
+
+		// Consent fields to be merged into Properties using standard Klaviyo keys:
+		// email_marketing_consent, sms_marketing_consent, consent_timestamp, consent_source
+		public bool? EmailMarketingConsent { get; set; }
+		public bool? SmsMarketingConsent { get; set; }
+		public DateTime? ConsentTimestampUtc { get; set; }
+		public string ConsentSource { get; set; }
+
 		public DateTime? Time { get; set; }
 		public decimal? Value { get; set; }
 		public string ValueCurrency { get; set; }
@@ -223,5 +231,11 @@ namespace AspDotNetStorefrontCore.Klaviyo
 		public string LastName { get; set; }
 
 		public Dictionary<string, object> Properties { get; set; }
+
+		// Consent fields to be merged into Properties using standard Klaviyo keys.
+		public bool? EmailMarketingConsent { get; set; }
+		public bool? SmsMarketingConsent { get; set; }
+		public DateTime? ConsentTimestampUtc { get; set; }
+		public string ConsentSource { get; set; }
 	}
 }
