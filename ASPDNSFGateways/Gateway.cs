@@ -3930,6 +3930,11 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 status = string.Format("The payment for this order was already voided on {0}.", Localization.ToNativeDateTimeString(order.VoidedOn));
             }
 
+            if (status == AppLogic.ro_OK)
+            {
+                TryTrackCancelledOrder(order, force);
+            }
+
             if (AppLogic.AppConfigBool("AvalaraTax.Enabled"))
             {
                 var avaTax = new AvaTax();
@@ -4682,6 +4687,46 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
         {
             var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
             return AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState);
+        }
+
+        static void TryTrackCancelledOrder(Order order, bool force)
+        {
+            if (order == null || order.OrderNumber <= 0)
+                return;
+
+            try
+            {
+                var customer = new Customer(order.CustomerID, true);
+                var cancelledAtUtc = DateTime.UtcNow;
+                var cancellationStatus = force ? "force_voided" : "voided";
+
+                var klaviyo = new KlaviyoService();
+                klaviyo.TrackEvent(new TrackEventRequest
+                {
+                    MetricName = "Cancelled Order",
+                    Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+                    PhoneNumber = customer.Phone,
+                    Time = cancelledAtUtc,
+                    Value = order.Total(),
+                    ValueCurrency = AppLogic.AppConfig("Localization.StoreCurrency"),
+                    UniqueId = "cancelled_order_" + order.OrderNumber,
+                    EmailMarketingConsent = customer.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = cancelledAtUtc,
+                    ConsentSource = "order_cancellation",
+                    Properties = new Dictionary<string, object>
+                    {
+                        { "order_id", order.OrderNumber.ToString() },
+                        { "cancellation_status", cancellationStatus },
+                        { "cancellation_date_utc", KlaviyoService.ToIso8601Utc(cancelledAtUtc) }
+                    }
+                });
+            }
+            catch
+            {
+                // Never block order cancellation due to analytics.
+            }
         }
 
         static void TryTrackSubscriptionStarted(Customer customer, int orderNumber, ShoppingCart sourceCart, string recurringSubscriptionId)
