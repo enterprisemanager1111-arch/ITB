@@ -8,6 +8,74 @@ using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontCore.Klaviyo
 {
+	public enum KlaviyoEventKind
+	{
+		Unknown = 0,
+		SiteVisit,
+		ViewedProduct,
+		AddedToCart,
+		StartedCheckout,
+		PlacedOrder,
+		SubscriptionStarted,
+		FulfilledOrder,
+		CancelledOrder,
+		RefundedOrder,
+	}
+
+	public class KlaviyoEventItem
+	{
+		public int? ProductId { get; set; }
+
+		public string ProductName { get; set; }
+
+		public string Sku { get; set; }
+
+		public string Category { get; set; }
+
+		public decimal? UnitPrice { get; set; }
+
+		public int Quantity { get; set; }
+
+		public decimal? LineTotal { get; set; }
+	}
+
+	public class KlaviyoEventPayload
+	{
+		public KlaviyoEventKind EventType { get; set; }
+
+		public string EventNameOverride { get; set; }
+
+		public DateTime OccurredAtUtc { get; set; }
+
+		public string CartId { get; set; }
+
+		public string OrderId { get; set; }
+
+		public decimal? OrderAmount { get; set; }
+
+		public string Currency { get; set; }
+
+
+		public IList<KlaviyoEventItem> Items { get; set; }
+
+		public string CustomerEmail { get; set; }
+
+		public string CustomerExternalId { get; set; }
+
+		public string CustomerPhoneNumber { get; set; }
+
+		public bool? EmailMarketingConsent { get; set; }
+
+		public bool? SmsMarketingConsent { get; set; }
+
+		public DateTime? ConsentTimestampUtc { get; set; }
+
+		public string ConsentSource { get; set; }
+
+
+		public Dictionary<string, object> ExtraProperties { get; set; }
+	}
+
 	[JsonObject]
 	public class EventCreateRequest
 	{
