@@ -312,6 +312,9 @@
     <Compile Include="Klaviyo\KlaviyoApiModels.cs" />
     <Compile Include="Klaviyo\IKlaviyoService.cs" />
     <Compile Include="Klaviyo\KlaviyoService.cs" />
+    <Compile Include="..\AspDotNetStorefront.Filters\KlaviyoSiteVisitFilterAttribute.cs">
+      <Link>KlaviyoSiteVisitFilterAttribute.cs</Link>
+    </Compile>
     <Compile Include="Validation\POBoxAddressVerifier.cs" />
     <Compile Include="MultiShipOrder_Shipment.cs" />
     <Compile Include="OrderShipment.cs" />
