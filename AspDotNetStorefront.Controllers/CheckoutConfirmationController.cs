@@ -18,6 +18,7 @@ using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore.Klaviyo;
 using AspDotNetStorefrontGateways;
 using Compunix.Integrations;
 using Hvrx.DataAccess;
@@ -92,6 +93,7 @@ namespace AspDotNetStorefront.Controllers
 
 					//New order notification
 					AppLogic.SendOrderEMail(customer, orderNumber, false, paymentMethod, true);
+					TrackPlacedOrder(customer, order);
 
 					//MC 5/1/2017: send RX fax authorizations if they exist
 					List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(orderNumber.ToString());
@@ -384,6 +386,127 @@ namespace AspDotNetStorefront.Controllers
             }
 
         }
+
+		void TrackPlacedOrder(Customer customer, Order order)
+		{
+			if(customer == null || order == null || order.OrderNumber <= 0)
+				return;
+
+			try
+			{
+				var categoryByProduct = GetPrimaryCategories(order.CartItems.Select(i => i.ProductID).Distinct());
+				var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+				var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
+					? order.OrderDate
+					: order.OrderDate.ToUniversalTime();
+
+				var items = order.CartItems
+					.Select(item => new KlaviyoEventItem
+					{
+						ProductId = item.ProductID,
+						ProductName = item.ProductName,
+						Sku = item.SKU,
+						Quantity = item.Quantity,
+						UnitPrice = item.Price,
+						LineTotal = item.Price * item.Quantity,
+						Category = categoryByProduct.ContainsKey(item.ProductID)
+							? categoryByProduct[item.ProductID]
+							: string.Empty
+					})
+					.ToList();
+
+				var klaviyo = new KlaviyoService();
+				klaviyo.TrackEvent(new TrackEventRequest
+				{
+					MetricName = "Placed Order",
+					Email = !string.IsNullOrWhiteSpace(order.EMail)
+						? order.EMail
+						: customer.EMail,
+					ExternalId = customer.CustomerID > 0
+						? customer.CustomerID.ToString()
+						: null,
+					PhoneNumber = customer.Phone,
+					Time = orderDateUtc,
+					Value = order.Total(),
+					ValueCurrency = currency,
+					UniqueId = "order_" + order.OrderNumber,
+					EmailMarketingConsent = customer.OKToEMail,
+					SmsMarketingConsent = null,
+					ConsentTimestampUtc = orderDateUtc,
+					ConsentSource = "checkout",
+					Properties = new Dictionary<string, object>
+					{
+						{ "order_id", order.OrderNumber.ToString() },
+						{ "order_total", order.Total() },
+						{ "currency", currency ?? string.Empty },
+						{ "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+						{ "items", items.Select(i => new Dictionary<string, object>
+							{
+								{ "product_id", i.ProductId ?? 0 },
+								{ "product_name", i.ProductName ?? string.Empty },
+								{ "sku", i.Sku ?? string.Empty },
+								{ "quantity", i.Quantity },
+								{ "price", i.UnitPrice ?? 0m },
+								{ "category", i.Category ?? string.Empty }
+							}).ToList()
+						}
+					}
+				});
+			}
+			catch
+			{
+				// Never block order confirmation due to analytics.
+			}
+		}
+
+		Dictionary<int, string> GetPrimaryCategories(IEnumerable<int> productIds)
+		{
+			var ids = productIds
+				.Where(id => id > 0)
+				.Distinct()
+				.ToList();
+
+			var result = new Dictionary<int, string>();
+			if(!ids.Any())
+				return result;
+
+			var parameters = ids
+				.Select((id, index) => new SqlParameter("@p" + index, id))
+				.ToArray();
+
+			var inClause = string.Join(",", parameters.Select(p => p.ParameterName));
+			var sql = @"
+				;WITH categories AS (
+					SELECT
+						pc.ProductID,
+						c.Name,
+						ROW_NUMBER() OVER (PARTITION BY pc.ProductID ORDER BY c.ParentCategoryId DESC, c.CategoryID DESC) AS rn
+					FROM ProductCategory pc
+					JOIN Category c ON pc.CategoryID = c.CategoryID
+					WHERE pc.ProductID IN (" + inClause + @")
+						AND c.Published = 1
+						AND c.Deleted = 0
+				)
+				SELECT ProductID, Name
+				FROM categories
+				WHERE rn = 1";
+
+			using(var conn = new SqlConnection(DB.GetDBConn()))
+			{
+				conn.Open();
+				using(var rs = DB.GetRS(sql, parameters, conn))
+				{
+					while(rs.Read())
+					{
+						var productId = DB.RSFieldInt(rs, "ProductID");
+						var name = DB.RSField(rs, "Name");
+						result[productId] = name;
+					}
+				}
+			}
+
+			return result;
+		}
 
         //This method is also in Gateway.cs file please update code there as well
         private string SendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)
