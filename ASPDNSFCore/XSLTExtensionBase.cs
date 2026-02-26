@@ -4093,6 +4093,64 @@ namespace AspDotNetStorefrontCore
             }
         }
 
+		public IXPathNavigable CustomerDetails()
+		{
+			XmlDocument doc = new XmlDocument();
+			var root = doc.CreateElement("customerdetails");
+
+			string firstName = ThisCustomer.FirstName ?? string.Empty;
+			var fNameNode = doc.CreateElement("firstname");
+			fNameNode.InnerText = firstName;
+			root.AppendChild(fNameNode);
+
+			string lastName = ThisCustomer.LastName ?? string.Empty;
+			var lNameNode = doc.CreateElement("lastname");
+			lNameNode.InnerText = lastName;
+			root.AppendChild(lNameNode);
+
+			string email = ThisCustomer.EMail ?? string.Empty;
+			var emailNode = doc.CreateElement("email");
+			emailNode.InnerText = email;
+			root.AppendChild(emailNode);
+
+			if(ThisCustomer.PrimaryShippingAddressID > 0 && null != ThisCustomer.PrimaryShippingAddress)
+			{
+				var shipAddr = ThisCustomer.PrimaryShippingAddress;
+
+				XmlElement shipNode = doc.CreateElement("shippingaddress");
+
+				XmlElement addr1Node = doc.CreateElement("address1");
+				addr1Node.InnerText = shipAddr.Address1 ?? string.Empty;
+				shipNode.AppendChild(addr1Node);
+
+				XmlElement addr2Node = doc.CreateElement("address2");
+				addr2Node.InnerText = shipAddr.Address2 ?? string.Empty;
+				shipNode.AppendChild(addr2Node);
+
+				XmlElement cityNode = doc.CreateElement("city");
+				cityNode.InnerText = shipAddr.City ?? string.Empty;
+				shipNode.AppendChild(cityNode);
+
+				XmlElement stateNode = doc.CreateElement("state");
+				stateNode.InnerText = shipAddr.State ?? string.Empty;
+				shipNode.AppendChild(stateNode);
+
+				XmlElement zipNode = doc.CreateElement("postalcode");
+				zipNode.InnerText = shipAddr.Zip ?? string.Empty;
+				shipNode.AppendChild(zipNode);
+
+				XmlElement countryNode = doc.CreateElement("country");
+				countryNode.InnerText = shipAddr.Country ?? string.Empty;
+				shipNode.AppendChild(countryNode);
+
+				root.AppendChild(shipNode);
+			}
+
+			doc.AppendChild(root);
+
+			return doc;
+		}
+
         public IXPathNavigable XmlStringAsXml(string xml)
         {
             return XmlStringAsXml(xml, string.Empty);

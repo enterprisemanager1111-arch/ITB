@@ -305,7 +305,9 @@ namespace AspDotNetStorefront.Controllers
                 MakePrimary(customer, addressTypeValue, address);
             }
 
-            address.AddressType = addressType;
+			if(null != address)
+				address.AddressType = addressType;
+
             //return PartialView("_AddressOption", address);
             return Content("");
         }
