@@ -4692,6 +4692,50 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             return AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState);
         }
 
+        static List<Dictionary<string, object>> BuildOrderLineItems(Order order, string currency)
+        {
+            if (order == null || order.CartItems == null || !order.CartItems.Any())
+                return new List<Dictionary<string, object>>();
+
+            var items = order.CartItems
+                .Select(item => new KlaviyoEventItem
+                {
+                    ProductId = item.ProductID,
+                    VariantId = item.VariantID,
+                    ProductName = item.ProductName ?? string.Empty,
+                    Sku = item.SKU ?? string.Empty,
+                    Category = string.Empty,
+                    Quantity = item.Quantity,
+                    UnitPrice = item.Price,
+                    LineTotal = item.Price * item.Quantity
+                })
+                .ToList();
+
+            return KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
+        }
+
+        static Dictionary<string, object> BuildAddressPayload(AddressInfo address)
+        {
+            if (address == null)
+                return new Dictionary<string, object>();
+
+            return new Dictionary<string, object>
+            {
+                { "first_name", address.m_FirstName ?? string.Empty },
+                { "last_name", address.m_LastName ?? string.Empty },
+                { "company", address.m_Company ?? string.Empty },
+                { "address1", address.m_Address1 ?? string.Empty },
+                { "address2", address.m_Address2 ?? string.Empty },
+                { "suite", address.m_Suite ?? string.Empty },
+                { "city", address.m_City ?? string.Empty },
+                { "state", address.m_State ?? string.Empty },
+                { "postal_code", address.m_Zip ?? string.Empty },
+                { "country", address.m_Country ?? string.Empty },
+                { "phone", address.m_Phone ?? string.Empty },
+                { "email", address.m_EMail ?? string.Empty }
+            };
+        }
+
         static void TryTrackRefundedOrder(int orderNumber, decimal refundAmount, DateTime refundedAtUtc)
         {
             if (orderNumber <= 0)
@@ -4704,6 +4748,11 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     return;
 
                 var customer = new Customer(order.CustomerID, true);
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+                var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
+                    ? order.OrderDate
+                    : order.OrderDate.ToUniversalTime();
+                var lineItems = BuildOrderLineItems(order, currency);
                 var klaviyo = new KlaviyoService();
                 klaviyo.TrackEvent(new TrackEventRequest
                 {
@@ -4713,13 +4762,21 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     PhoneNumber = customer.Phone,
                     Time = refundedAtUtc,
                     Value = refundAmount,
-                    ValueCurrency = AppLogic.AppConfig("Localization.StoreCurrency"),
+                    ValueCurrency = currency,
                     UniqueId = "refunded_order_" + orderNumber + "_" + refundedAtUtc.Ticks,
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", orderNumber.ToString() },
+                        { "total", order.Total() },
+                        { "order_total", order.Total() },
+                        { "currency", currency ?? string.Empty },
+                        { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+                        { "line_items", lineItems },
+                        { "items", lineItems },
                         { "refund_amount", refundAmount },
-                        { "refund_date_utc", KlaviyoService.ToIso8601Utc(refundedAtUtc) }
+                        { "refund_date_utc", KlaviyoService.ToIso8601Utc(refundedAtUtc) },
+                        { "billing_address", BuildAddressPayload(order.BillingAddress) },
+                        { "shipping_address", BuildAddressPayload(order.ShippingAddress) }
                     }
                 });
             }
@@ -4739,6 +4796,11 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 var customer = new Customer(order.CustomerID, true);
                 var cancelledAtUtc = DateTime.UtcNow;
                 var cancellationStatus = force ? "force_voided" : "voided";
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+                var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
+                    ? order.OrderDate
+                    : order.OrderDate.ToUniversalTime();
+                var lineItems = BuildOrderLineItems(order, currency);
 
                 var klaviyo = new KlaviyoService();
                 klaviyo.TrackEvent(new TrackEventRequest
@@ -4749,7 +4811,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     PhoneNumber = customer.Phone,
                     Time = cancelledAtUtc,
                     Value = order.Total(),
-                    ValueCurrency = AppLogic.AppConfig("Localization.StoreCurrency"),
+                    ValueCurrency = currency,
                     UniqueId = "cancelled_order_" + order.OrderNumber,
                     EmailMarketingConsent = customer.OKToEMail,
                     SmsMarketingConsent = null,
@@ -4758,8 +4820,16 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", order.OrderNumber.ToString() },
+                        { "total", order.Total() },
+                        { "order_total", order.Total() },
+                        { "currency", currency ?? string.Empty },
+                        { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+                        { "line_items", lineItems },
+                        { "items", lineItems },
                         { "cancellation_status", cancellationStatus },
-                        { "cancellation_date_utc", KlaviyoService.ToIso8601Utc(cancelledAtUtc) }
+                        { "cancellation_date_utc", KlaviyoService.ToIso8601Utc(cancelledAtUtc) },
+                        { "billing_address", BuildAddressPayload(order.BillingAddress) },
+                        { "shipping_address", BuildAddressPayload(order.ShippingAddress) }
                     }
                 });
             }
@@ -4771,7 +4841,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 
         static void TryTrackSubscriptionStarted(Customer customer, int orderNumber, ShoppingCart sourceCart, string recurringSubscriptionId)
         {
-            if (customer == null || sourceCart == null || orderNumber <= 0)
+            if (customer == null || orderNumber <= 0)
                 return;
 
             try
@@ -4780,14 +4850,13 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     && string.IsNullOrWhiteSpace(recurringSubscriptionId))
                     return;
 
-                var recurringItems = sourceCart.CartItems
+                var order = new Order(orderNumber, customer.LocaleSetting);
+                if (order.IsEmpty)
+                    return;
+                var recurringItems = order.CartItems
                     .Where(i => i.IsRecurring && i.RecurringIntervalType != 1)
                     .ToList();
                 if (!recurringItems.Any())
-                    return;
-
-                var order = new Order(orderNumber, customer.LocaleSetting);
-                if (order.IsEmpty)
                     return;
 
                 var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
@@ -4851,11 +4920,15 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     {
                         { "subscription_id", subscriptionId },
                         { "order_id", order.OrderNumber.ToString() },
+                        { "total", order.Total() },
                         { "order_total", order.Total() },
                         { "currency", currency },
                         { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+                        { "line_items", normalizedItems },
                         { "products", normalizedItems },
-                        { "items", normalizedItems }
+                        { "items", normalizedItems },
+                        { "billing_address", BuildAddressPayload(order.BillingAddress) },
+                        { "shipping_address", BuildAddressPayload(order.ShippingAddress) }
                     }
                 });
             }
