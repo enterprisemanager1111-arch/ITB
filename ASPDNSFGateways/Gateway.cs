@@ -4847,10 +4847,6 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 
             try
             {
-                if (AppLogic.AppConfigBool("Recurring.UseGatewayInternalBilling")
-                    && string.IsNullOrWhiteSpace(recurringSubscriptionId))
-                    return;
-
                 var order = new Order(orderNumber, customer.LocaleSetting);
                 if (order.IsEmpty)
                     return;
@@ -4936,6 +4932,99 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             catch
             {
                 // Never block order processing due to analytics.
+            }
+        }
+
+        internal static void TryTrackRecurringOrderProcessed(Customer customer, int newOrderNumber, int originalRecurringOrderNumber)
+        {
+            if (customer == null || newOrderNumber <= 0)
+                return;
+
+            try
+            {
+                var order = new Order(newOrderNumber, customer.LocaleSetting);
+                if (order.IsEmpty)
+                    return;
+
+                var recurringItems = order.CartItems
+                    .Where(i => i.IsRecurring && i.RecurringIntervalType != 1)
+                    .ToList();
+
+                var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
+                    ? order.OrderDate
+                    : order.OrderDate.ToUniversalTime();
+
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency") ?? string.Empty;
+
+                var itemDetails = (recurringItems.Any() ? recurringItems : order.CartItems.ToList())
+                    .Select(item =>
+                    {
+                        var intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
+                        var intervalDays = intervalDetail == null ? 0 : intervalDetail.days;
+                        return new
+                        {
+                            Item = new KlaviyoEventItem
+                            {
+                                ProductId = item.ProductID,
+                                VariantId = item.VariantID,
+                                ProductName = item.ProductName ?? string.Empty,
+                                Sku = item.SKU ?? string.Empty,
+                                Category = string.Empty,
+                                Quantity = item.Quantity,
+                                UnitPrice = item.Price,
+                                LineTotal = item.Price * item.Quantity
+                            },
+                            IntervalType = item.RecurringIntervalType,
+                            IntervalDays = intervalDays
+                        };
+                    })
+                    .ToList();
+
+                var normalizedItems = itemDetails
+                    .Select(d =>
+                    {
+                        var normalized = KlaviyoPayloadNormalizer.NormalizeProduct(d.Item, currency);
+                        normalized["interval_type"] = d.IntervalType;
+                        normalized["interval_days"] = d.IntervalDays;
+                        return normalized;
+                    })
+                    .ToList();
+
+                var klaviyo = new KlaviyoService();
+                klaviyo.TrackEvent(new TrackEventRequest
+                {
+                    MetricName = "Recurring Order Processed",
+                    Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+                    PhoneNumber = customer.Phone,
+                    Time = orderDateUtc,
+                    Value = order.Total(),
+                    ValueCurrency = currency,
+                    UniqueId = "recurring_order_" + newOrderNumber,
+                    EmailMarketingConsent = customer.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = orderDateUtc,
+                    ConsentSource = "recurring_order",
+                    Properties = new Dictionary<string, object>
+                    {
+                        { "subscription_id", "order_" + originalRecurringOrderNumber },
+                        { "order_id", newOrderNumber.ToString() },
+                        { "original_recurring_order_number", originalRecurringOrderNumber },
+                        { "total", order.Total() },
+                        { "order_total", order.Total() },
+                        { "currency", currency },
+                        { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+                        { "line_items", normalizedItems },
+                        { "products", normalizedItems },
+                        { "items", normalizedItems },
+                        { "billing_address", BuildAddressPayload(order.BillingAddress) },
+                        { "shipping_address", BuildAddressPayload(order.ShippingAddress) }
+                    }
+                });
+            }
+            catch
+            {
+                // Never block recurring order processing due to analytics.
             }
         }
     }
