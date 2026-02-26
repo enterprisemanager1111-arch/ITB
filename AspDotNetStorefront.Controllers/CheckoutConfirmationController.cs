@@ -419,6 +419,9 @@ namespace AspDotNetStorefront.Controllers
 				var cartId = customer != null && customer.CustomerID > 0
 					? string.Format("cust_{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart)
 					: string.Format("order_{0}", order.OrderNumber);
+				var billingAddress = BuildAddressPayload(order.BillingAddress);
+				var shippingAddress = BuildAddressPayload(order.ShippingAddress);
+				var orderTotal = order.Total();
 
 				var klaviyo = new KlaviyoService();
 				klaviyo.TrackEvent(new TrackEventRequest
@@ -432,7 +435,7 @@ namespace AspDotNetStorefront.Controllers
 						: null,
 					PhoneNumber = customer.Phone,
 					Time = orderDateUtc,
-					Value = order.Total(),
+					Value = orderTotal,
 					ValueCurrency = currency,
 					UniqueId = "order_" + order.OrderNumber,
 					EmailMarketingConsent = customer.OKToEMail,
@@ -443,11 +446,15 @@ namespace AspDotNetStorefront.Controllers
 					{
 						{ "cart_id", cartId },
 						{ "order_id", order.OrderNumber.ToString() },
-						{ "order_total", order.Total() },
+						{ "total", orderTotal },
+						{ "order_total", orderTotal },
 						{ "currency", currency ?? string.Empty },
 						{ "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+						{ "line_items", normalizedProducts },
 						{ "products", normalizedProducts },
-						{ "items", normalizedProducts }
+						{ "items", normalizedProducts },
+						{ "billing_address", billingAddress },
+						{ "shipping_address", shippingAddress }
 					}
 				});
 			}
@@ -504,6 +511,28 @@ namespace AspDotNetStorefront.Controllers
 			}
 
 			return result;
+		}
+
+		static Dictionary<string, object> BuildAddressPayload(AddressInfo address)
+		{
+			if(address == null)
+				return new Dictionary<string, object>();
+
+			return new Dictionary<string, object>
+			{
+				{ "first_name", address.m_FirstName ?? string.Empty },
+				{ "last_name", address.m_LastName ?? string.Empty },
+				{ "company", address.m_Company ?? string.Empty },
+				{ "address1", address.m_Address1 ?? string.Empty },
+				{ "address2", address.m_Address2 ?? string.Empty },
+				{ "suite", address.m_Suite ?? string.Empty },
+				{ "city", address.m_City ?? string.Empty },
+				{ "state", address.m_State ?? string.Empty },
+				{ "postal_code", address.m_Zip ?? string.Empty },
+				{ "country", address.m_Country ?? string.Empty },
+				{ "phone", address.m_Phone ?? string.Empty },
+				{ "email", address.m_EMail ?? string.Empty }
+			};
 		}
 
         //This method is also in Gateway.cs file please update code there as well
