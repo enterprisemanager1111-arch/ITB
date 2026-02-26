@@ -3461,6 +3461,9 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
 
             if (Status.ToUpper(CultureInfo.InvariantCulture) == AppLogic.ro_OK)
             {
+                var effectiveRefundAmount = (RefundAmount == System.Decimal.Zero || RefundAmount == OrderTotal) ? OrderTotal : RefundAmount;
+                TryTrackRefundedOrder(OriginalOrderNumber, effectiveRefundAmount, DateTime.UtcNow);
+
                 // was this a full refund) {
                 if ((RefundAmount == System.Decimal.Zero || RefundAmount == OrderTotal))
                 {
@@ -4687,6 +4690,43 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
         {
             var excludeStates = AppLogic.AppConfig("hvrx.tax.exclude.states").Split(',');
             return AppLogic.AppConfigBool("hvrx.tax.promo.on") && AppLogic.AppConfigNativeInt("hvrx.tax.promo.id") > 0 && taxTotal > 0 && !excludeStates.Contains(taxState);
+        }
+
+        static void TryTrackRefundedOrder(int orderNumber, decimal refundAmount, DateTime refundedAtUtc)
+        {
+            if (orderNumber <= 0)
+                return;
+
+            try
+            {
+                var order = new Order(orderNumber, Localization.GetDefaultLocale());
+                if (order.IsEmpty)
+                    return;
+
+                var customer = new Customer(order.CustomerID, true);
+                var klaviyo = new KlaviyoService();
+                klaviyo.TrackEvent(new TrackEventRequest
+                {
+                    MetricName = "Refunded Order",
+                    Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+                    PhoneNumber = customer.Phone,
+                    Time = refundedAtUtc,
+                    Value = refundAmount,
+                    ValueCurrency = AppLogic.AppConfig("Localization.StoreCurrency"),
+                    UniqueId = "refunded_order_" + orderNumber + "_" + refundedAtUtc.Ticks,
+                    Properties = new Dictionary<string, object>
+                    {
+                        { "order_id", orderNumber.ToString() },
+                        { "refund_amount", refundAmount },
+                        { "refund_date_utc", KlaviyoService.ToIso8601Utc(refundedAtUtc) }
+                    }
+                });
+            }
+            catch
+            {
+                // Never block refund processing due to analytics.
+            }
         }
 
         static void TryTrackCancelledOrder(Order order, bool force)
