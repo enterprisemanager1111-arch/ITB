@@ -404,6 +404,7 @@ namespace AspDotNetStorefront.Controllers
 					.Select(item => new KlaviyoEventItem
 					{
 						ProductId = item.ProductID,
+						VariantId = item.VariantID,
 						ProductName = item.ProductName,
 						Sku = item.SKU,
 						Quantity = item.Quantity,
@@ -414,6 +415,7 @@ namespace AspDotNetStorefront.Controllers
 							: string.Empty
 					})
 					.ToList();
+				var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
 
 				var klaviyo = new KlaviyoService();
 				klaviyo.TrackEvent(new TrackEventRequest
@@ -440,16 +442,8 @@ namespace AspDotNetStorefront.Controllers
 						{ "order_total", order.Total() },
 						{ "currency", currency ?? string.Empty },
 						{ "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
-						{ "items", items.Select(i => new Dictionary<string, object>
-							{
-								{ "product_id", i.ProductId ?? 0 },
-								{ "product_name", i.ProductName ?? string.Empty },
-								{ "sku", i.Sku ?? string.Empty },
-								{ "quantity", i.Quantity },
-								{ "price", i.UnitPrice ?? 0m },
-								{ "category", i.Category ?? string.Empty }
-							}).ToList()
-						}
+						{ "products", normalizedProducts },
+						{ "items", normalizedProducts }
 					}
 				});
 			}

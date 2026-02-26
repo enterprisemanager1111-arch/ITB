@@ -284,10 +284,12 @@ namespace AspDotNetStorefront.Controllers
             try
             {
                 var categoryByProduct = GetPrimaryCategories(cart.CartItems.Select(i => i.ProductID).Distinct());
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency");
                 var items = cart.CartItems
                     .Select(item => new KlaviyoEventItem
                     {
                         ProductId = item.ProductID,
+                        VariantId = item.VariantID,
                         ProductName = item.ProductName,
                         Sku = item.SKU,
                         Quantity = item.Quantity,
@@ -298,6 +300,8 @@ namespace AspDotNetStorefront.Controllers
                             : string.Empty
                     })
                     .ToList();
+                var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
+                var subtotal = items.Sum(i => i.LineTotal ?? 0m);
 
                 var payload = new KlaviyoEventPayload
                 {
@@ -325,16 +329,9 @@ namespace AspDotNetStorefront.Controllers
                     {
                         { "cart_id", payload.CartId ?? string.Empty },
                         { "item_count", items.Count },
-                        { "items", items.Select(i => new Dictionary<string, object>
-                            {
-                                { "product_id", i.ProductId ?? 0 },
-                                { "product_name", i.ProductName ?? string.Empty },
-                                { "sku", i.Sku ?? string.Empty },
-                                { "quantity", i.Quantity },
-                                { "price", i.UnitPrice ?? 0m },
-                                { "category", i.Category ?? string.Empty }
-                            }).ToList()
-                        }
+                        { "cart_details", KlaviyoPayloadNormalizer.NormalizeCartDetails(payload.CartId, subtotal, items.Count, currency) },
+                        { "products", normalizedProducts },
+                        { "items", normalizedProducts }
                     }
                 });
 

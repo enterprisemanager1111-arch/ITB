@@ -237,6 +237,7 @@ namespace AspDotNetStorefrontCore
 			{
 				try
 				{
+					var currency = AppLogic.AppConfig("Localization.StoreCurrency");
 					var payload = new KlaviyoEventPayload
 					{
 						EventType = KlaviyoEventKind.AddedToCart,
@@ -252,6 +253,7 @@ namespace AspDotNetStorefrontCore
 							new KlaviyoEventItem
 							{
 								ProductId = productIdContext.ProductId,
+								VariantId = productIdContext.VariantId,
 								ProductName = XmlCommon.GetLocaleEntry(product.LocaleName, context.Customer.LocaleSetting, true),
 								Sku = product.SKU ?? string.Empty,
 								Category = GetPrimaryCategoryName(productIdContext.ProductId) ?? string.Empty,
@@ -263,6 +265,9 @@ namespace AspDotNetStorefrontCore
 					};
 
 					var firstItem = payload.Items.FirstOrDefault();
+					var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(payload.Items, currency);
+					var normalizedFirstProduct = normalizedProducts.FirstOrDefault() ?? new Dictionary<string, object>();
+					var subtotal = payload.Items.Sum(i => i.LineTotal ?? 0m);
 					var klaviyo = new KlaviyoService();
 					klaviyo.TrackEvent(new TrackEventRequest
 					{
@@ -277,9 +282,13 @@ namespace AspDotNetStorefrontCore
 						Properties = new Dictionary<string, object>
 						{
 							{ "cart_id", payload.CartId ?? string.Empty },
+							{ "cart_details", KlaviyoPayloadNormalizer.NormalizeCartDetails(payload.CartId, subtotal, payload.Items.Count, currency) },
+							{ "product", normalizedFirstProduct },
+							{ "products", normalizedProducts },
+							{ "items", normalizedProducts },
 							{ "product_id", firstItem?.ProductId ?? 0 },
 							{ "product_name", firstItem?.ProductName ?? string.Empty },
-							{ "variant_id", productIdContext.VariantId },
+							{ "variant_id", firstItem?.VariantId ?? 0 },
 							{ "sku", firstItem?.Sku ?? string.Empty },
 							{ "quantity", firstItem?.Quantity ?? 0 },
 							{ "price", firstItem?.UnitPrice ?? 0m },
