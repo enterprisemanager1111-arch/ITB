@@ -140,6 +140,10 @@ namespace AspDotNetStorefront.Controllers
 						ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
 						AnonymousId = System.Web.HttpContext.Current?.Session?.SessionID,
 						Time = DateTime.UtcNow,
+						EmailMarketingConsent = customer?.OKToEMail,
+						SmsMarketingConsent = null,
+						ConsentTimestampUtc = DateTime.UtcNow,
+						ConsentSource = "product_view",
 						Properties = properties
 					});
 				}

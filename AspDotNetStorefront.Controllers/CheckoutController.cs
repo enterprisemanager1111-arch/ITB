@@ -325,6 +325,10 @@ namespace AspDotNetStorefront.Controllers
                         ? customer.ThisCustomerSession.SessionID.ToString()
                         : null,
                     Time = payload.OccurredAtUtc,
+                    EmailMarketingConsent = customer?.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = payload.OccurredAtUtc,
+                    ConsentSource = "checkout",
                     Properties = new Dictionary<string, object>
                     {
                         { "cart_id", payload.CartId ?? string.Empty },

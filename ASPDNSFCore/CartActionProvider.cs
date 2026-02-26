@@ -279,6 +279,10 @@ namespace AspDotNetStorefrontCore
 							? context.Customer.ThisCustomerSession.SessionID.ToString()
 							: null,
 						Time = payload.OccurredAtUtc,
+						EmailMarketingConsent = context.Customer?.OKToEMail,
+						SmsMarketingConsent = null,
+						ConsentTimestampUtc = payload.OccurredAtUtc,
+						ConsentSource = "add_to_cart",
 						Properties = new Dictionary<string, object>
 						{
 							{ "cart_id", payload.CartId ?? string.Empty },
