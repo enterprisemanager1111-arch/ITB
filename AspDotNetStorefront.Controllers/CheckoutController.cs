@@ -872,7 +872,15 @@ namespace AspDotNetStorefront.Controllers
 			try
 			{
 				var cart = CachedShoppingCartProvider.Get(customer, CartTypeEnum.ShoppingCart, AppLogic.StoreID());
-				int[] restrictedProductIds = AppLogic.AppConfig("hvrx.product.restricted.dob").Split(',').Select(x => int.Parse(x)).ToArray();
+				var raw = AppLogic.AppConfig("hvrx.product.restricted.dob");
+
+				int[] restrictedProductIds = raw?
+					.Split(',')
+					.Select(x => x.Trim())
+					.Where(x => int.TryParse(x, out _))
+					.Select(int.Parse)
+					.ToArray() ?? new int[0];
+
 				return cart.CartItems.Select(x => x.ProductID).Intersect(restrictedProductIds).Any();
 			}
 			catch(Exception e)
