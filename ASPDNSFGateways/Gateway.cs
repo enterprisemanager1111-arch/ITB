@@ -4764,6 +4764,10 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     Value = refundAmount,
                     ValueCurrency = currency,
                     UniqueId = "refunded_order_" + orderNumber + "_" + refundedAtUtc.Ticks,
+                    EmailMarketingConsent = customer.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = refundedAtUtc,
+                    ConsentSource = "order_refund",
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", orderNumber.ToString() },

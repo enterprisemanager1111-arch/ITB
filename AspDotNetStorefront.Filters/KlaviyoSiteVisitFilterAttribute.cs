@@ -42,6 +42,10 @@ namespace AspDotNetStorefront.Filters
 					: null,
 				AnonymousId = httpContext.Session.SessionID,
 				Time = DateTime.UtcNow,
+				EmailMarketingConsent = customer?.OKToEMail,
+				SmsMarketingConsent = null,
+				ConsentTimestampUtc = DateTime.UtcNow,
+				ConsentSource = "site_visit",
 				Properties = new System.Collections.Generic.Dictionary<string, object>
 				{
 					{ "page", httpContext.Request.Url?.AbsoluteUri ?? string.Empty },
