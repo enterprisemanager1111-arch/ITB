@@ -292,6 +292,7 @@ namespace AspDotNetStorefrontCore
 							{ "sku", firstItem?.Sku ?? string.Empty },
 							{ "quantity", firstItem?.Quantity ?? 0 },
 							{ "price", firstItem?.UnitPrice ?? 0m },
+							{ "line_total", firstItem?.LineTotal ?? 0m },
 							{ "category", firstItem?.Category ?? string.Empty }
 						}
 					});

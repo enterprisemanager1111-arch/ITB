@@ -416,6 +416,9 @@ namespace AspDotNetStorefront.Controllers
 					})
 					.ToList();
 				var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
+				var cartId = customer != null && customer.CustomerID > 0
+					? string.Format("cust_{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart)
+					: string.Format("order_{0}", order.OrderNumber);
 
 				var klaviyo = new KlaviyoService();
 				klaviyo.TrackEvent(new TrackEventRequest
@@ -438,6 +441,7 @@ namespace AspDotNetStorefront.Controllers
 					ConsentSource = "checkout",
 					Properties = new Dictionary<string, object>
 					{
+						{ "cart_id", cartId },
 						{ "order_id", order.OrderNumber.ToString() },
 						{ "order_total", order.Total() },
 						{ "currency", currency ?? string.Empty },
