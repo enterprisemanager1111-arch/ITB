@@ -1,10 +1,9 @@
 // --------------------------------------------------------------------------------
-// Klaviyo REST API client. Private API key from config only (never exposed to browser).
+// Klaviyo REST API client. Private API key from GlobalConfig only (never exposed to browser).
 // All timestamps are ISO-8601 UTC.
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Net;
 using System.Net.Http;
 using System.Text;
@@ -18,7 +17,7 @@ namespace AspDotNetStorefrontCore.Klaviyo
 	{
 		const string ApiBaseUrl = "https://a.klaviyo.com";
 		const string Revision = "2024-02-15";
-		const string AppSettingsKeyName = "KlaviyoPrivateApiKey";
+		const string GlobalConfigKeyName = "KlaviyoPrivateApiKey";
 		const int MaxRetryAttempts = 3;
 		const int BaseDelayMs = 500;
 
@@ -27,7 +26,7 @@ namespace AspDotNetStorefrontCore.Klaviyo
 
 		public KlaviyoService()
 		{
-			var key = ConfigurationManager.AppSettings[AppSettingsKeyName];
+			var key = AppLogic.GlobalConfig(GlobalConfigKeyName);
 			_privateApiKey = string.IsNullOrWhiteSpace(key) ? null : key.Trim();
 
 			_httpClient = new HttpClient
