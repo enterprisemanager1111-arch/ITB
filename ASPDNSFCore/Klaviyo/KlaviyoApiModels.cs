@@ -4,6 +4,7 @@
 // --------------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 
 namespace AspDotNetStorefrontCore.Klaviyo
@@ -26,6 +27,8 @@ namespace AspDotNetStorefrontCore.Klaviyo
 	{
 		public int? ProductId { get; set; }
 
+		public int? VariantId { get; set; }
+
 		public string ProductName { get; set; }
 
 		public string Sku { get; set; }
@@ -37,6 +40,54 @@ namespace AspDotNetStorefrontCore.Klaviyo
 		public int Quantity { get; set; }
 
 		public decimal? LineTotal { get; set; }
+	}
+
+	public static class KlaviyoPayloadNormalizer
+	{
+		// Mirrors GA4 item fields while preserving server-side product keys.
+		public static Dictionary<string, object> NormalizeProduct(KlaviyoEventItem item, string currency = null)
+		{
+			if(item == null)
+				return new Dictionary<string, object>();
+
+			var productId = item.ProductId ?? 0;
+			var variantId = item.VariantId ?? 0;
+
+			return new Dictionary<string, object>
+			{
+				{ "product_id", productId },
+				{ "variant_id", variantId },
+				{ "item_id", string.Format("{0}_{1}", productId, variantId) },
+				{ "product_name", item.ProductName ?? string.Empty },
+				{ "item_name", item.ProductName ?? string.Empty },
+				{ "sku", item.Sku ?? string.Empty },
+				{ "price", item.UnitPrice ?? 0m },
+				{ "category", item.Category ?? string.Empty },
+				{ "item_category", item.Category ?? string.Empty },
+				{ "quantity", item.Quantity },
+				{ "line_total", item.LineTotal ?? 0m },
+				{ "currency", currency ?? string.Empty }
+			};
+		}
+
+		public static List<Dictionary<string, object>> NormalizeProducts(IEnumerable<KlaviyoEventItem> items, string currency = null)
+		{
+			return (items ?? Enumerable.Empty<KlaviyoEventItem>())
+				.Select(item => NormalizeProduct(item, currency))
+				.ToList();
+		}
+
+		// Mirrors GA4 CartDetails.
+		public static Dictionary<string, object> NormalizeCartDetails(string cartId, decimal? subtotal, int itemCount, string currency)
+		{
+			return new Dictionary<string, object>
+			{
+				{ "cart_id", cartId ?? string.Empty },
+				{ "subtotal", subtotal ?? 0m },
+				{ "item_count", itemCount },
+				{ "currency", currency ?? string.Empty }
+			};
+		}
 	}
 
 	public class KlaviyoEventPayload

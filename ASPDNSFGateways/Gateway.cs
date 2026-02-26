@@ -4799,23 +4799,36 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     ? ("order_" + orderNumber)
                     : recurringSubscriptionId;
 
-                var items = recurringItems
+                var itemDetails = recurringItems
                     .Select(item =>
                     {
                         var intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
                         var intervalDays = intervalDetail == null ? 0 : intervalDetail.days;
-                        return new Dictionary<string, object>
+                        return new
                         {
-                            { "product_id", item.ProductID },
-                            { "variant_id", item.VariantID },
-                            { "product_name", item.ProductName ?? string.Empty },
-                            { "sku", item.SKU ?? string.Empty },
-                            { "quantity", item.Quantity },
-                            { "price", item.Price },
-                            { "line_total", item.Price * item.Quantity },
-                            { "interval_type", item.RecurringIntervalType },
-                            { "interval_days", intervalDays }
+                            Item = new KlaviyoEventItem
+                            {
+                                ProductId = item.ProductID,
+                                VariantId = item.VariantID,
+                                ProductName = item.ProductName ?? string.Empty,
+                                Sku = item.SKU ?? string.Empty,
+                                Category = string.Empty,
+                                Quantity = item.Quantity,
+                                UnitPrice = item.Price,
+                                LineTotal = item.Price * item.Quantity
+                            },
+                            IntervalType = item.RecurringIntervalType,
+                            IntervalDays = intervalDays
                         };
+                    })
+                    .ToList();
+                var normalizedItems = itemDetails
+                    .Select(d =>
+                    {
+                        var normalized = KlaviyoPayloadNormalizer.NormalizeProduct(d.Item, currency);
+                        normalized["interval_type"] = d.IntervalType;
+                        normalized["interval_days"] = d.IntervalDays;
+                        return normalized;
                     })
                     .ToList();
 
@@ -4841,7 +4854,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                         { "order_total", order.Total() },
                         { "currency", currency },
                         { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
-                        { "items", items }
+                        { "products", normalizedItems },
+                        { "items", normalizedItems }
                     }
                 });
             }

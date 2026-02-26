@@ -106,15 +106,30 @@ namespace AspDotNetStorefront.Controllers
 					var variantId = AppLogic.GetDefaultProductVariant(product.ProductID);
 					var variant = new ProductVariant(variantId);
 					var categoryName = GetPrimaryCategoryName(product.ProductID);
+					var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+					var item = new KlaviyoEventItem
+					{
+						ProductId = product.ProductID,
+						VariantId = variant.VariantID,
+						ProductName = XmlCommon.GetLocaleEntry(product.LocaleName, customer.LocaleSetting, true),
+						Sku = product.SKU ?? string.Empty,
+						Category = categoryName ?? string.Empty,
+						UnitPrice = variant.SalePrice != 0 ? variant.SalePrice : variant.Price,
+						Quantity = 1,
+						LineTotal = variant.SalePrice != 0 ? variant.SalePrice : variant.Price
+					};
+					var normalizedProduct = KlaviyoPayloadNormalizer.NormalizeProduct(item, currency);
 
 					var properties = new Dictionary<string, object>
 					{
-						{ "product_id", product.ProductID },
-						{ "product_name", XmlCommon.GetLocaleEntry(product.LocaleName, customer.LocaleSetting, true) },
-						{ "sku", product.SKU ?? string.Empty },
-						{ "variant_id", variant.VariantID },
-						{ "price", variant.SalePrice != 0 ? variant.SalePrice : variant.Price },
-						{ "category", categoryName ?? string.Empty }
+						{ "product", normalizedProduct },
+						{ "products", new List<Dictionary<string, object>> { normalizedProduct } },
+						{ "product_id", normalizedProduct["product_id"] },
+						{ "variant_id", normalizedProduct["variant_id"] },
+						{ "product_name", normalizedProduct["product_name"] },
+						{ "sku", normalizedProduct["sku"] },
+						{ "price", normalizedProduct["price"] },
+						{ "category", normalizedProduct["category"] }
 					};
 
 					var klaviyo = new KlaviyoService();
