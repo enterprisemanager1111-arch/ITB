@@ -307,7 +307,7 @@ namespace AspDotNetStorefront.Controllers
                 {
                     EventType = KlaviyoEventKind.StartedCheckout,
                     OccurredAtUtc = DateTime.UtcNow,
-                    CartId = string.Format("{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart),
+                    CartId = BuildCheckoutCartIdentifier(customer),
                     CustomerEmail = customer?.EMail,
                     CustomerExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     CustomerPhoneNumber = customer?.Phone,
@@ -390,6 +390,23 @@ namespace AspDotNetStorefront.Controllers
             }
 
             return result;
+        }
+
+        static string BuildCheckoutCartIdentifier(Customer customer)
+        {
+            if(customer == null)
+                return "anon_shoppingcart";
+
+            if(customer.IsRegistered && customer.CustomerID > 0)
+                return string.Format("cust_{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart);
+
+            var sessionId = customer.ThisCustomerSession != null
+                ? customer.ThisCustomerSession.SessionID.ToString()
+                : string.Empty;
+
+            return !string.IsNullOrWhiteSpace(sessionId)
+                ? string.Format("anon_{0}", sessionId)
+                : string.Format("anon_{0}", CartTypeEnum.ShoppingCart);
         }
 
         CheckoutStageDisplayState ConvertStageStatusToDisplayState(CheckoutStageStatus status, bool showCheckoutStageErrors)
