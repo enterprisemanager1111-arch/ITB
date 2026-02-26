@@ -307,6 +307,8 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                             AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
                         }
                         catch { }
+
+                        Gateway.TryTrackRecurringOrderProcessed(ProcessCustomer, OrderNumber, OriginalRecurringOrderNumber);
                     }
                 }
                 else
@@ -460,6 +462,8 @@ and NextRecurringShipDate = CONVERT(DATE, GETDATE())
                             AppLogic.SendOrderEMail(ProcessCustomer, OrderNumber, true, AppLogic.ro_PMCreditCard, false);
                         }
                         catch { }
+
+                        Gateway.TryTrackRecurringOrderProcessed(ProcessCustomer, OrderNumber, OriginalRecurringOrderNumber);
                     }
                 }
                 else

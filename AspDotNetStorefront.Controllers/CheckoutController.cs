@@ -19,6 +19,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Models.Converter;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore.Klaviyo;
 using AspDotNetStorefrontGateways;
 using AspDotNetStorefrontGateways.Processors;
 using Hvrx.AppCode;
@@ -30,6 +31,7 @@ namespace AspDotNetStorefront.Controllers
     public class CheckoutController : Controller
     {
         const string ShowCheckoutStageErrors = "ShowCheckoutStageErrors";
+        const string KlaviyoStartedCheckoutSessionFlag = "KlaviyoStartedCheckoutFired";
 
         readonly AddressViewModelConverter AddressViewModelConverter;
         readonly IEnumerable<IAppliedPaymentMethodCleanup> AppliedPaymentMethodCleanupProviders;
@@ -176,6 +178,8 @@ namespace AspDotNetStorefront.Controllers
                     return View("EmptyCart");
             }
 
+            TryTrackStartedCheckout(customer, cart);
+
             return RenderIndexView(
                 checkoutStageContext: result.CheckoutStageContext,
                 persistedCheckoutContext: updated.PersistedCheckoutContext,
@@ -268,6 +272,145 @@ namespace AspDotNetStorefront.Controllers
             };
 
             return View(model);
+        }
+
+        void TryTrackStartedCheckout(Customer customer, ShoppingCart cart)
+        {
+            if(Session == null || Session[KlaviyoStartedCheckoutSessionFlag] != null)
+                return;
+            if(cart == null || !cart.CartItems.Any())
+                return;
+
+            try
+            {
+                var categoryByProduct = GetPrimaryCategories(cart.CartItems.Select(i => i.ProductID).Distinct());
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+                var items = cart.CartItems
+                    .Select(item => new KlaviyoEventItem
+                    {
+                        ProductId = item.ProductID,
+                        VariantId = item.VariantID,
+                        ProductName = item.ProductName,
+                        Sku = item.SKU,
+                        Quantity = item.Quantity,
+                        UnitPrice = item.Price,
+                        LineTotal = item.Price * item.Quantity,
+                        Category = categoryByProduct.ContainsKey(item.ProductID)
+                            ? categoryByProduct[item.ProductID]
+                            : string.Empty
+                    })
+                    .ToList();
+                var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
+                var subtotal = items.Sum(i => i.LineTotal ?? 0m);
+
+                var payload = new KlaviyoEventPayload
+                {
+                    EventType = KlaviyoEventKind.StartedCheckout,
+                    OccurredAtUtc = DateTime.UtcNow,
+                    CartId = BuildCheckoutCartIdentifier(customer),
+                    CustomerEmail = customer?.EMail,
+                    CustomerExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+                    CustomerPhoneNumber = customer?.Phone,
+                    Items = items
+                };
+
+                var klaviyo = new KlaviyoService();
+                klaviyo.TrackEvent(new TrackEventRequest
+                {
+                    MetricName = "Started Checkout",
+                    Email = payload.CustomerEmail,
+                    ExternalId = payload.CustomerExternalId,
+                    PhoneNumber = payload.CustomerPhoneNumber,
+                    AnonymousId = customer?.ThisCustomerSession != null
+                        ? customer.ThisCustomerSession.SessionID.ToString()
+                        : null,
+                    Time = payload.OccurredAtUtc,
+                    EmailMarketingConsent = customer?.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = payload.OccurredAtUtc,
+                    ConsentSource = "checkout",
+                    Properties = new Dictionary<string, object>
+                    {
+                        { "cart_id", payload.CartId ?? string.Empty },
+                        { "item_count", items.Count },
+                        { "cart_details", KlaviyoPayloadNormalizer.NormalizeCartDetails(payload.CartId, subtotal, items.Count, currency) },
+                        { "products", normalizedProducts },
+                        { "items", normalizedProducts }
+                    }
+                });
+
+                Session[KlaviyoStartedCheckoutSessionFlag] = true;
+            }
+            catch
+            {
+                // Never block checkout due to analytics.
+            }
+        }
+
+        Dictionary<int, string> GetPrimaryCategories(IEnumerable<int> productIds)
+        {
+            var ids = productIds
+                .Where(id => id > 0)
+                .Distinct()
+                .ToList();
+
+            var result = new Dictionary<int, string>();
+            if(!ids.Any())
+                return result;
+
+            var parameters = ids
+                .Select((id, index) => new SqlParameter("@p" + index, id))
+                .ToArray();
+
+            var inClause = string.Join(",", parameters.Select(p => p.ParameterName));
+            var sql = @"
+                ;WITH categories AS (
+                    SELECT
+                        pc.ProductID,
+                        c.Name,
+                        ROW_NUMBER() OVER (PARTITION BY pc.ProductID ORDER BY c.ParentCategoryId DESC, c.CategoryID DESC) AS rn
+                    FROM ProductCategory pc
+                    JOIN Category c ON pc.CategoryID = c.CategoryID
+                    WHERE pc.ProductID IN (" + inClause + @")
+                        AND c.Published = 1
+                        AND c.Deleted = 0
+                )
+                SELECT ProductID, Name
+                FROM categories
+                WHERE rn = 1";
+
+            using(var conn = new SqlConnection(DB.GetDBConn()))
+            {
+                conn.Open();
+                using(var rs = DB.GetRS(sql, parameters, conn))
+                {
+                    while(rs.Read())
+                    {
+                        var productId = DB.RSFieldInt(rs, "ProductID");
+                        var name = DB.RSField(rs, "Name");
+                        result[productId] = name;
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        static string BuildCheckoutCartIdentifier(Customer customer)
+        {
+            if(customer == null)
+                return "anon_shoppingcart";
+
+            if(customer.IsRegistered && customer.CustomerID > 0)
+                return string.Format("cust_{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart);
+
+            var sessionId = customer.ThisCustomerSession != null
+                ? customer.ThisCustomerSession.SessionID.ToString()
+                : string.Empty;
+
+            return !string.IsNullOrWhiteSpace(sessionId)
+                ? string.Format("anon_{0}", sessionId)
+                : string.Format("anon_{0}", CartTypeEnum.ShoppingCart);
         }
 
         CheckoutStageDisplayState ConvertStageStatusToDisplayState(CheckoutStageStatus status, bool showCheckoutStageErrors)
