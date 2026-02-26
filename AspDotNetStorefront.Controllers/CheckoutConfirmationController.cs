@@ -515,9 +515,6 @@ namespace AspDotNetStorefront.Controllers
 
 		static Dictionary<string, object> BuildAddressPayload(AddressInfo address)
 		{
-			if(address == null)
-				return new Dictionary<string, object>();
-
 			return new Dictionary<string, object>
 			{
 				{ "first_name", address.m_FirstName ?? string.Empty },
