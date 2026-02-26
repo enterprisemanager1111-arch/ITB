@@ -7,6 +7,7 @@
 using AspDotNetStorefront.Auth;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefront.ViewEngine;
+using AspDotNetStorefront.Filters;
 using Microsoft.Owin;
 using Microsoft.Owin.Security.Cookies;
 using Owin;
@@ -36,6 +37,7 @@ namespace AspDotNetStorefront.Application
 
 			GlobalConfiguration.Configure(WebApiConfig.Register);
 			RouteConfig.RegisterRoutes(RouteTable.Routes);
+			GlobalFilters.Filters.Add(new KlaviyoSiteVisitFilterAttribute());
 			BundleTable.EnableOptimizations = StringComparer.OrdinalIgnoreCase.Equals(
 				ConfigurationManager.AppSettings["EnableBundlingAndMinification"],
 				bool.TrueString);
