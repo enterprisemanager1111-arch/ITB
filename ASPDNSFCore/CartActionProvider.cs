@@ -238,6 +238,11 @@ namespace AspDotNetStorefrontCore
 				try
 				{
 					var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+					var fullSku = AppLogic.MakeProperProductSKU(
+						product.SKU ?? string.Empty,
+						variant.SKUSuffix ?? string.Empty,
+						string.Empty,
+						string.Empty);
 					var payload = new KlaviyoEventPayload
 					{
 						EventType = KlaviyoEventKind.AddedToCart,
@@ -255,7 +260,7 @@ namespace AspDotNetStorefrontCore
 								ProductId = productIdContext.ProductId,
 								VariantId = productIdContext.VariantId,
 								ProductName = XmlCommon.GetLocaleEntry(product.LocaleName, context.Customer.LocaleSetting, true),
-								Sku = product.SKU ?? string.Empty,
+								Sku = fullSku,
 								Category = GetPrimaryCategoryName(productIdContext.ProductId) ?? string.Empty,
 								UnitPrice = variant.SalePrice != 0 ? variant.SalePrice : variant.Price,
 								Quantity = quantityAddedForEvent,
