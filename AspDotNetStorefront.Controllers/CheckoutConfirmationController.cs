@@ -18,6 +18,7 @@ using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore.Klaviyo;
 using AspDotNetStorefrontGateways;
 using Compunix.Integrations;
 using Hvrx.DataAccess;
@@ -92,6 +93,7 @@ namespace AspDotNetStorefront.Controllers
 
 					//New order notification
 					AppLogic.SendOrderEMail(customer, orderNumber, false, paymentMethod, true);
+					TrackPlacedOrder(customer, order);
 
 					//MC 5/1/2017: send RX fax authorizations if they exist
 					List<PrescriptionToFax> prescriptionToFaxList = PrescriptionToFax.GetPrescriptionsToFax(orderNumber.ToString());
@@ -384,6 +386,151 @@ namespace AspDotNetStorefront.Controllers
             }
 
         }
+
+		void TrackPlacedOrder(Customer customer, Order order)
+		{
+			if(customer == null || order == null || order.OrderNumber <= 0)
+				return;
+
+			try
+			{
+				var categoryByProduct = GetPrimaryCategories(order.CartItems.Select(i => i.ProductID).Distinct());
+				var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+				var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
+					? order.OrderDate
+					: order.OrderDate.ToUniversalTime();
+
+				var items = order.CartItems
+					.Select(item => new KlaviyoEventItem
+					{
+						ProductId = item.ProductID,
+						VariantId = item.VariantID,
+						ProductName = item.ProductName,
+						Sku = item.SKU,
+						Quantity = item.Quantity,
+						UnitPrice = item.Price,
+						LineTotal = item.Price * item.Quantity,
+						Category = categoryByProduct.ContainsKey(item.ProductID)
+							? categoryByProduct[item.ProductID]
+							: string.Empty
+					})
+					.ToList();
+				var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
+				var cartId = customer != null && customer.CustomerID > 0
+					? string.Format("cust_{0}_{1}", customer.CustomerID, CartTypeEnum.ShoppingCart)
+					: string.Format("order_{0}", order.OrderNumber);
+				var billingAddress = BuildAddressPayload(order.BillingAddress);
+				var shippingAddress = BuildAddressPayload(order.ShippingAddress);
+				var orderTotal = order.Total();
+
+				var klaviyo = new KlaviyoService();
+				klaviyo.TrackEvent(new TrackEventRequest
+				{
+					MetricName = "Placed Order",
+					Email = !string.IsNullOrWhiteSpace(order.EMail)
+						? order.EMail
+						: customer.EMail,
+					ExternalId = customer.CustomerID > 0
+						? customer.CustomerID.ToString()
+						: null,
+					PhoneNumber = customer.Phone,
+					Time = orderDateUtc,
+					Value = orderTotal,
+					ValueCurrency = currency,
+					UniqueId = "order_" + order.OrderNumber,
+					EmailMarketingConsent = customer.OKToEMail,
+					SmsMarketingConsent = null,
+					ConsentTimestampUtc = orderDateUtc,
+					ConsentSource = "checkout",
+					Properties = new Dictionary<string, object>
+					{
+						{ "cart_id", cartId },
+						{ "order_id", order.OrderNumber.ToString() },
+						{ "total", orderTotal },
+						{ "order_total", orderTotal },
+						{ "currency", currency ?? string.Empty },
+						{ "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
+						{ "line_items", normalizedProducts },
+						{ "products", normalizedProducts },
+						{ "items", normalizedProducts },
+						{ "billing_address", billingAddress },
+						{ "shipping_address", shippingAddress }
+					}
+				});
+			}
+			catch
+			{
+				// Never block order confirmation due to analytics.
+			}
+		}
+
+		Dictionary<int, string> GetPrimaryCategories(IEnumerable<int> productIds)
+		{
+			var ids = productIds
+				.Where(id => id > 0)
+				.Distinct()
+				.ToList();
+
+			var result = new Dictionary<int, string>();
+			if(!ids.Any())
+				return result;
+
+			var parameters = ids
+				.Select((id, index) => new SqlParameter("@p" + index, id))
+				.ToArray();
+
+			var inClause = string.Join(",", parameters.Select(p => p.ParameterName));
+			var sql = @"
+				;WITH categories AS (
+					SELECT
+						pc.ProductID,
+						c.Name,
+						ROW_NUMBER() OVER (PARTITION BY pc.ProductID ORDER BY c.ParentCategoryId DESC, c.CategoryID DESC) AS rn
+					FROM ProductCategory pc
+					JOIN Category c ON pc.CategoryID = c.CategoryID
+					WHERE pc.ProductID IN (" + inClause + @")
+						AND c.Published = 1
+						AND c.Deleted = 0
+				)
+				SELECT ProductID, Name
+				FROM categories
+				WHERE rn = 1";
+
+			using(var conn = new SqlConnection(DB.GetDBConn()))
+			{
+				conn.Open();
+				using(var rs = DB.GetRS(sql, parameters, conn))
+				{
+					while(rs.Read())
+					{
+						var productId = DB.RSFieldInt(rs, "ProductID");
+						var name = DB.RSField(rs, "Name");
+						result[productId] = name;
+					}
+				}
+			}
+
+			return result;
+		}
+
+		static Dictionary<string, object> BuildAddressPayload(AddressInfo address)
+		{
+			return new Dictionary<string, object>
+			{
+				{ "first_name", address.m_FirstName ?? string.Empty },
+				{ "last_name", address.m_LastName ?? string.Empty },
+				{ "company", address.m_Company ?? string.Empty },
+				{ "address1", address.m_Address1 ?? string.Empty },
+				{ "address2", address.m_Address2 ?? string.Empty },
+				{ "suite", address.m_Suite ?? string.Empty },
+				{ "city", address.m_City ?? string.Empty },
+				{ "state", address.m_State ?? string.Empty },
+				{ "postal_code", address.m_Zip ?? string.Empty },
+				{ "country", address.m_Country ?? string.Empty },
+				{ "phone", address.m_Phone ?? string.Empty },
+				{ "email", address.m_EMail ?? string.Empty }
+			};
+		}
 
         //This method is also in Gateway.cs file please update code there as well
         private string SendRXRequestToVet(string orderNumber, string phoneNumber, string faxNumber, string vetName, string ownerName, string rxName, string rxQuantity, string petName, string species, string otherRX, string conditions, string allergies, string ShippingAddress, string OrderDate, string DOB, string Weight, string fxType)

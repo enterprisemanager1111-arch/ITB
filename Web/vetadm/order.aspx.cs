@@ -19,6 +19,7 @@ using System.Web.UI.WebControls;
 using AspDotNetStorefront.Admin;
 using AspDotNetStorefrontControls;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore.Klaviyo;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontGateways;
 using System.Net.Http;
@@ -786,9 +787,56 @@ namespace AspDotNetStorefrontAdmin
             string trackingNumber = txtTrackingNumber.Text.Trim();
 
             string status = Gateway.OrderManagement_MarkAsShipped(CurrentOrder, ThisCustomer.LocaleSetting, shippedVia, trackingNumber, shippedOn);
+            if (string.Equals(status, AppLogic.ro_OK, StringComparison.OrdinalIgnoreCase))
+            {
+                TryTrackFulfilledOrder(shippedOn, shippedVia, trackingNumber);
+            }
             ShowMessage(status, status != AppLogic.ro_OK);
 
             SetupOrderDisplay();
+        }
+
+        void TryTrackFulfilledOrder(DateTime shippedOn, string shippedVia, string trackingNumber)
+        {
+            try
+            {
+                var order = new Order(OrderNumber, ThisCustomer.LocaleSetting);
+                if (order.IsEmpty)
+                    return;
+
+                var shippedOnUtc = shippedOn.Kind == DateTimeKind.Utc
+                    ? shippedOn
+                    : shippedOn.ToUniversalTime();
+
+                var klaviyo = new KlaviyoService();
+                klaviyo.TrackEvent(new TrackEventRequest
+                {
+                    MetricName = "Fulfilled Order",
+                    Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : OrderCustomer?.EMail,
+                    ExternalId = OrderCustomer != null && OrderCustomer.CustomerID > 0
+                        ? OrderCustomer.CustomerID.ToString()
+                        : null,
+                    PhoneNumber = OrderCustomer?.Phone,
+                    Time = shippedOnUtc,
+                    UniqueId = "fulfilled_order_" + order.OrderNumber,
+                    EmailMarketingConsent = OrderCustomer?.OKToEMail,
+                    SmsMarketingConsent = null,
+                    ConsentTimestampUtc = shippedOnUtc,
+                    ConsentSource = "fulfillment",
+                    Properties = new Dictionary<string, object>
+                    {
+                        { "order_id", order.OrderNumber.ToString() },
+                        { "fulfillment_status", "shipped" },
+                        { "shipment_date_utc", KlaviyoService.ToIso8601Utc(shippedOnUtc) },
+                        { "shipped_via", shippedVia ?? string.Empty },
+                        { "tracking_number", trackingNumber ?? string.Empty }
+                    }
+                });
+            }
+            catch
+            {
+                // Never block admin fulfillment action due to analytics.
+            }
         }
 
         public void btnAdjustOrderWeight_Click(object sender, EventArgs e)

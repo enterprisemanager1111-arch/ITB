@@ -5,6 +5,7 @@
 // THE ABOVE NOTICE MUST REMAIN INTACT. 
 // --------------------------------------------------------------------------------
 using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Web;
 using System.Web.Mvc;
@@ -14,6 +15,7 @@ using AspDotNetStorefront.Models;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefront.Routing;
 using System.Linq;
+using AspDotNetStorefrontCore.Klaviyo;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -97,6 +99,55 @@ namespace AspDotNetStorefront.Controllers
 
 				//Fire an event
 				AppLogic.eventHandler("ViewProductPage").CallEvent("&ViewProductPage=true");
+
+				// Fire Klaviyo "Viewed Product"
+				try
+				{
+					var variantId = AppLogic.GetDefaultProductVariant(product.ProductID);
+					var variant = new ProductVariant(variantId);
+					var categoryName = GetPrimaryCategoryName(product.ProductID);
+					var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+					var item = new KlaviyoEventItem
+					{
+						ProductId = product.ProductID,
+						VariantId = variant.VariantID,
+						ProductName = XmlCommon.GetLocaleEntry(product.LocaleName, customer.LocaleSetting, true),
+						Sku = product.SKU ?? string.Empty,
+						Category = categoryName ?? string.Empty,
+						UnitPrice = variant.SalePrice != 0 ? variant.SalePrice : variant.Price,
+						Quantity = 1,
+						LineTotal = variant.SalePrice != 0 ? variant.SalePrice : variant.Price
+					};
+					var normalizedProduct = KlaviyoPayloadNormalizer.NormalizeProduct(item, currency);
+
+					var properties = new Dictionary<string, object>
+					{
+						{ "product", normalizedProduct },
+						{ "products", new List<Dictionary<string, object>> { normalizedProduct } },
+						{ "product_id", normalizedProduct["product_id"] },
+						{ "variant_id", normalizedProduct["variant_id"] },
+						{ "product_name", normalizedProduct["product_name"] },
+						{ "sku", normalizedProduct["sku"] },
+						{ "price", normalizedProduct["price"] },
+						{ "category", normalizedProduct["category"] }
+					};
+
+					var klaviyo = new KlaviyoService();
+					klaviyo.TrackEvent(new TrackEventRequest
+					{
+						MetricName = "Viewed Product",
+						Email = customer?.EMail,
+						ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+						AnonymousId = System.Web.HttpContext.Current?.Session?.SessionID,
+						Time = DateTime.UtcNow,
+						EmailMarketingConsent = customer?.OKToEMail,
+						SmsMarketingConsent = null,
+						ConsentTimestampUtc = DateTime.UtcNow,
+						ConsentSource = "product_view",
+						Properties = properties
+					});
+				}
+				catch { /* never block the page on analytics */ }
 
 				//Update Product looks(views count)
 				DB.ExecuteSQL("update product set Looks=Looks+1 where ProductID = @ProductId", new SqlParameter[] { new SqlParameter("ProductId", product.ProductID) });
@@ -417,6 +468,28 @@ namespace AspDotNetStorefront.Controllers
 				Type = type;
 				Name = name;
 			}
+		}
+
+		string GetPrimaryCategoryName(int productId)
+		{
+			string categoryName = null;
+			using(var conn = new SqlConnection(DB.GetDBConn()))
+			{
+				conn.Open();
+				using(var rs = DB.GetRS(
+					"select top 1 c.Name " +
+					"from ProductCategory pc " +
+					"join Category c on pc.CategoryID = c.CategoryID " +
+					"where pc.ProductID = @pid and c.Published = 1 and c.Deleted = 0 " +
+					"order by c.ParentCategoryId desc, c.CategoryID desc",
+					new SqlParameter[] { new SqlParameter("@pid", productId) },
+					conn))
+				{
+					if(rs.Read())
+						categoryName = DB.RSField(rs, "Name");
+				}
+			}
+			return categoryName;
 		}
 	}
 }
