@@ -101,54 +101,75 @@ namespace AspDotNetStorefront.Controllers
         [HttpPost]
         public ActionResult SavePet(FormCollection form)
         {
-            DateTime dob;
-            DateTime.TryParse(form["Pet.DOB"], out dob);
+			IQueryable<Pet> returnData = null;
+			try
+			{
+				DateTime dob;
+				DateTime.TryParse(form["Pet.DOB"], out dob);
 
-            int weight;
-            Int32.TryParse(form["Pet.Weight"], out weight);
+				int weight;
+				Int32.TryParse(form["Pet.Weight"], out weight);
 
-            db.Pets.InsertOnSubmit(new Pet()
+				db.Pets.InsertOnSubmit(new Pet()
+				{
+					PetName = ClampString(form["Pet.PetName"],100),
+					Allergies = ClampString(form["Pet.Allergies"], 200),
+					Conditions = ClampString(form["Pet.Conditions"], 200),
+					CustomerID = customerId,
+					DOB = dob,
+					Medications = ClampString(form["Pet.Medications"], 200),
+					Species = ClampString(form["Pet.Species"], 100),
+					Weight = weight
+				});
+				db.SubmitChanges();
+
+				returnData = db.Pets.Where(x => x.CustomerID == customerId);
+			}
+			catch(Exception e)
+			{
+				Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
+			return new JsonResult()
             {
-                PetName = form["Pet.PetName"],
-                Allergies = form["Pet.Allergies"],
-                Conditions = form["Pet.Conditions"],
-                CustomerID = customerId,
-                DOB = dob,
-                Medications = form["Pet.Medications"],
-                Species = form["Pet.Species"],
-                Weight = weight
-            });
-            db.SubmitChanges();
-
-            return new JsonResult()
-            {
-                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
-                JsonRequestBehavior = JsonRequestBehavior.AllowGet
+                Data = returnData?.ToList() ?? new List<Pet>(),
+				JsonRequestBehavior = JsonRequestBehavior.AllowGet
             };
-        }
+        }		
 
         [HttpPost]
         public ActionResult EditPet(FormCollection form)
         {
-            Pet pet = db.Pets.Where(x => x.Id == Int32.Parse(form["Pet.Id"])).FirstOrDefault();
-            pet.PetName = form["Pet.PetName"];
-            pet.Allergies = form["Pet.Allergies"];
-            pet.Conditions = form["Pet.Conditions"];
-            pet.CustomerID = customerId;
-            DateTime dob;
-            if (DateTime.TryParse(form["Pet.DOB"], out dob))
-                pet.DOB = dob;
-            pet.Medications = form["Pet.Medications"];
-            pet.Species = form["Pet.Species"];
-            int weight;
-            if (Int32.TryParse(form["Pet.Weight"], out weight))
-                pet.Weight = weight;
+			IQueryable<Pet> returnData = null;
+			try
+			{
+				Pet pet = db.Pets.Where(x => x.Id == Int32.Parse(form["Pet.Id"])).FirstOrDefault();
+				pet.PetName = ClampString(form["Pet.PetName"],100);//100chars
+				pet.Allergies = ClampString(form["Pet.Allergies"],200);//200chars
+				pet.Conditions = ClampString(form["Pet.Conditions"],200);//200chars
+				pet.CustomerID = customerId;
+				DateTime dob;
+				if(DateTime.TryParse(form["Pet.DOB"], out dob))
+					pet.DOB = dob;
+				pet.Medications = ClampString(form["Pet.Medications"],200);//200chars
+				pet.Species = ClampString(form["Pet.Species"],100);//100chars
+				int weight;
+				if(Int32.TryParse(form["Pet.Weight"], out weight))
+					pet.Weight = weight;
 
-            db.SubmitChanges();
+				db.SubmitChanges();
+
+				returnData = db.Pets.Where(x => x.CustomerID == customerId);
+			}
+			catch(Exception e)
+			{
+				Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
 
             return new JsonResult()
             {
-                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+                Data = returnData?.ToList() ?? new List<Pet>(),
                 JsonRequestBehavior = JsonRequestBehavior.AllowGet
             };
         }
@@ -156,25 +177,36 @@ namespace AspDotNetStorefront.Controllers
         [HttpPost]
         public ActionResult DeletePet(FormCollection form)
         {
-            int petId = Int32.Parse(form["Pet.Id"]);
-            db.ItemPetVets.DeleteAllOnSubmit(db.ItemPetVets.Where(x => x.PetID == petId).ToList());
+			IQueryable<Pet> returnData = null;
+			try
+			{
+				int petId = Int32.Parse(form["Pet.Id"]);
+				db.ItemPetVets.DeleteAllOnSubmit(db.ItemPetVets.Where(x => x.PetID == petId).ToList());
 
-            Pet pet = db.Pets.Where(x => x.Id == petId).FirstOrDefault();
-            db.Pets.DeleteOnSubmit(pet);
-            db.SubmitChanges();
+				Pet pet = db.Pets.Where(x => x.Id == petId).FirstOrDefault();
+				db.Pets.DeleteOnSubmit(pet);
+				db.SubmitChanges();
 
-            return new JsonResult()
-            {
-                Data = db.Pets.Where(x => x.CustomerID == customerId).ToList(),
+				returnData = db.Pets.Where(x => x.CustomerID == customerId);
+			}
+			catch(Exception e)
+			{
+				Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+				SysLog.LogException(e, MessageTypeEnum.GeneralException, MessageSeverityEnum.Error);
+			}
+
+			return new JsonResult()
+			{
+				Data = returnData?.ToList() ?? new List<Pet>(),
                 JsonRequestBehavior = JsonRequestBehavior.AllowGet
             };
-        }
+        }	
 
-        #endregion
+		#endregion
 
-        #region Vet
+		#region Vet
 
-        [HttpGet]
+		[HttpGet]
         public ActionResult GetVets()
         {
             return new JsonResult()
@@ -411,11 +443,20 @@ namespace AspDotNetStorefront.Controllers
             };
         }
 
-        #endregion
+		#endregion
 
-        #region Helpers
+		#region Helpers
+		string ClampString(string text, int maxLength)
+		{
+			if(string.IsNullOrWhiteSpace(text) || maxLength <= 1 || text.Length <= maxLength)
+			{
+				return text;
+			}
 
-        private List<ItemPetVetModel> listShoppingCartItems(int scId)
+			return text.Substring(0, maxLength);
+		}
+
+		private List<ItemPetVetModel> listShoppingCartItems(int scId)
         {
             List<ItemPetVetModel> model = new List<ItemPetVetModel>();
             foreach (var item in db.ItemPetVets.Where(x => x.ShoppingCartID == scId).ToList())
