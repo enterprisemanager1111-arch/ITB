@@ -284,7 +284,17 @@ namespace AspDotNetStorefront.Controllers
             try
             {
                 var categoryByProduct = GetPrimaryCategories(cart.CartItems.Select(i => i.ProductID).Distinct());
-                var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+                var currency = AppLogic.AppConfig("Localization.StoreCurrency") ?? string.Empty;
+                var cartId = BuildCheckoutCartIdentifier(customer);
+                var checkoutId = "checkout_" + cartId;
+                var requestUrl = Request?.Url;
+                var checkoutUrl = string.Empty;
+                if(requestUrl != null)
+                {
+                    var checkoutPath = Url.Action(ActionNames.Index, ControllerNames.Checkout);
+                    checkoutUrl = !string.IsNullOrEmpty(checkoutPath) ? new Uri(requestUrl, checkoutPath).AbsoluteUri : string.Empty;
+                }
+
                 var items = cart.CartItems
                     .Select(item => new KlaviyoEventItem
                     {
@@ -300,40 +310,53 @@ namespace AspDotNetStorefront.Controllers
                             : string.Empty
                     })
                     .ToList();
-                var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
                 var subtotal = items.Sum(i => i.LineTotal ?? 0m);
 
-                var payload = new KlaviyoEventPayload
+                var lineItems = new List<Dictionary<string, object>>();
+                foreach(var item in cart.CartItems)
                 {
-                    EventType = KlaviyoEventKind.StartedCheckout,
-                    OccurredAtUtc = DateTime.UtcNow,
-                    CartId = BuildCheckoutCartIdentifier(customer),
-                    CustomerEmail = customer?.EMail,
-                    CustomerExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
-                    CustomerPhoneNumber = customer?.Phone,
-                    Items = items
-                };
+                    var productPath = requestUrl != null ? Url.Action(ActionNames.Detail, ControllerNames.Product, new { id = item.ProductID }) : null;
+                    var productUrl = requestUrl != null && !string.IsNullOrEmpty(productPath) ? new Uri(requestUrl, productPath).AbsoluteUri : string.Empty;
+                    var imageRelative = AppLogic.LookupProductImageByNumberAndColor(item.ProductID, customer.SkinID, customer.LocaleSetting, 1, "", "large");
+                    var imageUrl = requestUrl != null && !string.IsNullOrEmpty(imageRelative) ? new Uri(requestUrl, imageRelative).AbsoluteUri : string.Empty;
+                    lineItems.Add(new Dictionary<string, object>
+                    {
+                        { "product_id", item.ProductID },
+                        { "product_name", item.ProductName ?? string.Empty },
+                        { "sku", item.SKU ?? string.Empty },
+                        { "quantity", item.Quantity },
+                        { "price", item.Price },
+                        { "image_url", imageUrl },
+                        { "product_url", productUrl }
+                    });
+                }
+
+                var normalizedProducts = KlaviyoPayloadNormalizer.NormalizeProducts(items, currency);
 
                 var klaviyo = new KlaviyoService();
                 klaviyo.TrackEvent(new TrackEventRequest
                 {
                     MetricName = "HVS – Started Checkout",
-                    Email = payload.CustomerEmail,
-                    ExternalId = payload.CustomerExternalId,
-                    PhoneNumber = payload.CustomerPhoneNumber,
+                    Email = customer?.EMail,
+                    ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+                    PhoneNumber = customer?.Phone,
                     AnonymousId = customer?.ThisCustomerSession != null
                         ? customer.ThisCustomerSession.SessionID.ToString()
                         : null,
-                    Time = payload.OccurredAtUtc,
+                    Time = DateTime.UtcNow,
                     EmailMarketingConsent = customer?.OKToEMail,
                     SmsMarketingConsent = null,
-                    ConsentTimestampUtc = payload.OccurredAtUtc,
+                    ConsentTimestampUtc = DateTime.UtcNow,
                     ConsentSource = "checkout",
                     Properties = new Dictionary<string, object>
                     {
-                        { "cart_id", payload.CartId ?? string.Empty },
-                        { "item_count", items.Count },
-                        { "cart_details", KlaviyoPayloadNormalizer.NormalizeCartDetails(payload.CartId, subtotal, items.Count, currency) },
+                        { "checkout_id", checkoutId },
+                        { "cart_id", cartId ?? string.Empty },
+                        { "total", subtotal },
+                        { "currency", currency },
+                        { "checkout_url", checkoutUrl },
+                        { "line_items", lineItems },
+                        { "cart_details", KlaviyoPayloadNormalizer.NormalizeCartDetails(cartId, subtotal, items.Count, currency) },
                         { "products", normalizedProducts },
                         { "items", normalizedProducts }
                     }
