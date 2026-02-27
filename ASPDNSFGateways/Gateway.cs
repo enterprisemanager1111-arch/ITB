@@ -4840,6 +4840,27 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
             }
         }
 
+        static void GetBillingIntervalFromDays(int intervalDays, out string billingInterval, out int billingIntervalCount)
+        {
+            billingInterval = "day";
+            billingIntervalCount = intervalDays <= 0 ? 1 : intervalDays;
+            if (intervalDays <= 0) return;
+            if (intervalDays % 30 == 0)
+            {
+                billingInterval = "month";
+                billingIntervalCount = intervalDays / 30;
+            }
+            else if (intervalDays % 7 == 0)
+            {
+                billingInterval = "week";
+                billingIntervalCount = intervalDays / 7;
+            }
+            else if (intervalDays == 1)
+            {
+                billingIntervalCount = 1;
+            }
+        }
+
         static void TryTrackSubscriptionStarted(Customer customer, int orderNumber, ShoppingCart sourceCart, string recurringSubscriptionId)
         {
             if (customer == null || orderNumber <= 0)
@@ -4859,17 +4880,25 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
                     ? order.OrderDate
                     : order.OrderDate.ToUniversalTime();
+                var orderDate = orderDateUtc.Date;
 
                 var currency = AppLogic.AppConfig("Localization.StoreCurrency") ?? string.Empty;
                 var subscriptionId = string.IsNullOrWhiteSpace(recurringSubscriptionId)
-                    ? ("order_" + orderNumber)
+                    ? ("sub_" + orderNumber)
                     : recurringSubscriptionId;
+                var orderId = "ORD-" + orderNumber;
 
                 var itemDetails = recurringItems
                     .Select(item =>
                     {
                         var intervalDetail = VariantInterval.GetVariantIntervalDetail(item.VariantID, item.RecurringIntervalType);
                         var intervalDays = intervalDetail == null ? 0 : intervalDetail.days;
+                        GetBillingIntervalFromDays(intervalDays, out var billingInterval, out var billingIntervalCount);
+                        var nextBilling = orderDate.AddDays(intervalDays <= 0 ? 30 : intervalDays);
+                        var sourceItem = sourceCart?.CartItems?.FirstOrDefault(c =>
+                            c.IsRecurring && c.ProductID == item.ProductID && c.VariantID == item.VariantID);
+                        if (sourceItem != null && sourceItem.NextRecurringShipDate != default)
+                            nextBilling = sourceItem.NextRecurringShipDate.Date;
                         return new
                         {
                             Item = new KlaviyoEventItem
@@ -4884,10 +4913,31 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                                 LineTotal = item.Price * item.Quantity
                             },
                             IntervalType = item.RecurringIntervalType,
-                            IntervalDays = intervalDays
+                            IntervalDays = intervalDays,
+                            BillingInterval = billingInterval,
+                            BillingIntervalCount = billingIntervalCount,
+                            NextBillingDate = nextBilling
                         };
                     })
                     .ToList();
+
+                var first = itemDetails.FirstOrDefault();
+                if (first == null) return;
+
+                var subscriptionStartDate = orderDate.ToString("yyyy-MM-dd");
+                var nextBillingDate = first.NextBillingDate.ToString("yyyy-MM-dd");
+                var subscriptionPrice = first.Item.UnitPrice ?? 0m;
+                GetBillingIntervalFromDays(first.IntervalDays, out var billingInterval, out var billingIntervalCount);
+
+                var lineItems = itemDetails.Select(d => new Dictionary<string, object>
+                {
+                    { "product_id", d.Item.ProductId ?? 0 },
+                    { "product_name", d.Item.ProductName ?? string.Empty },
+                    { "sku", d.Item.Sku ?? string.Empty },
+                    { "quantity", d.Item.Quantity },
+                    { "price", d.Item.UnitPrice ?? 0m }
+                }).ToList();
+
                 var normalizedItems = itemDetails
                     .Select(d =>
                     {
@@ -4903,6 +4953,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 {
                     MetricName = "HVS – Subscription Started",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    FirstName = customer.FirstName,
+                    LastName = customer.LastName,
                     ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer.Phone,
                     Time = orderDateUtc,
@@ -4916,12 +4968,22 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     Properties = new Dictionary<string, object>
                     {
                         { "subscription_id", subscriptionId },
-                        { "order_id", order.OrderNumber.ToString() },
+                        { "order_id", orderId },
+                        { "subscription_status", "active" },
+                        { "billing_interval", billingInterval },
+                        { "billing_interval_count", billingIntervalCount },
+                        { "subscription_start_date", subscriptionStartDate },
+                        { "next_billing_date", nextBillingDate },
+                        { "subscription_price", subscriptionPrice },
+                        { "currency", currency },
+                        { "product_id", first.Item.ProductId ?? 0 },
+                        { "product_name", first.Item.ProductName ?? string.Empty },
+                        { "sku", first.Item.Sku ?? string.Empty },
+                        { "quantity", first.Item.Quantity },
+                        { "line_items", lineItems },
                         { "total", order.Total() },
                         { "order_total", order.Total() },
-                        { "currency", currency },
                         { "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
-                        { "line_items", normalizedItems },
                         { "products", normalizedItems },
                         { "items", normalizedItems },
                         { "billing_address", BuildAddressPayload(order.BillingAddress) },
