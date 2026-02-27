@@ -1,12 +1,13 @@
 // --------------------------------------------------------------------------------
-// Klaviyo Site Visit filter
-// Fires a single "Site Visit" (HVS) event per session for storefront requests.
+// Klaviyo Site Visit filter (HVS – Site Visit)
+// Fires once per session with page_url, page_type, referrer for site abandonment / re-engagement.
 // --------------------------------------------------------------------------------
 using System;
 using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefrontCore;
 using AspDotNetStorefrontCore.Klaviyo;
+using AspDotNetStorefront.Routing;
 
 namespace AspDotNetStorefront.Filters
 {
@@ -48,14 +49,41 @@ namespace AspDotNetStorefront.Filters
 				ConsentSource = "site_visit",
 				Properties = new System.Collections.Generic.Dictionary<string, object>
 				{
-					{ "page", httpContext.Request.Url?.AbsoluteUri ?? string.Empty },
-					{ "user_agent", httpContext.Request.UserAgent ?? string.Empty }
+					{ "page_url", httpContext.Request.Url?.AbsoluteUri ?? string.Empty },
+					{ "page_type", DerivePageType(filterContext) },
+					{ "referrer", httpContext.Request.UrlReferrer != null ? httpContext.Request.UrlReferrer.ToString() : string.Empty }
 				}
 			};
 
 			klaviyo.TrackEvent(request);
 
 			httpContext.Session[SessionFlag] = true;
+		}
+
+		static string DerivePageType(ActionExecutingContext filterContext)
+		{
+			var routeData = filterContext?.RequestContext?.RouteData?.Values;
+			if(routeData == null || !routeData.ContainsKey(RouteDataKeys.Controller))
+				return "other";
+
+			var controller = (routeData[RouteDataKeys.Controller] ?? string.Empty).ToString();
+			var action = routeData.ContainsKey(RouteDataKeys.Action)
+				? (routeData[RouteDataKeys.Action] ?? string.Empty).ToString()
+				: string.Empty;
+
+			if(controller.Equals(ControllerNames.Home, StringComparison.OrdinalIgnoreCase)
+				&& action.Equals(ActionNames.Index, StringComparison.OrdinalIgnoreCase))
+				return "home";
+
+			if(controller.Equals(ControllerNames.Entity, StringComparison.OrdinalIgnoreCase))
+				return "category";
+
+			if(controller.Equals(ControllerNames.News, StringComparison.OrdinalIgnoreCase)
+				|| controller.Equals(ControllerNames.Topic, StringComparison.OrdinalIgnoreCase)
+				|| controller.Equals(ControllerNames.XmlPackage, StringComparison.OrdinalIgnoreCase))
+				return "content";
+
+			return "other";
 		}
 	}
 }
