@@ -26,3 +26,4 @@ delete PrescriptionToFaxHistory
 update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.accountnumber'
 update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.accountpassword'
 update AppConfig set ConfigValue = '' where name = 'hvrx.srfax.senderemail'
+update AppConfig set ConfigValue = '' where name = 'KlaviyoPrivateApiKey'

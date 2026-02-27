@@ -27,7 +27,7 @@ namespace AspDotNetStorefrontCore.Klaviyo
 
 		public KlaviyoService()
 		{
-			var key = ConfigurationManager.AppSettings[AppSettingsKeyName];
+			var key = AppLogic.AppConfig(AppSettingsKeyName);
 			_privateApiKey = string.IsNullOrWhiteSpace(key) ? null : key.Trim();
 
 			_httpClient = new HttpClient
