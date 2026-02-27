@@ -395,10 +395,37 @@ namespace AspDotNetStorefront.Controllers
 			try
 			{
 				var categoryByProduct = GetPrimaryCategories(order.CartItems.Select(i => i.ProductID).Distinct());
-				var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+				var currency = AppLogic.AppConfig("Localization.StoreCurrency") ?? string.Empty;
 				var orderDateUtc = order.OrderDate.Kind == DateTimeKind.Utc
 					? order.OrderDate
 					: order.OrderDate.ToUniversalTime();
+				var requestUrl = Request?.Url;
+				var orderId = "ORD-" + order.OrderNumber;
+				var orderNumber = order.OrderNumber;
+				var orderTotal = order.Total();
+				var subtotal = order.SubTotal();
+				var tax = order.TaxTotal();
+				var shipping = order.ShippingTotal();
+				var paymentMethod = order.PaymentMethod ?? string.Empty;
+
+				var lineItems = new List<Dictionary<string, object>>();
+				foreach(var item in order.CartItems)
+				{
+					var productPath = requestUrl != null ? Url.Action(ActionNames.Detail, ControllerNames.Product, new { id = item.ProductID }) : null;
+					var productUrl = requestUrl != null && !string.IsNullOrEmpty(productPath) ? new Uri(requestUrl, productPath).AbsoluteUri : string.Empty;
+					var imageRelative = AppLogic.LookupProductImageByNumberAndColor(item.ProductID, order.SkinID, order.LocaleSetting, 1, "", "large");
+					var imageUrl = requestUrl != null && !string.IsNullOrEmpty(imageRelative) ? new Uri(requestUrl, imageRelative).AbsoluteUri : string.Empty;
+					lineItems.Add(new Dictionary<string, object>
+					{
+						{ "product_id", item.ProductID },
+						{ "product_name", item.ProductName ?? string.Empty },
+						{ "sku", item.SKU ?? string.Empty },
+						{ "quantity", item.Quantity },
+						{ "price", item.Price },
+						{ "image_url", imageUrl },
+						{ "product_url", productUrl }
+					});
+				}
 
 				var items = order.CartItems
 					.Select(item => new KlaviyoEventItem
@@ -421,7 +448,6 @@ namespace AspDotNetStorefront.Controllers
 					: string.Format("order_{0}", order.OrderNumber);
 				var billingAddress = BuildAddressPayload(order.BillingAddress);
 				var shippingAddress = BuildAddressPayload(order.ShippingAddress);
-				var orderTotal = order.Total();
 
 				var klaviyo = new KlaviyoService();
 				klaviyo.TrackEvent(new TrackEventRequest
@@ -430,6 +456,8 @@ namespace AspDotNetStorefront.Controllers
 					Email = !string.IsNullOrWhiteSpace(order.EMail)
 						? order.EMail
 						: customer.EMail,
+					FirstName = customer.FirstName,
+					LastName = customer.LastName,
 					ExternalId = customer.CustomerID > 0
 						? customer.CustomerID.ToString()
 						: null,
@@ -444,13 +472,18 @@ namespace AspDotNetStorefront.Controllers
 					ConsentSource = "checkout",
 					Properties = new Dictionary<string, object>
 					{
-						{ "cart_id", cartId },
-						{ "order_id", order.OrderNumber.ToString() },
+						{ "order_id", orderId },
+						{ "order_number", orderNumber },
 						{ "total", orderTotal },
+						{ "subtotal", subtotal },
+						{ "tax", tax },
+						{ "shipping", shipping },
+						{ "currency", currency },
+						{ "payment_method", paymentMethod },
+						{ "line_items", lineItems },
+						{ "cart_id", cartId },
 						{ "order_total", orderTotal },
-						{ "currency", currency ?? string.Empty },
 						{ "order_date_utc", KlaviyoService.ToIso8601Utc(orderDateUtc) },
-						{ "line_items", normalizedProducts },
 						{ "products", normalizedProducts },
 						{ "items", normalizedProducts },
 						{ "billing_address", billingAddress },
