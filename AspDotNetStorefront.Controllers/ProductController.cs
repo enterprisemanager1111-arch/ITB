@@ -100,13 +100,19 @@ namespace AspDotNetStorefront.Controllers
 				//Fire an event
 				AppLogic.eventHandler("ViewProductPage").CallEvent("&ViewProductPage=true");
 
-				// Fire Klaviyo "Viewed Product"
+				// Fire Klaviyo "HVS – Viewed Product" with required properties: product_id, product_name, product_url, image_url, price, category, sku
 				try
 				{
 					var variantId = AppLogic.GetDefaultProductVariant(product.ProductID);
 					var variant = new ProductVariant(variantId);
 					var categoryName = GetPrimaryCategoryName(product.ProductID);
 					var currency = AppLogic.AppConfig("Localization.StoreCurrency");
+					var productUrl = Request.Url != null ? Request.Url.GetLeftPart(UriPartial.Path) : string.Empty;
+					var imageRelative = AppLogic.LookupProductImageByNumberAndColor(product.ProductID, customer.SkinID, customer.LocaleSetting, 1, "", "large");
+					var imageUrl = !string.IsNullOrEmpty(imageRelative) && Request.Url != null
+						? new Uri(Request.Url, imageRelative).AbsoluteUri
+						: string.Empty;
+
 					var item = new KlaviyoEventItem
 					{
 						ProductId = product.ProductID,
@@ -129,7 +135,9 @@ namespace AspDotNetStorefront.Controllers
 						{ "product_name", normalizedProduct["product_name"] },
 						{ "sku", normalizedProduct["sku"] },
 						{ "price", normalizedProduct["price"] },
-						{ "category", normalizedProduct["category"] }
+						{ "category", normalizedProduct["category"] },
+						{ "product_url", productUrl },
+						{ "image_url", imageUrl }
 					};
 
 					var klaviyo = new KlaviyoService();
