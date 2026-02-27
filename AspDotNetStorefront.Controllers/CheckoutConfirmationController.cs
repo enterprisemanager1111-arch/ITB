@@ -470,6 +470,7 @@ namespace AspDotNetStorefront.Controllers
 					SmsMarketingConsent = null,
 					ConsentTimestampUtc = orderDateUtc,
 					ConsentSource = "checkout",
+					ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
 					Properties = new Dictionary<string, object>
 					{
 						{ "order_id", orderId },
@@ -490,6 +491,27 @@ namespace AspDotNetStorefront.Controllers
 						{ "shipping_address", shippingAddress }
 					}
 				});
+
+				try
+				{
+					klaviyo.IdentifyProfile(new IdentifyProfileRequest
+					{
+						Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+						PhoneNumber = customer.Phone,
+						ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
+						FirstName = customer.FirstName,
+						LastName = customer.LastName,
+						Properties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
+						EmailMarketingConsent = customer.OKToEMail,
+						SmsMarketingConsent = null,
+						ConsentTimestampUtc = orderDateUtc,
+						ConsentSource = "checkout"
+					});
+				}
+				catch
+				{
+					// Never block order confirmation due to analytics.
+				}
 			}
 			catch
 			{

@@ -14,6 +14,7 @@ using AspDotNetStorefront.Filters;
 using AspDotNetStorefront.Models;
 using AspDotNetStorefront.Routing;
 using AspDotNetStorefrontCore;
+using AspDotNetStorefrontCore.Klaviyo;
 
 namespace AspDotNetStorefront.Controllers
 {
@@ -238,6 +239,28 @@ namespace AspDotNetStorefront.Controllers
 
 			//If a customer has stuff in the shopping cart, makes sure it gets transfered to the newly created account
 			ShoppingCart.TransferCartToRegisteredCustomer(customer.CustomerID, registeredCustomer.CustomerID);
+
+			try
+			{
+				var klaviyo = new KlaviyoService();
+				klaviyo.IdentifyProfile(new IdentifyProfileRequest
+				{
+					Email = registeredCustomer.EMail,
+					PhoneNumber = registeredCustomer.Phone,
+					ExternalId = registeredCustomer.CustomerID > 0 ? registeredCustomer.CustomerID.ToString() : null,
+					FirstName = registeredCustomer.FirstName,
+					LastName = registeredCustomer.LastName,
+					Properties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(registeredCustomer),
+					EmailMarketingConsent = registeredCustomer.OKToEMail,
+					SmsMarketingConsent = null,
+					ConsentTimestampUtc = DateTime.UtcNow,
+					ConsentSource = "account_creation"
+				});
+			}
+			catch
+			{
+				// Never block account creation due to analytics.
+			}
 
 			ControllerHelper.Login(
 				signedInCustomer: registeredCustomer,

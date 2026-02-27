@@ -145,6 +145,8 @@ namespace AspDotNetStorefront.Controllers
 					{
 						MetricName = "HVS – Viewed Product",
 						Email = customer?.EMail,
+						FirstName = customer?.FirstName,
+						LastName = customer?.LastName,
 						ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
 						AnonymousId = System.Web.HttpContext.Current?.Session?.SessionID,
 						Time = DateTime.UtcNow,
@@ -152,6 +154,7 @@ namespace AspDotNetStorefront.Controllers
 						SmsMarketingConsent = null,
 						ConsentTimestampUtc = DateTime.UtcNow,
 						ConsentSource = "product_view",
+						ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
 						Properties = properties
 					});
 				}

@@ -338,6 +338,8 @@ namespace AspDotNetStorefront.Controllers
                 {
                     MetricName = "HVS – Started Checkout",
                     Email = customer?.EMail,
+                    FirstName = customer?.FirstName,
+                    LastName = customer?.LastName,
                     ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer?.Phone,
                     AnonymousId = customer?.ThisCustomerSession != null
@@ -348,6 +350,7 @@ namespace AspDotNetStorefront.Controllers
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = DateTime.UtcNow,
                     ConsentSource = "checkout",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
                     Properties = new Dictionary<string, object>
                     {
                         { "checkout_id", checkoutId },

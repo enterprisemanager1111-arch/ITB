@@ -813,6 +813,8 @@ namespace AspDotNetStorefrontAdmin
                 {
                     MetricName = "Fulfilled Order",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : OrderCustomer?.EMail,
+                    FirstName = OrderCustomer?.FirstName,
+                    LastName = OrderCustomer?.LastName,
                     ExternalId = OrderCustomer != null && OrderCustomer.CustomerID > 0
                         ? OrderCustomer.CustomerID.ToString()
                         : null,
@@ -823,6 +825,7 @@ namespace AspDotNetStorefrontAdmin
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = shippedOnUtc,
                     ConsentSource = "fulfillment",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(OrderCustomer),
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", order.OrderNumber.ToString() },

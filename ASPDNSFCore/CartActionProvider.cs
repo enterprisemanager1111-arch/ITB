@@ -293,6 +293,8 @@ namespace AspDotNetStorefrontCore
 					{
 						MetricName = "HVS – Added to Cart",
 						Email = payload.CustomerEmail,
+						FirstName = context.Customer?.FirstName,
+						LastName = context.Customer?.LastName,
 						ExternalId = payload.CustomerExternalId,
 						PhoneNumber = payload.CustomerPhoneNumber,
 						AnonymousId = context.Customer?.ThisCustomerSession != null
@@ -303,6 +305,7 @@ namespace AspDotNetStorefrontCore
 						SmsMarketingConsent = null,
 						ConsentTimestampUtc = payload.OccurredAtUtc,
 						ConsentSource = "add_to_cart",
+						ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(context.Customer),
 						Properties = new Dictionary<string, object>
 						{
 							{ "cart_id", payload.CartId ?? string.Empty },

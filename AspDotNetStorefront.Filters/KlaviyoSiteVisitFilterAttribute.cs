@@ -38,6 +38,8 @@ namespace AspDotNetStorefront.Filters
 			{
 				MetricName = "HVS – Site Visit",
 				Email = customer?.EMail,
+				FirstName = customer?.FirstName,
+				LastName = customer?.LastName,
 				ExternalId = customer != null && customer.CustomerID > 0
 					? customer.CustomerID.ToString()
 					: null,
@@ -47,6 +49,7 @@ namespace AspDotNetStorefront.Filters
 				SmsMarketingConsent = null,
 				ConsentTimestampUtc = DateTime.UtcNow,
 				ConsentSource = "site_visit",
+				ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
 				Properties = new System.Collections.Generic.Dictionary<string, object>
 				{
 					{ "page_url", httpContext.Request.Url?.AbsoluteUri ?? string.Empty },

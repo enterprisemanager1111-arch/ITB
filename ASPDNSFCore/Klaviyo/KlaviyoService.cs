@@ -57,6 +57,13 @@ namespace AspDotNetStorefrontCore.Klaviyo
 			var time = (request.Time ?? DateTime.UtcNow);
 			var uniqueId = request.UniqueId ?? ("evt_" + time.Ticks);
 
+			var profileProperties = AddConsentProperties(
+				request.ProfileProperties ?? new Dictionary<string, object>(),
+				request.EmailMarketingConsent,
+				request.SmsMarketingConsent,
+				request.ConsentTimestampUtc,
+				request.ConsentSource);
+
 			var payload = new EventCreateRequest
 			{
 				Data = new EventCreateResource
@@ -74,7 +81,7 @@ namespace AspDotNetStorefrontCore.Klaviyo
 						{
 							Data = new ProfileResource
 							{
-								Attributes = BuildProfileAttributes(request.Email, request.PhoneNumber, request.ExternalId, request.AnonymousId, request.FirstName, request.LastName, null)
+								Attributes = BuildProfileAttributes(request.Email, request.PhoneNumber, request.ExternalId, request.AnonymousId, request.FirstName, request.LastName, profileProperties)
 							}
 						},
 						Properties = AddConsentProperties(

@@ -258,6 +258,8 @@ namespace AspDotNetStorefrontCore.Klaviyo
 		public string FirstName { get; set; }
 		public string LastName { get; set; }
 
+		public Dictionary<string, object> ProfileProperties { get; set; }
+
 		public Dictionary<string, object> Properties { get; set; }
 
 		// Consent fields to be merged into Properties using standard Klaviyo keys:

@@ -4755,6 +4755,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 {
                     MetricName = "Refunded Order",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    FirstName = customer.FirstName,
+                    LastName = customer.LastName,
                     ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer.Phone,
                     Time = refundedAtUtc,
@@ -4765,6 +4767,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = refundedAtUtc,
                     ConsentSource = "order_refund",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", orderNumber.ToString() },
@@ -4808,6 +4811,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 {
                     MetricName = "Cancelled Order",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    FirstName = customer.FirstName,
+                    LastName = customer.LastName,
                     ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer.Phone,
                     Time = cancelledAtUtc,
@@ -4818,6 +4823,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = cancelledAtUtc,
                     ConsentSource = "order_cancellation",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
                     Properties = new Dictionary<string, object>
                     {
                         { "order_id", order.OrderNumber.ToString() },
@@ -4965,6 +4971,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = orderDateUtc,
                     ConsentSource = "checkout",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
                     Properties = new Dictionary<string, object>
                     {
                         { "subscription_id", subscriptionId },
@@ -5057,6 +5064,8 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 {
                     MetricName = "Recurring Order Processed",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
+                    FirstName = customer.FirstName,
+                    LastName = customer.LastName,
                     ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer.Phone,
                     Time = orderDateUtc,
@@ -5067,6 +5076,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                     SmsMarketingConsent = null,
                     ConsentTimestampUtc = orderDateUtc,
                     ConsentSource = "recurring_order",
+                    ProfileProperties = KlaviyoProfileHelper.BuildProfilePropertiesFromCustomer(customer),
                     Properties = new Dictionary<string, object>
                     {
                         { "subscription_id", "order_" + originalRecurringOrderNumber },
