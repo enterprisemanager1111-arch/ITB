@@ -35,7 +35,7 @@ namespace AspDotNetStorefront.Filters
 
 			var request = new TrackEventRequest
 			{
-				MetricName = "Site Visit",
+				MetricName = "HVS – Site Visit",
 				Email = customer?.EMail,
 				ExternalId = customer != null && customer.CustomerID > 0
 					? customer.CustomerID.ToString()

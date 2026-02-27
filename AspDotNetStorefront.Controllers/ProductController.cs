@@ -135,7 +135,7 @@ namespace AspDotNetStorefront.Controllers
 					var klaviyo = new KlaviyoService();
 					klaviyo.TrackEvent(new TrackEventRequest
 					{
-						MetricName = "Viewed Product",
+						MetricName = "HVS – Viewed Product",
 						Email = customer?.EMail,
 						ExternalId = customer != null && customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
 						AnonymousId = System.Web.HttpContext.Current?.Session?.SessionID,

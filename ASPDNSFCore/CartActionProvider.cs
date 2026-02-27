@@ -276,7 +276,7 @@ namespace AspDotNetStorefrontCore
 					var klaviyo = new KlaviyoService();
 					klaviyo.TrackEvent(new TrackEventRequest
 					{
-						MetricName = "Added to Cart",
+						MetricName = "HVS – Added to Cart",
 						Email = payload.CustomerEmail,
 						ExternalId = payload.CustomerExternalId,
 						PhoneNumber = payload.CustomerPhoneNumber,

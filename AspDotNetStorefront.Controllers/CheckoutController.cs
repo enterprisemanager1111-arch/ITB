@@ -317,7 +317,7 @@ namespace AspDotNetStorefront.Controllers
                 var klaviyo = new KlaviyoService();
                 klaviyo.TrackEvent(new TrackEventRequest
                 {
-                    MetricName = "Started Checkout",
+                    MetricName = "HVS – Started Checkout",
                     Email = payload.CustomerEmail,
                     ExternalId = payload.CustomerExternalId,
                     PhoneNumber = payload.CustomerPhoneNumber,

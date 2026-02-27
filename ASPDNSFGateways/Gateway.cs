@@ -4901,7 +4901,7 @@ subject: String.Format(AppLogic.GetString("Order.RecurringOrderSubscriptionFaile
                 var klaviyo = new KlaviyoService();
                 klaviyo.TrackEvent(new TrackEventRequest
                 {
-                    MetricName = "Subscription Started",
+                    MetricName = "HVS – Subscription Started",
                     Email = !string.IsNullOrWhiteSpace(order.EMail) ? order.EMail : customer.EMail,
                     ExternalId = customer.CustomerID > 0 ? customer.CustomerID.ToString() : null,
                     PhoneNumber = customer.Phone,

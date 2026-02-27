@@ -426,7 +426,7 @@ namespace AspDotNetStorefront.Controllers
 				var klaviyo = new KlaviyoService();
 				klaviyo.TrackEvent(new TrackEventRequest
 				{
-					MetricName = "Placed Order",
+					MetricName = "HVS – Placed Order",
 					Email = !string.IsNullOrWhiteSpace(order.EMail)
 						? order.EMail
 						: customer.EMail,
