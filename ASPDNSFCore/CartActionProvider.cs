@@ -10,9 +10,11 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
+using System.Web;
 using System.Web.Mvc;
 using AspDotNetStorefront.Caching.ObjectCaching;
 using AspDotNetStorefrontCore.Klaviyo;
+using AspDotNetStorefront.Routing;
 
 namespace AspDotNetStorefrontCore
 {
@@ -232,7 +234,7 @@ namespace AspDotNetStorefrontCore
 					chosenColor,
 					chosenSize));
 
-			// Fire Klaviyo "Added to Cart" after the cart has been successfully updated.
+			// Fire Klaviyo "HVS – Added to Cart" with required properties: cart_id, product_id, product_name, sku, quantity, price, product_url, image_url
 			if(shouldTrackAddedToCart && quantityAddedForEvent > 0)
 			{
 				try
@@ -243,6 +245,19 @@ namespace AspDotNetStorefrontCore
 						variant.SKUSuffix ?? string.Empty,
 						string.Empty,
 						string.Empty);
+					var productUrl = string.Empty;
+					var imageUrl = string.Empty;
+					var requestUrl = HttpContext.Current?.Request?.Url;
+					if(requestUrl != null)
+					{
+						var productPath = Url.Action(ActionNames.Detail, ControllerNames.Product, new { id = productIdContext.ProductId });
+						if(!string.IsNullOrEmpty(productPath))
+							productUrl = new Uri(requestUrl, productPath).AbsoluteUri;
+						var imageRelative = AppLogic.LookupProductImageByNumberAndColor(productIdContext.ProductId, context.Customer.SkinID, context.Customer.LocaleSetting, 1, "", "large");
+						if(!string.IsNullOrEmpty(imageRelative))
+							imageUrl = new Uri(requestUrl, imageRelative).AbsoluteUri;
+					}
+
 					var payload = new KlaviyoEventPayload
 					{
 						EventType = KlaviyoEventKind.AddedToCart,
@@ -302,7 +317,9 @@ namespace AspDotNetStorefrontCore
 							{ "quantity", firstItem?.Quantity ?? 0 },
 							{ "price", firstItem?.UnitPrice ?? 0m },
 							{ "line_total", firstItem?.LineTotal ?? 0m },
-							{ "category", firstItem?.Category ?? string.Empty }
+							{ "category", firstItem?.Category ?? string.Empty },
+							{ "product_url", productUrl },
+							{ "image_url", imageUrl }
 						}
 					});
 				}
